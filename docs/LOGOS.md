@@ -6,16 +6,18 @@ Recognisable names (Odoo, WordPress, PrestaShop, Python…) help a visitor trust
 
 | What | Where |
 |---|---|
-| The twelve logo files | `site/assets/img/tech/<id>.svg` |
+| The fourteen logo files | `site/assets/img/tech/<id>.svg` |
 | The names and ids used on the page | `data-logo="<id>"` on a `<li>` in `src/index.template.html` |
 | The build step that turns it into an image | `tools/build.mjs` (`TECH_DIR`, `techDims`, the `data-logo` replacement) |
 | The checks | `tools/check.mjs` (search for `assets/img/tech`) |
 | The credit line in the footer | `foot.logos` in `src/i18n/{fr,ar,en}.json` |
 | The look | `.tech*` rules in `site/assets/css/styles.css` |
 
-## The twelve logos
+## The fourteen logos
 
-`django`, `docker`, `flutter`, `git`, `javascript`, `linux`, `nginx`, `odoo`, `postgresql`, `prestashop`, `python`, `wordpress`.
+`django`, `docker`, `flutter`, `git`, `javascript`, `jetpackcompose`, `kotlin`, `linux`, `nginx`, `odoo`, `postgresql`, `prestashop`, `python`, `wordpress`.
+
+`kotlin` and `jetpackcompose` were added on 27 Nov 2026 for the Mobile row of the technical profile (Simple Icons 16.38.0, CC0 for the drawings). **Java has no logo file**: it is a plain chip (`<li>Java</li>`, no `data-logo`), because none was added from the collection. A chip without a logo is allowed; do not invent a drawing for it.
 
 | Licence | Files | What it needs |
 |---|---|---|

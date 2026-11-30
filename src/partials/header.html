@@ -1,0 +1,32 @@
+<header class="site-header" id="top">
+  <div class="wrap bar-row">
+    <a class="brand" href="{{brandHref}}" aria-label="GrowDev, haut de page" data-i18n-attr="aria-label:%%brandKey%%">
+      <img src="{{base}}assets/img/emblem-96.webp" width="40" height="40" alt="">
+      <span class="brand-word">Grow<span>Dev</span></span>
+    </a>
+    <nav class="nav" id="menu" aria-label="Navigation principale" data-i18n-attr="aria-label:nav.aria">
+      <a href="{{home}}#services" data-i18n="nav.services"></a>
+      <a href="{{home}}#composer" data-i18n="nav.composer"></a>
+      <a href="{{home}}#methode" data-i18n="nav.method"></a>
+      <a href="{{home}}#simulateur" data-i18n="nav.sim"></a>
+      <a href="{{home}}#about" data-i18n="nav.about"></a>
+      <a href="{{home}}#produits" data-i18n="nav.products"></a>
+      <a class="nav__cta" href="{{home}}#contact" data-i18n="nav.cta"></a>
+    </nav>
+    <div class="header-tools">
+      <div class="lang" role="group" aria-label="" data-i18n-attr="aria-label:lang.aria" translate="no">{{langLinks}}</div>
+      <button class="theme-toggle" type="button" id="theme-toggle">
+        <svg class="theme-toggle__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <defs><mask id="gd-moon-mask" maskUnits="userSpaceOnUse" x="-4" y="-4" width="32" height="32"><rect x="-4" y="-4" width="32" height="32" fill="#fff"/><circle class="cut" cx="16" cy="8" r="6.4"/></mask></defs>
+          <g mask="url(#gd-moon-mask)"><circle class="disc" cx="12" cy="12" r="5.4"/></g>
+          <path class="rays" d="M12 1.8v2.6M12 19.6v2.6M1.8 12h2.6M19.6 12h2.6M4.8 4.8l1.8 1.8M17.4 17.4l1.8 1.8M4.8 19.2l1.8-1.8M17.4 6.6l1.8-1.8"/>
+        </svg>
+        <span class="theme-toggle__label"><span class="to-light" data-i18n="theme.toLight"></span><span class="to-dark" data-i18n="theme.toDark"></span></span>
+      </button>
+      <a class="btn btn-primary btn-sm" href="{{home}}#contact" data-i18n="nav.cta"></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu" data-i18n-attr="aria-label:menu.aria"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+  <p class="sr-only" id="theme-status" role="status"></p>
+</header>

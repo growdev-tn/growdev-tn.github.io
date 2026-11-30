@@ -29,6 +29,12 @@
 - [Mobile apps](https://growdev.tn/en/#svc-mobile): An Android and iOS app connected to your data.
 - [Automation](https://growdev.tn/en/#svc-auto): No more copy-paste: your repetitive tasks run on their own.
 
+## Products
+
+- [Planifixator](https://growdev.tn/en/planifixator/): Planifixator is a focus and movement-break timer for Windows 11. It alternates work sessions and break reminders, works offline and installs without administrator rights. Version 1.3.1, Windows 11.
+- [Planifixator (Français)](https://growdev.tn/planifixator/): Planifixator alterne sessions de travail et pauses mouvement sur Windows 11. Hors connexion, sans compte, installé en un double-clic. Un produit GrowDev.
+- [Planifixator (العربية)](https://growdev.tn/ar/planifixator/): يتناوب Planifixator بين جلسات العمل واستراحات الحركة على Windows 11. يعمل دون اتصال وبلا حساب ويُثبَّت بنقرتين. منتج من GrowDev.
+
 ## Which of these sounds like you?
 
 - [One management tool (Odoo)](https://growdev.tn/en/#svc-odoo): I retype the same information in several files and programs. Sales, purchasing, stock and invoicing in one place. Type it once and everything is up to date.
@@ -44,7 +50,7 @@
 - How we work: Remote, in French, Arabic or English. A written scope before any code: goals, schedule, deliverables. Short deliveries that you approve step by step. Clean, documented code, versioned with Git. Backups and security in place before go-live.
 - Odoo and business management: Custom modules, links with other tools, data migration, hosting and updates.
 - Web and e-commerce: Websites, shops and web apps in three languages, with right-to-left Arabic.
-- Mobile: Android and iOS apps from a single codebase, connected to your API or your ERP.
+- Mobile: Android and iOS apps from a single codebase, or native Android apps, connected to your API or your ERP.
 - Servers and deployment: Deployment, backups, security and version-controlled code.
 - See this website’s source code: https://github.com/growdev-tn/growdev-tn.github.io
 - GitHub profile: https://github.com/aziz-art

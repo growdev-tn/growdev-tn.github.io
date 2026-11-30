@@ -80,6 +80,83 @@ No more copy-paste: your repetitive tasks run on their own.
 - Emails, reminders and reports sent automatically
 - Small custom programs for your repetitive tasks
 
+## Planifixator — The timer that reminds you to move.
+
+URL: https://growdev.tn/en/planifixator/
+
+Planifixator is a focus and movement-break timer for Windows 11. It alternates work sessions and break reminders, works offline and installs without administrator rights. Version 1.3.1, Windows 11.
+
+Work with full focus, then get up. Planifixator is a timer for Windows 11 that alternates work sessions and movement breaks: no account, no connection, no fuss.
+
+### Four steps, and it does the rest.
+
+1. Install it with a double-click: Unzip the download, then double-click Install_Planifixator.bat. No administrator rights: it installs for your own Windows account, and you choose whether it starts with Windows.
+2. Pick your rhythm: Nine ready-made routines, from Pomodoro to Deep Work, then set the durations the way you like. By default: 50 min of work, 10 min of break.
+3. Work in peace: Planifixator tucks itself into the notification area and keeps the time for you.
+4. Move at the right moment: When the session ends, a reminder appears with Coach, the mascot, and a short message: stand up, stretch, rest your eyes, drink some water. The next session starts by itself.
+
+### Why would you need it?
+
+- Focus makes time disappear: Hours go by sitting down, eyes on the screen. A regular reminder helps you get back in the habit of standing up and taking a breath.
+- It fits the way you work: Developers, office workers, students, writers, gamers: each routine has its own work and break lengths, and you can change them.
+- Quiet and light: No account, no connection, no data sent: settings and statistics stay in your own user folder.
+- Pleasant to use: An animated mascot, playful messages, colour themes: you keep the habit because you enjoy it.
+
+### What Planifixator does for you.
+
+- Nine ready-made routines: Developer, Deep Work, Pomodoro, Study, Gaming, Office Work, Screen Care, Writing and Custom: pick the one that suits you.
+- Durations you control: Set the length of work sessions, breaks and long breaks. The long break can be switched off.
+- Three reminder layouts: A card over a full-screen backdrop, a large popup or full screen, with an optional sound.
+- Make it yours: Five colour themes, four text sizes, editable heading and messages, and an optional background image.
+- Daily statistics: Sessions, focus time and break time for the day.
+- Clear settings: A modern settings window with a live preview. In the main window: Space to pause or resume, B to take a break right now, S to open the settings.
+- Coach, the mascot: Coach stands proud while you work, flexes during breaks and takes a nap when you pause. The break messages rotate and have a sense of humour.
+- Quiet in the notification area: Planifixator stays in the notification area and can start with Windows. A right-click on its icon opens a small menu: open, pause or resume, take a break now, settings, exit.
+
+### For people who sit for long hours.
+
+- Developers: The Developer preset alternates 50 minutes of work with 10 minutes of break. Deep Work offers 90-minute blocks.
+- Office workers: Office Work suits administrative tasks: 50 minutes of work, 10 minutes of break. Screen Care schedules shorter, more frequent breaks.
+- Students: Study gives you 45 minutes of work followed by a 10-minute break, so you revise with regular pauses.
+- Writers: Writing, for writing, research and creative work: 45 minutes of work, 10 minutes of break.
+- Gamers: Gaming sends gentle reminders during long play sessions: 55 minutes, then a 5-minute break.
+
+### Planifixator at a glance
+
+- Version: 1.3.1
+- System: Windows 11 only
+- Installation: For your own Windows account, no administrator rights
+- Data: Offline: no account, no data sent. Settings and statistics stay in your own user folder
+- Interface: In English for now; French and Arabic planned
+- Windows warning: The installer is not digitally signed yet: Windows may show “Windows protected your PC”
+- What it is: A simple reminder, not a medical device
+
+### Planifixator: frequently asked questions
+
+#### Is my data sent anywhere?
+
+No, none of your data is sent anywhere. Planifixator has no connection, no account and no tracking: your settings and statistics stay in your own profile folder on your computer.
+
+#### Why does Windows show a warning when I install it?
+
+The installer is not digitally signed yet, so Windows shows “Windows protected your PC”. Click “More info”, then “Run anyway”.
+
+#### Is it a medical device?
+
+No, Planifixator is a simple reminder and not a medical device. It does not replace the advice of a health professional.
+
+#### Is it available in French and Arabic?
+
+For now, the Planifixator interface is in English. French and Arabic are planned.
+
+#### Does it run on anything other than Windows 11?
+
+No, Planifixator is built for Windows 11 only. There is no version for macOS or Linux.
+
+#### How do I uninstall it?
+
+Open Windows Settings, then Apps, and uninstall Planifixator like any other program. It asks you before it deletes your settings and statistics.
+
 ## They trust us.
 
 Businesses and brands that entrust us with their digital projects.
@@ -142,7 +219,7 @@ At GrowDev you talk to the person who writes the code: Aziz Chaibi, a full-stack
 
 - Odoo and business management: Custom modules, links with other tools, data migration, hosting and updates.
 - Web and e-commerce: Websites, shops and web apps in three languages, with right-to-left Arabic.
-- Mobile: Android and iOS apps from a single codebase, connected to your API or your ERP.
+- Mobile: Android and iOS apps from a single codebase, or native Android apps, connected to your API or your ERP.
 - Servers and deployment: Deployment, backups, security and version-controlled code.
 
 ### The proof: this website
@@ -273,6 +350,83 @@ Fini les copier-coller : vos tâches répétitives se font toutes seules.
 - E-mails, rappels et rapports envoyés automatiquement
 - Petits programmes sur mesure pour vos tâches répétitives
 
+## Planifixator — Le minuteur qui vous rappelle de bouger.
+
+URL: https://growdev.tn/planifixator/
+
+Planifixator est un minuteur de concentration et de pauses mouvement pour Windows 11. Il alterne sessions de travail et rappels de pause, fonctionne hors connexion et s’installe sans droits administrateur. Version 1.3.1, Windows 11.
+
+Travaillez en pleine concentration, puis levez-vous. Planifixator est un minuteur pour Windows 11 qui alterne sessions de travail et pauses mouvement, sans compte, sans connexion, sans prise de tête.
+
+### Quatre étapes, et il fait le reste.
+
+1. Installez-le en un double-clic: Décompressez le ZIP, puis double-cliquez sur Install_Planifixator.bat. Aucun droit administrateur : il s’installe pour votre compte Windows, et vous choisissez s’il démarre avec Windows.
+2. Choisissez votre rythme: Neuf routines prêtes à l’emploi, de Pomodoro à Deep Work, puis réglez les durées comme vous voulez. Par défaut : 50 min de travail, 10 min de pause.
+3. Travaillez tranquille: Planifixator se range dans la zone de notification et compte le temps pour vous.
+4. Bougez au bon moment: À la fin de la session, un rappel s’affiche avec Coach, la mascotte, et un message court : levez-vous, étirez-vous, reposez vos yeux, buvez de l’eau. La session suivante démarre toute seule.
+
+### Pourquoi en avez-vous besoin ?
+
+- On oublie le temps quand on est concentré: Les heures passent assis, les yeux sur l’écran. Un rappel régulier vous aide à reprendre l’habitude de vous lever et de souffler.
+- Il s’adapte à votre métier: Développeurs, employés de bureau, étudiants, rédacteurs, joueurs : chaque routine a ses durées de travail et de pause, et vous pouvez les modifier.
+- Discret et léger: Pas de compte, pas de connexion, aucune donnée envoyée : réglages et statistiques restent dans votre dossier utilisateur.
+- Agréable à utiliser: Mascotte animée, messages drôles, thèmes de couleurs : on garde l’habitude parce qu’on y prend plaisir.
+
+### Ce que Planifixator fait pour vous.
+
+- Neuf routines prêtes à l’emploi: Developer, Deep Work, Pomodoro, Study, Gaming, Office Work, Screen Care, Writing et Custom : choisissez celle qui vous convient.
+- Des durées que vous réglez: Durée de travail, de pause et de pause longue : à vous de décider. La pause longue peut être désactivée.
+- Trois présentations du rappel: Une carte sur un fond plein écran, une grande fenêtre ou le plein écran, avec un son en option.
+- À vos couleurs: Cinq thèmes de couleurs, quatre tailles de texte, titre et messages modifiables, image de fond en option.
+- Des statistiques quotidiennes: Sessions, temps de concentration et temps de pause de la journée.
+- Des réglages clairs: Une fenêtre de réglages moderne, avec aperçu en direct. Dans la fenêtre principale : Espace pour mettre en pause ou reprendre, B pour faire une pause tout de suite, S pour ouvrir les réglages.
+- Coach, la mascotte: Coach se tient fier pendant que vous travaillez, gonfle les biceps pendant les pauses et fait la sieste quand vous mettez en pause. Les messages de pause changent et ne manquent pas d’humour.
+- Discret dans la zone de notification: Planifixator reste dans la zone de notification et peut démarrer avec Windows. Un clic droit sur son icône ouvre un petit menu : ouvrir, pause ou reprise, pause maintenant, réglages, quitter.
+
+### Pour celles et ceux qui passent de longues heures assis.
+
+- Développeurs: Le préréglage Developer alterne 50 minutes de travail et 10 minutes de pause. Deep Work propose des blocs de 90 minutes.
+- Employés de bureau: Office Work convient au travail administratif : 50 minutes de travail, 10 minutes de pause. Screen Care prévoit des pauses courtes et plus fréquentes.
+- Étudiants: Study propose 45 minutes de travail suivies de 10 minutes de pause, pour réviser avec des coupures régulières.
+- Rédacteurs: Writing, pour écrire, chercher ou créer : 45 minutes de travail, 10 minutes de pause.
+- Joueurs: Gaming envoie des rappels doux pendant les longues sessions de jeu : 55 minutes, puis 5 minutes de pause.
+
+### Planifixator en bref
+
+- Version: 1.3.1
+- Système: Windows 11 uniquement
+- Installation: Pour votre compte Windows, sans droits administrateur
+- Données: Hors connexion : aucun compte, aucune donnée envoyée. Réglages et statistiques restent dans votre dossier utilisateur
+- Interface: En anglais pour le moment ; français et arabe prévus
+- Avertissement Windows: L’installateur n’est pas encore signé numériquement : Windows peut afficher « Windows a protégé votre ordinateur »
+- Nature: Un simple rappel, pas un dispositif médical
+
+### Questions fréquentes sur Planifixator
+
+#### Mes données sont-elles envoyées quelque part ?
+
+Non, aucune de vos données n’est envoyée. Planifixator n’a ni connexion, ni compte, ni traceur : vos réglages et vos statistiques restent dans le dossier de votre profil, sur votre ordinateur.
+
+#### Pourquoi Windows affiche-t-il un avertissement à l’installation ?
+
+L’installateur n’est pas encore signé numériquement, et Windows affiche donc « Windows a protégé votre ordinateur ». Cliquez sur « Informations complémentaires », puis sur « Exécuter quand même ».
+
+#### Est-ce un dispositif médical ?
+
+Non, Planifixator est un simple rappel et n’est pas un dispositif médical. Il ne remplace pas l’avis d’un professionnel de santé.
+
+#### Existe-t-il en français et en arabe ?
+
+Pour le moment, l’interface de Planifixator est en anglais. Le français et l’arabe sont prévus.
+
+#### Fonctionne-t-il sur un autre système que Windows 11 ?
+
+Non, Planifixator est conçu pour Windows 11 uniquement. Il n’existe pas de version pour macOS ou Linux.
+
+#### Comment le désinstaller ?
+
+Ouvrez les Paramètres de Windows, puis Applications, et désinstallez Planifixator comme n’importe quel autre programme. Il vous demande avant de supprimer vos réglages et vos statistiques.
+
 ## Ils nous font confiance.
 
 Des entreprises et des marques qui nous confient leurs projets numériques.
@@ -335,7 +489,7 @@ Chez GrowDev, vous parlez à la personne qui écrit le code : Aziz Chaibi, déve
 
 - Odoo et gestion d’entreprise: Modules sur mesure, liaisons avec d’autres outils, reprise de données, hébergement et mises à jour.
 - Web et e-commerce: Sites, boutiques et applications web en trois langues, avec l’arabe de droite à gauche.
-- Mobile: Applications Android et iOS à partir d’un seul code, reliées à votre API ou à votre ERP.
+- Mobile: Applications Android et iOS à partir d’un seul code, ou applications Android natives, reliées à votre API ou à votre ERP.
 - Serveurs et déploiement: Déploiement, sauvegardes, sécurité et code versionné.
 
 ### La preuve : ce site
@@ -466,6 +620,83 @@ GrowDev شركة تطوير برمجيات في تونس: نظام Odoo ERP و�
 - رسائل وتذكيرات وتقارير تُرسل تلقائيًا
 - برامج صغيرة على المقاس لمهامك المتكررة
 
+## Planifixator — المؤقّت الذي يذكّرك بأن تتحرّك.
+
+URL: https://growdev.tn/ar/planifixator/
+
+Planifixator مؤقّت للتركيز واستراحات الحركة لنظام Windows 11. يتناوب بين جلسات العمل وتذكيرات الاستراحة، ويعمل دون اتصال، ويُثبَّت دون صلاحيات المسؤول. Version 1.3.1, Windows 11.
+
+اعمل بتركيز تام، ثم انهض. Planifixator مؤقّت لنظام Windows 11 يتناوب بين جلسات العمل واستراحات الحركة، بلا حساب وبلا اتصال وبلا تعقيد.
+
+### أربع خطوات، ويتكفّل بالباقي.
+
+1. ثبّته بنقرتين: فُكّ ضغط الملف، ثم انقر نقرًا مزدوجًا على Install_Planifixator.bat. لا حاجة إلى صلاحيات المسؤول: يُثبَّت لحسابك في Windows، وأنت تختار هل يبدأ مع Windows.
+2. اختر إيقاعك: تسعة روتينات جاهزة، من Pomodoro إلى Deep Work، ثم اضبط المدد كما تشاء. الافتراضي: 50 دقيقة عمل و10 دقائق استراحة.
+3. اعمل بهدوء: يستقرّ Planifixator في منطقة الإشعارات ويحسب الوقت عنك.
+4. تحرّك في الوقت المناسب: عند نهاية الجلسة يظهر تذكير مع Coach التميمة ورسالة قصيرة: انهض، تمدّد، أرح عينيك، اشرب الماء. وتبدأ الجلسة التالية من تلقاء نفسها.
+
+### لماذا تحتاج إليه؟
+
+- التركيز يُنسيك الوقت: تمرّ الساعات وأنت جالس وعيناك على الشاشة. تذكير منتظم يساعدك على استعادة عادة النهوض وأخذ نَفَس.
+- يتكيّف مع طبيعة عملك: مطوّرون وموظفو مكاتب وطلاب وكتّاب ولاعبون: لكل روتين مدد عمله واستراحته، ويمكنك تعديلها.
+- هادئ وخفيف: بلا حساب وبلا اتصال ولا بيانات مُرسَلة: تبقى الإعدادات والإحصاءات في مجلد المستخدم الخاص بك.
+- ممتع في الاستخدام: تميمة متحرّكة ورسائل طريفة وألوان متعددة: تواظب عليه لأنك تستمتع به.
+
+### ما يفعله Planifixator من أجلك.
+
+- تسعة روتينات جاهزة: Developer وDeep Work وPomodoro وStudy وGaming وOffice Work وScreen Care وWriting وCustom: اختر ما يناسبك.
+- مدد تضبطها بنفسك: اضبط مدة العمل والاستراحة والاستراحة الطويلة. ويمكن إيقاف الاستراحة الطويلة.
+- ثلاثة أشكال للتذكير: بطاقة فوق خلفية بملء الشاشة، أو نافذة كبيرة، أو ملء الشاشة، مع صوت اختياري.
+- على ذوقك: خمسة ألوان جاهزة وأربعة أحجام للنص، وعنوان ورسائل قابلة للتعديل، وصورة خلفية اختيارية.
+- إحصاءات يومية: عدد الجلسات ووقت التركيز ووقت الاستراحة خلال اليوم.
+- إعدادات واضحة: نافذة إعدادات عصرية مع معاينة فورية. في النافذة الرئيسية: المسافة للإيقاف المؤقت والاستئناف، وB لأخذ استراحة فورًا، وS لفتح الإعدادات.
+- Coach، التميمة: يقف Coach فخورًا أثناء عملك، ويستعرض عضلاته في الاستراحات، ويغفو حين توقف المؤقّت. ورسائل الاستراحة تتبدّل وفيها لمسة مرح.
+- هادئ في منطقة الإشعارات: يبقى Planifixator في منطقة الإشعارات ويمكنه البدء مع Windows. وبنقرة يمين على أيقونته تظهر قائمة صغيرة: فتح، إيقاف مؤقت أو استئناف، استراحة الآن، الإعدادات، إنهاء.
+
+### لمن يقضون ساعات طويلة جالسين.
+
+- المطوّرون: روتين Developer يتناوب بين 50 دقيقة عمل و10 دقائق استراحة. وDeep Work يقدّم فترات عمل من 90 دقيقة.
+- موظفو المكاتب: يناسب Office Work الأعمال الإدارية: 50 دقيقة عمل و10 دقائق استراحة. وScreen Care يضع استراحات أقصر وأكثر تكرارًا.
+- الطلاب: يمنحك Study 45 دقيقة عمل تليها استراحة من 10 دقائق، لتراجع دروسك بفواصل منتظمة.
+- الكتّاب: Writing للكتابة والبحث والعمل الإبداعي: 45 دقيقة عمل و10 دقائق استراحة.
+- اللاعبون: يرسل Gaming تذكيرات لطيفة أثناء جلسات اللعب الطويلة: 55 دقيقة، ثم استراحة من 5 دقائق.
+
+### Planifixator باختصار
+
+- الإصدار: 1.3.1
+- النظام: Windows 11 فقط
+- التثبيت: لحسابك في Windows، دون صلاحيات المسؤول
+- البيانات: دون اتصال: بلا حساب ولا بيانات مُرسَلة. تبقى الإعدادات والإحصاءات في مجلد المستخدم الخاص بك
+- الواجهة: بالإنجليزية حاليًا، والفرنسية والعربية مخطَّط لهما
+- تحذير Windows: المثبّت غير موقَّع رقميًا بعد: قد يعرض Windows رسالة «Windows protected your PC»
+- طبيعته: أداة تذكير بسيطة وليست جهازًا طبيًا
+
+### أسئلة شائعة حول Planifixator
+
+#### هل تُرسَل بياناتي إلى أي مكان؟
+
+لا، لا تُرسَل أي بيانات من جهازك. لا يتصل Planifixator بالإنترنت ولا يطلب حسابًا ولا يتتبّعك: تبقى إعداداتك وإحصاءاتك في مجلد ملفك الشخصي على حاسوبك.
+
+#### لماذا يعرض Windows تحذيرًا عند التثبيت؟
+
+لأن المثبّت غير موقَّع رقميًا بعد، يعرض Windows رسالة «Windows protected your PC». انقر «More info» (مزيد من المعلومات) ثم «Run anyway» (تشغيل على أي حال).
+
+#### هل هو جهاز طبي؟
+
+لا، Planifixator مجرّد أداة تذكير وليس جهازًا طبيًا. وهو لا يغني عن رأي مختص في الصحة.
+
+#### هل يتوفر بالفرنسية والعربية؟
+
+لا، واجهة Planifixator حاليًا بالإنجليزية فقط. والفرنسية والعربية مخطَّط لهما.
+
+#### هل يعمل على نظام غير Windows 11؟
+
+لا، صُمِّم Planifixator لنظام Windows 11 فقط. ولا توجد نسخة لنظام macOS أو Linux.
+
+#### كيف أزيله من جهازي؟
+
+افتح إعدادات Windows ثم التطبيقات، وأزِل Planifixator كأي برنامج آخر. وهو يسألك قبل أن يحذف إعداداتك وإحصاءاتك.
+
 ## يثقون بنا.
 
 شركات وعلامات تجارية تُسند إلينا مشاريعها الرقمية.
@@ -528,7 +759,7 @@ GrowDev شركة تطوير برمجيات مقرّها تونس. نرافق ا�
 
 - Odoo وتسيير المؤسسة: وحدات على المقاس، ربط مع أدوات أخرى، استيراد البيانات، الاستضافة والتحديثات.
 - الويب والتجارة الإلكترونية: مواقع ومتاجر وتطبيقات ويب بثلاث لغات، مع العربية من اليمين إلى اليسار.
-- الجوال: تطبيقات Android و iOS من شفرة واحدة، مرتبطة بواجهة API أو بنظام ERP الخاص بك.
+- الجوال: تطبيقات Android و iOS من شفرة واحدة، أو تطبيقات Android أصلية، مرتبطة بواجهة API أو بنظام ERP الخاص بك.
 - الخوادم والنشر: النشر والنسخ الاحتياطي والأمان، وشفرة مُدارة بالإصدارات.
 
 ### الدليل: هذا الموقع

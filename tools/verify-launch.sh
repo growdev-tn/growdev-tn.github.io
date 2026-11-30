@@ -104,6 +104,28 @@ expect_text /sitemap.xml "https://$D/ar/"
 expect_text /sitemap.xml "https://$D/en/"
 expect_text /robots.txt  "Sitemap: https://$D/sitemap.xml"
 expect_text /robots.txt  "User-agent: GPTBot"
+echo "Products"
+# every product listed in src/site.json ("slug" appears only there): its three pages, its card on each home page, its share image in each language and its video
+# (the files are the ones the live page itself points to, so a renamed file cannot slip through)
+PRODUCT_SLUGS=$(grep -o '"slug" *: *"[^"]*"' src/site.json 2>/dev/null | sed 's/^[^:]*: *"\(.*\)"$/\1/')
+if [ -z "$PRODUCT_SLUGS" ]; then pass "src/site.json lists no product page to check"; fi
+for s in $PRODUCT_SLUGS; do
+  for pre in / /ar/ /en/; do
+    expect_code "$pre$s/" 200
+    expect_text "$pre$s/" "rel=\"canonical\" href=\"https://$D$pre$s/\""
+    expect_text "$pre$s/" 'application/ld+json'
+    expect_text "$pre$s/" '"@type":"SoftwareApplication"'
+    expect_absent "$pre$s/" '"offers"' "a price in the structured data (the price is not confirmed)"
+    expect_text "$pre" "href=\"$s/\""
+    expect_text /sitemap.xml "https://$D$pre$s/"
+  done
+  expect_text "/$s/" 'lang="fr" dir="ltr"'
+  expect_text "/ar/$s/" 'lang="ar" dir="rtl"'
+  expect_text "/en/$s/" 'lang="en" dir="ltr"'
+  expect_text "/en/$s/" "hreflang=\"x-default\" href=\"https://$D/en/$s/\""
+  for f in $(grep -Eo 'assets/media/[A-Za-z0-9_.-]+' "$T/$(key "/$s/").body" 2>/dev/null | sort -u); do expect_code "/$f" 200; done
+  for pre in / /ar/ /en/; do for f in $(grep -Eo 'assets/img/og-[A-Za-z0-9-]+\.jpg' "$T/$(key "$pre$s/").body" 2>/dev/null | sort -u); do expect_code "/$f" 200; done; done
+done
 echo "Share images"
 for f in /assets/img/og-fr.jpg /assets/img/og-ar.jpg /assets/img/og-en.jpg; do expect_code "$f" 200; done
 echo "HTTPS, other addresses and 404"

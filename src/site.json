@@ -19,6 +19,38 @@
     { "name": "متجر المسلم", "logo": "matjar-al-muslim.webp", "lang": "ar" },
     { "name": "Galerie des Décors", "logo": "galerie-des-decors.webp", "lang": "fr" }
   ],
+  "products": [
+    {
+      "id": "planifixator",
+      "dict": "plx",
+      "name": "Planifixator",
+      "slug": "planifixator",
+      "version": "1.3.1",
+      "os": "Windows 11",
+      "category": "ProductivityApplication",
+      "uiLanguages": ["en"],
+      "download": { "url": "https://github.com/aziz-art/Planifixator", "confirmed": false },
+      "media": { "video": ["planifixator.webm", "planifixator.mp4"], "poster": "poster.webp" },
+      "screens": [
+        { "id": "routine", "file": "settings-routine.webp" },
+        { "id": "appearance", "file": "settings-appearance.webp" },
+        { "id": "messages", "file": "settings-messages.webp" },
+        { "id": "general", "file": "settings-general.webp" }
+      ],
+      "tray": { "file": "tray-menu.webp" },
+      "presets": [
+        { "name": "Developer", "work": 50, "rest": 10 },
+        { "name": "Deep Work", "work": 90, "rest": 15 },
+        { "name": "Pomodoro", "work": 25, "rest": 5 },
+        { "name": "Study", "work": 45, "rest": 10 },
+        { "name": "Gaming", "work": 55, "rest": 5 },
+        { "name": "Office Work", "work": 50, "rest": 10 },
+        { "name": "Screen Care", "work": 40, "rest": 5 },
+        { "name": "Writing", "work": 45, "rest": 10 },
+        { "name": "Custom", "work": 50, "rest": 10 }
+      ]
+    }
+  ],
   "langs": [
     { "code": "fr", "dir": "ltr", "path": "/", "label": "FR", "name": "Français", "nativeName": "GrowDev en français", "englishName": "French", "ogLocale": "fr_FR" },
     { "code": "ar", "dir": "rtl", "path": "/ar/", "label": "عربي", "name": "العربية", "nativeName": "GrowDev بالعربية", "englishName": "Arabic", "ogLocale": "ar_AR" },

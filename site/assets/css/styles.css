@@ -640,12 +640,113 @@ html[lang="ar"] .eyebrow,html[lang="ar"] .hero__note,html[lang="ar"] .growth__hi
 @media (max-width:1140px){
   .nav .nav__cta{display:flex;justify-content:center;margin-top:18px;padding:0 22px;min-height:54px;align-items:center;border:0;border-radius:6px 18px 6px 18px;background:var(--grad);color:var(--on-grow);font:600 1.05rem var(--font-body)}
 }
+/* ---------- Products: the card on the home page and the product pages ---------- */
+.pmedia{position:relative;margin:0;width:100%;max-width:480px;aspect-ratio:1/1;overflow:hidden;background:var(--panel);border:1px solid var(--line-2);border-radius:var(--r-card)}
+.pmedia__video{display:block;width:100%;height:100%;object-fit:cover;background:var(--panel)}
+.pmedia__btn{display:none;position:absolute;inset-block-end:12px;inset-inline-end:12px;place-items:center;width:44px;height:44px;border:1px solid var(--line-2);border-radius:var(--r-chip);background:rgba(var(--bg-rgb),.78);color:var(--ink);cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:border-color .2s,background .2s,transform .2s var(--ease)}
+.js .pmedia__btn{display:grid}
+.pmedia__btn:hover{border-color:var(--sky);background:rgba(var(--s-rgb),.14)}
+.pmedia__btn:active{transform:scale(.95)}
+.pmedia__btn svg{width:20px;height:20px}
+.pmedia[data-state="playing"] .i-play,.pmedia:not([data-state="playing"]) .i-pause{display:none}
+
+/* home page: the "Our products" card */
+.pcards{display:grid;gap:24px;margin-top:clamp(32px,5vw,56px)}
+.pcard{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;gap:clamp(22px,4vw,56px);padding:clamp(18px,3vw,40px);background:linear-gradient(160deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:var(--r-card)}
+.pcard__media{display:grid;justify-items:center}
+.pcard__meta{font:400 .78rem var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink)}
+.pcard__name{margin-top:10px;font:700 clamp(1.9rem,1.2rem + 2.4vw,3rem)/1.05 var(--font-display);letter-spacing:-.035em}
+.pcard__pitch{margin-top:12px;color:var(--ink);font-size:clamp(1.05rem,1rem + .3vw,1.25rem)}
+.pcard .checks{margin-top:20px}
+.pcard .cta-row{margin-top:26px}
+
+/* product page: hero */
+.phero{position:relative;isolation:isolate;padding:calc(var(--header-h) + clamp(20px,4vh,48px)) 0 clamp(40px,7vw,96px);overflow:hidden}
+.phero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(55% 60% at 88% 8%,rgba(var(--s-rgb),.16),transparent 70%),radial-gradient(45% 50% at 0% 50%,rgba(var(--g-rgb),.13),transparent 70%)}
+.phero__grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,84px);align-items:center}
+.phero__media{display:grid;justify-items:center}
+.phero h1{margin-top:18px;font:700 clamp(2.1rem,1rem + 3.6vw,3.9rem)/1.06 var(--font-display);letter-spacing:-.04em}
+.phero h1 em{font-style:normal;background:var(--grad-ink);-webkit-background-clip:text;background-clip:text;color:transparent}
+.phero__lead{margin-top:22px;max-width:52ch;color:var(--ink-2);font-size:clamp(1.05rem,.95rem + .45vw,1.22rem)}
+.phero .cta-row{margin-top:30px}
+.phero__note{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:28px;font:400 .78rem var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.phero__note li{display:inline-flex;align-items:center;gap:8px}
+.phero__note li::before{content:"";width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
+.crumbs ol{display:flex;flex-wrap:wrap;gap:4px 8px;margin-bottom:22px;font:400 .78rem var(--font-mono);letter-spacing:.06em;color:var(--muted)}
+.crumbs li+li::before{content:"/";margin-inline-end:8px;color:var(--line-2)}
+.crumbs a{display:inline-block;padding:6px 0;color:var(--ink-2);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.crumbs a:hover{color:var(--grow-ink);text-decoration-thickness:2px}
+.crumbs [aria-current]{color:var(--ink)}
+
+/* product page: the four steps, the reasons, the features, the audiences, the routines table, the download block */
+.how{counter-reset:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:clamp(32px,5vw,52px)}
+.how__step{position:relative;display:flex;flex-direction:column;gap:10px;padding:24px 22px 26px;background:linear-gradient(160deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:var(--r-card)}
+.how__n{font:400 .82rem var(--font-mono);letter-spacing:.12em;color:var(--gold-ink)}
+.how__step h3{font:600 1.15rem/1.25 var(--font-display);letter-spacing:-.015em}
+.how__step p{color:var(--ink-2);font-size:.97rem}
+.how code,.faq code{padding:1px 6px;border:1px solid var(--line-2);border-radius:4px;background:var(--surface-2);font:400 .88em var(--font-mono);overflow-wrap:anywhere}
+.pwhy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,88px);margin-top:clamp(28px,4vw,44px);border-top:1px solid var(--line)}
+.pwhy .pledge{border-top:0;border-bottom:1px solid var(--line)}
+.fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:clamp(32px,5vw,52px)}
+.fgrid--who{grid-template-columns:repeat(6,minmax(0,1fr))}
+.fgrid--who .fcard{grid-column:span 2}
+.fgrid--who .fcard:nth-child(4){grid-column:2/span 2}
+.fgrid--who .fcard:nth-child(5){grid-column:4/span 2}
+.fcard{display:flex;flex-direction:column;gap:10px;min-width:0;padding:22px 22px 24px;background:linear-gradient(160deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:var(--r-card)}
+.fcard__n{font:400 .78rem var(--font-mono);letter-spacing:.12em;color:var(--gold-ink)}
+.fcard h3{font:600 1.1rem/1.25 var(--font-display);letter-spacing:-.015em}
+.fcard p{color:var(--ink-2);font-size:.95rem}
+.fcard__img{align-self:flex-start;width:auto;height:auto;max-width:100%;margin-top:6px;border:1px solid var(--line-2);border-radius:6px}
+.shots-box{margin-top:clamp(40px,6vw,72px)}
+.shots-box__lead{max-width:62ch;margin:-6px 0 22px;color:var(--ink-2)}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.shot{margin:0}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--line-2);border-radius:10px;background:var(--panel)}
+.shot figcaption{margin-top:10px;color:var(--ink-2);font-size:.92rem}
+.ptable-box{margin-top:clamp(28px,4vw,44px);padding:6px clamp(14px,2.4vw,26px) 12px;max-width:640px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface-1)}
+.ptable{width:100%;border-collapse:collapse;font-size:.97rem}
+.ptable caption{padding:16px 0 10px;text-align:start;font:600 1.05rem var(--font-display);letter-spacing:-.01em}
+.ptable th,.ptable td{padding:10px 8px;text-align:start;border-top:1px solid var(--line)}
+.ptable thead th{border-top:0;font:400 .74rem var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ptable tbody th{font-weight:600;color:var(--ink)}
+.ptable td{color:var(--ink-2);font-variant-numeric:tabular-nums}
+.pdl{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:start}
+.pdl__cta{margin-top:26px}
+.pdl .facts{margin-top:0;max-width:none}
+.cta-panel--sm h2{max-width:26ch;font-size:clamp(1.7rem,1rem + 2.6vw,3rem)}
+.pcard,.fcard,.how__step,.pmedia,.ptable-box,.shot img{box-shadow:var(--card-shadow)}
+
+@media (max-width:1100px){
+  .how,.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fgrid--who{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fgrid--who .fcard,.fgrid--who .fcard:nth-child(4),.fgrid--who .fcard:nth-child(5){grid-column:auto}
+}
+@media (max-width:900px){
+  .pcard,.phero__grid,.pdl{grid-template-columns:minmax(0,1fr)}
+  .pmedia{max-width:min(100%,380px)}
+  .pwhy{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:620px){
+  .how,.fgrid,.fgrid--who,.shots{grid-template-columns:minmax(0,1fr)}
+  .pcard .cta-row .btn,.pdl__cta .btn,.cta-panel--sm .cta-row .btn{width:100%;justify-content:center}
+}
+
+/* product pages: right-to-left and Arabic */
+html[lang="ar"] .phero h1{line-height:1.35}
+html[lang="ar"] .phero__lead{line-height:1.85}
+html[lang="ar"] .how__step h3,html[lang="ar"] .fcard h3,html[lang="ar"] .pcard__pitch,html[lang="ar"] .cta-panel--sm h2{line-height:1.4}
+html[lang="ar"] .eyebrow,html[lang="ar"] .phero__note,html[lang="ar"] .pcard__meta,html[lang="ar"] .crumbs ol,html[lang="ar"] .ptable thead th,html[lang="ar"] .how__n,html[lang="ar"] .fcard__n{letter-spacing:0;text-transform:none}
+[dir="rtl"] .phero::before{background:radial-gradient(55% 60% at 12% 8%,rgba(var(--s-rgb),.16),transparent 70%),radial-gradient(45% 50% at 100% 50%,rgba(var(--g-rgb),.13),transparent 70%)}
+
+/* The header menu gained a "Products" link. Between the menu breakpoint (1140 px) and 1279 px the links sit a little closer, and a link never breaks onto two lines. */
+@media (min-width:1141px){.nav a{white-space:nowrap}}
+@media (min-width:1141px) and (max-width:1279px){.nav a{padding-inline:9px}.bar-row{gap:14px}.header-tools{gap:8px}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}
   .caret{animation:none}
   .js [data-reveal]{opacity:1;transform:none}
   .marquee__track{animation:none;width:auto;flex-wrap:wrap;justify-content:center;padding:0 var(--gut)}
-  .marquee__set{flex-wrap:wrap;justify-content:center}
+  .marquee__set{flex:0 1 auto;flex-wrap:wrap;justify-content:center}
   .marquee__set[aria-hidden="true"]{display:none}
 }

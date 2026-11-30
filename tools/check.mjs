@@ -9,7 +9,7 @@ import zlib from "node:zlib";
 import crypto from "node:crypto";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
-import { FAQ_COUNT, SERVICES, SITUATIONS, DEV_AREAS, pageUrl, AI_SEARCH, AI_TRAINING } from "./seo.mjs";
+import { FAQ_COUNT, SERVICES, SITUATIONS, DEV_AREAS, PRODUCT, productPath, productUrl, pageUrl, AI_SEARCH, AI_TRAINING } from "./seo.mjs";
 import { imageSize } from "./imgsize.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -19,6 +19,7 @@ const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "src/site.json"), "utf8")
 const origin = cfg.url;
 const hostname = new URL(origin).hostname;
 const PROFILES = cfg.profiles && typeof cfg.profiles === "object" ? cfg.profiles : {};   // the developer's public profiles (src/site.json); an empty one is left out of the page
+const PRODUCTS = Array.isArray(cfg.products) ? cfg.products : [];   // the products with their own page (src/site.json); the build ignores anything that is not a list, so does the checker
 const CLIENTS = Array.isArray(cfg.clients) ? cfg.clients : [];   // the logo wall (src/site.json); the build ignores anything that is not a list, so does the checker
 const DICT = Object.fromEntries(cfg.langs.map((L) => [L.code, JSON.parse(fs.readFileSync(path.join(ROOT, "src/i18n", `${L.code}.json`), "utf8"))]));   // the three source dictionaries: the texts the pages are built from
 
@@ -73,7 +74,7 @@ function resolveRef(pageRel, ref) {
 // Asset versions (see tools/build.mjs): every stylesheet, script and client logo is requested as "file?v=<first 8 hex digits of its SHA-256>", so a
 // browser that cached the old file can never be paired with a new page. A missing or stale version is a failure: it means the build was not run.
 const sha8 = (file) => crypto.createHash("sha256").update(fs.readFileSync(path.join(SITE, file))).digest("hex").slice(0, 8);
-const VERSIONED = /^assets\/(?:css\/[\w.-]+\.css|js\/[\w.-]+\.js|img\/clients\/[\w.-]+|img\/tech\/[\w.-]+)$/;
+const VERSIONED = new RegExp(`^assets/(?:css/[\\w.-]+\\.css|js/[\\w.-]+\\.js|img/(?:clients|tech${PRODUCTS.map((P) => "|" + P.id).join("")})/[\\w.-]+|media/[\\w.-]+)$`);   // + the pictures and the video of each product
 function checkVersion(where, ref, r) {
   if (!r || !r.file || !VERSIONED.test(r.file) || !has(r.file)) return;
   const v = (/(?:^|&)v=([0-9a-f]+)(?:&|$)/.exec(ref.split("#")[0].split("?")[1] || "") || [])[1], now = sha8(r.file);
@@ -357,6 +358,7 @@ function checkPage(L) {
       }
     }
   }
+  checkHomeProducts(L, rel, html, body);
   // who the page speaks to: situations, technology logos, developer profile, contact doors, footer credits ----------------------------------
   // A visitor with no IT knowledge must find their own problem in the first screens (#situations); a recruiter must find the technical profile (#developpeur).
   {
@@ -536,7 +538,325 @@ function checkPage(L) {
   pages.push({ code: L.code, rel, htmlGz, cssGz, jsGz, scripts: js.length, title: title.length, desc: desc.length });
 }
 
+// ---------- products: the animation, the home card and the product pages ----------
+// Each product in src/site.json ("products") has a card in #produits on the home page and one page per language (tools/build.mjs, src/product.template.html).
+// These rules keep the promises made there: nothing is invented (no price, no "free", no rating, no download count), the video never starts by itself
+// without a way to stop it, every language says the same things, and the structured data says what the page says.
+const productSeen = { title: new Map(), desc: new Map(), label: new Map() };
+const pRel = (P, code) => productPath(cfg, P, code).slice(1) + "index.html";
+const WORD = (src) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${src})(?![\\p{L}\\p{N}])`, "iu");
+// Words that put a price or a licence on the product. Until the price and the licence are confirmed, the page says neither "free" nor an amount.
+const PRICE_WORDS = {
+  en: WORD("free|freeware|gratis|price[sd]?|pricing|paid|premium|subscription|trial|discount|licen[sc]e[sd]?|open[- ]source"),
+  fr: WORD("gratuit\\w*|gratis|prix|tarif\\w*|payant\\w*|abonnement|essai|remise|licence|open[- ]source"),
+  ar: /مجاني|مجانا|مجانًا|بالمجان|سعر|أسعار|اشتراك|مدفوع|ترخيص|رخصة|مفتوح المصدر/
+};
+// Words that promise a health result. The product is a reminder, not a medical device: only its disclaimer (keys v7, q3, a3) may name health or medicine.
+const HEALTH_WORDS = {
+  en: WORD("cure[sd]?|heal(?:s|ed|ing|th|thy)?|treat(?:s|ed|ing|ment)?|therap\\w+|prevent(?:s|ed|ing|ion)?|relie(?:f|ve[sd]?)|pains?|posture|injur\\w+|disease\\w*|diagnos\\w+|clinical\\w*|proven|medical|medicine|doctors?"),
+  fr: WORD("guéri\\w*|guérison|soign\\w*|thérap\\w*|prévenir|prévention|soulag\\w*|douleurs?|posture|blessure\\w*|maladies?|diagnostic\\w*|clinique\\w*|prouvé\\w*|santé|médic\\w*|médecin\\w*"),
+  ar: /علاج|يعالج|شفاء|يشفي|يمنع|وقاية|يخفف|ألم|آلام|أمراض|مرض|تشخيص|سريري|مثبت|الصحة|طبيًا|طبية|طبيب|أطباء/
+};
+// Figures nobody gave us: stars, ratings, download counts, user counts, testimonials.
+const INVENTED = /★|⭐|(?<![\p{L}\p{N}])\d[\d.,\s]*\+?\s*(?:users|utilisateurs|downloads|téléchargements|stars|étoiles|reviews|avis|مستخدم|تنزيل|نجمة|تقييم)(?![\p{L}\p{N}])|(?:rated|noté)\s+\d|testimonials?|témoignages?|شهادات العملاء/iu;
+const DISCLAIMER = ["v7", "q3", "a3"];
+
+// The animation: <figure class="pmedia"> holding a <video> and its Pause / Play button (assets/js/media.js). Used by the home card and by the product page.
+function checkMedia(tag, rel, scope, html, P, L) {
+  const fig = (scope.match(/<figure\b[^>]*class="pmedia"[^>]*>[\s\S]*?<\/figure>/) || [])[0];
+  if (!check(!!fig, `${tag} the ${P.name} animation (<figure class="pmedia">) is missing`)) return;
+  const v = parseAttrs((fig.match(/<video\b[^>]*>/) || [""])[0]);
+  check(["muted", "loop", "playsinline"].every((k) => k in v), `${tag} the ${P.name} <video> needs muted, loop and playsinline (without them a phone refuses to play it, or opens it full screen)`);
+  check(!("autoplay" in v) && !("controls" in v), `${tag} the ${P.name} <video> must not carry autoplay or controls: assets/js/media.js starts it only while it is on screen and only if the visitor allows motion, and the page draws its own Pause / Play button`);
+  check(v.preload === "none", `${tag} the ${P.name} <video> needs preload="none": nothing is downloaded until the visitor can see it`);
+  const pr = resolveRef(rel, v.poster || "");
+  if (check(!!pr.file && pr.file.startsWith(`assets/img/${P.id}/`) && has(pr.file), `${tag} the ${P.name} video has no poster inside assets/img/${P.id}/ (found ${v.poster || "none"}): the poster is what stays on screen with reduced motion, with the data saver and before the video loads`)) {
+    checkVersion(tag, v.poster, pr);
+    const real = imageSize(path.join(SITE, pr.file));
+    check(!!real && +v.width === real.w && +v.height === real.h, `${tag} the ${P.name} <video> says ${v.width}x${v.height} but its poster is ${real ? real.w + "x" + real.h : "unreadable"}: the box would jump or stretch. Run node tools/build.mjs`);
+  }
+  check((v["aria-label"] || "").trim().length >= 30, `${tag} the ${P.name} <video> needs an aria-label that describes what it shows (at least 30 characters): there is no sound and no caption`);
+  const lbl = (v["aria-label"] || "").trim();
+  productSeen.label.set(lbl, new Set([...(productSeen.label.get(lbl) || []), L.code]));   // the same text may repeat on the home card and on the page of one language, never across languages
+  const srcs = [...fig.matchAll(/<source\b[^>]*>/g)].map((m) => parseAttrs(m[0]));
+  const wantFiles = (P.media && P.media.video) || [];
+  if (check(srcs.length === wantFiles.length && srcs.length > 0, `${tag} the ${P.name} <video> should list ${wantFiles.length} <source> (${wantFiles.join(", ")}); found ${srcs.length}`)) srcs.forEach((s, i) => {
+    const r = resolveRef(rel, s.src || "");
+    check(!!r.file && r.file === `assets/media/${wantFiles[i]}` && has(r.file), `${tag} <source> ${i + 1} of ${P.name} should be assets/media/${wantFiles[i]} (found ${s.src})`);
+    check(s.type === (wantFiles[i].endsWith(".webm") ? "video/webm" : "video/mp4"), `${tag} <source src="${s.src}"> has the wrong type (${s.type}); the browser picks a file by it`);
+    if (r.file && has(r.file)) {
+      checkVersion(tag, s.src, r);
+      check(fs.statSync(path.join(SITE, r.file)).size / 1024 <= 400, `${tag} ${r.file} is ${kb(fs.statSync(path.join(SITE, r.file)).size / 1024)}: keep an animation under 400 KB`, "warn");
+    }
+  });
+  const btn = (fig.match(/<button\b[^>]*>[\s\S]*?<\/button>/) || [""])[0], b = parseAttrs((btn.match(/^<button\b[^>]*>/) || [""])[0]);
+  check(b.type === "button" && /\bpmedia__btn\b/.test(b.class || ""), `${tag} the ${P.name} animation needs its Pause / Play button (<button type="button" class="pmedia__btn">): a moving picture must be stoppable (WCAG 2.2.2)`);
+  check(!!b["data-pause"] && !!b["data-play"] && b["data-pause"] !== b["data-play"] && b["aria-label"] === b["data-pause"], `${tag} the ${P.name} Pause / Play button needs two different labels (data-pause, data-play) and starts as Pause: its aria-label must equal data-pause`);
+  const svgs = btn.match(/<svg\b[^>]*>/g) || [];
+  check(svgs.length > 0 && svgs.every((x) => /\saria-hidden="true"/.test(x)), `${tag} the icons inside the ${P.name} Pause / Play button must be aria-hidden="true"`);
+  for (const id of ["i-pause", "i-play"]) check(new RegExp(`<symbol\\b[^>]*\\sid="${id}"`).test(html), `${tag} the animation button uses #${id}, which is missing from the SVG sprite`);
+  check(!/\sdata-reveal\b/.test((fig.match(/^<figure\b[^>]*>/) || [""])[0]), `${tag} the animation figure carries data-reveal: the reveal moves it with a transform`, "warn");
+}
+
+// The card in #produits on the home page.
+function checkHomeProducts(L, rel, html, body) {
+  const tag = `[${L.code}]`;
+  const open = (body.match(/<section\b[^>]*\sid="produits"[^>]*>/) || [])[0];
+  if (!PRODUCTS.length) { check(!open, `${tag} the page has a #produits section but src/site.json lists no products`); return; }
+  if (!check(!!open, `${tag} the #produits section is missing (src/site.json lists ${PRODUCTS.length} product${PRODUCTS.length > 1 ? "s" : ""})`)) return;
+  const sec = body.slice(body.indexOf(open)).split("</section>")[0];
+  const h2id = (sec.match(/<h2\b[^>]*\sid="([^"]+)"/) || [])[1];
+  check(!!h2id && parseAttrs(open)["aria-labelledby"] === h2id, `${tag} #produits must be labelled by its own <h2> (aria-labelledby = the id of the heading)`);
+  const cards = [...sec.matchAll(/<article\b[^>]*class="pcard"[^>]*>[\s\S]*?<\/article>/g)].map((m) => m[0]);
+  if (!check(cards.length === PRODUCTS.length, `${tag} #produits has ${cards.length} card(s); src/site.json lists ${PRODUCTS.length} product(s)`)) return;
+  PRODUCTS.forEach((P, i) => {
+    const card = cards[i], n = `${tag} card "${P.name}"`;
+    const a = parseAttrs(card.match(/^<article\b[^>]*>/)[0]);
+    const h3 = (card.match(/<h3\b[^>]*\sid="([^"]+)"[^>]*>([\s\S]*?)<\/h3>/) || []);
+    check(!!h3[1] && a["aria-labelledby"] === h3[1] && textOf(h3[2]) === P.name, `${n}: the card must be labelled by its own <h3> holding the product name`);
+    if (L.code === "ar") check(/<h3\b[^>]*\slang="en"/.test(card), `${n}: the product name needs lang="en" on the Arabic page (a screen reader pronounces it correctly)`);
+    check(textOf((card.match(/class="pcard__meta"[^>]*>([\s\S]*?)<\/p>/) || [])[1] || "") === `${P.os} · v${P.version}`, `${n}: the line under the picture should read "${P.os} · v${P.version}" (the system and the version in src/site.json)`);
+    check((card.match(/<ul class="checks">[\s\S]*?<\/ul>/) || [""])[0].split("<li").length - 1 === 3, `${n}: the card lists exactly three key points`);
+    const links = [...card.matchAll(/<a\b[^>]*>/g)].map((m) => parseAttrs(m[0]));
+    const toPage = links.find((l) => /\bbtn-primary\b/.test(l.class || ""));
+    const r = toPage && resolveRef(rel, toPage.href || "");
+    check(!!r && r.file === pRel(P, L.code) && has(r.file), `${n}: the main button must lead to the product page ${productPath(cfg, P, L.code)} (found ${toPage ? toPage.href : "no primary button"})`);
+    const quote = links.find((l) => l.href === "#contact");
+    check(!!quote, `${n}: the second button must lead to #contact ("Need a custom tool? Let's talk")`);
+    checkMedia(n, rel, card, html, P, L);
+  });
+  const at = (id) => body.indexOf(`id="${id}"`);
+  check(at("about") < at("produits") && at("produits") < at("developpeur"), `${tag} section order: #about, then #produits, then #developpeur`);
+  const nav = (body.match(/<nav\b[^>]*id="menu"[\s\S]*?<\/nav>/) || [""])[0], foot = (body.match(/<footer\b[\s\S]*?<\/footer>/) || [""])[0];
+  check(/\shref="#produits"/.test(nav) && /\shref="#produits"/.test(foot), `${tag} the header menu and the footer should both link to #produits`);
+}
+
+// One product page in one language.
+function checkProduct(P, L) {
+  const rel = pRel(P, L.code), tag = `[${L.code}/${P.id}]`, dk = (s) => `${P.dict}.${s}`;
+  if (!check(has(rel), `${tag} ${rel} is missing. Run node tools/build.mjs`)) return;
+  const html = read(rel), url = productUrl(cfg, P, L.code), homeUrl = pageUrl(cfg, L.code);
+  const head = html.slice(html.indexOf("<head"), html.indexOf("</head>")), body = html.slice(html.indexOf("<body"));
+  const metas = [...head.matchAll(/<meta\b[^>]*>/g)].map((m) => parseAttrs(m[0])), links = [...head.matchAll(/<link\b[^>]*>/g)].map((m) => parseAttrs(m[0]));
+  const meta = (k) => (metas.find((a) => a.name === k || a.property === k) || {}).content;
+  const D = DICT[L.code];
+
+  // document basics, title, description, canonical, hreflang, Open Graph
+  check(/^<!doctype html>/i.test(html), `${tag} missing <!doctype html>`);
+  const htmlTag = parseAttrs(html.match(/<html\b[^>]*>/)[0]);
+  check(htmlTag.lang === L.code && htmlTag.dir === L.dir, `${tag} <html lang dir> are "${htmlTag.lang}" "${htmlTag.dir}", expected "${L.code}" "${L.dir}"`);
+  check(metas.some((a) => a.charset) && (meta("viewport") || "").includes("width=device-width"), `${tag} charset or responsive viewport meta missing`);
+  check(meta("robots") === undefined || !/noindex/i.test(meta("robots")), `${tag} page is set to noindex`);
+  const title = textOf((head.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || ""), desc = meta("description") || "";
+  check(title.length >= BUDGET.titleMin && title.length <= BUDGET.titleMax, `${tag} title is ${title.length} characters (want ${BUDGET.titleMin}-${BUDGET.titleMax}): "${title}"`);
+  check(desc.length >= BUDGET.descMin && desc.length <= BUDGET.descMax, `${tag} description is ${desc.length} characters (want ${BUDGET.descMin}-${BUDGET.descMax})`);
+  check(/GrowDev/.test(title) && title.includes(P.name), `${tag} the title should name the product (${P.name}) and the brand (GrowDev)`);
+  check(desc.includes(P.name) || /Windows/.test(desc), `${tag} the description should name the product or its system`, "warn");
+  productSeen.title.set(title, [...(productSeen.title.get(title) || []), tag]);
+  productSeen.desc.set(desc, [...(productSeen.desc.get(desc) || []), tag]);
+  const canon = links.filter((a) => a.rel === "canonical");
+  check(canon.length === 1 && canon[0].href === url, `${tag} canonical should be exactly ${url} (found: ${canon.map((c) => c.href).join(", ") || "none"})`);
+  const alts = links.filter((a) => a.rel === "alternate" && a.hreflang);
+  const want = { ...Object.fromEntries(cfg.langs.map((l) => [l.code, productUrl(cfg, P, l.code)])), "x-default": productUrl(cfg, P, cfg.xDefault) };
+  for (const [code, href] of Object.entries(want)) {
+    const found = alts.filter((a) => a.hreflang === code);
+    check(found.length === 1 && found[0].href === href, `${tag} hreflang="${code}" should point to ${href} (found: ${found.map((f) => f.href).join(", ") || "none"})`);
+  }
+  check(alts.length === Object.keys(want).length, `${tag} unexpected number of hreflang links (${alts.length})`);
+  check(meta("og:url") === url && meta("og:locale") === L.ogLocale, `${tag} og:url / og:locale should be ${url} / ${L.ogLocale}`);
+  check(flat(meta("og:title") || "") === title && flat(meta("og:description") || "") === flat(desc), `${tag} og:title / og:description differ from <title> / the meta description`);
+  check(metas.filter((a) => a.property === "og:locale:alternate").map((a) => a.content).sort().join() === cfg.langs.filter((o) => o.code !== L.code).map((o) => o.ogLocale).sort().join(), `${tag} og:locale:alternate should list the other two languages`);
+  const og = meta("og:image") || "", wantOg = `${origin}/assets/img/og-${P.id}-${L.code}.jpg`;
+  check(og === wantOg, `${tag} og:image should be ${wantOg} (found ${og}): each product page has its own share image (npm run og)`);
+  check(meta("twitter:image") === og && meta("twitter:card") === "summary_large_image" && !!meta("og:image:alt") && meta("twitter:image:alt") === meta("og:image:alt"), `${tag} the twitter card should reuse og:image (summary_large_image) with the same alt text`);
+  const ogRel = og.replace(origin + "/", "");
+  if (check(has(ogRel), `${tag} og:image file is missing: ${ogRel}`)) {
+    const dim = jpegSize(path.join(SITE, ogRel));
+    check(dim && dim.w === 1200 && dim.h === 630, `${tag} ${ogRel} should be a 1200x630 JPEG (found ${dim ? dim.w + "x" + dim.h : "not a JPEG"})`);
+    check(fs.statSync(path.join(SITE, ogRel)).size / 1024 <= BUDGET.ogKB, `${tag} ${ogRel} is over ${BUDGET.ogKB} KB`, "warn");
+    check(jpegComments(fs.readFileSync(path.join(SITE, ogRel))).includes(`GrowDev share image for ${hostname}`), `${tag} ${ogRel} was not made for ${hostname}. Run npm run og, then the build`);
+  }
+
+  // headings: one h1 that names the product, no skipped level; the sections a visitor expects, each labelled by its own <h2>
+  const heads = [...body.matchAll(/<h([1-6])\b/g)].map((m) => +m[1]);
+  check(heads.filter((h) => h === 1).length === 1, `${tag} expected exactly one <h1>, found ${heads.filter((h) => h === 1).length}`);
+  let prev = 0, skipped = false;
+  for (const h of heads) { if (h > prev + 1) skipped = true; prev = h; }
+  check(!skipped, `${tag} heading levels skip a level (outline: ${heads.join(" ")})`);
+  check(textOf((body.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || "").includes(P.name), `${tag} the <h1> should name the product`);
+  // a name written in Latin letters inside Arabic text carries lang="en", so a screen reader pronounces it correctly (as the technology names and the preset names do)
+  if (L.code === "ar") {
+    const latin = new RegExp(`<(?:em|span|b|strong|h3)\\b[^>]*\\slang="en"[^>]*>\\s*${P.name}\\s*</`);
+    check(latin.test((body.match(/<h1\b[\s\S]*?<\/h1>/) || [""])[0]), `${tag} the product name in the <h1> needs lang="en" on the Arabic page (e.g. <em lang="en">${P.name}</em> in the dictionary)`);
+    check(latin.test((body.match(/<nav class="crumbs"[\s\S]*?<\/nav>/) || [""])[0]), `${tag} the product name in the breadcrumb needs lang="en" on the Arabic page`);
+  }
+  const ids = idsOf(html);
+  const sec = (id) => { const o = (body.match(new RegExp(`<section\\b[^>]*\\sid="${id}"[^>]*>`)) || [])[0]; return o ? { open: o, html: body.slice(body.indexOf(o)).split("</section>")[0] } : null; };
+  const order = ["comment", "pourquoi", "fonctions", "pour-qui", "telecharger", "faq", "sur-mesure"];
+  for (const id of order) {
+    const s = sec(id);
+    if (!check(!!s, `${tag} the #${id} section is missing`)) continue;
+    const h2 = (s.html.match(/<h2\b[^>]*\sid="([^"]+)"/) || [])[1];
+    check(!!h2 && parseAttrs(s.open)["aria-labelledby"] === h2, `${tag} #${id} must be labelled by its own <h2> (aria-labelledby = the id of the heading)`);
+  }
+  check(order.every((id, i) => i === 0 || body.indexOf(`id="${id}"`) > body.indexOf(`id="${order[i - 1]}"`)), `${tag} section order should be: ${order.join(", ")}`);
+  const count = (id, re) => ((sec(id) || { html: "" }).html.match(re) || []).length;
+  check(count("comment", /<li class="how__step"/g) === PRODUCT.steps.length, `${tag} #comment should hold ${PRODUCT.steps.length} steps`);
+  check(count("pourquoi", /<article class="pledge"/g) === PRODUCT.why.length, `${tag} #pourquoi should hold ${PRODUCT.why.length} reasons`);
+  check(count("fonctions", /<article class="fcard"/g) === PRODUCT.features.length, `${tag} #fonctions should hold ${PRODUCT.features.length} features`);
+  check(count("pour-qui", /<article class="fcard"/g) === PRODUCT.who.length, `${tag} #pour-qui should hold ${PRODUCT.who.length} audiences`);
+  check(count("telecharger", /<dt\b/g) === PRODUCT.facts.length, `${tag} the facts block in #telecharger should hold ${PRODUCT.facts.length} lines`);
+
+  // the animation, the screenshots and every other picture
+  checkMedia(tag, rel, (sec("comment") ? body.slice(0, body.indexOf('id="comment"')) : body), html, P, L);
+  const shotImgs = [...((sec("fonctions") || { html: "" }).html.match(/<ul class="shots">[\s\S]*?<\/ul>/) || [""])[0].matchAll(/<img\b[^>]*>/g)].map((m) => parseAttrs(m[0]));
+  if (check(shotImgs.length === (P.screens || []).length, `${tag} the screenshots should be the ${(P.screens || []).length} listed in src/site.json (found ${shotImgs.length})`)) (P.screens || []).forEach((s, i) => {
+    const r = resolveRef(rel, shotImgs[i].src || "");
+    check(r.file === `assets/img/${P.id}/${s.file}`, `${tag} screenshot ${i + 1} should be assets/img/${P.id}/${s.file} (found ${shotImgs[i].src})`);
+    check((shotImgs[i].alt || "").length >= 40, `${tag} screenshot ${i + 1} needs an alt text that says what the window shows (at least 40 characters)`);
+    check(shotImgs[i].loading === "lazy" && shotImgs[i].decoding === "async", `${tag} screenshot ${i + 1} sits below the first screen: loading="lazy" decoding="async"`);
+  });
+  for (const m of body.matchAll(/<img\b[^>]*>/g)) {
+    const a = parseAttrs(m[0]), ir = a.src ? resolveRef(rel, a.src) : {};
+    check("alt" in a, `${tag} <img> without alt: ${m[0].slice(0, 80)}`);
+    check(a.width && a.height, `${tag} <img> without width/height (layout shift): ${a.src}`);
+    const real = ir.file && has(ir.file) ? imageSize(path.join(SITE, ir.file)) : null;
+    if (real && a.width && a.height) check(Math.abs(a.width / a.height / (real.w / real.h) - 1) <= 0.02, `${tag} <img src="${a.src}"> says ${a.width}x${a.height} but the file is ${real.w}x${real.h}: the picture would be stretched`);
+    if (ir.file && /^assets\/img\/(?:clients|tech)\//.test(ir.file) === false && /^assets\/img\/(?!emblem)/.test(ir.file) && has(ir.file)) checkVersion(tag, a.src, ir);
+  }
+  if (P.tray) {
+    const t = [...body.matchAll(/<img\b[^>]*class="fcard__img"[^>]*>/g)].map((m) => parseAttrs(m[0]));
+    check(t.length === 1 && resolveRef(rel, t[0].src || "").file === `assets/img/${P.id}/${P.tray.file}` && (t[0].alt || "").length >= 30, `${tag} the icon-menu picture (${P.tray.file}) should appear once, with a descriptive alt text`);
+  }
+
+  // the facts and the preset table come from the configuration, not from the copy
+  const dd = [...((sec("telecharger") || { html: "" }).html.match(/<dd\b[^>]*>([\s\S]*?)<\/dd>/g) || [])].map((x) => textOf(x));
+  check(dd[0] === P.version, `${tag} the first fact should be the version ${P.version} (found "${dd[0]}")`);
+  check((D[dk("v2")] || "").includes(P.os.replace(/ \d+$/, "")) && /\b11\b/.test(D[dk("v2")] || "") === /\b11\b/.test(P.os), `${tag} ${dk("v2")} ("${D[dk("v2")]}") should name the system ${P.os}`);
+  check(textOf((body.match(/<ul class="phero__note">([\s\S]*?)<\/ul>/) || [])[1] || "").includes(`v${P.version}`) && textOf((body.match(/<ul class="phero__note">([\s\S]*?)<\/ul>/) || [])[1] || "").includes(P.os), `${tag} the line under the hero buttons should show v${P.version} and ${P.os}`);
+  const rows = [...((body.match(/<table class="ptable">[\s\S]*?<\/table>/) || [""])[0].matchAll(/<tr><th scope="row"[^>]*>([^<]*)<\/th><td>([^<]*)<\/td><td>([^<]*)<\/td><\/tr>/g))].map((m) => ({ name: m[1].trim(), work: parseInt(m[2].replace(/\D+/g, ""), 10), rest: parseInt(m[3].replace(/\D+/g, ""), 10) }));
+  check(JSON.stringify(rows) === JSON.stringify(P.presets), `${tag} the routine table should list the presets of src/site.json, in order (name, work, rest)`);
+  check(rows.length === 9 && D[dk("f1.p")] !== undefined, `${tag} the table should list nine routines (the copy says "nine")`, "warn");
+
+  // links: everything local exists; an in-page anchor exists; the download link is the one real address; the quote button leads to the services and the contact form
+  const refs = [];
+  for (const m of html.matchAll(/<(a|link|script|img|source)\b[^>]*>/g)) { const a = parseAttrs(m[0]), r = m[1] === "a" || m[1] === "link" ? a.href : a.src; if (r) refs.push({ el: m[1], ref: r, a }); }
+  for (const { el, ref, a } of refs) {
+    if (el === "link" && ["canonical", "alternate"].includes(a.rel)) continue;
+    const r = resolveRef(rel, ref);
+    if (r.skip) continue;
+    if (!check(!r.bad, `${tag} unparsable reference "${ref}"`)) continue;
+    if (r.external) { check(el === "a" || (el === "link" && a.rel === "preconnect"), `${tag} <${el}> loads a resource from another host (${ref}); the CSP only allows this site`); continue; }
+    if (!check(has(r.file), `${tag} <${el}> points to a missing file: ${ref}`)) continue;
+    if (el === "link" || el === "script") checkVersion(tag, ref, r);
+    if (r.hash && r.file.endsWith(".html")) check(pageIds(r.file).has(r.hash), `${tag} anchor #${r.hash} does not exist in ${r.file} (from ${ref})`);
+  }
+  for (const m of body.matchAll(/<(a|button)\b([^>]*)>([\s\S]*?)<\/\1>/g)) {
+    const a = parseAttrs(`<${m[1]}${m[2]}>`);
+    check(textOf(m[3]) || a["aria-label"] || a.title || /<img[^>]*\salt="[^"]+"/.test(m[3]), `${tag} <${m[1]}> without an accessible name: ${m[0].slice(0, 90).replace(/\s+/g, " ")}`);
+  }
+  const hrefs = [...body.matchAll(/<a\b[^>]*>/g)].map((m) => parseAttrs(m[0]));
+  const mainHtml = body.slice(body.indexOf("<main"), body.indexOf("</main>"));   // the footer has the developer's GitHub profile; the page itself sends visitors to one other address
+  const ext = [...mainHtml.matchAll(/<a\b[^>]*>/g)].map((m) => parseAttrs(m[0])).filter((a) => /^https?:/.test(a.href || ""));
+  check(ext.length === 1 && ext[0].href === P.download.url && /\bnoopener\b/.test(ext[0].rel || ""), `${tag} the page should link to exactly one other site, the download address ${P.download.url} (rel="noopener"); found ${ext.map((a) => a.href).join(", ") || "none"}`);
+  check(hrefs.some((a) => a.href === "#telecharger" && /btn-primary/.test(a.class || "")), `${tag} the hero's main button should lead to #telecharger (the Windows warning and the unzip step are read before the file)`);
+  const home = read(L.path === "/" ? "index.html" : L.path.slice(1) + "index.html");
+  for (const a of ["contact", "svc-web", "svc-auto", "produits"]) {
+    const link = hrefs.find((h) => h.href && h.href.endsWith("#" + a) && resolveRef(rel, h.href).file === (L.path === "/" ? "index.html" : L.path.slice(1) + "index.html"));
+    check(!!link && idsOf(home).has(a), `${tag} the page should link to #${a} of the ${L.code} home page, and that anchor must exist (the "custom tool" panel leads to the web-development and automation services and to the contact form)`);
+  }
+  for (const a of hrefs) if (a.href && a.href.startsWith("#") && a.href.length > 1) check(ids.has(a.href.slice(1)), `${tag} in-page link ${a.href} has no target`);
+  const sw = [...body.matchAll(/<a\b[^>]*data-lang="(\w+)"[^>]*>/g)].map((m) => parseAttrs(m[0]));
+  check(sw.length === cfg.langs.length && sw.filter((a) => a["aria-current"] === "page").map((a) => a["data-lang"]).join() === L.code && sw.every((a) => a.hreflang === a["data-lang"] && a.lang === a["data-lang"]), `${tag} the language switcher needs ${cfg.langs.length} links with matching lang and hreflang, ${L.code} marked as the current page`);
+  for (const a of sw) if (a["data-lang"] !== L.code) check(resolveRef(rel, a.href || "").file === pRel(P, a["data-lang"]), `${tag} the ${a["data-lang"]} link of the switcher should lead to the ${a["data-lang"]} version of this product page (${pRel(P, a["data-lang"])}), not to the home page (found ${a.href})`);
+  const crumbs = [...((body.match(/<nav class="crumbs"[\s\S]*?<\/nav>/) || [""])[0].matchAll(/<li>([\s\S]*?)<\/li>/g))].map((m) => ({ name: textOf(m[1]), href: (m[1].match(/href="([^"]*)"/) || [])[1] }));
+  check(crumbs.length === 3 && crumbs[2].name === P.name && /aria-current="page"/.test((body.match(/<nav class="crumbs"[\s\S]*?<\/nav>/) || [""])[0]), `${tag} the breadcrumb should have three levels (Home, Products, ${P.name}) with the last one marked aria-current="page"`);
+
+  // structured data
+  const ldRaw = (html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/) || [])[1];
+  let ld = null;
+  try { ld = JSON.parse(ldRaw); } catch (e) { /* reported below */ }
+  if (check(ld && Array.isArray(ld["@graph"]), `${tag} JSON-LD is missing or invalid`)) {
+    const graph = ld["@graph"], gids = new Set(graph.map((n) => n["@id"])), types = (n) => [].concat(n["@type"]), byType = (t) => graph.filter((n) => types(n).includes(t));
+    for (const t of ["Organization", "WebSite", "WebPage", "Person", "BreadcrumbList", "SoftwareApplication", "FAQPage"]) check(byType(t).length === 1, `${tag} JSON-LD needs exactly one ${t} node (found ${byType(t).length})`);
+    check(types(byType("Organization")[0] || {}).includes("ProfessionalService"), `${tag} the Organization node should also be a ProfessionalService, as on the home page`);
+    const dangling = [];
+    (function walk(v) {
+      if (Array.isArray(v)) return v.forEach(walk);
+      if (v && typeof v === "object") { const k = Object.keys(v); if (k.length === 1 && k[0] === "@id") { if (!gids.has(v["@id"])) dangling.push(v["@id"]); } else Object.values(v).forEach(walk); }
+    })(graph.map((n) => { const c = { ...n }; delete c["@id"]; return c; }));
+    check(dangling.length === 0, `${tag} JSON-LD references unknown @id: ${[...new Set(dangling)].join(", ")}`);
+    const app = byType("SoftwareApplication")[0] || {}, wp = byType("WebPage")[0] || {};
+    check(app.applicationCategory === P.category && app.operatingSystem === P.os, `${tag} SoftwareApplication should say applicationCategory ${P.category} and operatingSystem ${P.os} (found ${app.applicationCategory}, ${app.operatingSystem})`);
+    check(app.softwareVersion === P.version && app.version === P.version, `${tag} SoftwareApplication should say version ${P.version}`);
+    check(app.name === P.name && app.url === url && wp.url === url && wp.inLanguage === L.code && wp.name === title, `${tag} SoftwareApplication / WebPage should carry the product name, the page address, inLanguage ${L.code} and the page title`);
+    check(JSON.stringify([].concat(app.inLanguage)) === JSON.stringify(P.uiLanguages), `${tag} SoftwareApplication.inLanguage should list the languages of the product's own interface (${P.uiLanguages.join(", ")}), not the page's`);
+    const feats = [...((sec("fonctions") || { html: "" }).html.matchAll(/<article class="fcard"[^>]*>\s*<span class="fcard__n">\d+<\/span><h3\b[^>]*>([\s\S]*?)<\/h3>/g))].map((m) => textOf(m[1]));
+    check(JSON.stringify(app.featureList) === JSON.stringify(feats) && feats.length === PRODUCT.features.length, `${tag} featureList should repeat the ${PRODUCT.features.length} feature titles shown on the page, in order`);
+    check(Array.isArray(app.screenshot) && app.screenshot.length === (P.screens || []).length && app.screenshot.every((s, i) => s.url === `${origin}/assets/img/${P.id}/${P.screens[i].file}` && has(s.url.replace(origin + "/", "")) && !!s.caption && s.width === imageSize(path.join(SITE, s.url.replace(origin + "/", ""))).w && s.height === imageSize(path.join(SITE, s.url.replace(origin + "/", ""))).h), `${tag} the screenshots in JSON-LD should be the files of src/site.json, with their caption and real size`);
+    // no price until it is confirmed; a download address only when confirmed
+    check(!("offers" in app), `${tag} SoftwareApplication has "offers": the price and the licence are not confirmed, so none is published (remove the rule only together with a confirmed price)`);
+    const priced = [], amounts = [];
+    (function walk(v) {
+      if (Array.isArray(v)) return v.forEach(walk);
+      if (v && typeof v === "object") { for (const [k, x] of Object.entries(v)) { if (PRICE_KEYS.test(k) || k === "isAccessibleForFree") priced.push(k); walk(x); } return; }
+      if (typeof v === "string" && amountIn(v)) amounts.push(amountIn(v));
+    })(graph);
+    check(priced.length === 0 && amounts.length === 0, `${tag} JSON-LD states a price or says whether the product is free (${[...new Set(priced)].join(", ") || amounts[0]})`);
+    check(P.download.confirmed ? app.downloadUrl === P.download.url : !("downloadUrl" in app), `${tag} downloadUrl should appear in JSON-LD only once the download address is confirmed (download.confirmed in src/site.json is ${!!P.download.confirmed})`);
+    // the breadcrumb says what the page shows
+    const bc = byType("BreadcrumbList")[0] || { itemListElement: [] };
+    check(bc.itemListElement.length === crumbs.length && bc.itemListElement.every((it, i) => it.position === i + 1 && flat(it.name) === crumbs[i].name && it.item === (i === crumbs.length - 1 ? url : new URL(crumbs[i].href, url).href)), `${tag} the BreadcrumbList should mirror the visible breadcrumb (names and addresses)`);
+    // FAQ: what the page says, answer first
+    const faq = byType("FAQPage")[0];
+    const visible = [...((sec("faq") || { html: "" }).html.matchAll(/<details class="qa"[^>]*>\s*<summary>\s*<h3[^>]*>([\s\S]*?)<\/h3>\s*<\/summary>\s*<div class="qa__a">([\s\S]*?)<\/div>\s*<\/details>/g))].map((m) => ({ q: textOf(m[1]), a: textOf(m[2]) }));
+    check(visible.length === PRODUCT.faq, `${tag} expected ${PRODUCT.faq} visible FAQ items, found ${visible.length}`);
+    if (check(faq && faq.mainEntity && faq.mainEntity.length === visible.length, `${tag} FAQPage should list the same ${visible.length} questions as the page`)) faq.mainEntity.forEach((q, i) => {
+      check(flat(q.name) === visible[i].q && flat(q.acceptedAnswer.text) === visible[i].a && !/<[a-z]/i.test(q.acceptedAnswer.text), `${tag} FAQ item ${i + 1} differs between the page and the JSON-LD`);
+    });
+    check(visible.every((v) => /[?؟]$/.test(v.q)), `${tag} every FAQ heading should be phrased as a question`, "warn");
+    visible.forEach((v, i) => { const lead = (v.a.match(/^.+?[.!?؟](\s|$)/) || [v.a])[0].trim(); check(lead.split(/\s+/).length >= 5, `${tag} FAQ answer ${i + 1} should open with a sentence that answers on its own, not "${lead}"`); });
+    check(visible.some((v) => /Windows/.test(v.a)) && !visible.some((v) => PRICE_WORDS[L.code].test(v.q)), `${tag} the FAQ should answer the Windows warning, and carries no question about price or licence until they are confirmed`);
+  }
+
+  // nothing invented: no amount, no "free", no licence, no health promise, no rating or count (the words of this product in the dictionary, and the page)
+  const mine = Object.entries(D).filter(([k]) => k.startsWith(P.dict + ".") || k.startsWith("prod.")).filter(([k]) => !DISCLAIMER.some((d) => k === dk(d)));
+  const txt = mine.map(([, v]) => String(v).replace(/<[^>]+>/g, " ")).join(" ¶ ") + " ¶ " + P.presets.map((p) => p.name).join(" ¶ ");
+  const bad = (re, what) => { const m = re.exec(txt); check(!m, `${tag} the copy contains "${m && m[0]}": ${what}`); };
+  bad(PRICE_WORDS[L.code], "no price, no \"free\" and no licence until Aziz confirms them (docs/PLANIFIXATOR.md, \"Questions still open\")");
+  bad(HEALTH_WORDS[L.code], "no health promise: Planifixator is a reminder, not a medical device. Only its disclaimer (keys v7, q3, a3) may name health or medicine");
+  bad(INVENTED, "no rating, no download or user count, no testimonial: nothing is published that was not given");
+  const money = amountIn(decode(withoutCode(html)));
+  check(!money, `${tag} the page states an amount ("${money}")`);
+
+  // the page as a whole: CSP, no inline code, no leftover placeholder, fonts, dictionary, weight
+  const csp = (metas.find((a) => a["http-equiv"] === "Content-Security-Policy") || {}).content || "";
+  check(/script-src 'self'/.test(csp) && !/unsafe-eval/.test(csp) && /object-src 'none'/.test(csp) && /base-uri 'self'/.test(csp) && /default-src 'self'/.test(csp), `${tag} Content-Security-Policy meta is missing or too loose (the video is served from this site, so default-src 'self' covers it)`);
+  check([...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)].filter((m) => !/\ssrc=/.test(m[1]) && !/application\/ld\+json/.test(m[1])).length === 0, `${tag} inline <script> found (blocked by the CSP)`);
+  check(!/\son(click|load|error|mouse\w+|key\w+|focus|blur|change|submit)=/i.test(body), `${tag} inline event handler found (blocked by the CSP)`);
+  check(!/\{\{|\}\}/.test(html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, "")), `${tag} unreplaced {{placeholder}} left in the page`);
+  const pre = links.filter((a) => a.rel === "preload" && a.as === "font").map((a) => path.basename(a.href));
+  check(L.code === "ar" ? pre.some((f) => f.startsWith("plex-arabic")) : !pre.some((f) => f.startsWith("plex-arabic")), `${tag} Arabic font preload should be on the Arabic page only`);
+  check(html.includes(`dict-${L.code}.js`) && !cfg.langs.some((o) => o.code !== L.code && html.includes(`dict-${o.code}.js`)), `${tag} should load dict-${L.code}.js and no other language dictionary`);
+  const iMedia = html.search(/<script\b[^>]*assets\/js\/media\.js/), iMain = html.search(/<script\b[^>]*assets\/js\/main\.js/);
+  check(iMedia > -1 && iMedia < iMain, `${tag} media.js must load before main.js (main.js starts the animation)`);
+  const css = refs.filter((r) => r.el === "link" && r.a.rel === "stylesheet").map((r) => resolveRef(rel, r.ref).file).filter(Boolean);
+  const js = refs.filter((r) => r.el === "script").map((r) => resolveRef(rel, r.ref).file).filter(Boolean);
+  const sum = (fs_) => fs_.reduce((n, f) => n + (has(f) ? gzKB(fs.readFileSync(path.join(SITE, f))) : 0), 0);
+  const htmlGz = gzKB(Buffer.from(html)), cssGz = sum(css), jsGz = sum(js);
+  check(htmlGz <= BUDGET.htmlKB, `${tag} HTML is ${kb(htmlGz)} gzipped (budget ${BUDGET.htmlKB} KB)`);
+  check(cssGz <= BUDGET.cssKB, `${tag} CSS is ${kb(cssGz)} gzipped (budget ${BUDGET.cssKB} KB)`);
+  check(jsGz <= BUDGET.jsKB, `${tag} JavaScript is ${kb(jsGz)} gzipped (budget ${BUDGET.jsKB} KB)`);
+  if (L.code === cfg.langs[0].code) check(P.download.confirmed === true, `${P.name}: the download address (${P.download.url}) is a placeholder: set "download.confirmed": true in src/site.json once Aziz has confirmed where the file is published (a GitHub Release is recommended)`, "warn");
+  pages.push({ code: `${L.code}/${P.id}`.slice(0, 12), rel, htmlGz, cssGz, jsGz, scripts: js.length, title: title.length, desc: desc.length });
+}
+
 for (const L of cfg.langs) checkPage(L);
+for (const P of PRODUCTS) for (const L of cfg.langs) checkProduct(P, L);
+for (const [k, m] of [["product page title", productSeen.title], ["product page description", productSeen.desc]]) {
+  for (const [v, tags] of m) check(tags.length === 1, `the ${k} is identical on ${tags.join(", ")} ("${v.slice(0, 50)}…"): each language needs its own`);
+}
+for (const [v, langs] of productSeen.label) check(!v || langs.size === 1, `the video description is identical on ${[...langs].join(", ")} ("${v.slice(0, 50)}…"): each language needs its own`);
 for (const [k, m] of [["title", seen.title], ["meta description", seen.desc]]) {
   for (const [v, langs] of m) check(langs.length === 1, `the ${k} is identical on ${langs.join(", ")} ("${v.slice(0, 50)}…"): each language needs its own`);
 }
@@ -548,11 +868,14 @@ if (check(has("sitemap.xml"), "sitemap.xml is missing")) {
   const xml = read("sitemap.xml");
   const blocks = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
   const locs = blocks.map((b) => (b.match(/<loc>([^<]+)<\/loc>/) || [])[1]);
-  check(JSON.stringify(locs.sort()) === JSON.stringify(cfg.langs.map((l) => pageUrl(cfg, l.code)).sort()), `sitemap.xml should list exactly the ${cfg.langs.length} language pages (found: ${locs.join(", ")})`);
-  const wantAlt = [...cfg.langs.map((l) => `${l.code}=${pageUrl(cfg, l.code)}`), `x-default=${pageUrl(cfg, cfg.xDefault)}`].sort().join("|");
+  // one group per page: the home page and each product page, every one in all its languages
+  const groups = [(code) => pageUrl(cfg, code), ...PRODUCTS.map((P) => (code) => productUrl(cfg, P, code))];
+  check(JSON.stringify(locs.sort()) === JSON.stringify(groups.flatMap((g) => cfg.langs.map((l) => g(l.code))).sort()), `sitemap.xml should list exactly the ${groups.length * cfg.langs.length} pages (${cfg.langs.length} languages of the home page and of each product page; found: ${locs.join(", ")})`);
   for (const b of blocks) {
+    const loc = (b.match(/<loc>([^<]+)<\/loc>/) || [])[1], g = groups.find((f) => cfg.langs.some((l) => f(l.code) === loc));
+    const wantAlt = g ? [...cfg.langs.map((l) => `${l.code}=${g(l.code)}`), `x-default=${g(cfg.xDefault)}`].sort().join("|") : "";
     const alts = [...b.matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => `${m[1]}=${m[2]}`).sort().join("|");
-    check(alts === wantAlt, `sitemap.xml: every <url> needs the full set of hreflang alternates (incl. itself and x-default)`);
+    check(alts === wantAlt, `sitemap.xml: every <url> needs the full set of hreflang alternates (incl. itself and x-default); ${loc} does not have it`);
     check(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(b), "sitemap.xml: <lastmod> missing or not a date");
   }
 }
@@ -599,6 +922,11 @@ if (check(has("llms.txt") && has("llms-full.txt"), "llms.txt and llms-full.txt a
     if (check(has(r.file), `llms.txt links to a missing file: ${m[1]}`) && r.hash && r.file.endsWith(".html")) check(pageIds(r.file).has(r.hash), `llms.txt anchor does not exist: ${m[1]}`);
   }
   for (const L of cfg.langs) check(full.includes(pageUrl(cfg, L.code)), `llms-full.txt should contain the ${L.code} page`);
+  // each product is quotable too: named with its version and system in llms.txt, one section per language in llms-full.txt, linking only to this site
+  for (const P of PRODUCTS) {
+    check(l.includes(`](${productUrl(cfg, P, "en")})`) && l.includes(`Version ${P.version}, ${P.os}`), `llms.txt should list ${P.name} (its English page, its version ${P.version} and ${P.os})`);
+    for (const L of cfg.langs) check(l.includes(`](${productUrl(cfg, P, L.code)})`) && full.includes(`URL: ${productUrl(cfg, P, L.code)}`), `llms.txt / llms-full.txt should carry the ${L.code} page of ${P.name}`);
+  }
   check(full.length > 8000, "llms-full.txt looks too short");
   // the clients are part of what an AI assistant can quote: once in llms.txt, once per language in llms-full.txt
   for (const c of CLIENTS) {
@@ -626,7 +954,7 @@ if (check(has("llms.txt") && has("llms-full.txt"), "llms.txt and llms-full.txt a
   check(validMail, `"email" in src/site.json is not an e-mail address (got ${JSON.stringify(cfg.email)})`);
   check(legacy.every((h) => typeof h === "string" && /^[a-z0-9.-]+\.[a-z]{2,}$/.test(h) && h !== hostname), `"legacyHosts" in src/site.json must be plain host names (no https://, no path) and must not contain the current host ${hostname}`);
   if (!hostname.endsWith(".github.io") && validMail) check(mail.toLowerCase().endsWith("@" + hostname), `the contact address ${mail} is not on the site's own domain ${hostname}; visitors may take "GrowDev" and that address for two companies (docs/UX-AUDIT.md)`, "warn");
-  const pageFiles = cfg.langs.map((L) => (L.path === "/" ? "index.html" : L.path.slice(1) + "index.html"));
+  const pageFiles = [...cfg.langs.map((L) => (L.path === "/" ? "index.html" : L.path.slice(1) + "index.html")), ...PRODUCTS.flatMap((P) => cfg.langs.map((L) => productPath(cfg, P, L.code).slice(1) + "index.html"))];
   const files = [...pageFiles, "404.html", "assets/js/config.js", ...cfg.langs.map((L) => `assets/js/dict-${L.code}.js`), "llms.txt", "llms-full.txt", "sitemap.xml", "robots.txt", "site.webmanifest"].filter(has);
   const MAIL = /[A-Za-z0-9._%+-]+@[A-Za-z][A-Za-z0-9-]*(?:\.[A-Za-z][A-Za-z0-9-]*)*\.[A-Za-z]{2,}/g;   // a name, an @, a host that starts with a letter (so "logo@2x.png" is not an address)
   for (const f of files) {
@@ -773,7 +1101,10 @@ if (check(has("site.webmanifest"), "site.webmanifest is missing")) {
 
   // --- the two token blocks of styles.css ---
   const css = has("assets/css/styles.css") ? read("assets/css/styles.css") : "";
-  const darkBlock = (css.match(/(?:^|\n)(:root\{[\s\S]*?\n\})/) || [])[1] || "";
+  // For a visitor who asked for less motion the logo strip stops and wraps onto rows. Its list must be allowed to shrink to the row: with flex:none it stays one
+  // 1,500 px line, clipped on both sides, and on the Arabic page it made the page scroll sideways (found 27 Nov 2026).
+  check(/@media \(prefers-reduced-motion:reduce\)\{[\s\S]*?\.marquee__set\{[^}]*flex:0 1 auto[^}]*\}[\s\S]*?\n\}/.test(css), "styles.css: in the prefers-reduced-motion block, .marquee__set needs flex:0 1 auto so that the logos wrap onto rows instead of running off both sides (and, on the Arabic page, making the page scroll sideways)");
+  const darkBlock =(css.match(/(?:^|\n)(:root\{[\s\S]*?\n\})/) || [])[1] || "";
   const lightBlock = (css.match(/(?:^|\n)(:root\[data-theme="light"\]\{[\s\S]*?\n\})/) || [])[1] || "";
   const tokensOf = (b) => Object.fromEntries([...b.matchAll(/(--[\w-]+)\s*:\s*([^;}]+)[;}]/g)].map((m) => [m[1], m[2].trim()]));
   const dark = tokensOf(darkBlock), light = tokensOf(lightBlock);
@@ -841,14 +1172,17 @@ if (check(has("site.webmanifest"), "site.webmanifest is missing")) {
   }
   check(css.includes('[data-theme="light"] .mcore'), "styles.css: the system-map core icon (.mcore) has no light-theme override");
   const MARKUP_OK = new Set(["#fff", "#2fe56a", "#10ce97", "#00bafc", "#7dffa5"]); // the mask, and the neon art that the light theme recolours with CSS
-  const strayMarkup = [...new Set([...tpl.replace(/<style[\s\S]*?<\/style>/g, "").matchAll(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g)].map((m) => m[0].toLowerCase()))].filter((c) => !MARKUP_OK.has(c));
-  check(strayMarkup.length === 0, `src/index.template.html: colour(s) written in the markup: ${strayMarkup.join(", ")}. Colours belong in styles.css, where each theme can change them`);
+  const markupFiles = [path.join(ROOT, "src/index.template.html"), path.join(ROOT, "src/product.template.html"), ...(fs.existsSync(path.join(ROOT, "src/partials")) ? fs.readdirSync(path.join(ROOT, "src/partials")).sort().map((f) => path.join(ROOT, "src/partials", f)) : [])].filter((f) => fs.existsSync(f));
+  const tplAll = markupFiles.map((f) => fs.readFileSync(f, "utf8")).join("\n");
+  const strayMarkup = [...new Set([...tplAll.replace(/<style[\s\S]*?<\/style>/g, "").matchAll(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g)].map((m) => m[0].toLowerCase()))].filter((c) => !MARKUP_OK.has(c));
+  check(strayMarkup.length === 0, `the templates (src/index.template.html, src/product.template.html, src/partials/): colour(s) written in the markup: ${strayMarkup.join(", ")}. Colours belong in styles.css, where each theme can change them`);
 
   // --- every page: default theme, browser-bar colours, toggle, scripts in the right order ---
-  for (const Lg of cfg.langs) {
-    const rel = Lg.path === "/" ? "index.html" : Lg.path.slice(1) + "index.html";
+  const themePages = [...cfg.langs.map((Lg) => ({ Lg, rel: Lg.path === "/" ? "index.html" : Lg.path.slice(1) + "index.html", tag: `[${Lg.code}]`, product: false })),
+    ...PRODUCTS.flatMap((P) => cfg.langs.map((Lg) => ({ Lg, rel: productPath(cfg, P, Lg.code).slice(1) + "index.html", tag: `[${Lg.code}/${P.id}]`, product: true })))];
+  for (const { Lg, rel, tag, product } of themePages) {
     if (!has(rel)) continue;
-    const html = read(rel), tag = `[${Lg.code}]`;
+    const html = read(rel);
     const root = parseAttrs((html.match(/<html\b[^>]*>/) || [""])[0]);
     check(root["data-theme-default"] === DEFAULT_THEME, `${tag} <html data-theme-default> is "${root["data-theme-default"]}" but src/site.json says "${DEFAULT_THEME}"`);
     const bar = parseAttrs((html.match(/<meta\b[^>]*name="theme-color"[^>]*>/) || [""])[0]);
@@ -860,7 +1194,7 @@ if (check(has("site.webmanifest"), "site.webmanifest is missing")) {
     check(!!boot && !/\b(defer|async)\b/.test(boot), `${tag} boot.js must be a plain <script> in <head> (no defer/async): it sets the theme before the first paint, so the page never flashes`);
     const iTheme = html.search(/<script\b[^>]*assets\/js\/theme\.js/), iMain = html.search(/<script\b[^>]*assets\/js\/main\.js/);
     check(iTheme > -1 && iMain > -1 && iTheme < iMain, `${tag} theme.js must load before main.js`);
-    if (CLIENTS.length) { const iCar = html.search(/<script\b[^>]*assets\/js\/carousel\.js/); check(iCar > -1 && iCar < iMain, `${tag} carousel.js must load before main.js (main.js starts the carousel)`); }
+    if (CLIENTS.length && !product) { const iCar = html.search(/<script\b[^>]*assets\/js\/carousel\.js/); check(iCar > -1 && iCar < iMain, `${tag} carousel.js must load before main.js (main.js starts the carousel)`); }
     // the toggle
     const btnHtml = (html.match(/<button\b[^>]*id="theme-toggle"[\s\S]*?<\/button>/) || [""])[0];
     const ba = parseAttrs((btnHtml.match(/^<button\b[^>]*>/) || [""])[0]);

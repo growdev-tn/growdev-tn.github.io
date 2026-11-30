@@ -5,6 +5,8 @@
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var clamp = function (n, a, b) { return Math.max(a, Math.min(b, n)); };
+  // the home page learns this in hero.js; the product pages do not load that script
+  if (typeof GD.reduceMotion !== "boolean") GD.reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   /* ---------- header: blur on scroll, progress arrow, active link ---------- */
   function header() {

@@ -57,9 +57,9 @@ docker run --rm -v "${PWD}:/app" -w /app node:22-alpine node tools/check.mjs
 ## Project layout
 
 ```
-src/                  sources: template, translations, site facts
+src/                  sources: templates (home, product), partials, translations, site facts (including the products)
 site/                 what gets published (generated pages + static assets)
-tools/                build.mjs · check.mjs · seo.mjs · make-og.cjs · og.html
+tools/                build.mjs · check.mjs · seo.mjs · make-og.cjs · og.html · og-product.html
 docs/                 documentation (see below)
 .github/workflows/    pages.yml (build → check → deploy to GitHub Pages) · live-check.yml (tests the live site after each deploy and every Monday)
 branding/             original logo file
@@ -80,7 +80,9 @@ Push to `main`. GitHub Actions builds, runs the checks and deploys in about a mi
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Principles, stack decisions, security, performance, design system, roadmap |
 | [docs/UX-AUDIT.md](docs/UX-AUDIT.md) | UX/UI audit of 15 Nov 2026: scores, evidence (accessibility scan, contrast, layout, speed), what was fixed, what is left; plus addenda of 17 and 18 Nov on the Clients section and its carousel, of 19 Nov on the contact address, of 24 Nov on the two visitors (a business owner and a technical hirer): user stories, simulator, situation guide, technical profile, browser test results, and of 25 Nov on the simulator after the price was removed |
 | [docs/MARKETING-PLAN.md](docs/MARKETING-PLAN.md) | One-page marketing plan after Allan Dib's *The 1-Page Marketing Plan*: the nine squares applied to GrowDev with only true claims, which part of the site serves which square, the decisions Aziz still has to make, and how to measure without trackers |
-| [docs/LOGOS.md](docs/LOGOS.md) | The twelve technology logos: sources, licences (CC0, CC BY 3.0, MIT), the `data-logo` mechanism, how to add or remove one |
+| [docs/LOGOS.md](docs/LOGOS.md) | The fourteen technology logos: sources, licences (CC0, CC BY 3.0, MIT), the `data-logo` mechanism, how to add or remove one |
+| [docs/PLANIFIXATOR.md](docs/PLANIFIXATOR.md) | The Planifixator product pages (home card and one page per language): where the facts and text live, the download address, what must change when the price or the licence is decided, how to add a second product, and the questions still open |
+| [docs/PLANIFIXATOR-MARKETING.md](docs/PLANIFIXATOR-MARKETING.md) | The one-page marketing plan for Planifixator on GitHub (nine squares, 30-day calendar, post drafts, licence options, what GitHub forbids) |
 | [docs/INFRA-AUDIT.md](docs/INFRA-AUDIT.md) | Infrastructure audit of 19 Nov 2026 (domain, DNS, mail, HTTPS, headers, performance): what was measured, what could not be, what to fix and what to re-run once the domain is live |
 
 ## Credits and licence

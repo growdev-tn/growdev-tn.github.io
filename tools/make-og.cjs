@@ -35,5 +35,26 @@ function tagJpeg(file, text) {
     tagJpeg(file, TAG);
     console.log(`og-${lang}.jpg written for ${host} (${Math.round(fs.statSync(file).size / 1024)} KB)`);
   }
+  // One image per product and language (og-<product>-<lang>.jpg) from tools/og-product.html, with the wording of the product's own dictionary keys.
+  for (const P of cfg.products || []) {
+    for (const lang of ["fr", "ar", "en"]) {
+      const d = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "src", "i18n", `${lang}.json`), "utf8"));
+      const l = cfg.langs.find((x) => x.code === lang);
+      const q = new URLSearchParams({
+        lang, host, name: P.name, path: l.path + P.slug,
+        eyebrow: `${d[`${P.dict}.eyebrow`]} · ${P.os}`, sub: d[`${P.dict}.card.pitch`],
+        note: `${d[`${P.dict}.note.offline`]} · ${d[`${P.dict}.note.noaccount`]}`,
+        poster: "file://" + path.join(__dirname, "..", "site", "assets", "img", P.id, P.media.poster)
+      });
+      await page.goto("file://" + path.join(__dirname, "og-product.html") + "?" + q.toString());
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForFunction(() => document.getElementById("art").complete);
+      await page.waitForTimeout(300);
+      const file = path.join(out, `og-${P.id}-${lang}.jpg`);
+      await page.screenshot({ path: file, type: "jpeg", quality: 92 });
+      tagJpeg(file, TAG);
+      console.log(`og-${P.id}-${lang}.jpg written for ${host} (${Math.round(fs.statSync(file).size / 1024)} KB)`);
+    }
+  }
   await browser.close();
 })();

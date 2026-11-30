@@ -1,80 +1,6 @@
-<!doctype html>
-<html lang="{{lang}}" dir="{{dir}}" data-theme-default="{{themeDefault}}"{{entryAttrs}}>
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{title}}</title>
-<meta name="description" content="{{description}}">
-<link rel="canonical" href="{{canonical}}">
-{{hreflang}}
-<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
-<meta name="author" content="GrowDev">
-<meta name="geo.region" content="TN">
-<meta name="geo.placename" content="Tunisia">
-<meta name="theme-color" content="{{themeColorInit}}" data-dark="{{themeColorDark}}" data-light="{{themeColorLight}}">
-<meta name="color-scheme" content="dark light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="GrowDev">
-<meta property="og:title" content="{{title}}">
-<meta property="og:description" content="{{description}}">
-<meta property="og:url" content="{{canonical}}">
-<meta property="og:image" content="{{ogImage}}">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{{ogAlt}}">
-<meta property="og:locale" content="{{ogLocale}}">
-{{ogAlternates}}
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{title}}">
-<meta name="twitter:description" content="{{description}}">
-<meta name="twitter:image" content="{{ogImage}}">
-<meta name="twitter:image:alt" content="{{ogAlt}}">
-<link rel="icon" href="{{base}}favicon.ico" sizes="48x48">
-<link rel="icon" href="{{base}}assets/img/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="{{base}}assets/img/apple-touch-icon.png">
-<link rel="manifest" href="{{base}}site.webmanifest">
-<link rel="sitemap" type="application/xml" href="{{base}}sitemap.xml">
-{{preload}}
-<link rel="stylesheet" href="{{base}}assets/css/styles.css">
-<script src="{{base}}assets/js/boot.js"></script>
-<script type="application/ld+json">{{jsonld}}</script>
-</head>
-<body>
-<a class="skip-link" href="#main" data-i18n="skip"></a>
+<!--include:head-->
 
-<header class="site-header" id="top">
-  <div class="wrap bar-row">
-    <a class="brand" href="#top" aria-label="GrowDev, haut de page" data-i18n-attr="aria-label:brand.aria">
-      <img src="{{base}}assets/img/emblem-96.webp" width="40" height="40" alt="">
-      <span class="brand-word">Grow<span>Dev</span></span>
-    </a>
-    <nav class="nav" id="menu" aria-label="Navigation principale" data-i18n-attr="aria-label:nav.aria">
-      <a href="#services" data-i18n="nav.services"></a>
-      <a href="#composer" data-i18n="nav.composer"></a>
-      <a href="#methode" data-i18n="nav.method"></a>
-      <a href="#simulateur" data-i18n="nav.sim"></a>
-      <a href="#about" data-i18n="nav.about"></a>
-      <a class="nav__cta" href="#contact" data-i18n="nav.cta"></a>
-    </nav>
-    <div class="header-tools">
-      <div class="lang" role="group" aria-label="" data-i18n-attr="aria-label:lang.aria" translate="no">{{langLinks}}</div>
-      <button class="theme-toggle" type="button" id="theme-toggle">
-        <svg class="theme-toggle__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <defs><mask id="gd-moon-mask" maskUnits="userSpaceOnUse" x="-4" y="-4" width="32" height="32"><rect x="-4" y="-4" width="32" height="32" fill="#fff"/><circle class="cut" cx="16" cy="8" r="6.4"/></mask></defs>
-          <g mask="url(#gd-moon-mask)"><circle class="disc" cx="12" cy="12" r="5.4"/></g>
-          <path class="rays" d="M12 1.8v2.6M12 19.6v2.6M1.8 12h2.6M19.6 12h2.6M4.8 4.8l1.8 1.8M17.4 17.4l1.8 1.8M4.8 19.2l1.8-1.8M17.4 6.6l1.8-1.8"/>
-        </svg>
-        <span class="theme-toggle__label"><span class="to-light" data-i18n="theme.toLight"></span><span class="to-dark" data-i18n="theme.toDark"></span></span>
-      </button>
-      <a class="btn btn-primary btn-sm" href="#contact" data-i18n="nav.cta"></a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu" data-i18n-attr="aria-label:menu.aria"><span></span><span></span><span></span></button>
-    </div>
-  </div>
-  <div class="progress" aria-hidden="true"></div>
-  <p class="sr-only" id="theme-status" role="status"></p>
-</header>
+<!--include:header-->
 
 <main id="main">
 
@@ -160,7 +86,7 @@
   </div>
 </section>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.6v12.8L18.6 12z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol></svg>
+<!--include:icons-->
 
 <section class="section" id="situations" aria-labelledby="sit-title">
   <div class="wrap">
@@ -274,7 +200,7 @@
           <li data-i18n="svc.mobile.c2"></li>
           <li data-i18n="svc.mobile.c3"></li>
         </ul>
-        <ul class="tags" aria-label="Technologies" data-i18n-attr="aria-label:tags.aria"><li data-logo="flutter">Flutter</li><li>API</li></ul>
+        <ul class="tags" aria-label="Technologies" data-i18n-attr="aria-label:tags.aria"><li data-logo="flutter">Flutter</li><li>Java</li><li data-logo="kotlin">Kotlin</li><li data-logo="jetpackcompose">Jetpack Compose</li><li>API</li></ul>
         <a class="svc__cta" href="#composer" data-pick="mobile"><span data-i18n="svc.cta"></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
 
@@ -488,6 +414,19 @@
   </div>
 </section>
 
+<section class="section" id="produits" aria-labelledby="prod-title">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <p class="eyebrow" data-i18n="prod.eyebrow"></p>
+      <h2 class="h2" id="prod-title" data-i18n="prod.title"></h2>
+      <p class="lead" data-i18n="prod.lead"></p>
+    </div>
+    <div class="pcards">
+      {{productCards}}
+    </div>
+  </div>
+</section>
+
 <section class="section" id="developpeur" aria-labelledby="dev-title">
   <div class="wrap dev">
     <div class="sec-head" data-reveal>
@@ -523,7 +462,7 @@
           <div><dt data-i18n="dev.s2.t"></dt><dd><p data-i18n="dev.s2.p"></p>
             <ul class="tags" aria-label="Technologies" data-i18n-attr="aria-label:tags.aria"><li data-logo="python">Python</li><li data-logo="django">Django</li><li data-logo="javascript">JavaScript</li><li data-logo="wordpress">WordPress</li><li data-logo="prestashop">PrestaShop</li></ul></dd></div>
           <div><dt data-i18n="dev.s3.t"></dt><dd><p data-i18n="dev.s3.p"></p>
-            <ul class="tags" aria-label="Technologies" data-i18n-attr="aria-label:tags.aria"><li data-logo="flutter">Flutter</li><li>API</li></ul></dd></div>
+            <ul class="tags" aria-label="Technologies" data-i18n-attr="aria-label:tags.aria"><li data-logo="flutter">Flutter</li><li>Java</li><li data-logo="kotlin">Kotlin</li><li data-logo="jetpackcompose">Jetpack Compose</li><li>API</li></ul></dd></div>
           <div><dt data-i18n="dev.s4.t"></dt><dd><p data-i18n="dev.s4.p"></p>
             <ul class="tags" aria-label="Technologies" data-i18n-attr="aria-label:tags.aria"><li data-logo="docker">Docker</li><li data-logo="nginx">Nginx</li><li data-logo="linux">Linux</li><li data-logo="git">Git</li></ul></dd></div>
         </dl>
@@ -594,44 +533,7 @@
 </section>
 </main>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="foot">
-      <div>
-        <a class="brand" href="#top" aria-label="GrowDev, haut de page" data-i18n-attr="aria-label:brand.aria"><img src="{{base}}assets/img/emblem-96.webp" width="40" height="40" alt="" loading="lazy"><span class="brand-word">Grow<span>Dev</span></span></a>
-        <p data-i18n="foot.tag"></p>
-      </div>
-      <div>
-        <h2 data-i18n="foot.nav"></h2>
-        <ul>
-          <li><a href="#clients" data-i18n="nav.clients"></a></li>
-          <li><a href="#situations" data-i18n="nav.sit"></a></li>
-          <li><a href="#services" data-i18n="nav.services"></a></li>
-          <li><a href="#composer" data-i18n="nav.composer"></a></li>
-          <li><a href="#methode" data-i18n="nav.method"></a></li>
-          <li><a href="#simulateur" data-i18n="nav.sim"></a></li>
-          <li><a href="#about" data-i18n="nav.about"></a></li>
-          <li><a href="#developpeur" data-i18n="nav.dev"></a></li>
-          <li><a href="#faq" data-i18n="nav.faq"></a></li>
-        </ul>
-      </div>
-      <div>
-        <h2 data-i18n="foot.contact"></h2>
-        <ul>
-          <li><a href="mailto:contact@growdev.tn" dir="ltr">contact@growdev.tn</a></li>
-          {{footGithub}}
-          <li data-i18n="foot.where"></li>
-          <li data-i18n="foot.langs"></li>
-        </ul>
-      </div>
-    </div>
-    <p class="credits" data-i18n="foot.logos"></p>
-    <div class="legal">
-      <span>© <span id="year">2026</span> GrowDev. <span data-i18n="foot.rights"></span></span>
-      <span data-i18n="foot.priv"></span>
-    </div>
-  </div>
-</footer>
+<!--include:footer-->
 
 <script src="{{base}}assets/js/config.js"></script>
 <script src="{{base}}assets/js/dict-{{lang}}.js"></script>
@@ -642,6 +544,7 @@
 <script src="{{base}}assets/js/theme.js"></script>
 <script src="{{base}}assets/js/composer.js"></script>
 <script src="{{base}}assets/js/calculator.js"></script>
+<script src="{{base}}assets/js/media.js"></script>
 <script src="{{base}}assets/js/main.js"></script>
 </body>
 </html>
