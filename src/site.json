@@ -2,23 +2,31 @@
   "url": "https://growdev.tn",
   "legacyHosts": ["growdev-tn.github.io", "growdev.werchti.tn"],
   "allowAiTraining": false,
-  "defaultTheme": "dark",
-  "themeColor": { "dark": "#020b18", "light": "#eef3f8" },
+  "defaultTheme": "light",
+  "themeColor": { "dark": "#181818", "light": "#fafaf7" },
   "name": "GrowDev",
   "email": "contact@growdev.tn",
-  "founder": "Aziz Chaibi",
+  "founder": "Mohamed Aziz Chaibi",
   "xDefault": "en",
   "sameAs": ["https://github.com/growdev-tn"],
   "repo": "https://github.com/growdev-tn/growdev-tn.github.io",
   "profiles": { "github": "https://github.com/aziz-art", "linkedin": "https://www.linkedin.com/in/chaibi-mohamed-aziz/" },
   "whatsapp": "21625135166",
   "clients": [
-    { "name": "Bonayaty", "logo": "bonayaty.webp" },
-    { "name": "Hijabella", "logo": "hijabella.webp" },
-    { "name": "Nutrichem", "logo": "nutrichem.webp" },
-    { "name": "متجر المسلم", "logo": "matjar-al-muslim.webp", "lang": "ar" },
-    { "name": "Galerie des Décors", "logo": "galerie-des-decors.webp", "lang": "fr" }
+    { "name": "Bonayaty", "logo": "bonayaty.webp", "confirmed": false },
+    { "name": "Hijabella", "logo": "hijabella.webp", "confirmed": false },
+    { "name": "Nutrichem", "logo": "nutrichem.webp", "confirmed": false },
+    { "name": "متجر المسلم", "logo": "matjar-al-muslim.webp", "lang": "ar", "confirmed": false },
+    { "name": "Galerie des Décors", "logo": "galerie-des-decors.webp", "lang": "fr", "confirmed": false }
   ],
+  "pages": [
+    { "id": "odoo", "folder": "odoo", "kind": "service", "dict": "odoo", "xid": "diagnostic", "xLink": "contact", "stage": ["mockOdoo", "mockStock"] },
+    { "id": "web", "folder": "websites", "kind": "service", "dict": "web", "xid": "liaison-odoo", "xLink": "odoo", "stage": ["mockShop", "mockPhone"] },
+    { "id": "products", "folder": "products", "kind": "products", "dict": "products" },
+    { "id": "contact", "folder": "contact", "kind": "contact", "dict": "cpage" },
+    { "id": "legal", "folder": "legal", "kind": "legal", "dict": "legal" }
+  ],
+  "legal": { "registration": "", "taxId": "", "address": "" },
   "products": [
     {
       "id": "planifixator",
@@ -57,12 +65,12 @@
     { "code": "en", "dir": "ltr", "path": "/en/", "label": "EN", "name": "English", "nativeName": "GrowDev in English", "englishName": "English", "ogLocale": "en_US" }
   ],
   "preload": {
-    "fr": ["sora-latin-wght", "ibm-plex-sans-latin-wght"],
-    "en": ["sora-latin-wght", "ibm-plex-sans-latin-wght"],
-    "ar": ["sora-latin-wght", "plex-arabic-400", "plex-arabic-700"]
+    "fr": ["manrope-latin-wght"],
+    "en": ["manrope-latin-wght"],
+    "ar": ["manrope-latin-wght", "plex-arabic-400", "plex-arabic-700"]
   },
   "runtimeKeys": {
-    "prefixes": ["mod.", "hint.", "sum.", "phase.", "brief.", "theme."],
-    "exact": ["comp.hint", "sim.pct", "sim.h", "sim.list", "sim.say", "sim.cap"]
+    "prefixes": ["theme."],
+    "exact": []
   }
 }

@@ -1,33 +1,33 @@
 # GrowDev
 
-> GrowDev is a software company based in Tunisia. It builds Odoo ERP systems, WordPress websites, PrestaShop online shops, web and mobile applications and automation for businesses in Tunisia, across Africa and worldwide, in French, Arabic and English.
+> GrowDev is a company based in Tunisia. It builds showcase websites and online shops, sets up the Odoo ERP for sales, stock and invoices, and connects the two, for businesses in Tunisia, across Africa and worldwide, in French, Arabic and English.
 
 ## Key facts
 
 - Name: GrowDev (slogan: "Your growth, our code.")
-- Based in: Tunisia
-- Activity: Software development: Odoo ERP, web, mobile, automation
-- Coverage: Tunisia first, then Africa and worldwide, remotely
-- Languages: French, Arabic, English
-- Pricing and quotes: No fixed rate published, as the price depends on the client and the complexity of the project. Clear quote after a first conversation, in DT for Tunisia, in € or $ internationally
-- Founder: Aziz Chaibi, full-stack developer specialised in Odoo
+- Services: Websites (showcase sites and online shops) and Odoo ERP, with a link between the two
+- Based in: Tunisia · Africa · Worldwide
+- Languages: Français · العربية · English
+- How it starts: A free first conversation, then a clear quote before work starts
+- Founder: Mohamed Aziz Chaibi, founder of GrowDev, full stack developer specialised in Odoo
+- Founder's GitHub: https://github.com/aziz-art
+- Founder's LinkedIn: https://www.linkedin.com/in/chaibi-mohamed-aziz/
 - Contact: contact@growdev.tn
 
 ## Pages
 
-- [GrowDev en français](https://growdev.tn/): GrowDev, société de développement en Tunisie : ERP Odoo, sites web, boutiques en ligne, applications mobiles. Pour la Tunisie, l’Afrique et le monde.
-- [GrowDev بالعربية](https://growdev.tn/ar/): GrowDev شركة تطوير برمجيات في تونس: نظام Odoo ERP ومواقع الويب والمتاجر الإلكترونية وتطبيقات الجوال للمؤسسات في تونس وإفريقيا والعالم.
-- [GrowDev in English](https://growdev.tn/en/): GrowDev is a software company in Tunisia: Odoo ERP, websites, online shops and mobile apps for businesses in Tunisia, Africa and worldwide.
+- [GrowDev en français](https://growdev.tn/): GrowDev crée votre site vitrine ou votre boutique en ligne et met en place Odoo pour vos ventes, votre stock et vos factures, en Tunisie. Premier échange gratuit.
+- [GrowDev بالعربية](https://growdev.tn/ar/): تصمّم GrowDev موقعك التعريفي أو متجرك الإلكتروني وتركّب Odoo لمبيعاتك ومخزونك وفواتيرك في تونس. اللقاء الأول مجاني.
+- [GrowDev in English](https://growdev.tn/en/): GrowDev builds your showcase website or online shop and sets up Odoo for your sales, stock and invoices, in Tunisia. The first conversation is free.
 
 ## Services
 
-- [Odoo ERP](https://growdev.tn/en/#svc-odoo): Run your whole business in a single tool: sales, purchasing, stock, invoicing, production.
-- [Digital transformation](https://growdev.tn/en/#svc-digital): We spot what wastes your time, then simplify it, step by step.
-- [Web development](https://growdev.tn/en/#svc-web): Custom websites and web applications, fast and secure.
-- [WordPress websites](https://growdev.tn/en/#svc-wp): A site you can edit yourself, without depending on anyone.
-- [PrestaShop store](https://growdev.tn/en/#svc-shop): Sell online with a clear shop, from catalogue to payment.
-- [Mobile apps](https://growdev.tn/en/#svc-mobile): An Android and iOS app connected to your data.
-- [Automation](https://growdev.tn/en/#svc-auto): No more copy-paste: your repetitive tasks run on their own.
+- [Odoo ERP](https://growdev.tn/en/odoo/): We set up Odoo to bring your sales, stock and invoices together in one place.
+- [ERP Odoo (Français)](https://growdev.tn/odoo/): GrowDev installe Odoo pour les commerces et distributeurs en Tunisie : ventes, achats, stock et factures au même endroit, avec formation. Premier échange gratuit.
+- [نظام Odoo (العربية)](https://growdev.tn/ar/odoo/): تركّب GrowDev نظام Odoo للمتاجر والموزعين في تونس: المبيعات والمشتريات والمخزون والفواتير في مكان واحد، مع التكوين. اللقاء الأول مجاني.
+- [Websites](https://growdev.tn/en/websites/): We build your showcase website or online shop, easy to use on a phone and in three languages.
+- [Sites web (Français)](https://growdev.tn/websites/): GrowDev crée votre site vitrine ou votre boutique en ligne en Tunisie : lisible sur téléphone, en arabe, français et anglais, avec WhatsApp. Premier échange gratuit.
+- [مواقع الويب (العربية)](https://growdev.tn/ar/websites/): تنشئ GrowDev موقعك التعريفي أو متجرك الإلكتروني في تونس: واضح على الهاتف، بالعربية والفرنسية والإنجليزية، مع واتساب. اللقاء الأول مجاني.
 
 ## Products
 
@@ -35,49 +35,26 @@
 - [Planifixator (Français)](https://growdev.tn/planifixator/): Planifixator alterne sessions de travail et pauses mouvement sur Windows 11. Hors connexion, sans compte, installé en un double-clic. Un produit GrowDev.
 - [Planifixator (العربية)](https://growdev.tn/ar/planifixator/): يتناوب Planifixator بين جلسات العمل واستراحات الحركة على Windows 11. يعمل دون اتصال وبلا حساب ويُثبَّت بنقرتين. منتج من GrowDev.
 
-## Which of these sounds like you?
+## More pages
 
-- [One management tool (Odoo)](https://growdev.tn/en/#svc-odoo): I retype the same information in several files and programs. Sales, purchasing, stock and invoicing in one place. Type it once and everything is up to date.
-- [Automation](https://growdev.tn/en/#svc-auto): I spend my days copy-pasting, sending the same emails and rebuilding the same reports. Your tools talk to each other and repetitive tasks run on their own.
-- [An online shop (PrestaShop)](https://growdev.tn/en/#svc-shop): I want to sell my products online. Catalogue, cart, online payment and delivery in one clear shop.
-- [A WordPress website](https://growdev.tn/en/#svc-wp): I want a website that looks like me and that I can edit myself. A polished site where you change texts and photos without calling anyone.
-- [A custom web or mobile app](https://growdev.tn/en/#svc-web): No off-the-shelf software fits my line of work: I need an app of my own. A tool built around the way you work, on computer and phone, connected to your data.
-- [Taking stock together](https://growdev.tn/en/#svc-digital): I feel I am losing time, but I don’t know where to start. We review your tools and habits, then suggest a simple step-by-step plan.
-
-## Developer profile
-
-- At GrowDev you talk to the person who writes the code: Aziz Chaibi, a full-stack developer specialised in Odoo. Here are our tools and the way we work, for recruiters and technical teams.
-- How we work: Remote, in French, Arabic or English. A written scope before any code: goals, schedule, deliverables. Short deliveries that you approve step by step. Clean, documented code, versioned with Git. Backups and security in place before go-live.
-- Odoo and business management: Custom modules, links with other tools, data migration, hosting and updates.
-- Web and e-commerce: Websites, shops and web apps in three languages, with right-to-left Arabic.
-- Mobile: Android and iOS apps from a single codebase, or native Android apps, connected to your API or your ERP.
-- Servers and deployment: Deployment, backups, security and version-controlled code.
-- See this website’s source code: https://github.com/growdev-tn/growdev-tn.github.io
-- GitHub profile: https://github.com/aziz-art
-- LinkedIn profile: https://www.linkedin.com/in/chaibi-mohamed-aziz/
-
-## Clients
-
-Businesses and brands that entrust us with their digital projects.
-
-- Bonayaty
-- Hijabella
-- Nutrichem
-- متجر المسلم
-- Galerie des Décors
+- [Products](https://growdev.tn/en/products/): The software GrowDev builds in Tunisia, including Planifixator, the focus and movement-break timer for Windows 11, with no account needed.
+- [Produits (Français)](https://growdev.tn/products/): Les logiciels créés par GrowDev en Tunisie, dont Planifixator, le minuteur de concentration et de pauses mouvement pour Windows 11, sans compte.
+- [المنتجات (العربية)](https://growdev.tn/ar/products/): برامج صنعتها GrowDev في تونس، منها Planifixator، مؤقّت التركيز واستراحات الحركة لنظام Windows 11، دون حساب.
+- [Contact](https://growdev.tn/en/contact/): Write to GrowDev on WhatsApp or by email about your website or Odoo project in Tunisia. The first conversation is free, with a clear quote before any work.
+- [Contact (Français)](https://growdev.tn/contact/): Écrivez à GrowDev sur WhatsApp ou par e-mail pour votre site web ou votre projet Odoo en Tunisie. Premier échange gratuit, devis clair avant tout travail.
+- [تواصل (العربية)](https://growdev.tn/ar/contact/): راسل GrowDev على واتساب أو بالبريد الإلكتروني لموقعك أو مشروع Odoo في تونس. اللقاء الأول مجاني وعرض سعر واضح قبل أي عمل.
+- [Legal notice](https://growdev.tn/en/legal/): Publisher, hosting, personal data and cookies of the GrowDev website, a company based in Tunisia. No cookies, no trackers.
+- [Mentions légales (Français)](https://growdev.tn/legal/): Éditeur, hébergement, données personnelles et cookies du site GrowDev, société basée en Tunisie. Aucun cookie, aucun traceur.
+- [الإشعار القانوني (العربية)](https://growdev.tn/ar/legal/): الناشر والاستضافة والبيانات الشخصية وملفات تعريف الارتباط لموقع GrowDev، شركة مقرها تونس. لا ملفات تعريف ارتباط ولا أدوات تتبّع.
 
 ## FAQ
 
-- [What is Odoo and what does it do for my business?](https://growdev.tn/en/#faq): Odoo is a modular business management software (ERP).
+- [How much does a project cost?](https://growdev.tn/en/#faq): The price depends on your project and its complexity: number of features, data to migrate, custom development and training.
+- [Is the first conversation really free?](https://growdev.tn/en/#faq): Yes, the first conversation is free.
 - [Is Odoo a good fit for a Tunisian small or medium business?](https://growdev.tn/en/#faq): Yes, as soon as your sales, stock or invoicing are spread across separate files and tools.
-- [How much does an Odoo project, a website or an app cost?](https://growdev.tn/en/#faq): The price depends on the client and the complexity of the project: number of modules, volume of data to migrate, custom development and training.
-- [How long does it take to set up Odoo?](https://growdev.tn/en/#faq): The time it takes depends on the number of modules.
-- [Do you work with companies outside Tunisia?](https://growdev.tn/en/#faq): Yes, we work with companies outside Tunisia.
-- [Can my website or app be in Arabic, French and English?](https://growdev.tn/en/#faq): Yes, your website or app can be in Arabic, French and English.
-- [WordPress, PrestaShop or a custom app: which one should I choose?](https://growdev.tn/en/#faq): WordPress suits showcase sites and blogs that you edit yourself.
-- [What happens after the launch?](https://growdev.tn/en/#faq): We train your team, set up backups and security, then keep following up: fixes, updates and new features, at the pace of your business.
-- [I know nothing about IT: can I still trust you with my project?](https://growdev.tn/en/#faq): Yes, you can trust us with your project without knowing anything about IT.
-- [Do you take on freelance development work for recruiters, agencies or technical teams?](https://growdev.tn/en/#faq): Yes, we take on freelance development work for recruiters, agencies and technical teams.
+- [Can my website connect to Odoo?](https://growdev.tn/en/#faq): Yes, we can connect your website or online shop to Odoo.
+- [What if I know nothing about IT?](https://growdev.tn/en/#faq): You can trust us with your project without knowing anything about IT.
+- [And after launch?](https://growdev.tn/en/#faq): We train your team, set up backups and security, then keep following up: fixes, updates and new features, at the pace of your business.
 
 ## Optional
 

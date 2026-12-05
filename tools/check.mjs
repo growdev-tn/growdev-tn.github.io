@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // GrowDev site checker — zero dependencies (Node 18+). Run after `node tools/build.mjs`; CI runs both before every deploy.
 // It checks what search engines, AI assistants and visitors depend on: metadata, hreflang, structured data, FAQ parity,
-// links and assets, CSP, sitemap / robots / llms.txt, the Tunisia-first signals, the client logo wall and size budgets.
+// links and assets, CSP, sitemap / robots / llms.txt, the Tunisia-first signals, the first screen and the phone bar, the design rules of the stylesheet and size budgets.
 // Usage: node tools/check.mjs [--site DIR]. Exit code 1 when anything fails; warnings do not fail the run.
 import fs from "node:fs";
 import path from "node:path";
@@ -9,7 +9,7 @@ import zlib from "node:zlib";
 import crypto from "node:crypto";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
-import { FAQ_COUNT, SERVICES, SITUATIONS, DEV_AREAS, PRODUCT, productPath, productUrl, pageUrl, AI_SEARCH, AI_TRAINING } from "./seo.mjs";
+import { FAQ_COUNT, SERVICES, PROMISES, STORY, PLAN, shownClients, PRODUCT, productPath, productUrl, pageUrl, AI_SEARCH, AI_TRAINING, pagesOf, subPath, subUrl, SERVICE, crumbKey } from "./seo.mjs";
 import { imageSize } from "./imgsize.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -19,8 +19,9 @@ const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "src/site.json"), "utf8")
 const origin = cfg.url;
 const hostname = new URL(origin).hostname;
 const PROFILES = cfg.profiles && typeof cfg.profiles === "object" ? cfg.profiles : {};   // the developer's public profiles (src/site.json); an empty one is left out of the page
+const PAGES = pagesOf(cfg);   // the Odoo, Websites, Products, Contact and Legal pages (src/site.json "pages"); the build ignores anything that is not a list, so does the checker
 const PRODUCTS = Array.isArray(cfg.products) ? cfg.products : [];   // the products with their own page (src/site.json); the build ignores anything that is not a list, so does the checker
-const CLIENTS = Array.isArray(cfg.clients) ? cfg.clients : [];   // the logo wall (src/site.json); the build ignores anything that is not a list, so does the checker
+const CLIENTS = Array.isArray(cfg.clients) ? cfg.clients : [];   // the clients (src/site.json); only those with "confirmed": true are shown. The build ignores anything that is not a list, so does the checker
 const DICT = Object.fromEntries(cfg.langs.map((L) => [L.code, JSON.parse(fs.readFileSync(path.join(ROOT, "src/i18n", `${L.code}.json`), "utf8"))]));   // the three source dictionaries: the texts the pages are built from
 
 // Budgets (gzip, per page). Generous on purpose: they exist to catch accidents, not to police every byte.
@@ -74,7 +75,7 @@ function resolveRef(pageRel, ref) {
 // Asset versions (see tools/build.mjs): every stylesheet, script and client logo is requested as "file?v=<first 8 hex digits of its SHA-256>", so a
 // browser that cached the old file can never be paired with a new page. A missing or stale version is a failure: it means the build was not run.
 const sha8 = (file) => crypto.createHash("sha256").update(fs.readFileSync(path.join(SITE, file))).digest("hex").slice(0, 8);
-const VERSIONED = new RegExp(`^assets/(?:css/[\\w.-]+\\.css|js/[\\w.-]+\\.js|img/(?:clients|tech${PRODUCTS.map((P) => "|" + P.id).join("")})/[\\w.-]+|media/[\\w.-]+)$`);   // + the pictures and the video of each product
+const VERSIONED = new RegExp(`^assets/(?:css/[\\w.-]+\\.css|js/[\\w.-]+\\.js|img/(?:clients${PRODUCTS.map((P) => "|" + P.id).join("")})/[\\w.-]+|media/[\\w.-]+)$`);   // + the pictures and the video of each product
 function checkVersion(where, ref, r) {
   if (!r || !r.file || !VERSIONED.test(r.file) || !has(r.file)) return;
   const v = (/(?:^|&)v=([0-9a-f]+)(?:&|$)/.exec(ref.split("#")[0].split("?")[1] || "") || [])[1], now = sha8(r.file);
@@ -109,9 +110,7 @@ function jpegComments(b) {
 
 // ---------- per-page checks ----------
 const pages = [];
-const techUsed = new Set();   // ids of the technology logos the pages really show (checked against the files below)
-const TECH_FILES = has("assets/img/tech") ? fs.readdirSync(path.join(SITE, "assets/img/tech")).filter((f) => f.endsWith(".svg")).sort() : [];
-const seen = { title: new Map(), desc: new Map(), cx: { role: new Map(), pause: new Map(), play: new Map(), prev: new Map(), next: new Map() } };   // cx: the carousel's spoken labels, per language
+const seen = { title: new Map(), desc: new Map() };
 
 function checkPage(L) {
   const rel = L.path === "/" ? "index.html" : L.path.slice(1) + "index.html";
@@ -215,8 +214,9 @@ function checkPage(L) {
     // each service points at an anchor that exists on this page
     const idsHere = idsOf(html);
     for (const s of byType("Service")) {
-      const hash = (s.url || "").split("#")[1];
-      check(s.url && s.url.startsWith(url) && idsHere.has(hash), `${tag} service "${s.name}" links to a missing anchor (${s.url})`);
+      const S = SERVICES.find((x) => String(s["@id"] || "").endsWith("#service-" + x.id)), spg = S && PAGES.find((p) => p.id === S.id);
+      if (spg) check(s.url === subUrl(cfg, spg, L.code) && has(subPath(cfg, spg, L.code).slice(1) + "index.html"), `${tag} service "${s.name}" should link to its own page (${subUrl(cfg, spg, L.code)}), and that page must exist (found ${s.url})`);
+      else { const hash = (s.url || "").split("#")[1]; check(s.url && s.url.startsWith(url) && idsHere.has(hash), `${tag} service "${s.name}" links to a missing anchor (${s.url})`); }
     }
     // FAQ: the structured data must say exactly what the page says
     const faq = byType("FAQPage")[0];
@@ -250,10 +250,7 @@ function checkPage(L) {
   // no price anywhere on the page: not in the text, not in an attribute, not in a meta tag
   const money = amountIn(decode(withoutCode(html)));
   check(!money, `${tag} the page states an amount ("${money}"): the price of a project depends on the client and on the complexity of the project, so no figure is published`);
-  check(!/\sid="(?:s-rate|s-cur|r-value|r-rate)"|\b(?:sim__cost|res__money|res__value|res__rate)\b/.test(html), `${tag} the simulator still carries its hourly-cost / currency controls (#s-rate, #s-cur, #r-value, #r-rate): it turns hours into hours only`);
-
-  // answer-engine structure: facts block + FAQ section
-  check(/class="facts"[\s\S]*?<dl\b/.test(body) && (body.match(/<dt\b/g) || []).length >= 5, `${tag} the "GrowDev at a glance" facts block (<dl> with at least 5 <dt>) is missing`);
+  // answer-engine structure: the FAQ section (the questions are repeated in the structured data above)
   check(/<section[^>]*id="faq"/.test(body), `${tag} FAQ section #faq is missing`);
 
   // language switcher
@@ -297,72 +294,10 @@ function checkPage(L) {
     if (real && a.width && a.height) check(Math.abs(a.width / a.height / (real.w / real.h) - 1) <= 0.02, `${tag} <img src="${a.src}"> says ${a.width}x${a.height} but the file is ${real.w}x${real.h}: the picture would be stretched`);
   }
 
-  // clients: the logo wall shows exactly the clients listed in src/site.json, in the same order, each logo with the client's name as alt text and the true size of its file
+  // The home page, block by block (src/index.template.html, filled by tools/build.mjs): the first screen, the two services, one order followed from the shop
+  // to the invoice, how we work, why GrowDev, the questions, the last call; then the phone bar, the header menu and the footer.
   {
-    const CL = CLIENTS;
-    const open = (body.match(/<section\b[^>]*\sid="clients"[^>]*>/) || [])[0];
-    if (!CL.length) check(!open, `${tag} the page has a #clients section but src/site.json lists no clients`);
-    else if (check(!!open, `${tag} the #clients section is missing (src/site.json lists ${CL.length} client${CL.length > 1 ? "s" : ""})`)) {
-      const sec = body.slice(body.indexOf(open)).split("</section>")[0];
-      const h2id = (sec.match(/<h2\b[^>]*\sid="([^"]+)"/) || [])[1];
-      check(!!h2id && parseAttrs(open)["aria-labelledby"] === h2id, `${tag} #clients must be labelled by its own <h2> (aria-labelledby = the id of the heading)`);
-      check((sec.match(/<li\b/g) || []).length === CL.length, `${tag} #clients has ${(sec.match(/<li\b/g) || []).length} list item(s) but src/site.json lists ${CL.length} client(s)`);
-      const logos = [...sec.matchAll(/<li\b[^>]*class="client"[^>]*>\s*(<img\b[^>]*>)\s*<\/li>/g)].map((m) => parseAttrs(m[1]));
-      if (check(logos.length === CL.length, `${tag} #clients shows ${logos.length} logo(s) but src/site.json lists ${CL.length}`)) CL.forEach((c, i) => {
-        const a = logos[i], n = `${tag} client "${c.name}"`, cr = resolveRef(rel, a.src || "");
-        check(a.alt === c.name, `${n}: the logo's alt text is "${a.alt}"; it should be the client's name (position ${i + 1} must match src/site.json)`);
-        if (check(!!cr.file && cr.file.startsWith("assets/img/clients/") && has(cr.file), `${n}: the logo file is missing or is not in assets/img/clients/ (${a.src})`)) {
-          const real = imageSize(path.join(SITE, cr.file));
-          if (check(!!real, `${n}: the size of ${cr.file} cannot be read (PNG, JPEG, WebP, GIF or SVG expected)`)) {
-            check(+a.width === real.w && +a.height === real.h, `${n}: width/height are ${a.width}x${a.height} but ${cr.file} is ${real.w}x${real.h}: the logo would be stretched. Run node tools/build.mjs`);
-            check(Math.max(real.w, real.h) >= BUDGET.logoMinPx, `${n}: ${cr.file} is only ${real.w}x${real.h} px; under ${BUDGET.logoMinPx} px on its longest side it looks soft on a retina screen. Ask for a larger file or an SVG`, "warn");
-          }
-          checkVersion(n, a.src, cr);
-          const size = fs.statSync(path.join(SITE, cr.file)).size / 1024;
-          check(size <= BUDGET.logoKB, `${n}: ${cr.file} is ${kb(size)} (budget ${BUDGET.logoKB} KB per logo). Export it again as WebP`);
-        }
-        check(a.loading === "lazy" && a.decoding === "async", `${n}: the logo needs loading="lazy" decoding="async" (the wall is far below the first screen)`);
-        const wantLang = c.lang && c.lang !== L.code ? c.lang : undefined;
-        check(a.lang === wantLang, `${n}: lang is ${a.lang ? `"${a.lang}"` : "not set"} but ${wantLang ? `"${wantLang}"` : "no lang attribute"} is expected (a name written in another language than the page needs lang, so a screen reader pronounces it correctly)`);
-      });
-      // the carousel around the logos (assets/js/carousel.js makes it move; without JavaScript the same markup is the plain wall)
-      const noteCx = (k, v) => seen.cx[k].set(v, [...(seen.cx[k].get(v) || []), L.code]);
-      const car = (sec.match(/<div\b[^>]*\sdata-carousel(?=[\s>])[^>]*>/) || [])[0];
-      if (check(!!car, `${tag} #clients has no carousel (<div data-carousel>) around the logos`)) {
-        const ca = parseAttrs(car);
-        check(ca.role === "group" && ca["aria-labelledby"] === h2id, `${tag} the carousel needs role="group" and aria-labelledby pointing at the section heading: that is its name`);
-        check(!!ca["aria-roledescription"] && ca["aria-roledescription"].trim().length >= 3, `${tag} the carousel needs an aria-roledescription written in the page's language (a screen reader says it instead of "group")`);
-        noteCx("role", (ca["aria-roledescription"] || "").trim());
-        check(!/<li\b[^>]*class="client"[^>]*\sdata-reveal/.test(sec), `${tag} a logo plate carries data-reveal: the reveal moves it with a transform, and the carousel owns the plates' transform`);
-        const iView = sec.indexOf('class="carousel__viewport"'), iUl = sec.indexOf('<ul class="clients">'), iBar = sec.indexOf('class="carousel__bar"');
-        check(iView > -1 && iUl > iView && iBar > iUl, `${tag} the carousel must hold, in this order: .carousel__viewport (with <ul class="clients"> inside it), then .carousel__bar`);
-        check(/<div\b[^>]*class="carousel__dots"[^>]*\saria-hidden="true"/.test(sec), `${tag} the dots (.carousel__dots) must be aria-hidden="true": they only show where the belt is; a screen reader gets the list of logos instead`);
-        const btns = ["play", "prev", "next"].map((k) => { const m = sec.match(new RegExp(`<button\\b[^>]*class="carousel__btn carousel__btn--${k}"[^>]*>[\\s\\S]*?</button>`)); return { k, html: m ? m[0] : "", at: m ? m.index : -1 }; });
-        if (check(btns.every((b) => b.at > -1), `${tag} the carousel bar needs three buttons: .carousel__btn--play, .carousel__btn--prev and .carousel__btn--next`)) {
-          check(btns[0].at < btns[1].at && btns[1].at < btns[2].at, `${tag} the carousel buttons must come in the order Pause/Play, Previous, Next (Pause first: a keyboard user reaches it before anything moves under them)`);
-          for (const b of btns) {
-            const a = parseAttrs((b.html.match(/^<button\b[^>]*>/) || [""])[0]);
-            check(a.type === "button", `${tag} carousel button "${b.k}" needs type="button"`);
-            check(!!a["aria-label"] && a["aria-label"].trim().length >= 3, `${tag} carousel button "${b.k}" has no accessible name (aria-label)`);
-            noteCx(b.k === "play" ? "pause" : b.k, (a["aria-label"] || "").trim());
-            const svgs = b.html.match(/<svg\b[^>]*>/g) || [];
-            check(svgs.length > 0 && svgs.every((x) => /\saria-hidden="true"/.test(x)), `${tag} the icons inside carousel button "${b.k}" must be aria-hidden="true" (the button's own label is its name)`);
-            if (b.k === "play") {
-              check(!!a["data-pause"] && !!a["data-play"] && a["data-pause"] !== a["data-play"], `${tag} the Pause/Play button needs two different labels in data-pause and data-play (the script swaps its aria-label between them)`);
-              check(a["aria-label"] === a["data-pause"], `${tag} the Pause/Play button starts as Pause: its aria-label must equal data-pause`);
-              noteCx("play", (a["data-play"] || "").trim());
-            }
-          }
-        }
-        for (const id of ["i-arrow", "i-pause", "i-play"]) check(new RegExp(`<symbol\\b[^>]*\\sid="${id}"`).test(html), `${tag} the carousel buttons use #${id}, which is missing from the SVG sprite`);
-      }
-    }
-  }
-  checkHomeProducts(L, rel, html, body);
-  // who the page speaks to: situations, technology logos, developer profile, contact doors, footer credits ----------------------------------
-  // A visitor with no IT knowledge must find their own problem in the first screens (#situations); a recruiter must find the technical profile (#developpeur).
-  {
-    const idsHere = idsOf(html);
+    const D = DICT[L.code];
     const section = (id) => {
       const open = (body.match(new RegExp(`<section\\b[^>]*\\sid="${id}"[^>]*>`)) || [])[0];
       return open ? { open, html: body.slice(body.indexOf(open)).split("</section>")[0] } : null;
@@ -372,133 +307,130 @@ function checkPage(L) {
       check(!!h2id && parseAttrs(sec.open)["aria-labelledby"] === h2id, `${tag} #${name} must be labelled by its own <h2> (aria-labelledby = the id of the heading)`);
     };
     const at = (id) => body.indexOf(`id="${id}"`);
+    const count = (h, re) => (h.match(re) || []).length;
+    const FULL_NAME = L.code === "ar" ? D["trust.name"] : cfg.founder;
 
-    // the first screen leads to both audiences
+    // 1. the first screen: one offer, one button, the proof that is true today
     const hero = (body.match(/<section\b[^>]*class="hero"[^>]*>[\s\S]*?<\/section>/) || [])[0] || "";
-    check(/<a\b[^>]*\shref="#situations"/.test(hero), `${tag} the hero must lead to #situations ("Find my solution"): that is where a visitor with no IT knowledge recognises their problem`);
-    check(/<a\b[^>]*\shref="#developpeur"/.test(hero), `${tag} the hero must offer the technical profile (#developpeur) to recruiters and technical teams`);
-
-    // situations
-    const sit = section("situations");
-    if (check(!!sit, `${tag} the #situations section is missing: it is where a visitor who does not know IT recognises their own problem`)) {
-      ownHeading(sit, "situations");
-      const rows = [...sit.html.matchAll(/<a\b([^>]*)class="pick"([^>]*)>([\s\S]*?)<\/a>/g)];
-      check(rows.length === SITUATIONS.length, `${tag} #situations has ${rows.length} row(s); SITUATIONS in tools/seo.mjs lists ${SITUATIONS.length}`);
-      SITUATIONS.forEach(({ n, anchor }, i) => {
-        const r = rows[i]; if (!r) return;
-        const a = parseAttrs(`<a${r[1]}${r[2]}>`), inner = r[3];
-        const q = textOf((inner.match(/class="pick__q"[^>]*>([\s\S]*?)<\/span>/) || [])[1] || "");
-        const t = textOf((inner.match(/<b\b[^>]*>([\s\S]*?)<\/b>/) || [])[1] || "");
-        const p = textOf((inner.match(/class="pick__a"[^>]*>([\s\S]*?)<\/span><svg/) || [])[1] || "").replace(t, "").trim();
-        check(a.href === `#${anchor}` && idsHere.has(anchor), `${tag} situation ${n} should lead to #${anchor}, which must exist on the page (found href="${a.href}")`);
-        check(q.length >= 25 && t.length >= 5 && p.length >= 25, `${tag} situation ${n}: the visitor's sentence, the answer's title and its explanation must all be written (found ${q.length}, ${t.length} and ${p.length} characters)`);
-        check(/<svg\b[^>]*\saria-hidden="true"/.test(inner), `${tag} situation ${n}: the arrow icon must be aria-hidden="true"`);
+    if (check(!!hero, `${tag} the first screen (<section class="hero">) is missing`)) {
+      check(parseAttrs(hero.match(/^<section\b[^>]*>/)[0])["aria-labelledby"] === "hero-title" && /<h1\b[^>]*\sid="hero-title"/.test(hero), `${tag} the first screen must be labelled by its own <h1 id="hero-title">`);
+      const mains = [...hero.matchAll(/<a\b[^>]*>/g)].map((m) => parseAttrs(m[0])).filter((a) => /\bbtn-primary\b/.test(a.class || ""));
+      check(mains.length === 1 && mains[0].href === "#contact", `${tag} the first screen needs exactly one main button, and it must lead to #contact (found ${mains.map((a) => a.href).join(", ") || "none"}): one offer, one action`);
+      check(/<a\b[^>]*\shref="#commande"/.test(hero), `${tag} the first screen should lead to #commande ("follow an order from the shop to the invoice")`);
+      const stage = (hero.match(/<figure\b[^>]*class="stage"[^>]*>[\s\S]*?<\/figure>/) || [])[0] || "";
+      check(/<div\b[^>]*class="stage__art"[^>]*\saria-hidden="true"/.test(stage) && /<figcaption\b[^>]*\sid="stage-cap"/.test(stage) && parseAttrs((stage.match(/^<figure\b[^>]*>/) || [""])[0])["aria-labelledby"] === "stage-cap", `${tag} the picture of the first screen is drawn art: .stage__art needs aria-hidden="true", and the figure needs a figcaption (#stage-cap) that says the same in words`);
+      check(textOf((hero.match(/class="hero__lead"[^>]*>([\s\S]*?)<\/p>/) || [])[1] || "").length >= 60, `${tag} the first screen needs its lead sentence (.hero__lead)`);
+      // under the button: the logos of the clients who agreed ("confirmed": true in src/site.json); with none, the first promise
+      const want = shownClients(cfg);
+      const logos = [...hero.matchAll(/<li\b[^>]*class="client"[^>]*>\s*(<img\b[^>]*>)\s*<\/li>/g)].map((m) => parseAttrs(m[1]));
+      if (!want.length) check(logos.length === 0 && !/class="logos"/.test(body) && /<p class="proof proof--promise">/.test(hero), `${tag} no client has agreed yet ("confirmed": true in src/site.json), so no logo may be shown: the first screen shows the first promise instead (.proof--promise)`);
+      else if (check(logos.length === want.length && !/class="proof proof--promise"/.test(hero), `${tag} the first screen shows ${logos.length} logo(s) but src/site.json has ${want.length} client(s) with "confirmed": true`)) want.forEach((c, i) => {
+        const a = logos[i], n = `${tag} client "${c.name}"`, cr = resolveRef(rel, a.src || "");
+        check(a.alt === c.name, `${n}: the logo's alt text is "${a.alt}"; it should be the client's name (the order must match src/site.json)`);
+        if (check(!!cr.file && cr.file.startsWith("assets/img/clients/") && has(cr.file), `${n}: the logo file is missing or is not in assets/img/clients/ (${a.src})`)) {
+          const real = imageSize(path.join(SITE, cr.file));
+          if (check(!!real, `${n}: the size of ${cr.file} cannot be read (PNG, JPEG, WebP, GIF or SVG expected)`)) {
+            check(+a.width === real.w && +a.height === real.h, `${n}: width/height are ${a.width}x${a.height} but ${cr.file} is ${real.w}x${real.h}: the logo would be stretched. Run node tools/build.mjs`);
+            check(Math.max(real.w, real.h) >= BUDGET.logoMinPx, `${n}: ${cr.file} is only ${real.w}x${real.h} px; under ${BUDGET.logoMinPx} px on its longest side it looks soft on a retina screen`, "warn");
+          }
+          checkVersion(n, a.src, cr);
+          check(fs.statSync(path.join(SITE, cr.file)).size / 1024 <= BUDGET.logoKB, `${n}: ${cr.file} is over ${BUDGET.logoKB} KB. Export it again as WebP`);
+        }
+        check(a.decoding === "async" && a.loading !== "lazy", `${n}: the logo is on the first screen: decoding="async", and no loading="lazy"`);
+        const wantLang = c.lang && c.lang !== L.code ? c.lang : undefined;
+        check(a.lang === wantLang, `${n}: lang is ${a.lang ? `"${a.lang}"` : "not set"} but ${wantLang ? `"${wantLang}"` : "no lang attribute"} is expected (a name written in another language than the page needs lang, so a screen reader pronounces it correctly)`);
       });
-      check(at("clients") < at("situations") && at("situations") < at("services"), `${tag} section order: #clients, then #situations, then #services`);
     }
 
-    // the simulator explains itself: help under each control, the formula in words, one calm sentence for screen readers
-    const sim = section("simulateur");
-    if (check(!!sim, `${tag} the #simulateur section is missing`)) {
-      for (const id of ["sim-form", "s-people", "s-hours", "s-share", "o-people", "o-hours", "o-share", "r-hours", "r-days", "e-people", "e-hours", "e-share", "e-total", "sbars", "sim-cap", "sim-fine", "sim-say"])
-        check(idsHere.has(id), `${tag} the simulator needs #${id} (assets/js/calculator.js writes into it)`);
-      check(!/<details\b/.test(sim.html), `${tag} the simulator hides something in a <details>: its controls and its result stay visible`);
-      for (const id of ["s-people", "s-hours", "s-share"]) {
-        const field = (sim.html.match(new RegExp(`<input\\b[^>]*\\sid="${id}"[^>]*>`)) || [])[0];
-        const d = field && parseAttrs(field)["aria-describedby"];
-        const help = d ? textOf((sim.html.match(new RegExp(`\\sid="${d}"[^>]*>([\\s\\S]*?)</p>`)) || [])[1] || "") : "";
-        check(help.length >= 15, `${tag} #${id} needs a help line (aria-describedby pointing at a <p> with a sentence): visitors who do not work in IT must know what to enter`);
-      }
-      const say = (sim.html.match(/<p\b[^>]*\sid="sim-say"[^>]*>/) || [""])[0];
-      check(/\srole="status"/.test(say) && /\saria-live="polite"/.test(say) && /\bsr-only\b/.test(say), `${tag} #sim-say must be class="sr-only" role="status" aria-live="polite": it is the one sentence a screen reader gets, a moment after the visitor stops moving a control`);
-      check(!/aria-live/.test((sim.html.match(/<[^>]*\sid="r-(?:hours|days)"[^>]*>/g) || []).join("")), `${tag} the animated numbers (#r-hours, #r-days) must not be live regions: they change on every frame and a screen reader would read each step`);
-      const ops = sim.html.match(/<span class="eq__op"[^>]*>/g) || [];
-      check(ops.length === 4 && ops.every((o) => /\saria-hidden="true"/.test(o)), `${tag} the formula needs its four signs (x x x =), each aria-hidden="true"`);
-      // the formula written on the page is the formula the script uses
-      const weeksText = (sim.html.match(/<b data-i18n="sim\.weeks">([^<]+)<\/b>/) || [])[1] || "";
-      const weeksJs = (read("assets/js/calculator.js").match(/\bWEEKS\s*=\s*([\d.]+)/) || [])[1] || "";
-      check(weeksText !== "" && parseFloat(weeksText.replace(",", ".")) === parseFloat(weeksJs), `${tag} the formula says "${weeksText}" weeks per month but assets/js/calculator.js uses ${weeksJs || "?"}: the page would show one calculation and run another`);
-      check(textOf((sim.html.match(/\sid="sim-fine"[^>]*>([\s\S]*?)<\/p>/) || [])[1] || "").includes(weeksText), `${tag} the fine print under the result should repeat the ${weeksText} weeks per month used in the formula`);
+    // 2 to 7. the blocks, in this order, each labelled by its own heading
+    const order = ["services", "commande", "methode", "about", "faq", "contact"];
+    for (const id of order) { const sec = section(id); if (check(!!sec, `${tag} the #${id} section is missing`)) ownHeading(sec, id); }
+    check(body.indexOf('class="hero"') < at("services") && order.every((id, i) => i === 0 || at(id) > at(order[i - 1])), `${tag} section order should be: the first screen, ${order.map((i) => "#" + i).join(", ")}`);
+
+    const svc = section("services");
+    if (svc) {
+      const cards = [...svc.html.matchAll(/<article\b[^>]*class="svc"[^>]*>[\s\S]*?<\/article>/g)].map((m) => m[0]);
+      if (check(cards.length === SERVICES.length, `${tag} #services has ${cards.length} card(s); SERVICES in tools/seo.mjs lists ${SERVICES.length}`)) SERVICES.forEach((S, i) => {
+        check(parseAttrs(cards[i].match(/^<article\b[^>]*>/)[0]).id === S.anchor, `${tag} service ${i + 1} should carry id="${S.anchor}" (the menu, the structured data and the product pages link to it)`);
+        check(count(cards[i], /<li\b/g) === 3 && /<h3\b/.test(cards[i]), `${tag} service ${i + 1} needs a question as its title (<h3>) and exactly three key points`);
+        const spg = PAGES.find((p) => p.id === S.id), sbtn = [...cards[i].matchAll(/<a\b[^>]*class="btn[^"]*"[^>]*>/g)].map((m) => parseAttrs(m[0])).pop() || {};
+        check(spg ? resolveRef(rel, sbtn.href || "").file === subPath(cfg, spg, L.code).slice(1) + "index.html" : sbtn.href === "#contact", `${tag} service ${i + 1} must end with a button to its page (${spg ? spg.folder + "/" : "#contact"})`);
+      });
+    }
+    const story = section("commande");
+    if (story) {
+      const frames = story.html.split(/(?=<li\b[^>]*class="frame")/).slice(1);   // not a lazy match up to </li>: picture 4 holds a list of its own
+      check(/<ol class="story"/.test(story.html) && frames.length === STORY.length, `${tag} #commande should be an ordered list (<ol class="story">) of ${STORY.length} pictures (found ${frames.length})`);
+      frames.forEach((f, i) => check(/<div class="frame__art" aria-hidden="true">/.test(f) && /<h3\b[^>]*>[^<]+<\/h3>/.test(f) && /<p\b(?![^>]*frame__n)[^>]*>[^<]+<\/p>/.test(f), `${tag} picture ${i + 1} of #commande: the drawing must be aria-hidden="true", and a title and a sentence must say the same in words`));
+      check(/<div class="story__cta"[\s\S]*?\shref="#contact"/.test(story.html), `${tag} #commande should end with the quote button (to #contact)`);
+    }
+    const plan = section("methode");
+    if (plan) {
+      check(count(plan.html, /<li\b[^>]*class="plan__step"/g) === PLAN.length, `${tag} #methode should hold ${PLAN.length} steps`);
+      const audit = (plan.html.match(/<div\b[^>]*class="audit"[^>]*>([\s\S]*?)<\/div>/) || [])[1] || "", odooPg = PAGES.find((p) => p.id === "odoo"), alink = parseAttrs((audit.match(/<a\b[^>]*>/) || [""])[0]), ar = resolveRef(rel, alink.href || "");
+      check(textOf((audit.match(/<p\b[^>]*>([\s\S]*?)<\/p>/) || [])[1] || "").length >= 60, `${tag} #methode needs its paid assessment line (.audit): it is the entry offer inside the plan`);
+      check(!!odooPg && ar.file === subPath(cfg, odooPg, L.code).slice(1) + "index.html" && ar.hash === odooPg.xid && textOf(audit.replace(/<p\b[\s\S]*?<\/p>/, "")).length >= 6, `${tag} the .audit line should end with a link to the assessment on the Odoo page (#${odooPg && odooPg.xid})`);
+    }
+    const about = section("about");
+    if (about) {
+      const img = parseAttrs((about.html.match(/<img\b[^>]*class="trust__photo"[^>]*>/) || [""])[0]);
+      const ir = resolveRef(rel, img.src || ""), real = ir.file && has(ir.file) ? imageSize(path.join(SITE, ir.file)) : null;
+      check(!!real && +img.width === real.w && +img.height === real.h && (img.alt || "").length >= 10 && ir.file === "assets/img/founder.webp", `${tag} #about needs the founder's photo (assets/img/founder.webp) with its true width and height and an alt text`);
+      check(textOf((about.html.match(/<figcaption>\s*<b\b[^>]*>([\s\S]*?)<\/b>/) || [])[1] || "") === FULL_NAME, `${tag} the name under the photo should be "${FULL_NAME}"`);
+      check(count(about.html, /<article class="pr"/g) === PROMISES.length, `${tag} #about should hold ${PROMISES.length} promises`);
     }
 
-    // developer profile
-    const dev = section("developpeur");
-    if (check(!!dev, `${tag} the #developpeur section ("Who writes the code?") is missing: recruiters and technical teams look for it`)) {
-      ownHeading(dev, "developpeur");
-      check((dev.html.match(/<dt\b/g) || []).length === DEV_AREAS.length, `${tag} #developpeur should describe ${DEV_AREAS.length} areas (one <dt> each; DEV_AREAS in tools/seo.mjs)`);
-      const dds = [...dev.html.matchAll(/<dd>([\s\S]*?)<\/dd>/g)].map((m) => m[1]);
-      check(dds.length === DEV_AREAS.length && dds.every((d) => /<ul class="tags"[^>]*\saria-label="[^"]+"/.test(d) && /<li class="tech/.test(d)), `${tag} every area of #developpeur needs its list of technologies, with logos and an aria-label`);
-      const ext = [...dev.html.matchAll(/<a\b[^>]*\shref="(https?:[^"]+)"[^>]*>/g)].map((m) => parseAttrs(m[0]));
-      const wantExt = [cfg.repo, PROFILES.github, PROFILES.linkedin].filter(Boolean);
-      check(JSON.stringify(ext.map((a) => a.href)) === JSON.stringify(wantExt), `${tag} #developpeur should link to exactly the addresses set in src/site.json ("repo", "profiles.github", "profiles.linkedin"; an empty one is left out). Found: ${ext.map((a) => a.href).join(", ") || "none"}`);
-      check(ext.every((a) => /\bnoopener\b/.test(a.rel || "")), `${tag} every external link in #developpeur needs rel="noopener"`);
-      const mails = [...dev.html.matchAll(/<a\b[^>]*\shref="(mailto:[^"]+)"/g)].map((m) => decode(m[1]));
-      check(mails.length >= 1 && mails.every((h) => h.startsWith(`mailto:${cfg.email}?subject=`) && h.includes("&body=")), `${tag} the "propose an assignment" link in #developpeur must be a mailto: to ${cfg.email} with a subject and a body to fill in (context, technologies, duration)`);
-      check(at("about") < at("developpeur") && at("developpeur") < at("faq"), `${tag} section order: #about, then #developpeur, then #faq`);
-    }
-    check(/<a\b[^>]*\shref="#developpeur"/.test((section("about") || { html: "" }).html), `${tag} the About section should link to #developpeur (the technical profile)`);
-
-    // contact: two doors, what happens next, WhatsApp only when a number is set
+    // 7. the last call: WhatsApp first, then e-mail, no form
     const con = section("contact");
-    if (check(!!con, `${tag} the #contact section is missing`)) {
-      check((con.html.match(/<div class="door">/g) || []).length === 2, `${tag} #contact needs two doors: "you have a project" and "you are looking for a developer"`);
-      const mails = [...con.html.matchAll(/<a\b[^>]*\shref="(mailto:[^"]+)"/g)].map((m) => decode(m[1]));
-      const msgs = mails.filter((h) => h.includes("?subject="));
-      check(msgs.length === 2 && msgs.every((h) => h.startsWith(`mailto:${cfg.email}?subject=`) && /&body=[^&]{20,}/.test(h)) && new Set(msgs.map((h) => h.split("&body=")[0])).size === 2 && msgs.every((h) => /\?subject=[^&]+&body=/.test(h) && /(connu|heard about|عرفت)/i.test(decodeURIComponent(h.split("&body=")[1]))), `${tag} #contact needs two mailto: links (projects, assignments), each with a subject and a guided body, and the body must ask how the visitor heard about GrowDev`);
-      const steps = (con.html.match(/<div class="next">[\s\S]*?<ol>([\s\S]*?)<\/ol>/) || [])[1] || "";
-      check((steps.match(/<li\b/g) || []).length === 3, `${tag} #contact must say what happens after the first message: three steps in <div class="next"><ol>`);
+    if (con) {
+      const mails = [...con.html.matchAll(/<a\b[^>]*\shref="(mailto:[^"]+)"/g)].map((m) => decode(m[1])).filter((h) => h.includes("?subject="));
+      check(mails.length === 1 && mails[0].startsWith(`mailto:${cfg.email}?subject=`) && /&body=[^&]{20,}/.test(mails[0]) && /(connu|heard about|عرفت)/i.test(decodeURIComponent(mails[0].split("&body=")[1] || "")), `${tag} #contact needs one mailto: link to ${cfg.email} with a subject and a guided body that asks how the visitor heard about GrowDev`);
+      check(/<a\b[^>]*class="mail"[^>]*\shref="mailto:/.test(con.html), `${tag} #contact should also show the plain address (a.mail)`);
+      if (cfg.whatsapp) check(/<a\b[^>]*class="btn btn-primary btn-lg"[^>]*\shref="https:\/\/wa\.me\//.test(con.html), `${tag} in #contact the main button is WhatsApp (the e-mail button is the second one)`);
     }
-    const wa = [...html.matchAll(/https:\/\/wa\.me\/(\d+)/g)].map((m) => m[1]);
-    check(cfg.whatsapp ? wa.length === 1 && wa[0] === String(cfg.whatsapp) : wa.length === 0, `${tag} the WhatsApp button must appear once when "whatsapp" is set in src/site.json (${cfg.whatsapp || "empty"}) and never when it is empty (found ${wa.length})`);
+    check(!/<form\b|<textarea\b|<select\b/.test(body) && !/<input\b/.test(body), `${tag} the page has a form field: the site has no form, a visitor writes on WhatsApp or by e-mail`);
+    const waLinks = [...html.matchAll(/href="(https:\/\/wa\.me\/[^"]*)"/g)].map((m) => decode(m[1]));
+    if (cfg.whatsapp) check(waLinks.length === 3 && waLinks.every((h) => h.startsWith(`https://wa.me/${cfg.whatsapp}?text=`) && decodeURIComponent(h.split("?text=")[1]).length >= 30), `${tag} WhatsApp should be offered three times (the last call, the phone bar, the footer), each link to wa.me/${cfg.whatsapp} with a ready first message (found ${waLinks.length})`);
+    else check(waLinks.length === 0, `${tag} no WhatsApp link may appear while "whatsapp" is empty in src/site.json (found ${waLinks.length})`);
 
-    // plain words where visitors who do not work in IT read first
+    // the phone bar: the two ways to start, fixed to the bottom of a small screen (the CSS shows it below the menu breakpoint)
+    const quick = (body.match(/<div\b[^>]*class="quick"[^>]*>[\s\S]*?<\/div>\s*<\/div>/) || [])[0] || "";
+    if (check(!!quick && count(body, /class="quick"/g) === 1, `${tag} the phone bar (<div class="quick">) must exist once, after the footer`)) {
+      const qa = parseAttrs(quick.match(/^<div\b[^>]*>/)[0]);
+      check(qa.role === "region" && (qa["aria-label"] || "").length >= 3, `${tag} the phone bar needs role="region" and an aria-label in the page's language`);
+      check(/<a\b[^>]*class="btn btn-primary"[^>]*\shref="#contact"/.test(quick) && (cfg.whatsapp ? /\shref="https:\/\/wa\.me\//.test(quick) : true), `${tag} the phone bar holds the quote button (to #contact) and, when a number is set, the WhatsApp button`);
+      check(body.indexOf("</footer>") < body.indexOf('class="quick"'), `${tag} the phone bar should come after the footer in the page`);
+    }
+
+    // the header menu and the footer
+    const nav = (body.match(/<nav\b[^>]*id="menu"[\s\S]*?<\/nav>/) || [""])[0], foot = (body.match(/<footer\b[\s\S]*?<\/footer>/) || [""])[0];
+    const navLinks = [...nav.matchAll(/<a\b[^>]*>/g)].map((m) => parseAttrs(m[0]));
+    check(navLinks.length === 5 && ["odoo", "web", "products"].every((id) => { const p = PAGES.find((x) => x.id === id); return p && navLinks.some((a) => a.href && resolveRef(rel, a.href).file === subPath(cfg, p, L.code).slice(1) + "index.html"); }) && navLinks.some((a) => a.href === "#about") && navLinks.some((a) => /\bnav__cta\b/.test(a.class || "") && a.href === "#contact"), `${tag} the header menu should lead to the Odoo, Websites and Products pages, #about, and end with the quote button (to #contact)`);
+    for (const id of ["odoo", "web", "products", "contact", "legal"]) { const p = PAGES.find((x) => x.id === id); check(!!p && [...foot.matchAll(/<a\b[^>]*>/g)].some((m) => { const h = parseAttrs(m[0]).href; return h && resolveRef(rel, h).file === subPath(cfg, p, L.code).slice(1) + "index.html"; }), `${tag} the footer should link to the ${id} page`); }
+    const hdrCta = [...body.slice(0, body.indexOf("</header>")).matchAll(/<a\b[^>]*>/g)].map((m) => parseAttrs(m[0])).filter((a) => /\bbtn-primary\b/.test(a.class || ""));
+    check(hdrCta.length === 1 && hdrCta[0].href === "#contact", `${tag} the header holds one quote button, and it leads to #contact`);
+    for (const a of ["about", "faq"]) check(new RegExp(`\\shref="#${a}"`).test(foot), `${tag} the footer should link to #${a}`);
+    const ghLinks = [...foot.matchAll(/<a\b[^>]*\shref="(https:\/\/github\.com[^"]*)"/g)].map((m) => m[1]);
+    check(PROFILES.github ? ghLinks.length === 1 && ghLinks[0] === PROFILES.github : ghLinks.length === 0, `${tag} the footer shows the GitHub link only when "profiles.github" is set in src/site.json`);
+
+    // plain words where visitors who do not work in IT read first; nothing invented; the full name everywhere
     const JARGON = /(?<![\w-])(ERP|API|SaaS|CRM|back-?end|front-?end|framework|stack|workflow|DevOps|CI\/CD|cron)(?![\w-])/i;
     const plain = {
       "the hero lead": (hero.match(/class="hero__lead"[^>]*>([\s\S]*?)<\/p>/) || [])[1] || "",
-      "#situations": sit ? sit.html : "",
+      "#commande": story ? story.html : "",
+      "#methode": plan ? plan.html : "",
       "the contact text": con ? con.html.replace(/<a class="mail"[\s\S]*?<\/a>/, "") : ""
     };
     for (const [where, text] of Object.entries(plain)) {
       const m = JARGON.exec(textOf(text));
-      check(!m, `${tag} ${where} uses the jargon word "${m && m[1]}": visitors who do not work in IT read it first. Say what it does instead (docs/UX-AUDIT.md)`);
+      check(!m, `${tag} ${where} uses the jargon word "${m && m[1]}": visitors who do not work in IT read it first. Say what it does instead`);
     }
-
-    // technology logos
-    check(!/\sdata-logo=/.test(html), `${tag} a data-logo attribute is still in the page: the build only converts <li data-logo="odoo">Odoo</li> (or a <span>) that holds plain text (docs/LOGOS.md)`);
-    const chips = [...body.matchAll(/<li class="tech( is-wide)?"([^>]*)>(<span class="tech__plate"><img\b[^>]*><\/span>)<span class="(tech__name|sr-only)"([^>]*)>([^<]+)<\/span><\/li>/g)];
-    check(chips.length === (body.match(/<li class="tech/g) || []).length && chips.length >= 24, `${tag} some technology chips are malformed (${chips.length} well-formed of ${(body.match(/<li class="tech/g) || []).length}); each is <li class="tech"><span class="tech__plate"><img></span><span class="tech__name">Name</span></li>`);
-    for (const c of chips) {
-      const img = parseAttrs(c[3].match(/<img\b[^>]*>/)[0]), name = c[6].trim(), wide = !!c[1], ir = resolveRef(rel, img.src || "");
-      const n = `${tag} logo "${name}"`;
-      if (!check(!!ir.file && /^assets\/img\/tech\/[a-z0-9-]+\.svg$/.test(ir.file) && has(ir.file), `${n}: the picture is missing or is not in assets/img/tech/ (${img.src})`)) continue;
-      techUsed.add(path.basename(ir.file, ".svg"));
-      const real = imageSize(path.join(SITE, ir.file));
-      check(!!real && +img.width === real.w && +img.height === real.h, `${n}: width/height are ${img.width}x${img.height} but the file is ${real ? real.w + "x" + real.h : "unreadable"}: the logo would be stretched. Run node tools/build.mjs`);
-      check(img.alt === "" && img.decoding === "async", `${n}: the picture is decoration (alt="") with decoding="async"; the name next to it is the text`);
-      checkVersion(n, img.src, ir);
-      check(!!real && wide === real.w / real.h >= 2 && (c[4] === "sr-only") === wide, `${n}: a wide mark (width at least twice its height) already spells the name, so it is class "tech is-wide" and its name is sr-only; a square mark shows its name (tech__name)`);
-      check(name.length >= 2 && name.length <= 20, `${n}: the name should be 2 to 20 characters`);
-      check(L.code === "ar" ? /\slang="en"/.test(c[5]) : !/\slang=/.test(c[5]), `${n}: the name is written in Latin letters, so it carries lang="en" on the Arabic page (a screen reader pronounces it correctly) and no lang elsewhere`);
-    }
-    const marq = (body.match(/<div class="marquee"[\s\S]*?<\/div>\s*<\/div>/) || [])[0] || "";
-    const sets = [...marq.matchAll(/<ul class="marquee__set"([^>]*)>([\s\S]*?)<\/ul>/g)];
-    if (check(sets.length === 2 && !/aria-hidden/.test(sets[0][1]) && /\saria-hidden="true"/.test(sets[1][1]), `${tag} the marquee needs two lists, the second one aria-hidden="true" (it is the copy that makes the loop)`)) {
-      const names = (h) => [...h.matchAll(/<span class="(?:tech__name|sr-only)"[^>]*>([^<]+)<\/span>/g)].map((m) => m[1]).join("|");
-      check(names(sets[0][2]) !== "" && names(sets[0][2]) === names(sets[1][2]), `${tag} the two marquee lists must hold the same technologies in the same order`);
-    }
-    for (const m of body.matchAll(/<ul class="tags"([^>]*)>/g)) check(/\saria-label="[^"]+"/.test(m[1]), `${tag} a technology list (<ul class="tags">) has no aria-label`);
-
-    // footer: credits for the logos, links to the new sections, GitHub only when set
-    const foot = (body.match(/<footer\b[\s\S]*?<\/footer>/) || [])[0] || "";
-    check(/\shref="#situations"/.test(foot) && /\shref="#developpeur"/.test(foot), `${tag} the footer should link to #situations and #developpeur`);
-    const ghLinks = [...foot.matchAll(/<a\b[^>]*\shref="(https:\/\/github\.com[^"]*)"/g)].map((m) => m[1]);
-    check(PROFILES.github ? ghLinks.length === 1 && ghLinks[0] === PROFILES.github : ghLinks.length === 0, `${tag} the footer shows the GitHub link only when "profiles.github" is set in src/site.json`);
-    const credits = textOf((foot.match(/<p class="credits"[^>]*>([\s\S]*?)<\/p>/) || [])[1] || "");
-    check(credits.includes("Simple Icons"), `${tag} the footer must say where the technology logos come from (Simple Icons, CC0)`);
-    for (const f of TECH_FILES) {
-      const by = /logo by ([^,(]+?),\s*CC[ -]BY/i.exec(read(`assets/img/tech/${f}`));
-      if (by) check(credits.includes(by[1].trim()), `${tag} assets/img/tech/${f} is licensed CC BY: the footer must credit its author "${by[1].trim()}" (foot.logos in the dictionaries)`);
-    }
+    const seenText = textOf(withoutCode(body));
+    const invented = INVENTED.exec(seenText);
+    check(!invented, `${tag} the page contains "${invented && invented[0]}": no rating, no count of users or downloads, no testimonial: nothing is published that was not given`);
+    check(seenText.includes(FULL_NAME), `${tag} the founder's full name "${FULL_NAME}" is not on the page`);
+    const lone = L.code === "ar" ? /عزيز/ : /\bAziz\b/;
+    check(!lone.test(seenText.split(FULL_NAME).join(" ")), `${tag} the founder is named without his full name ("${FULL_NAME}"): write the full name everywhere`);
   }
 
   // form fields need a label
@@ -596,39 +528,6 @@ function checkMedia(tag, rel, scope, html, P, L) {
   check(svgs.length > 0 && svgs.every((x) => /\saria-hidden="true"/.test(x)), `${tag} the icons inside the ${P.name} Pause / Play button must be aria-hidden="true"`);
   for (const id of ["i-pause", "i-play"]) check(new RegExp(`<symbol\\b[^>]*\\sid="${id}"`).test(html), `${tag} the animation button uses #${id}, which is missing from the SVG sprite`);
   check(!/\sdata-reveal\b/.test((fig.match(/^<figure\b[^>]*>/) || [""])[0]), `${tag} the animation figure carries data-reveal: the reveal moves it with a transform`, "warn");
-}
-
-// The card in #produits on the home page.
-function checkHomeProducts(L, rel, html, body) {
-  const tag = `[${L.code}]`;
-  const open = (body.match(/<section\b[^>]*\sid="produits"[^>]*>/) || [])[0];
-  if (!PRODUCTS.length) { check(!open, `${tag} the page has a #produits section but src/site.json lists no products`); return; }
-  if (!check(!!open, `${tag} the #produits section is missing (src/site.json lists ${PRODUCTS.length} product${PRODUCTS.length > 1 ? "s" : ""})`)) return;
-  const sec = body.slice(body.indexOf(open)).split("</section>")[0];
-  const h2id = (sec.match(/<h2\b[^>]*\sid="([^"]+)"/) || [])[1];
-  check(!!h2id && parseAttrs(open)["aria-labelledby"] === h2id, `${tag} #produits must be labelled by its own <h2> (aria-labelledby = the id of the heading)`);
-  const cards = [...sec.matchAll(/<article\b[^>]*class="pcard"[^>]*>[\s\S]*?<\/article>/g)].map((m) => m[0]);
-  if (!check(cards.length === PRODUCTS.length, `${tag} #produits has ${cards.length} card(s); src/site.json lists ${PRODUCTS.length} product(s)`)) return;
-  PRODUCTS.forEach((P, i) => {
-    const card = cards[i], n = `${tag} card "${P.name}"`;
-    const a = parseAttrs(card.match(/^<article\b[^>]*>/)[0]);
-    const h3 = (card.match(/<h3\b[^>]*\sid="([^"]+)"[^>]*>([\s\S]*?)<\/h3>/) || []);
-    check(!!h3[1] && a["aria-labelledby"] === h3[1] && textOf(h3[2]) === P.name, `${n}: the card must be labelled by its own <h3> holding the product name`);
-    if (L.code === "ar") check(/<h3\b[^>]*\slang="en"/.test(card), `${n}: the product name needs lang="en" on the Arabic page (a screen reader pronounces it correctly)`);
-    check(textOf((card.match(/class="pcard__meta"[^>]*>([\s\S]*?)<\/p>/) || [])[1] || "") === `${P.os} · v${P.version}`, `${n}: the line under the picture should read "${P.os} · v${P.version}" (the system and the version in src/site.json)`);
-    check((card.match(/<ul class="checks">[\s\S]*?<\/ul>/) || [""])[0].split("<li").length - 1 === 3, `${n}: the card lists exactly three key points`);
-    const links = [...card.matchAll(/<a\b[^>]*>/g)].map((m) => parseAttrs(m[0]));
-    const toPage = links.find((l) => /\bbtn-primary\b/.test(l.class || ""));
-    const r = toPage && resolveRef(rel, toPage.href || "");
-    check(!!r && r.file === pRel(P, L.code) && has(r.file), `${n}: the main button must lead to the product page ${productPath(cfg, P, L.code)} (found ${toPage ? toPage.href : "no primary button"})`);
-    const quote = links.find((l) => l.href === "#contact");
-    check(!!quote, `${n}: the second button must lead to #contact ("Need a custom tool? Let's talk")`);
-    checkMedia(n, rel, card, html, P, L);
-  });
-  const at = (id) => body.indexOf(`id="${id}"`);
-  check(at("about") < at("produits") && at("produits") < at("developpeur"), `${tag} section order: #about, then #produits, then #developpeur`);
-  const nav = (body.match(/<nav\b[^>]*id="menu"[\s\S]*?<\/nav>/) || [""])[0], foot = (body.match(/<footer\b[\s\S]*?<\/footer>/) || [""])[0];
-  check(/\shref="#produits"/.test(nav) && /\shref="#produits"/.test(foot), `${tag} the header menu and the footer should both link to #produits`);
 }
 
 // One product page in one language.
@@ -760,17 +659,19 @@ function checkProduct(P, L) {
   const ext = [...mainHtml.matchAll(/<a\b[^>]*>/g)].map((m) => parseAttrs(m[0])).filter((a) => /^https?:/.test(a.href || ""));
   check(ext.length === 1 && ext[0].href === P.download.url && /\bnoopener\b/.test(ext[0].rel || ""), `${tag} the page should link to exactly one other site, the download address ${P.download.url} (rel="noopener"); found ${ext.map((a) => a.href).join(", ") || "none"}`);
   check(hrefs.some((a) => a.href === "#telecharger" && /btn-primary/.test(a.class || "")), `${tag} the hero's main button should lead to #telecharger (the Windows warning and the unzip step are read before the file)`);
-  const home = read(L.path === "/" ? "index.html" : L.path.slice(1) + "index.html");
-  for (const a of ["contact", "svc-web", "svc-auto", "produits"]) {
-    const link = hrefs.find((h) => h.href && h.href.endsWith("#" + a) && resolveRef(rel, h.href).file === (L.path === "/" ? "index.html" : L.path.slice(1) + "index.html"));
-    check(!!link && idsOf(home).has(a), `${tag} the page should link to #${a} of the ${L.code} home page, and that anchor must exist (the "custom tool" panel leads to the web-development and automation services and to the contact form)`);
+  for (const id of ["contact", "web", "odoo"]) {
+    const p = PAGES.find((x) => x.id === id);
+    check(!!p && hrefs.some((h) => h.href && resolveRef(rel, h.href).file === subPath(cfg, p, L.code).slice(1) + "index.html"), `${tag} the page should link to the ${id} page (the "custom tool" panel leads to the contact, websites and Odoo pages)`);
   }
+  const pnav = (body.match(/<nav\b[^>]*id="menu"[\s\S]*?<\/nav>/) || [""])[0], pnavLinks = [...pnav.matchAll(/<a\b[^>]*>/g)].map((m) => parseAttrs(m[0])), cpg = PAGES.find((x) => x.id === "contact");
+  check(pnavLinks.length === 5 && ["odoo", "web", "products"].every((id) => { const p = PAGES.find((x) => x.id === id); return p && pnavLinks.some((a) => a.href && resolveRef(rel, a.href).file === subPath(cfg, p, L.code).slice(1) + "index.html"); }) && pnavLinks.some((a) => /\bnav__cta\b/.test(a.class || "") && !!cpg && resolveRef(rel, a.href || "").file === subPath(cfg, cpg, L.code).slice(1) + "index.html"), `${tag} the header menu should lead to the Odoo, Websites and Products pages and end with the quote button (to the contact page: a product page has no contact block of its own)`);
   for (const a of hrefs) if (a.href && a.href.startsWith("#") && a.href.length > 1) check(ids.has(a.href.slice(1)), `${tag} in-page link ${a.href} has no target`);
   const sw = [...body.matchAll(/<a\b[^>]*data-lang="(\w+)"[^>]*>/g)].map((m) => parseAttrs(m[0]));
   check(sw.length === cfg.langs.length && sw.filter((a) => a["aria-current"] === "page").map((a) => a["data-lang"]).join() === L.code && sw.every((a) => a.hreflang === a["data-lang"] && a.lang === a["data-lang"]), `${tag} the language switcher needs ${cfg.langs.length} links with matching lang and hreflang, ${L.code} marked as the current page`);
   for (const a of sw) if (a["data-lang"] !== L.code) check(resolveRef(rel, a.href || "").file === pRel(P, a["data-lang"]), `${tag} the ${a["data-lang"]} link of the switcher should lead to the ${a["data-lang"]} version of this product page (${pRel(P, a["data-lang"])}), not to the home page (found ${a.href})`);
   const crumbs = [...((body.match(/<nav class="crumbs"[\s\S]*?<\/nav>/) || [""])[0].matchAll(/<li>([\s\S]*?)<\/li>/g))].map((m) => ({ name: textOf(m[1]), href: (m[1].match(/href="([^"]*)"/) || [])[1] }));
-  check(crumbs.length === 3 && crumbs[2].name === P.name && /aria-current="page"/.test((body.match(/<nav class="crumbs"[\s\S]*?<\/nav>/) || [""])[0]), `${tag} the breadcrumb should have three levels (Home, Products, ${P.name}) with the last one marked aria-current="page"`);
+  const prodPg = PAGES.find((x) => x.id === "products");
+  check(crumbs.length === 3 && crumbs[1].name === DICT[L.code]["nav.products"] && !!prodPg && resolveRef(rel, crumbs[1].href || "").file === subPath(cfg, prodPg, L.code).slice(1) + "index.html" && crumbs[2].name === P.name && /aria-current="page"/.test((body.match(/<nav class="crumbs"[\s\S]*?<\/nav>/) || [""])[0]), `${tag} the breadcrumb should have three levels (Home, Products, ${P.name}) with the last one marked aria-current="page"`);
 
   // structured data
   const ldRaw = (html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/) || [])[1];
@@ -851,8 +752,265 @@ function checkProduct(P, L) {
   pages.push({ code: `${L.code}/${P.id}`.slice(0, 12), rel, htmlGz, cssGz, jsGz, scripts: js.length, title: title.length, desc: desc.length });
 }
 
+// ---------- the other pages: Odoo, Websites, Products, Contact, Legal ----------
+// Each entry of "pages" in src/site.json has one page per language (tools/build.mjs, src/service|products|contact|legal.template.html). The kind decides the template and the structured data.
+// These rules keep what every page promises: a title, a description and the three languages that say the same, one h1, working links, no amount of money,
+// nothing invented, a way to write to us, and (per kind) the blocks and structured data the page is made of.
+const subSeen = { title: new Map(), desc: new Map() };
+const PAGE_IDS = ["odoo", "web", "products", "contact", "legal"];
+const pgOf = (id) => PAGES.find((p) => p && p.id === id);
+const subRel = (pg, code) => subPath(cfg, pg, code).slice(1) + "index.html";
+const homeRel = (L) => (L.path === "/" ? "index.html" : L.path.slice(1) + "index.html");
+const SECTIONS = { service: (pg) => ["gains", "contenu", "comment", pg.xid, "faq", "contact"], products: () => ["catalogue", "sur-mesure", "contact"], contact: () => ["contact", "infos", "suite"], legal: () => ["mentions"] };
+
+function checkSubpage(pg, L) {
+  const rel = subRel(pg, L.code), tag = `[${L.code}/${pg.id}]`, D = DICT[L.code];
+  if (!check(has(rel), `${tag} ${rel} is missing`)) return;
+  const html = read(rel), url = subUrl(cfg, pg, L.code);
+  const head = html.slice(html.indexOf("<head"), html.indexOf("</head>")), body = html.slice(html.indexOf("<body"));
+  const metas = [...head.matchAll(/<meta\b[^>]*>/g)].map((m) => parseAttrs(m[0])), links = [...head.matchAll(/<link\b[^>]*>/g)].map((m) => parseAttrs(m[0]));
+  const meta = (k) => (metas.find((a) => a.name === k || a.property === k) || {}).content;
+  const main = body.slice(body.indexOf("<main"), body.indexOf("</main>"));
+  const ids = idsOf(html);
+
+  // document basics, title and description
+  check(/^<!doctype html>/i.test(html), `${tag} missing <!doctype html>`);
+  const rootTag = parseAttrs(html.match(/<html\b[^>]*>/)[0]);
+  check(rootTag.lang === L.code && rootTag.dir === L.dir, `${tag} <html lang dir> should be "${L.code}" "${L.dir}" (found "${rootTag.lang}" "${rootTag.dir}")`);
+  check(metas.some((a) => a.charset) && (meta("viewport") || "").includes("width=device-width"), `${tag} charset and responsive viewport meta are required`);
+  check(meta("robots") === undefined || !/noindex/i.test(meta("robots")), `${tag} page is set to noindex`);
+  check(/default-src 'self'/.test(meta("Content-Security-Policy") || metas.map((a) => a.content).join(" ")), `${tag} the Content-Security-Policy meta tag is missing`);
+  const title = textOf((head.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || ""), desc = meta("description") || "";
+  check(title.length >= BUDGET.titleMin && title.length <= BUDGET.titleMax, `${tag} title is ${title.length} characters (want ${BUDGET.titleMin}-${BUDGET.titleMax}): "${title}"`);
+  check(desc.length >= BUDGET.descMin && desc.length <= BUDGET.descMax, `${tag} description is ${desc.length} characters (want ${BUDGET.descMin}-${BUDGET.descMax})`);
+  check(/GrowDev/.test(title), `${tag} title does not contain the brand name`);
+  check(/(Tunisie|Tunisia|تونس)/.test(title + " " + desc), `${tag} title/description do not mention Tunisia (Tunisia-first positioning)`);
+  check(title === D[`${pg.dict}.meta.title`] && desc === D[`${pg.dict}.meta.desc`], `${tag} title and description should be the ones of ${pg.dict}.meta.title / ${pg.dict}.meta.desc`);
+  subSeen.title.set(title, [...(subSeen.title.get(title) || []), `${L.code}/${pg.id}`]);
+  subSeen.desc.set(desc, [...(subSeen.desc.get(desc) || []), `${L.code}/${pg.id}`]);
+
+  // canonical, hreflang, Open Graph
+  const canon = links.filter((a) => a.rel === "canonical");
+  check(canon.length === 1 && canon[0].href === url, `${tag} canonical should be exactly ${url} (found: ${canon.map((c) => c.href).join(", ") || "none"})`);
+  const alts = links.filter((a) => a.rel === "alternate" && a.hreflang);
+  const want = { ...Object.fromEntries(cfg.langs.map((l) => [l.code, subUrl(cfg, pg, l.code)])), "x-default": subUrl(cfg, pg, cfg.xDefault) };
+  for (const [code, href] of Object.entries(want)) { const f = alts.filter((a) => a.hreflang === code); check(f.length === 1 && f[0].href === href, `${tag} hreflang="${code}" should point to ${href} (found: ${f.map((x) => x.href).join(", ") || "none"})`); }
+  check(alts.length === Object.keys(want).length, `${tag} unexpected number of hreflang links (${alts.length})`);
+  check(meta("og:url") === url && meta("og:locale") === L.ogLocale && flat(meta("og:title") || "") === title && flat(meta("og:description") || "") === flat(desc), `${tag} og:url, og:locale, og:title and og:description should match the page (${url}, ${L.ogLocale}, title, description)`);
+  check(metas.filter((a) => a.property === "og:locale:alternate").map((a) => a.content).sort().join(",") === cfg.langs.filter((o) => o.code !== L.code).map((o) => o.ogLocale).sort().join(","), `${tag} og:locale:alternate should list the two other languages`);
+  const og = meta("og:image") || "";
+  check(og.startsWith(origin + "/") && has(og.replace(origin + "/", "")), `${tag} og:image must be an absolute URL on ${origin} and the file must exist (found ${og})`);
+  check(meta("twitter:image") === og && meta("twitter:card") === "summary_large_image" && !!meta("og:image:alt") && meta("twitter:image:alt") === meta("og:image:alt"), `${tag} twitter card should reuse og:image (summary_large_image) with its alt text`);
+  check(meta("geo.region") === "TN", `${tag} geo.region should be TN`);
+
+  // headings: one h1, no skipped levels; every labelled section points at a heading that exists
+  const heads = [...body.matchAll(/<h([1-6])\b/g)].map((m) => +m[1]);
+  check(heads.filter((h) => h === 1).length === 1, `${tag} expected exactly one <h1>, found ${heads.filter((h) => h === 1).length}`);
+  let prev = 0, skipped = false;
+  for (const h of heads) { if (h > prev + 1) skipped = true; prev = h; }
+  check(!skipped, `${tag} heading levels skip a level (outline: ${heads.join(" ")})`);
+  check(/<h1\b[^>]*\sid="page-title"/.test(body) && /<main id="main"/.test(body), `${tag} the h1 should carry id="page-title" and the content should sit in <main id="main">`);
+  for (const m of main.matchAll(/<section\b[^>]*\saria-labelledby="([^"]+)"/g)) check(ids.has(m[1]), `${tag} a section is labelled by #${m[1]}, which does not exist`);
+
+  // the blocks of the page, in order
+  const order = SECTIONS[pg.kind](pg), at = (id) => main.indexOf(`id="${id}"`);
+  for (const id of order) check(at(id) > -1, `${tag} the #${id} block is missing`);
+  check(order.every((id, i) => i === 0 || at(id) > at(order[i - 1])), `${tag} blocks should be in this order: ${order.map((i) => "#" + i).join(", ")}`);
+
+  // breadcrumb: Home > this page, the last one marked
+  const crumbNav = (body.match(/<nav class="crumbs"[\s\S]*?<\/nav>/) || [""])[0];
+  const crumbs = [...crumbNav.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => ({ name: textOf(m[1]), href: (m[1].match(/href="([^"]*)"/) || [])[1] }));
+  check(crumbs.length === 2 && crumbs[0].name === D["bc.home"] && crumbs[0].href && resolveRef(rel, crumbs[0].href).file === homeRel(L) && crumbs[1].name === D[crumbKey(pg)] && /aria-current="page"/.test(crumbNav), `${tag} the breadcrumb should be Home > ${D[crumbKey(pg)]}, the last one marked aria-current="page"`);
+
+  // header menu, footer, phone bar
+  const nav = (body.match(/<nav\b[^>]*id="menu"[\s\S]*?<\/nav>/) || [""])[0], foot = (body.match(/<footer\b[\s\S]*?<\/footer>/) || [""])[0], quick = (body.match(/<div class="quick"[\s\S]*?<\/div>\s*<\/div>/) || [""])[0];
+  const navLinks = [...nav.matchAll(/<a\b[^>]*>/g)].map((m) => parseAttrs(m[0])), footLinks = [...foot.matchAll(/<a\b[^>]*>/g)].map((m) => parseAttrs(m[0]));
+  const to = (list, target, hash) => list.some((a) => a.href && (() => { const r = resolveRef(rel, a.href); return r.file === target && (hash === undefined || r.hash === hash); })());
+  const svcPages = ["odoo", "web", "products"].map(pgOf);
+  const hasContactBlock = ids.has("contact");
+  check(navLinks.length === 5 && svcPages.every((p) => to(navLinks, subRel(p, L.code))) && to(navLinks, homeRel(L), "about") && navLinks.some((a) => /\bnav__cta\b/.test(a.class || "") && (hasContactBlock ? a.href === "#contact" : resolveRef(rel, a.href || "").file === subRel(pgOf("contact"), L.code))), `${tag} the header menu should lead to the Odoo, Websites and Products pages, to #about of the home page, and end with the quote button`);
+  const own = navLinks.filter((a) => a["aria-current"] === "page").map((a) => resolveRef(rel, a.href || "").file);
+  check(pg.kind === "legal" || pg.kind === "contact" ? own.length === 0 : own.length === 1 && own[0] === rel, `${tag} the menu should mark its own page with aria-current="page" (found ${own.join(", ") || "none"})`);
+  const hdrCta = [...body.slice(0, body.indexOf("</header>")).matchAll(/<a\b[^>]*>/g)].map((m) => parseAttrs(m[0])).filter((a) => /\bbtn-primary\b/.test(a.class || ""));
+  check(hdrCta.length === 1 && (hasContactBlock ? hdrCta[0].href === "#contact" : resolveRef(rel, hdrCta[0].href || "").file === subRel(pgOf("contact"), L.code)), `${tag} the header holds one quote button, leading to the contact block of the page (or to the contact page)`);
+  check(svcPages.every((p) => to(footLinks, subRel(p, L.code))) && to(footLinks, homeRel(L), "about") && to(footLinks, homeRel(L), "faq") && to(footLinks, subRel(pgOf("contact"), L.code)) && to(footLinks, subRel(pgOf("legal"), L.code)), `${tag} the footer should link to the Odoo, Websites, Products, Contact and Legal pages and to #about and #faq of the home page`);
+  const ghLinks = footLinks.filter((a) => /^https:\/\/github\.com/.test(a.href || "")).map((a) => a.href);
+  check(PROFILES.github ? ghLinks.length === 1 && ghLinks[0] === PROFILES.github : ghLinks.length === 0, `${tag} the footer shows the GitHub link only when "profiles.github" is set`);
+  if (check(!!quick, `${tag} the phone bar is missing`)) {
+    check(/\bbtn-primary\b/.test(quick) && (cfg.whatsapp ? /\shref="https:\/\/wa\.me\//.test(quick) : true), `${tag} the phone bar holds the quote button and, when a number is set, the WhatsApp button`);
+    check(body.indexOf("</footer>") < body.indexOf('class="quick"'), `${tag} the phone bar should come after the footer`);
+  }
+  const sw = [...body.matchAll(/<a\b[^>]*data-lang="(\w+)"[^>]*>/g)].map((m) => parseAttrs(m[0]));
+  check(sw.length === cfg.langs.length && sw.filter((a) => a["aria-current"] === "page").map((a) => a["data-lang"]).join() === L.code && sw.every((a) => a.hreflang === a["data-lang"] && a.lang === a["data-lang"]), `${tag} the language switcher needs ${cfg.langs.length} links with matching lang and hreflang, ${L.code} marked as the current page`);
+  for (const a of sw) if (a["data-lang"] !== L.code) check(resolveRef(rel, a.href || "").file === subRel(pg, a["data-lang"]), `${tag} the ${a["data-lang"]} link of the switcher should lead to this page in ${a["data-lang"]} (${subRel(pg, a["data-lang"])}), found ${a.href}`);
+
+  // links, images and scripts: everything local exists, nothing comes from another host, every link and button has a name
+  for (const m of html.matchAll(/<(a|link|script|img|source|iframe)\b[^>]*>/g)) {
+    const a = parseAttrs(m[0]), ref = m[1] === "a" || m[1] === "link" ? a.href : a.src;
+    if (!ref || (m[1] === "link" && ["canonical", "alternate"].includes(a.rel))) continue;
+    const r = resolveRef(rel, ref);
+    if (r.skip) continue;
+    if (!check(!r.bad, `${tag} unparsable reference "${ref}"`)) continue;
+    if (r.external) { check(m[1] === "a", `${tag} <${m[1]}> loads a resource from another host (${ref}); the CSP only allows this site`); continue; }
+    if (!check(has(r.file), `${tag} <${m[1]}> points to a missing file: ${ref}`)) continue;
+    if (m[1] === "link" || m[1] === "script") checkVersion(tag, ref, r);
+    if (r.hash && r.file.endsWith(".html")) check(pageIds(r.file).has(r.hash), `${tag} anchor #${r.hash} does not exist in ${r.file} (from ${ref})`);
+  }
+  for (const m of body.matchAll(/<(a|button)\b([^>]*)>([\s\S]*?)<\/\1>/g)) {
+    const a = parseAttrs(`<${m[1]}${m[2]}>`);
+    check(textOf(m[3]) || a["aria-label"] || a.title || /<img[^>]*\salt="[^"]+"/.test(m[3]), `${tag} <${m[1]}> without an accessible name: ${m[0].slice(0, 90).replace(/\s+/g, " ")}`);
+  }
+  for (const m of body.matchAll(/<img\b[^>]*>/g)) { const a = parseAttrs(m[0]); check("alt" in a && a.width && a.height, `${tag} <img> needs alt, width and height: ${m[0].slice(0, 80)}`); }
+  const scripts = [...html.matchAll(/<script\b[^>]*\ssrc="([^"]+)"/g)].map((m) => m[1].split("?")[0].split("/").pop());
+  const wantScripts = ["boot.js", `dict-${L.code}.js`, "i18n.js", "ui.js", "theme.js", "main.js"];
+  check(JSON.stringify(scripts) === JSON.stringify(wantScripts), `${tag} scripts should be ${wantScripts.join(", ")} in this order (found ${scripts.join(", ")})`);
+  check(!/<form\b|<input\b|<textarea\b|<select\b/.test(body), `${tag} the page has no form: visitors write by WhatsApp or e-mail`);
+
+  // WhatsApp and e-mail: one number, one address, a message that starts the conversation with the four lines to fill in
+  const waLinks = [...body.matchAll(/\shref="(https:\/\/wa\.me\/[^"]+)"/g)].map((m) => m[1]);
+  const mailLinks = [...body.matchAll(/\shref="mailto:([^"?]+)/g)].map((m) => m[1]);
+  check(mailLinks.length > 0 && mailLinks.every((a) => a === cfg.email), `${tag} every mailto: link should go to ${cfg.email} (found ${[...new Set(mailLinks)].join(", ") || "none"})`);
+  if (cfg.whatsapp) {
+    check(waLinks.length >= 2 && waLinks.every((h) => h.startsWith(`https://wa.me/${cfg.whatsapp}?text=`)), `${tag} WhatsApp should be offered at least twice, always to ${cfg.whatsapp}`);
+    for (const h of new Set(waLinks)) { const text = decodeURIComponent(h.split("?text=")[1] || ""); check(text.split("\n").length === 4 && /GrowDev/.test(text.split("\n")[0]) && text.split("\n").slice(1).every((l) => /[:：]\s*$/.test(l)), `${tag} the WhatsApp message should be four lines: a greeting naming GrowDev, then three fields to fill in`); }
+  } else check(waLinks.length === 0, `${tag} no WhatsApp link without a number in src/site.json`);
+
+  // nothing invented, no money, the founder's full name
+  const seenText = textOf(withoutCode(body)), money = amountIn(decode(withoutCode(html)));
+  check(!money, `${tag} the page states an amount ("${money}"): the price depends on the client and on the complexity of the project`);
+  const invented = INVENTED.exec(seenText);
+  check(!invented, `${tag} the page contains "${invented && invented[0]}": no rating, no count of users or downloads, no testimonial`);
+  const FULL = L.code === "ar" ? D["trust.name"] : cfg.founder, lone = L.code === "ar" ? /عزيز/ : /\bAziz\b/;
+  check(!lone.test(seenText.split(FULL).join(" ")), `${tag} the founder is named without his full name ("${FULL}")`);
+  if (pg.kind === "legal") check(seenText.includes(FULL), `${tag} the legal notice should name the publisher in full ("${FULL}")`);
+
+  // structured data
+  const ldRaw = (html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/) || [])[1];
+  let ld = null;
+  try { ld = JSON.parse(ldRaw); } catch (e) { /* reported below */ }
+  if (check(ld && Array.isArray(ld["@graph"]), `${tag} JSON-LD is missing or invalid`)) {
+    const graph = ld["@graph"], gids = new Set(graph.map((n) => n["@id"])), types = (n) => [].concat(n["@type"]), byType = (t) => graph.filter((n) => types(n).includes(t));
+    check(byType("Organization").length === 1 && types(byType("Organization")[0]).includes("ProfessionalService") && byType("WebSite").length === 1 && byType("Person").length === 1, `${tag} JSON-LD needs one Organization + ProfessionalService, one WebSite and one Person (founder)`);
+    const wp = byType("WebPage")[0] || {};
+    check(byType("WebPage").length === 1 && wp.url === url && wp.inLanguage === L.code && wp.name === title, `${tag} WebPage should carry the page's url, language and title`);
+    check(pg.kind === "contact" ? types(wp).includes("ContactPage") : pg.kind === "products" ? types(wp).includes("CollectionPage") : true, `${tag} WebPage should be typed ${pg.kind === "contact" ? "ContactPage" : "CollectionPage"}`);
+    const bc = byType("BreadcrumbList")[0], items = (bc && bc.itemListElement) || [];
+    check(items.length === 2 && items[0].item === pageUrl(cfg, L.code) && items[1].item === url && items[1].name === D[crumbKey(pg)] && items[0].name === D["bc.home"], `${tag} the BreadcrumbList should say Home > ${D[crumbKey(pg)]} with both addresses`);
+    const dangling = [];
+    (function walk(v) {
+      if (Array.isArray(v)) return v.forEach(walk);
+      if (v && typeof v === "object") { const k = Object.keys(v); if (k.length === 1 && k[0] === "@id") { if (!gids.has(v["@id"])) dangling.push(v["@id"]); } else Object.values(v).forEach(walk); }
+    })(graph.map((n) => { const c = { ...n }; delete c["@id"]; return c; }));
+    check(dangling.length === 0, `${tag} JSON-LD references unknown @id: ${[...new Set(dangling)].join(", ")}`);
+    const priced = [], amounts = [];
+    (function walk(v) {
+      if (Array.isArray(v)) return v.forEach(walk);
+      if (v && typeof v === "object") { for (const [k, x] of Object.entries(v)) { if (PRICE_KEYS.test(k)) priced.push(k); walk(x); } return; }
+      if (typeof v === "string" && amountIn(v)) amounts.push(amountIn(v));
+    })(graph);
+    check(priced.length === 0 && amounts.length === 0, `${tag} JSON-LD states a price or an amount (${[...new Set(priced)].join(", ") || amounts[0]})`);
+    check(!graph.some((n) => types(n).some((t) => ["Review", "AggregateRating", "Offer", "AggregateOffer"].includes(t))), `${tag} JSON-LD must not contain a Review, a rating or an Offer`);
+
+    if (pg.kind === "service") {
+      const sv = byType("Service");
+      check(sv.length === 1 && sv[0].url === url && sv[0].provider && sv[0].provider["@id"] === origin + "/#organization", `${tag} JSON-LD should describe one Service, pointing to this page (${url}) and provided by the organization`);
+      const faq = byType("FAQPage")[0];
+      const visible = [...main.matchAll(/<details class="qa"[^>]*>\s*<summary>\s*<h3[^>]*>([\s\S]*?)<\/h3>\s*<\/summary>\s*<div class="qa__a">([\s\S]*?)<\/div>\s*<\/details>/g)].map((m) => ({ q: textOf(m[1]), a: textOf(m[2]) }));
+      check(visible.length === SERVICE.faq, `${tag} expected ${SERVICE.faq} visible FAQ items, found ${visible.length}`);
+      if (check(faq && faq.mainEntity && faq.mainEntity.length === visible.length, `${tag} FAQPage should list the same ${visible.length} questions as the page`)) faq.mainEntity.forEach((q, i) => {
+        check(flat(q.name) === visible[i].q && flat(q.acceptedAnswer.text) === visible[i].a && !/<[a-z]/i.test(q.acceptedAnswer.text), `${tag} FAQ item ${i + 1} differs between the page and the JSON-LD`);
+      });
+      check(visible.every((v) => /[?؟]$/.test(v.q)), `${tag} every FAQ heading should be a question (ends with ? or ؟)`);
+      visible.forEach((v, i) => { const lead = (v.a.match(/^.+?[.!?؟](\s|$)/) || [v.a])[0].trim(); check(lead.split(/\s+/).length >= 5, `${tag} FAQ answer ${i + 1} should open with a sentence that answers on its own, not "${lead}"`); });
+      check(visible.some((v) => /^.+?[.!?؟]/.test(v.a)) && flat(visible[0].a).length > 60, `${tag} FAQ 1 (the price) needs a full answer`);
+    }
+    if (pg.kind === "products") {
+      const il = byType("ItemList")[0];
+      check(il && il.itemListElement.length === PRODUCTS.length && PRODUCTS.every((P, i) => il.itemListElement[i].url === productUrl(cfg, P, L.code) && il.itemListElement[i].name === P.name), `${tag} the ItemList should list every product with the address of its ${L.code} page`);
+    }
+    if (pg.kind === "contact") {
+      const cp = (byType("Organization")[0] || {}).contactPoint;
+      check(cp && cp.email === cfg.email && JSON.stringify(cp.areaServed) === JSON.stringify(["TN", "Africa", "Worldwide"]), `${tag} the Organization should carry a contactPoint with ${cfg.email}`);
+    }
+  }
+
+  // by kind
+  const count = (s, re) => (s.match(re) || []).length;
+  if (pg.kind === "service") {
+    const hero = main.slice(0, at(order[0]));
+    check(/<a\b[^>]*class="btn btn-primary[^"]*"[^>]*\shref="#contact"/.test(hero) && /<a\b[^>]*class="btn btn-ghost[^"]*"[^>]*\shref="#comment"/.test(hero), `${tag} the first screen needs the main button (to #contact) and a second one (to #comment)`);
+    check(textOf((hero.match(/class="phero__free"[^>]*>([\s\S]*?)<\/p>/) || [])[1] || "") === D["hero.free"], `${tag} the first screen should say "${D["hero.free"]}" under the buttons (the first conversation is free, nothing else is)`);
+    check(/<figure class="stage"[^>]*aria-labelledby="stage-cap"[\s\S]*?<div class="stage__art" aria-hidden="true">[\s\S]*?<figcaption id="stage-cap">/.test(hero) && textOf((hero.match(/<figcaption[^>]*>([\s\S]*?)<\/figcaption>/) || [])[1] || "").length >= 20, `${tag} the drawing must be aria-hidden="true" and its caption must say the same in words`);
+    const part = (id) => { const i = at(id), nx = order[order.indexOf(id) + 1]; return main.slice(i, nx ? at(nx) : main.length); };
+    check(count(part("gains"), /<h3\b/g) === SERVICE.gains.length && count(part("contenu"), /<h3\b/g) === SERVICE.scope.length && count(part("comment"), /<li\b[^>]*class="how__step"/g) === SERVICE.steps.length, `${tag} the page should hold ${SERVICE.gains.length} gains, ${SERVICE.scope.length} things we set up and ${SERVICE.steps.length} project steps`);
+    const x = part(pg.xid);
+    check(/class="xpanel/.test(x) && count(x, /<li\b/g) === SERVICE.extra.length && /<h2\b/.test(x), `${tag} #${pg.xid} should be a panel with a title and ${SERVICE.extra.length} points`);
+    const target = pg.xLink === "contact" ? "#contact" : null, xb = [...x.matchAll(/<a\b[^>]*class="btn[^"]*"[^>]*>/g)].map((m) => parseAttrs(m[0])).pop() || {};
+    check(target ? xb.href === target : resolveRef(rel, xb.href || "").file === subRel(pgOf(pg.xLink), L.code), `${tag} the button of #${pg.xid} should lead to ${target || "the " + pg.xLink + " page"}`);
+    if (pg.id === "odoo") check(/(\bpaid\b|payant|مدفوع)/i.test(textOf(x)) && !/(\bfree\b|gratuit|مجاني)/i.test(textOf(x)), `${tag} #${pg.xid} must say the assessment is paid, and must not call it free`);
+    const fin = main.slice(at("contact"));
+    check(/<h2\b/.test(fin) && /\bbtn-primary\b/.test(fin) && /\shref="mailto:/.test(fin) && (cfg.whatsapp ? /\shref="https:\/\/wa\.me\//.test(fin) : true), `${tag} the last call needs a title, the WhatsApp button (when a number is set) and the e-mail button`);
+  }
+  if (pg.kind === "products") {
+    const cat = main.slice(at("catalogue"), at("sur-mesure"));
+    const cards = [...cat.matchAll(/<article\b[^>]*class="pcard"[\s\S]*?<\/article>/g)].map((m) => m[0]);
+    if (check(cards.length === PRODUCTS.length, `${tag} the catalogue should hold ${PRODUCTS.length} card(s) (found ${cards.length})`)) PRODUCTS.forEach((P, i) => {
+      const a = [...cards[i].matchAll(/<a\b[^>]*>/g)].map((m) => parseAttrs(m[0]));
+      check(a.length === 1 && resolveRef(rel, a[0].href || "").file === pRel(P, L.code), `${tag} the card of ${P.name} should have one button, leading to its ${L.code} page`);
+      check(new RegExp(`<h2\\b[^>]*>\\s*${P.name}\\s*</h2>`).test(cards[i]), `${tag} the card should be titled with the product's name, ${P.name}`);
+      const t = textOf(cards[i]);
+      check(!PRICE_WORDS[L.code].test(t) && !HEALTH_WORDS[L.code].test(t), `${tag} the card of ${P.name} says something about a price, a licence or health that nobody has confirmed`);
+      check(t.includes(`v${P.version}`) && t.includes(P.os), `${tag} the card of ${P.name} should show its version (v${P.version}) and ${P.os}`);
+    });
+    check(/<a class="textlink" href="#contact"/.test(main.slice(at("sur-mesure"), at("contact"))), `${tag} #sur-mesure should end with a link to #contact`);
+  }
+  if (pg.kind === "contact") {
+    const hero = main.slice(0, at("infos"));
+    check(/id="contact"/.test(hero) && (cfg.whatsapp ? /\shref="https:\/\/wa\.me\//.test(hero) : true) && /\shref="mailto:/.test(hero), `${tag} the first screen should hold the WhatsApp button (when a number is set) and the e-mail button, inside #contact`);
+    const info = main.slice(at("infos"), at("suite"));
+    check(count(info, /<li\b/g) === 3 && count(info, /<dt\b/g) === (cfg.whatsapp ? 6 : 5), `${tag} #infos should hold the three things to say first and ${cfg.whatsapp ? 6 : 5} ways to reach us`);
+    check(count(main.slice(at("suite")), /<li\b[^>]*class="how__step"/g) === 3, `${tag} #suite should hold 3 steps`);
+    check(info.includes(`dir="ltr">${cfg.email}<`), `${tag} the address ${cfg.email} should be written out (left to right) on the page`);
+  }
+  if (pg.kind === "legal") {
+    const prose = main.slice(at("mentions"));
+    const h2 = [...prose.matchAll(/<h2\b[^>]*\sid="([^"]+)"/g)].map((m) => m[1]);
+    check(JSON.stringify(h2) === JSON.stringify(["editeur", "hebergement", "donnees", "cookies", "propriete"]), `${tag} the notice should have the five parts publisher, hosting, data, cookies, property, in this order (found ${h2.join(", ")})`);
+    const LG = cfg.legal || {}, filled = ["registration", "taxId", "address"].filter((f) => LG[f] && String(LG[f]).trim()).length;
+    check(count(prose, /<dt\b/g) === 4 + filled, `${tag} the publisher list should show 4 lines plus each line filled in "legal" of src/site.json (${filled}); found ${count(prose, /<dt\b/g)}`);
+    check(count(prose, /(?<![\w-])(?:TODO|XXX|à compléter|to be completed)(?![\w-])/gi) === 0, `${tag} the notice contains a placeholder`);
+    const cook = prose.slice(prose.indexOf('id="cookies"'), prose.indexOf('id="propriete"'));
+    // what the page says it stores must be what the scripts store, and nothing else: no cookie anywhere
+    const jsFiles = fs.readdirSync(path.join(SITE, "assets/js")).filter((f) => f.endsWith(".js") && !f.startsWith("dict-"));
+    const keys = new Set(), usesCookie = [];
+    for (const f of jsFiles) { const src = read("assets/js/" + f); for (const m of src.matchAll(/(?:localStorage|sessionStorage)\s*\.\s*(?:get|set|remove)Item\(\s*["']([^"']+)["']/g)) keys.add(m[1]); if (/document\.cookie/.test(src)) usesCookie.push(f); }
+    check(keys.size > 0 && [...keys].every((k) => cook.includes(`<code dir="ltr">${k}</code>`)), `${tag} the cookies and storage part should name each key the scripts keep (${[...keys].join(", ")}) in <code dir="ltr">`);
+    check(usesCookie.length === 0, `${tag} the notice says there is no cookie, but ${usesCookie.join(", ")} writes document.cookie`);
+    check(/\d{4}/.test(textOf((main.match(/class="phero__lead"[^>]*>([\s\S]*?)<\/p>/) || [])[1] || "")), `${tag} the notice should show the date of its last update`);
+  }
+  pages.push({ code: `${L.code}/${pg.id}`.slice(0, 12), rel, htmlGz: gzKB(Buffer.from(html)), cssGz: gzKB(fs.readFileSync(path.join(SITE, "assets/css/styles.css"))), jsGz: gzKB(Buffer.concat(["boot", `dict-${L.code}`, "i18n", "ui", "theme", "main"].map((n) => fs.readFileSync(path.join(SITE, `assets/js/${n}.js`))))), scripts: scripts.length, title: title.length, desc: desc.length });
+}
+
+function checkPagesConfig() {
+  const kinds = new Set(["service", "products", "contact", "legal"]);
+  check(PAGES.length > 0 && PAGE_IDS.every((id) => pgOf(id)), `src/site.json "pages" should define ${PAGE_IDS.join(", ")} (the menu, the footer and the home page link to them)`);
+  check(PAGES.every((p) => p && kinds.has(p.kind) && /^[a-z][a-z0-9-]*$/.test(p.folder || "") && typeof p.dict === "string"), `every entry of "pages" needs a kind (${[...kinds].join(", ")}), a folder and a dict`);
+  const folders = [...PAGES.map((p) => p.folder), ...PRODUCTS.map((P) => (productPath(cfg, P, "fr") || "").replace(/\//g, ""))];
+  check(new Set(folders).size === folders.length, `two pages share a folder (${folders.join(", ")})`);
+  for (const L of cfg.langs) for (const pg of PAGES) {
+    const keys = [...["meta.title", "meta.desc", "eyebrow", "h1", "wa.text"], ...(pg.kind === "legal" ? [] : ["ld.desc"]), ...(pg.kind === "service" ? ["lead", "cta", "cta2", "stage.cap", "gain.title", "scope.title", "scope.lead", "steps.title", "x.eyebrow", "x.title", "x.p", "x.note", "x.cta", "faq.title"] : [])];
+    const lack = keys.filter((k) => typeof DICT[L.code][`${pg.dict}.${k}`] !== "string" || !DICT[L.code][`${pg.dict}.${k}`].trim());
+    check(lack.length === 0, `src/i18n/${L.code}.json: the ${pg.id} page lacks ${lack.map((k) => pg.dict + "." + k).join(", ")}`);
+  }
+}
+
 for (const L of cfg.langs) checkPage(L);
 for (const P of PRODUCTS) for (const L of cfg.langs) checkProduct(P, L);
+checkPagesConfig();
+for (const pg of PAGES) for (const L of cfg.langs) checkSubpage(pg, L);
+for (const [k, m, others] of [["title", subSeen.title, [seen.title, productSeen.title]], ["description", subSeen.desc, [seen.desc, productSeen.desc]]]) {
+  for (const [v, tags] of m) check(tags.length === 1 && !others.some((o) => o.has(v)), `the ${k} of a page is identical on ${tags.join(", ")} or on another page ("${v.slice(0, 50)}…"): each page and each language needs its own`);
+}
 for (const [k, m] of [["product page title", productSeen.title], ["product page description", productSeen.desc]]) {
   for (const [v, tags] of m) check(tags.length === 1, `the ${k} is identical on ${tags.join(", ")} ("${v.slice(0, 50)}…"): each language needs its own`);
 }
@@ -860,7 +1018,6 @@ for (const [v, langs] of productSeen.label) check(!v || langs.size === 1, `the v
 for (const [k, m] of [["title", seen.title], ["meta description", seen.desc]]) {
   for (const [v, langs] of m) check(langs.length === 1, `the ${k} is identical on ${langs.join(", ")} ("${v.slice(0, 50)}…"): each language needs its own`);
 }
-for (const [k, m] of Object.entries(seen.cx)) for (const [v, langs] of m) check(!v || langs.length === 1, `the carousel's "${k}" text is identical on ${langs.join(", ")} ("${v}"): each language needs its own`);
 
 // ---------- shared files ----------
 // sitemap.xml
@@ -869,8 +1026,8 @@ if (check(has("sitemap.xml"), "sitemap.xml is missing")) {
   const blocks = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
   const locs = blocks.map((b) => (b.match(/<loc>([^<]+)<\/loc>/) || [])[1]);
   // one group per page: the home page and each product page, every one in all its languages
-  const groups = [(code) => pageUrl(cfg, code), ...PRODUCTS.map((P) => (code) => productUrl(cfg, P, code))];
-  check(JSON.stringify(locs.sort()) === JSON.stringify(groups.flatMap((g) => cfg.langs.map((l) => g(l.code))).sort()), `sitemap.xml should list exactly the ${groups.length * cfg.langs.length} pages (${cfg.langs.length} languages of the home page and of each product page; found: ${locs.join(", ")})`);
+  const groups = [(code) => pageUrl(cfg, code), ...PAGES.map((pg) => (code) => subUrl(cfg, pg, code)), ...PRODUCTS.map((P) => (code) => productUrl(cfg, P, code))];
+  check(JSON.stringify(locs.sort()) === JSON.stringify(groups.flatMap((g) => cfg.langs.map((l) => g(l.code))).sort()), `sitemap.xml should list exactly the ${groups.length * cfg.langs.length} pages (${cfg.langs.length} languages of the home page, of each page and of each product page; found: ${locs.join(", ")})`);
   for (const b of blocks) {
     const loc = (b.match(/<loc>([^<]+)<\/loc>/) || [])[1], g = groups.find((f) => cfg.langs.some((l) => f(l.code) === loc));
     const wantAlt = g ? [...cfg.langs.map((l) => `${l.code}=${g(l.code)}`), `x-default=${g(cfg.xDefault)}`].sort().join("|") : "";
@@ -922,14 +1079,16 @@ if (check(has("llms.txt") && has("llms-full.txt"), "llms.txt and llms-full.txt a
     if (check(has(r.file), `llms.txt links to a missing file: ${m[1]}`) && r.hash && r.file.endsWith(".html")) check(pageIds(r.file).has(r.hash), `llms.txt anchor does not exist: ${m[1]}`);
   }
   for (const L of cfg.langs) check(full.includes(pageUrl(cfg, L.code)), `llms-full.txt should contain the ${L.code} page`);
+  // every other page is quotable too: listed once per language in llms.txt, one section per language in llms-full.txt
+  for (const pg of PAGES) for (const L of cfg.langs) check(l.includes(`](${subUrl(cfg, pg, L.code)})`) && full.includes(`URL: ${subUrl(cfg, pg, L.code)}`), `llms.txt / llms-full.txt should carry the ${L.code} page "${pg.id}"`);
   // each product is quotable too: named with its version and system in llms.txt, one section per language in llms-full.txt, linking only to this site
   for (const P of PRODUCTS) {
     check(l.includes(`](${productUrl(cfg, P, "en")})`) && l.includes(`Version ${P.version}, ${P.os}`), `llms.txt should list ${P.name} (its English page, its version ${P.version} and ${P.os})`);
     for (const L of cfg.langs) check(l.includes(`](${productUrl(cfg, P, L.code)})`) && full.includes(`URL: ${productUrl(cfg, P, L.code)}`), `llms.txt / llms-full.txt should carry the ${L.code} page of ${P.name}`);
   }
   check(full.length > 8000, "llms-full.txt looks too short");
-  // the clients are part of what an AI assistant can quote: once in llms.txt, once per language in llms-full.txt
-  for (const c of CLIENTS) {
+  // the confirmed clients are part of what an AI assistant can quote: once in llms.txt, once per language in llms-full.txt (none while every "confirmed" is false)
+  for (const c of shownClients(cfg)) {
     check(l.includes(`\n- ${c.name}\n`), `llms.txt does not list the client "${c.name}"`);
     check(full.split(`\n- ${c.name}\n`).length - 1 === cfg.langs.length, `llms-full.txt should list the client "${c.name}" once per language (${cfg.langs.length} times)`);
   }
@@ -938,8 +1097,8 @@ if (check(has("llms.txt") && has("llms-full.txt"), "llms.txt and llms-full.txt a
     const lower = [...new Set(text.replace(/https?:\/\/\S+/g, " ").match(/\b(?:odoo|wordpress|prestashop|flutter|django|python)\b/g) || [])];
     check(lower.length === 0, `${name} writes a product name in lower case (${lower.join(", ")}); fix it where the line is built (tools/seo.mjs) or in the dictionary`);
   }
-  // the price principle is a fact an assistant can quote: why no fixed rate is published, and in which currencies the quote comes
-  if (DICT.en) check(l.includes(DICT.en["facts.v5"]) && full.includes(DICT.en["facts.v5"]), "llms.txt and llms-full.txt should carry the pricing sentence (facts.v5): the price depends on the client and on the complexity of the project");
+  // the price principle is a fact an assistant can quote: FAQ 1 says why no fixed rate is published, and llms.txt repeats its first sentence
+  if (DICT.en) { const first = (DICT.en["faq.a1"].match(/^.+?[.!?](\s|$)/) || [DICT.en["faq.a1"]])[0].trim(); check(l.includes(first) && full.includes(first), "llms.txt and llms-full.txt should carry the first sentence of FAQ 1 (the price depends on the client and on the complexity of the project)"); }
   // the founder's profiles are written as plain text (never as a markdown link to another host)
   for (const k of ["github", "linkedin"]) if (PROFILES[k]) check(l.includes(`: ${PROFILES[k]}\n`) && !l.includes(`](${PROFILES[k]}`), `llms.txt should write the founder's ${k} address as plain text (${PROFILES[k]})`);
 }
@@ -954,8 +1113,8 @@ if (check(has("llms.txt") && has("llms-full.txt"), "llms.txt and llms-full.txt a
   check(validMail, `"email" in src/site.json is not an e-mail address (got ${JSON.stringify(cfg.email)})`);
   check(legacy.every((h) => typeof h === "string" && /^[a-z0-9.-]+\.[a-z]{2,}$/.test(h) && h !== hostname), `"legacyHosts" in src/site.json must be plain host names (no https://, no path) and must not contain the current host ${hostname}`);
   if (!hostname.endsWith(".github.io") && validMail) check(mail.toLowerCase().endsWith("@" + hostname), `the contact address ${mail} is not on the site's own domain ${hostname}; visitors may take "GrowDev" and that address for two companies (docs/UX-AUDIT.md)`, "warn");
-  const pageFiles = [...cfg.langs.map((L) => (L.path === "/" ? "index.html" : L.path.slice(1) + "index.html")), ...PRODUCTS.flatMap((P) => cfg.langs.map((L) => productPath(cfg, P, L.code).slice(1) + "index.html"))];
-  const files = [...pageFiles, "404.html", "assets/js/config.js", ...cfg.langs.map((L) => `assets/js/dict-${L.code}.js`), "llms.txt", "llms-full.txt", "sitemap.xml", "robots.txt", "site.webmanifest"].filter(has);
+  const pageFiles = [...cfg.langs.map((L) => (L.path === "/" ? "index.html" : L.path.slice(1) + "index.html")), ...PAGES.flatMap((pg) => cfg.langs.map((L) => subPath(cfg, pg, L.code).slice(1) + "index.html")), ...PRODUCTS.flatMap((P) => cfg.langs.map((L) => productPath(cfg, P, L.code).slice(1) + "index.html"))];
+  const files = [...pageFiles, "404.html", ...cfg.langs.map((L) => `assets/js/dict-${L.code}.js`), "llms.txt", "llms-full.txt", "sitemap.xml", "robots.txt", "site.webmanifest"].filter(has);
   const MAIL = /[A-Za-z0-9._%+-]+@[A-Za-z][A-Za-z0-9-]*(?:\.[A-Za-z][A-Za-z0-9-]*)*\.[A-Za-z]{2,}/g;   // a name, an @, a host that starts with a letter (so "logo@2x.png" is not an address)
   for (const f of files) {
     const text = read(f);
@@ -1011,17 +1170,12 @@ if (check(has("site.webmanifest"), "site.webmanifest is missing")) {
 }
 
 // ---------- no price on the site ----------
-// The price of a project depends on the client and on how complex the project is, so the site states no amount and the simulator turns hours into
-// hours only (docs/SEO-GEO-AEO.md, "No price"). The page-level rules (text, attributes, meta tags, JSON-LD) are in checkPage; these cover what a page
-// is built from: the scripts, the styles, the three source dictionaries, the 404 page and the files written for AI assistants.
+// The price of a project depends on the client and on how complex the project is, so the site states no amount (not even for the paid assessment).
+// The page-level rules (text, attributes, meta tags, JSON-LD) are in checkPage; these cover what a page is built from: the three source dictionaries,
+// the 404 page and the files written for AI assistants.
 {
   const text = (f) => (has(f) ? read(f) : "");
-  check(!/hourlyCost|defaultCurrency/.test(text("assets/js/config.js")), "site/assets/js/config.js still holds a price list (hourlyCost / defaultCurrency): the site never turns hours into money");
-  check(!/hourlyCost|defaultCurrency|curfmt|s-rate|s-cur|r-value|r-rate/.test(text("assets/js/calculator.js")), "site/assets/js/calculator.js still computes or writes a cost (hourlyCost, curfmt, #s-rate, #s-cur, #r-value, #r-rate)");
-  check(!/sim__cost|res__money|res__value|res__rate/.test(text("assets/css/styles.css")), "site/assets/css/styles.css still styles the removed cost block (sim__cost, res__money, res__value, res__rate)");
   for (const L of cfg.langs) {
-    const keys = Object.keys(DICT[L.code]).filter((k) => /^(?:cur|curfmt)\./.test(k) || /^sim\.(?:cost|rate|cur)\b/.test(k) || k === "sim.res.value" || k === "sim.res.rate");
-    check(keys.length === 0, `src/i18n/${L.code}.json still has price keys: ${keys.join(", ")}`);
     const hit = Object.entries(DICT[L.code]).find(([, v]) => typeof v === "string" && amountIn(v));
     check(!hit, `src/i18n/${L.code}.json: "${hit && hit[0]}" states an amount ("${hit && amountIn(hit[1])}"): the price depends on the client and on the complexity of the project`);
   }
@@ -1042,6 +1196,7 @@ if (check(has("site.webmanifest"), "site.webmanifest is missing")) {
   check(new Set(CL.map((c) => c.logo)).size === CL.length, `src/site.json: two clients use the same logo file`);
   for (const c of CL) {
     check(typeof c.name === "string" && c.name.trim() !== "" && typeof c.logo === "string" && c.logo.trim() !== "", `src/site.json: every client needs a "name" and a "logo" file name (got ${JSON.stringify(c)})`);
+    check(typeof c.confirmed === "boolean", `src/site.json: client "${c.name}" needs "confirmed": true or false (a logo goes live only after that client has agreed in writing)`);
     if (c.lang !== undefined) check(cfg.langs.some((o) => o.code === c.lang), `src/site.json: client "${c.name}" has an unknown "lang" (${c.lang}); use one of ${cfg.langs.map((o) => o.code).join(", ")}`);
     if (/[؀-ۿ]/.test(c.name || "")) check(c.lang === "ar", `src/site.json: the client name "${c.name}" is written in Arabic, so it needs "lang": "ar" (screen readers use it to pronounce the name)`);
   }
@@ -1052,35 +1207,12 @@ if (check(has("site.webmanifest"), "site.webmanifest is missing")) {
   } else check(!CL.length, `${dir}/ is missing but src/site.json lists clients`);
 }
 
-// ---------- technology logos ----------
-// <li data-logo="odoo">Odoo</li> in the template becomes a logo chip (tools/build.mjs). The pictures live in site/assets/img/tech/ (docs/LOGOS.md).
-{
-  const dir = "assets/img/tech";
-  if (check(has(dir) && TECH_FILES.length >= 12, `${dir}/ is missing or holds fewer than 12 logos`)) {
-    for (const f of TECH_FILES) {
-      const n = `${dir}/${f}`, svg = read(n), open = (svg.match(/^<svg\b[^>]*>/) || [""])[0], bytes = Buffer.byteLength(svg);
-      check(/^[a-z0-9-]+\.svg$/.test(f), `${n}: use a lower-case name made of letters, digits and hyphens (it is the id written in data-logo)`);
-      check(/\sxmlns="http:\/\/www\.w3\.org\/2000\/svg"/.test(open) && /\sviewBox="[^"]+"/.test(open) && /\swidth="\d+"/.test(open) && /\sheight="\d+"/.test(open), `${n}: the <svg> needs xmlns, viewBox, width and height (the build reads the logo's shape from them)`);
-      check(!/<script|\son[a-z]+\s*=|<image\b|<foreignObject|<style\b|\bhref\s*=|url\(|javascript:|<!ENTITY|<!DOCTYPE/i.test(svg.replace(/<!--[\s\S]*?-->/g, "")), `${n}: a logo must be a plain drawing: no script, event handler, linked file, style sheet or entity`);
-      check(bytes <= 6144, `${n} is ${bytes} bytes (budget 6 KB per logo): use the simple version of the mark`);
-      check(/\b(CC0|MIT|CC[ -]BY|Apache|BSD)\b/i.test((svg.match(/<!--([\s\S]*?)-->/) || [])[1] || ""), `${n}: add a comment right after the <svg> tag saying where the logo comes from and under which licence (CC0, MIT, CC BY...). See docs/LOGOS.md`);
-      const d = imageSize(path.join(SITE, n));
-      check(!!d && d.w / d.h >= 0.4 && d.w / d.h <= 5, `${n}: its shape is unreadable or too extreme (width/height ${d ? d.w + "x" + d.h : "?"})`);
-    }
-    // a logo nobody shows is weight for nothing
-    for (const f of TECH_FILES) check(techUsed.has(f.replace(/\.svg$/, "")), `${dir}/${f} is not used by any data-logo in the template (delete the file, or use it)`, "warn");
-  }
-}
-
 // ---------- keyboard focus ----------
 // Every control shows a 2 px ring when it has keyboard focus (the global :focus-visible rule). The project builder's fields once switched it off and relied on a
 // border colour change: in the light theme that goes from a grey to a blue of almost the same lightness (1.09:1, measured on 26 Nov 2026), so a keyboard user could lose their place.
 {
   const focusCss = has("assets/css/styles.css") ? read("assets/css/styles.css") : "";
-  check(/(?:^|\n):focus-visible\s*\{[^}]*outline\s*:\s*2px\s+solid\s+var\(--sky\)/.test(focusCss), `styles.css: the global :focus-visible rule (2px solid var(--sky)) is missing: controls would show no ring for keyboard users`);
-  const fieldFocus = focusCss.match(/\.field input:focus[^{]*\{([^}]*)\}/);
-  check(!!fieldFocus, `styles.css: the rule for focused form fields (.field input:focus) is missing`);
-  check(!fieldFocus || !/outline\s*:\s*(?:0|none)\b/.test(fieldFocus[1]), `styles.css: .field input:focus removes the outline. Keep the ring (the global :focus-visible rule): in the light theme the border colour alone barely changes, so a keyboard user would lose their place`);
+  check(/(?:^|\n):focus-visible\s*\{[^}]*outline\s*:\s*2px\s+solid\s+var\(--grow-ink\)/.test(focusCss), `styles.css: the global :focus-visible rule (2px solid var(--grow-ink)) is missing: controls would show no ring for keyboard users`);
 }
 
 // ---------- theme: light / dark ----------
@@ -1088,8 +1220,8 @@ if (check(has("site.webmanifest"), "site.webmanifest is missing")) {
 // A visitor switches with the toggle in the header; the wave that plays on the switch is drawn by assets/js/theme.js.
 // These checks keep the two themes in step, so that a colour added later cannot silently be unreadable in one of them.
 {
-  const DEFAULT_THEME = cfg.defaultTheme || "dark";
-  const THEME_COLOR = { dark: "#020b18", light: "#eef3f8", ...(cfg.themeColor || {}) };
+  const DEFAULT_THEME = cfg.defaultTheme || "light";
+  const THEME_COLOR = { dark: "#181818", light: "#fafaf7", ...(cfg.themeColor || {}) };
   check(["dark", "light", "system"].includes(DEFAULT_THEME), `src/site.json: "defaultTheme" must be "dark", "light" or "system" (got "${DEFAULT_THEME}")`);
 
   // --- colour helpers (WCAG 2 relative luminance) ---
@@ -1101,9 +1233,6 @@ if (check(has("site.webmanifest"), "site.webmanifest is missing")) {
 
   // --- the two token blocks of styles.css ---
   const css = has("assets/css/styles.css") ? read("assets/css/styles.css") : "";
-  // For a visitor who asked for less motion the logo strip stops and wraps onto rows. Its list must be allowed to shrink to the row: with flex:none it stays one
-  // 1,500 px line, clipped on both sides, and on the Arabic page it made the page scroll sideways (found 27 Nov 2026).
-  check(/@media \(prefers-reduced-motion:reduce\)\{[\s\S]*?\.marquee__set\{[^}]*flex:0 1 auto[^}]*\}[\s\S]*?\n\}/.test(css), "styles.css: in the prefers-reduced-motion block, .marquee__set needs flex:0 1 auto so that the logos wrap onto rows instead of running off both sides (and, on the Arabic page, making the page scroll sideways)");
   const darkBlock =(css.match(/(?:^|\n)(:root\{[\s\S]*?\n\})/) || [])[1] || "";
   const lightBlock = (css.match(/(?:^|\n)(:root\[data-theme="light"\]\{[\s\S]*?\n\})/) || [])[1] || "";
   const tokensOf = (b) => Object.fromEntries([...b.matchAll(/(--[\w-]+)\s*:\s*([^;}]+)[;}]/g)].map((m) => [m[1], m[2].trim()]));
@@ -1112,7 +1241,7 @@ if (check(has("site.webmanifest"), "site.webmanifest is missing")) {
   check(Object.keys(dark).length > 20 && Object.keys(light).length > 20, "styles.css: could not read the theme tokens (:root and :root[data-theme=\"light\"] blocks)");
 
   // Tokens that are the same in both themes on purpose (typography, geometry, and values built from other tokens). Everything else needs a light value.
-  const SHARED = new Set(["--ease", "--font-body", "--font-display", "--font-mono", "--grad", "--gut", "--header-h", "--line", "--line-2", "--on-grow", "--r-card", "--r-chip", "--wrap"]);
+  const SHARED = new Set(["--ease", "--ease-toggle", "--font-body", "--font-display", "--gut", "--header-h", "--on-btn", "--logo-plate", "--r-btn", "--r-card", "--r-toggle", "--wrap"]);
   const missing = Object.keys(dark).filter((k) => !(k in light) && !SHARED.has(k));
   check(missing.length === 0, `styles.css: ${missing.join(", ")} defined for the dark theme only. Give each a value in :root[data-theme="light"] (or list it as shared in tools/check.mjs if it is the same in both)`);
   const stray = Object.keys(light).filter((k) => !(k in dark));
@@ -1144,19 +1273,18 @@ if (check(has("site.webmanifest"), "site.webmanifest is missing")) {
         for (const [sn, sv] of surf) check(ratio(fg, sv) >= min, `styles.css (${th}): ${what} ${n} (${fg}) on ${sn} (${sv}) has contrast ${ratio(fg, sv).toFixed(2)}:1, below ${min}:1`);
       }
     };
-    need(["--ink", "--ink-2", "--muted", "--grow-ink", "--sky-ink", "--gold-ink"], 4.5, "text colour");
-    need(["--grow", "--grow-2", "--sky", "--gold", "--violet"], 3, "graphic colour");
-    const gi = stopsOf(T, "--grad-ink");
-    check(gi.length >= 2, `styles.css (${th}): --grad-ink should be a gradient of #rrggbb stops`);
-    for (const c of gi) for (const [sn, sv] of surf) check(ratio(c, sv) >= 3, `styles.css (${th}): gradient-text stop ${c} on ${sn} (${sv}) has contrast ${ratio(c, sv).toFixed(2)}:1, below 3:1 (large text)`);
-    // text on the gradient buttons
-    const onGrow = resolve(T, "--on-grow");
-    for (const c of [resolve(T, "--grow"), resolve(T, "--grow-2"), resolve(T, "--sky")]) check(isHex(onGrow) && isHex(c) && ratio(onGrow, c) >= 4.5, `styles.css (${th}): button text ${onGrow} on ${c} has contrast ${isHex(c) && isHex(onGrow) ? ratio(onGrow, c).toFixed(2) : "?"}:1, below 4.5:1`);
+    need(["--ink", "--ink-2", "--muted", "--grow-ink"], 4.5, "text colour");
+    need(["--grow"], 3, "graphic colour");
+    // text on the green buttons (rest and hover) and on the tinted panels
+    const onBtn = resolve(T, "--on-btn");
+    for (const n of ["--btn", "--btn-hover"]) { const c = resolve(T, n); check(isHex(onBtn) && isHex(c) && ratio(onBtn, c) >= 4.5, `styles.css (${th}): button text ${onBtn} on ${n} (${c}) has contrast ${isHex(c) && isHex(onBtn) ? ratio(onBtn, c).toFixed(2) : "?"}:1, below 4.5:1`); }
+    const tint = resolve(T, "--tint");
+    for (const n of ["--ink", "--ink-2", "--grow-ink"]) { const c = resolve(T, n); check(isHex(tint) && isHex(c) && ratio(c, tint) >= 4.5, `styles.css (${th}): ${n} (${c}) on --tint (${tint}) has contrast ${isHex(c) && isHex(tint) ? ratio(c, tint).toFixed(2) : "?"}:1, below 4.5:1`); }
   }
 
   // --- no colour written directly in a rule: it would look the same in both themes ---
   // Colours built from tokens (rgba(var(--g-rgb), .3)) are fine. These few are drawn the same in both themes on purpose.
-  const ALLOWED_RAW = new Set(["#ffeaa9", "#f2b230", "#b9760d", "#8a5608", "#7a4a05", "rgba(255,255,255,.2)", "#000"]); // gold coins, a highlight, a mask cut
+  const ALLOWED_RAW = new Set(["#000"]); // the mask cut of the theme toggle
   const rules = css.replace(darkBlock, "").replace(lightBlock, "");
   const raw = [...rules.matchAll(/#[0-9a-fA-F]{3,8}\b|rgba?\(\s*(?!var\()[^)]*\)|hsla?\([^)]*\)/g)].map((m) => m[0].replace(/\s+/g, "").toLowerCase());
   const bad = [...new Set(raw.filter((c) => !ALLOWED_RAW.has(c)))];
@@ -1164,21 +1292,16 @@ if (check(has("site.webmanifest"), "site.webmanifest is missing")) {
   const lightOnly = (css.match(/:root\[data-theme="light"\][^{]*\{/g) || []).length;
   check(lightOnly >= 1, "styles.css: no light-theme override rules found");
 
-  // --- SVG art in the page: every gradient has a light-theme colour, and no stray colours ---
-  const tpl = fs.readFileSync(path.join(ROOT, "src/index.template.html"), "utf8");
-  for (const g of tpl.matchAll(/<linearGradient id="([^"]+)"[^>]*>([\s\S]*?)<\/linearGradient>/g)) {
-    const stops = (g[2].match(/<stop\b/g) || []).length;
-    for (let i = 1; i <= stops; i++) check(css.includes(`[data-theme="light"] #${g[1]} stop:nth-child(${i})`), `styles.css: stop ${i} of the SVG gradient #${g[1]} has no light-theme colour ("…[data-theme=\\"light\\"] #${g[1]} stop:nth-child(${i}) {stop-color: …}")`);
-  }
-  check(css.includes('[data-theme="light"] .mcore'), "styles.css: the system-map core icon (.mcore) has no light-theme override");
-  const MARKUP_OK = new Set(["#fff", "#2fe56a", "#10ce97", "#00bafc", "#7dffa5"]); // the mask, and the neon art that the light theme recolours with CSS
-  const markupFiles = [path.join(ROOT, "src/index.template.html"), path.join(ROOT, "src/product.template.html"), ...(fs.existsSync(path.join(ROOT, "src/partials")) ? fs.readdirSync(path.join(ROOT, "src/partials")).sort().map((f) => path.join(ROOT, "src/partials", f)) : [])].filter((f) => fs.existsSync(f));
+  const MARKUP_OK = new Set(["#fff"]); // the toggle's mask
+  const markupFiles = [path.join(ROOT, "src/index.template.html"), path.join(ROOT, "src/product.template.html"), ...["service", "products", "contact", "legal"].map((n) => path.join(ROOT, `src/${n}.template.html`)), ...(fs.existsSync(path.join(ROOT, "src/partials")) ? fs.readdirSync(path.join(ROOT, "src/partials")).sort().map((f) => path.join(ROOT, "src/partials", f)) : [])].filter((f) => fs.existsSync(f));
   const tplAll = markupFiles.map((f) => fs.readFileSync(f, "utf8")).join("\n");
+  check(!/<(?:linear|radial)Gradient\b/.test(tplAll) && !/(?:linear|radial|conic)-gradient\(/.test(css), "the design is flat: no gradient in the templates or in styles.css");
   const strayMarkup = [...new Set([...tplAll.replace(/<style[\s\S]*?<\/style>/g, "").matchAll(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g)].map((m) => m[0].toLowerCase()))].filter((c) => !MARKUP_OK.has(c));
   check(strayMarkup.length === 0, `the templates (src/index.template.html, src/product.template.html, src/partials/): colour(s) written in the markup: ${strayMarkup.join(", ")}. Colours belong in styles.css, where each theme can change them`);
 
   // --- every page: default theme, browser-bar colours, toggle, scripts in the right order ---
   const themePages = [...cfg.langs.map((Lg) => ({ Lg, rel: Lg.path === "/" ? "index.html" : Lg.path.slice(1) + "index.html", tag: `[${Lg.code}]`, product: false })),
+    ...PAGES.flatMap((pg) => cfg.langs.map((Lg) => ({ Lg, rel: subPath(cfg, pg, Lg.code).slice(1) + "index.html", tag: `[${Lg.code}/${pg.id}]`, product: false }))),
     ...PRODUCTS.flatMap((P) => cfg.langs.map((Lg) => ({ Lg, rel: productPath(cfg, P, Lg.code).slice(1) + "index.html", tag: `[${Lg.code}/${P.id}]`, product: true })))];
   for (const { Lg, rel, tag, product } of themePages) {
     if (!has(rel)) continue;
@@ -1194,7 +1317,6 @@ if (check(has("site.webmanifest"), "site.webmanifest is missing")) {
     check(!!boot && !/\b(defer|async)\b/.test(boot), `${tag} boot.js must be a plain <script> in <head> (no defer/async): it sets the theme before the first paint, so the page never flashes`);
     const iTheme = html.search(/<script\b[^>]*assets\/js\/theme\.js/), iMain = html.search(/<script\b[^>]*assets\/js\/main\.js/);
     check(iTheme > -1 && iMain > -1 && iTheme < iMain, `${tag} theme.js must load before main.js`);
-    if (CLIENTS.length && !product) { const iCar = html.search(/<script\b[^>]*assets\/js\/carousel\.js/); check(iCar > -1 && iCar < iMain, `${tag} carousel.js must load before main.js (main.js starts the carousel)`); }
     // the toggle
     const btnHtml = (html.match(/<button\b[^>]*id="theme-toggle"[\s\S]*?<\/button>/) || [""])[0];
     const ba = parseAttrs((btnHtml.match(/^<button\b[^>]*>/) || [""])[0]);
@@ -1282,7 +1404,7 @@ if (check(has("site.webmanifest"), "site.webmanifest is missing")) {
     check(!stretched.length, `these rules set a width on an image that has width and height attributes, but no height, so the image can be stretched: ${stretched.join(", ")}. Add height:auto`);
   }
 
-  // --- client logos: the logo files have white backgrounds, so each logo sits on a white plate in BOTH themes (--logo-plate). The picture is fitted
+  // --- client logos (a still grid, shown only for clients with "confirmed": true): the logo files have white backgrounds, so each logo sits on a white plate in BOTH themes (--logo-plate). The picture is fitted
   //     inside the plate (object-fit: contain), so a logo of any shape is neither cropped nor stretched. A client's logo is shown as supplied: it is never
   //     recoloured (no filter, blend mode or opacity), not even to "fit" the dark theme. ---
   if (CLIENTS.length) {
@@ -1296,49 +1418,6 @@ if (check(has("site.webmanifest"), "site.webmanifest is missing")) {
     check(pic.some(([p, v]) => p === "object-fit" && v === "contain"), "styles.css: `.client img` needs object-fit: contain, so a logo of any shape is fitted in its plate and never stretched or cropped");
     const recoloured = pic.filter(([p, v]) => /^(?:-webkit-)?filter$/.test(p) && v !== "none" || p === "mix-blend-mode" && v !== "normal" || p === "opacity" && v !== "1").map(([p, v]) => `${p}: ${v}`);
     check(!recoloured.length, `styles.css: \`.client img\` changes the look of the client's logo (${recoloured.join("; ")}). Logos are shown exactly as supplied`);
-
-    // the carousel: assets/js/carousel.js moves the belt, but the stylesheet decides what a visitor sees without it and before it has started
-    const rulesOf = (test) => [...bareCss.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter((m) => m[1].split(",").some((x) => test(x.trim().replace(/\s+/g, " "))))
-      .flatMap((m) => m[2].split(";").map((d) => { const i = d.indexOf(":"); return i < 0 ? null : [d.slice(0, i).trim().toLowerCase(), d.slice(i + 1).trim().toLowerCase().replace(/\s+/g, "")]; }).filter(Boolean));
-    check(rulesOf((x) => x.endsWith(".carousel__viewport")).some(([p, v]) => p === "touch-action" && v === "pan-y"), "styles.css: the carousel window (.carousel__viewport) needs touch-action: pan-y. Without it the browser keeps the horizontal swipe for itself (the belt cannot be dragged) or blocks the vertical one (the page cannot be scrolled from the carousel)");
-    check(rulesOf((x) => x === ".carousel__viewport").some(([p, v]) => p === "overflow" && /^(?:hidden|clip)$/.test(v)), "styles.css: .carousel__viewport must clip (overflow: hidden or clip), or the plates waiting outside the window would show and the page would scroll sideways");
-    check(rulesOf((x) => x === ".js .carousel:not(.is-static) .clients").some(([p, v]) => p === "flex-wrap" && v === "nowrap"), "styles.css: the belt (.js .carousel:not(.is-static) .clients) must be one row (flex-wrap: nowrap)");
-    check(/\.carousel__btn\[hidden\]\s*\{[^}]*display\s*:\s*none/.test(bareCss), "styles.css: `.carousel__btn[hidden]{display:none}` is missing: the button's own display would override the hidden attribute and Pause would stay visible with reduced motion");
-    const barBase = rulesOf((x) => x === ".carousel__bar"), barJs = rulesOf((x) => x === ".js .carousel__bar");
-    check(barBase.some(([p, v]) => p === "display" && v === "none"), "styles.css: .carousel__bar must be display:none by default: without JavaScript its buttons would do nothing");
-    check(barJs.some(([p, v]) => p === "visibility" && v === "hidden") && !barJs.some(([p, v]) => p === "display" && v === "none"), "styles.css: with JavaScript the bar must keep its room before the script starts (.js .carousel__bar: display flex + visibility hidden), otherwise the page jumps when the bar appears");
-    check(!plate.some(([p]) => p === "transform" || p === "transition"), "styles.css: `.client` must not set transform or transition: the carousel script moves the plates with transforms, and a CSS one would fight it");
-    check(/\.carousel__btn--prev svg\s*\{[^}]*transform\s*:\s*scaleX\(-1\)/.test(bareCss) && /\[dir="rtl"\]\s*\.carousel__btn--prev svg\s*\{[^}]*transform\s*:\s*none/.test(bareCss) && /\[dir="rtl"\]\s*\.carousel__btn--next svg\s*\{[^}]*transform\s*:\s*scaleX\(-1\)/.test(bareCss), "styles.css: the arrows must point the way the belt goes: Previous flipped in left-to-right pages, Next flipped in Arabic ([dir=rtl])");
-    // how many plates are in view: --show on .carousel (the belt) and on html:not(.js) .carousel (the wall, which wraps onto rows and so needs whole numbers)
-    for (const m of bareCss.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
-      const v = (m[2].match(/(?:^|;)\s*--show\s*:\s*([^;]+)/) || [])[1];
-      if (v === undefined) continue;
-      const sel = m[1].trim().replace(/\s+/g, " "), x = Number(v.trim()), n = CLIENTS.length;
-      if (sel === ".carousel") {
-        if (!check(Number.isFinite(x) && x >= 1, `styles.css: .carousel --show is "${v.trim()}"; it must be a number, at least 1 (how many plates are in view)`)) continue;
-        check(!(x > n - 1 && x < n), `styles.css: .carousel --show: ${x} with ${n} clients. Between ${n - 1} and ${n} the belt cannot fill its window all the way round, so it falls back to the still wall. Show ${n - 1} or fewer, or ${n} or more`, "warn");
-        check(x < n, `styles.css: .carousel --show: ${x} shows every client at once, so the belt never moves at that width (a carousel needs at least one client out of view)`, "warn");
-      } else if (sel === "html:not(.js) .carousel") check(Number.isInteger(x) && x >= 1, `styles.css: ${sel} --show is "${v.trim()}"; without JavaScript the plates wrap onto rows, so it must be a whole number`);
-    }
-
-    // the carousel's script
-    const carJs = has("assets/js/carousel.js") ? read("assets/js/carousel.js") : "";
-    if (check(!!carJs, "assets/js/carousel.js is missing: without it the Clients section stays a still wall")) {
-      for (const [needle, why] of [
-        ["prefers-reduced-motion", "it must not move by itself for a visitor who asked for less motion"],
-        ["visibilitychange", "it must wait while the tab is hidden"],
-        ["IntersectionObserver", "it must wait while the section is out of view, and load the logos before they slide in"],
-        ['"eager"', "the plates outside the window are loading=lazy, and a browser never loads a lazy picture that an ancestor clips away: they must be switched to eager shortly before the section is reached"],
-        ["pointercancel", "it must cope with the browser taking a touch gesture over (a vertical swipe scrolls the page)"],
-        ["ResizeObserver", "it must follow the window being resized or turned"],
-        ["data-play", "the Pause/Play button swaps its label between data-pause and data-play"]
-      ]) check(carJs.includes(needle), `assets/js/carousel.js no longer contains ${needle}: ${why}`);
-      const every = Number((carJs.match(/\bEVERY\s*=\s*(\d+)/) || [])[1]), glide = Number((carJs.match(/\bGLIDE\s*=\s*(\d+)/) || [])[1]);
-      check(every >= 2500, `assets/js/carousel.js: EVERY = ${every || "?"} ms. A logo needs at least 2.5 s in view before the belt moves on`);
-      check(glide >= 300 && glide <= 1200, `assets/js/carousel.js: GLIDE = ${glide || "?"} ms. A step should take between 0.3 and 1.2 s: quicker is a jerk, slower is sluggish`);
-      check(/GD\.carousel\s*=\s*\{/.test(carJs) && /\binit\s*:/.test(carJs), "assets/js/carousel.js must export GD.carousel.init");
-    }
-    check(/GD\.carousel\.init\(\)/.test(has("assets/js/main.js") ? read("assets/js/main.js") : ""), "assets/js/main.js must call GD.carousel.init(), or the logos never move");
   }
 
   // --- the wave: theme.js is run here, in Node, and the shape it draws is checked for every screen size ---

@@ -1,0 +1,56 @@
+<!--include:head-->
+
+<!--include:header-->
+<!--include:icons-->
+
+<main id="main">
+
+<!-- The products page: one card per product of src/site.json, then the custom-tool offer, then the last call -->
+<section class="phero phero--solo" aria-labelledby="page-title">
+  <div class="wrap">
+    <div class="phero__copy">
+      <nav class="crumbs" aria-label="Fil d’Ariane" data-i18n-attr="aria-label:bc.label">
+        <ol>
+          <li><a href="{{home}}" data-i18n="bc.home"></a></li>
+          <li><span aria-current="page" data-i18n="%%crumb%%"></span></li>
+        </ol>
+      </nav>
+      <p class="eyebrow" data-i18n="%%dict%%.eyebrow"></p>
+      <h1 id="page-title" data-i18n="%%dict%%.h1"></h1>
+      <p class="phero__lead" data-i18n="%%dict%%.lead"></p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="catalogue" style="padding-top:0">
+  <div class="wrap">
+    <div class="plist">
+      {{productCards}}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="sur-mesure" aria-labelledby="custom-title" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <p class="eyebrow" data-i18n="%%dict%%.custom.eyebrow"></p>
+      <h2 class="h2" id="custom-title" data-i18n="%%dict%%.custom.title"></h2>
+      <p class="lead" data-i18n="%%dict%%.custom.p"></p>
+      <a class="textlink" href="#contact"><span data-i18n="%%dict%%.custom.cta"></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!--include:final-->
+</main>
+
+<!--include:footer-->
+<!--include:quick-->
+
+<script src="{{base}}assets/js/dict-{{lang}}.js"></script>
+<script src="{{base}}assets/js/i18n.js"></script>
+<script src="{{base}}assets/js/ui.js"></script>
+<script src="{{base}}assets/js/theme.js"></script>
+<script src="{{base}}assets/js/main.js"></script>
+</body>
+</html>

@@ -2,7 +2,8 @@
 // GrowDev static build — zero dependencies (Node 18+).
 //   src/index.template.html + src/i18n/{fr,ar,en}.json  ->  site/index.html, site/ar/index.html, site/en/index.html
 //   src/product.template.html + the "products" of src/site.json  ->  one page per product and language (site/planifixator/, site/ar/planifixator/, site/en/planifixator/)
-//   src/partials/*.html (head, header, footer, icon sprite) are shared by both templates.
+//   src/{service,products,contact,legal}.template.html + the "pages" of src/site.json  ->  one page per page and language (site/odoo/, site/websites/, site/products/, site/contact/, site/legal/ and their /ar/ and /en/ twins)
+//   src/partials/*.html (head, header, footer, phone bar, last call, icon sprite) are shared by all the templates.
 //   plus runtime dictionaries, sitemap.xml, robots.txt, llms.txt, llms-full.txt and (custom domains only) CNAME.
 //   The site address is the single "url" setting in src/site.json; everything above is derived from it.
 // Usage: node tools/build.mjs [--out DIR] [--index-links]
@@ -13,7 +14,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { execSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { jsonLd, productJsonLd, sitemap, robots, llms, llmsFull, pageUrl, productPath, productUrl } from "./seo.mjs";
+import { jsonLd, productJsonLd, pageJsonLd, sitemap, robots, llms, llmsFull, pageUrl, productPath, productUrl, pagesOf, subPath, subUrl, crumbKey } from "./seo.mjs";
 import { imageSize } from "./imgsize.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -50,6 +51,16 @@ const partial = (name, vars) => {
 const withPartials = (tpl, vars) => tpl.replace(/^<!--include:([\w-]+)-->$/gm, (m, name) => partial(name, vars));
 const HOME_TEMPLATE = withPartials(template, { brandKey: "brand.aria" });
 const PRODUCT_TEMPLATE = withPartials(productTemplate, { brandKey: "brand.home" });
+// The other pages ("pages" in src/site.json, see tools/seo.mjs): one template per kind.
+const PAGES = pagesOf(cfg);
+const KINDS = ["service", "products", "contact", "legal"];
+const PAGE_TEMPLATES = Object.fromEntries(KINDS.map((kind) => {
+  const f = path.join(ROOT, `src/${kind}.template.html`);
+  if (!fs.existsSync(f)) { fail(`src/${kind}.template.html does not exist`); return [kind, ""]; }
+  return [kind, withPartials(fs.readFileSync(f, "utf8"), { brandKey: "brand.home" })];
+}));
+const MOCK_NAMES = ["mockShop", "mockOdoo", "mockStock", "mockTrack", "mockPhone"];
+const HAS_CONTACT_BLOCK = ["service", "products", "contact"];   // these pages carry a #contact block themselves; the others send the visitor to the contact page
 
 // Asset versions. GitHub Pages lets a browser keep a stylesheet or a script for about ten minutes without asking again, and nothing in
 // a file name changes when the file does. After a deploy a visitor could therefore receive the NEW page with the OLD stylesheet: a broken
@@ -64,15 +75,16 @@ const assetVersion = (relPath, where) => {
 const CODE_REF = /(<(?:link|script)\b[^>]*?\s(?:href|src)=")((?:(?:\.\.\/)+|\/)?assets\/(?:css|js)\/[\w.-]+\.(?:css|js))(?:\?v=[0-9a-f]*)?(")/g;
 const versionCodeRefs = (html, where) => html.replace(CODE_REF, (m, a, ref, c) => `${a}${ref}?v=${assetVersion(ref.replace(/^(?:(?:\.\.\/)+|\/)/, ""), where)}${c}`);
 
-// Theme: "dark" is the GrowDev look. "defaultTheme" is what a first-time visitor sees ("dark", "light", or "system" = follow the device);
+// Theme: "light" is what a first-time visitor sees (palette A). "defaultTheme" is what a first-time visitor sees ("dark", "light", or "system" = follow the device);
 // a choice made with the toggle always wins (boot.js, theme.js). The two colours feed <meta name="theme-color"> (the browser bar on phones)
 // and tools/check.mjs checks that they equal --bg in each theme of styles.css.
 const THEME_DEFAULT = cfg.defaultTheme || "dark";
 if (!["dark", "light", "system"].includes(THEME_DEFAULT)) fail(`"defaultTheme" in src/site.json must be "dark", "light" or "system" (got "${THEME_DEFAULT}")`);
-const THEME_COLOR = { dark: "#020b18", light: "#eef3f8", ...(cfg.themeColor || {}) };
+const THEME_COLOR = { dark: "#181818", light: "#fafaf7", ...(cfg.themeColor || {}) };
 for (const [k, v] of Object.entries(THEME_COLOR)) if (!/^#[0-9a-f]{6}$/i.test(v)) fail(`"themeColor.${k}" in src/site.json must be a #rrggbb colour (got "${v}")`);
 
-// Clients: the logos of the Clients section. One entry per client in src/site.json ("clients"); the picture lives in site/assets/img/clients/.
+// Clients: the logos in the first screen. One entry per client in src/site.json ("clients"); the picture lives in site/assets/img/clients/.
+// A logo is shown (and the client named in llms.txt) only when "confirmed": true, that is when the client has agreed. Until then the first screen shows the first promise instead.
 // The build reads each picture's real size, so the width and height attributes in the pages are always right and a logo can never be stretched by a wrong attribute.
 // "lang" (optional) is the language of the name when it is not the page's own (the Arabic name shown on the French and English pages gets lang="ar").
 const CLIENTS = Array.isArray(cfg.clients) ? cfg.clients : [];
@@ -80,27 +92,13 @@ const clientDims = CLIENTS.map((c, i) => {
   const where = `src/site.json clients[${i}]${c && c.name ? ` ("${c.name}")` : ""}`;
   if (!c || typeof c.name !== "string" || !c.name.trim()) { fail(`${where}: "name" is required`); return null; }
   if (typeof c.logo !== "string" || !/^[\w.-]+\.(webp|png|jpe?g|svg)$/i.test(c.logo)) { fail(`${where}: "logo" must be a file name such as acme.webp (webp, png, jpg or svg)`); return null; }
+  if (typeof c.confirmed !== "boolean") fail(`${where}: "confirmed" must be true or false (true only once the client has agreed to be shown)`);
   if (c.lang !== undefined && !cfg.langs.some((l) => l.code === c.lang)) fail(`${where}: "lang" must be one of ${cfg.langs.map((l) => l.code).join(", ")}`);
   const file = path.join(OUT, "assets/img/clients", c.logo);
   const dim = fs.existsSync(file) ? imageSize(file) : null;
   if (!dim) { fail(`${where}: site/assets/img/clients/${c.logo} is missing or is not a readable image`); return null; }
   return dim;
 });
-
-// Technology logos. The template writes <li data-logo="odoo">Odoo</li> (an <li> or a <span>); the build turns it into a small white plate that holds the logo
-// followed by the name. The pictures live in site/assets/img/tech/ (docs/LOGOS.md: where they come from, their licences, how to add one). The logo is
-// decoration (alt=""): the name next to it is the accessible text. A wide mark that already spells the name (the Odoo wordmark) shows it once and keeps
-// the text for screen readers only. Each file is requested as "file?v=<hash>" like every other asset, and its width and height come from the file itself.
-const TECH_DIR = "assets/img/tech";
-const techSize = {};
-function techDims(id, where) {
-  if (!(id in techSize)) {
-    const f = path.join(OUT, TECH_DIR, id + ".svg");
-    techSize[id] = fs.existsSync(f) ? imageSize(f) : null;
-    if (!techSize[id]) fail(`${where}: data-logo="${id}" has no readable site/${TECH_DIR}/${id}.svg`);
-  }
-  return techSize[id];
-}
 
 // Optional links and contact switches (all in src/site.json). Nothing is shown for a setting that is empty or missing.
 const HTTPS = /^https:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)+(?:\/[^\s"'<>]*)?$/i;
@@ -122,18 +120,16 @@ function lastmod() {
 const LASTMOD = lastmod();
 
 // ---------- dictionary checks ----------
-const PLURAL = /^sum\.(zero|one|two|few|many|other)$/;
-const baseKeys = Object.keys(D.fr).filter((k) => !PLURAL.test(k));
+const baseKeys = Object.keys(D.fr);
 const vars = (s) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(",");
 const tags = (s) => [...s.matchAll(/<\/?(\w+)/g)].map((m) => m[1]).join(",");
 for (const l of cfg.langs) {
-  if (!D[l.code]["sum.other"]) fail(`${l.code}: sum.other is required`);
   for (const k of baseKeys) {
     if (!(k in D[l.code])) { fail(`${l.code}: missing key "${k}"`); continue; }
     if (vars(D.fr[k]) !== vars(D[l.code][k])) fail(`${l.code}: placeholders differ for "${k}"`);
     if (tags(D.fr[k]) !== tags(D[l.code][k])) fail(`${l.code}: HTML tags differ for "${k}"`);
   }
-  for (const k of Object.keys(D[l.code])) if (!PLURAL.test(k) && !(k in D.fr)) fail(`${l.code}: unknown key "${k}"`);
+  for (const k of Object.keys(D[l.code])) if (!(k in D.fr)) fail(`${l.code}: unknown key "${k}"`);
 }
 
 // ---------- page generation ----------
@@ -151,14 +147,28 @@ const relPath = (from, to) => {
   return (r || "./") + (INDEX_LINKS && r.endsWith("/") ? "index.html" : "");
 };
 
+// The links between the pages. "from" is the address of the page being written, "current" the id of that page ("home", a page id, or "product"),
+// "parent" the id of the page it belongs to (a product page belongs to the products page).
+const pageOf = (id) => PAGES.find((p) => p && p.id === id);
+function navVals(L, from, current, parent) {
+  const to = (id) => (pageOf(id) ? relPath(from, subPath(cfg, pageOf(id), L.code)) : "#top");
+  const attr = (id) => (current === id ? ' aria-current="page"' : parent === id ? ' aria-current="true"' : "");
+  return {
+    odooHref: to("odoo"), odooAttr: attr("odoo"),
+    webHref: to("web"), webAttr: attr("web"),
+    productsHref: to("products"), productsAttr: attr("products"),
+    contactPageHref: to("contact"), contactHref: to("contact"), legalHref: to("legal")
+  };
+}
+
 // The text of one language: tr("key") gives a dictionary entry and remembers that the key is used.
 const makeTr = (L) => {
   const T = D[L.code];
   return (k) => { if (!(k in T)) { fail(`${L.code}: template uses missing key "${k}"`); return k; } used.add(k); return T[k]; };
 };
 
-// The three passes that turn a template into the text of one language: data-i18n, data-i18n-attr and data-logo.
-function translate(html, L, tr, base) {
+// The two passes that turn a template into the text of one language: data-i18n and data-i18n-attr.
+function translate(html, L, tr) {
   html = html.replace(/(<(\w+)\b[^>]*?\sdata-i18n="([^"]+)"[^>]*>)([\s\S]*?)(<\/\2>)/g, (m, open, tag, key, inner, close) => open + tr(key) + close);
   html = html.replace(/<(\w+)\b[^>]*?\sdata-i18n-attr="([^"]+)"[^>]*>/g, (tagStr, tag, spec) => {
     let out = tagStr;
@@ -170,16 +180,6 @@ function translate(html, L, tr, base) {
     return out;
   });
 
-  // data-logo -> plate + name (see "Technology logos" above)
-  html = html.replace(/<(li|span)\b([^>]*?)\sdata-logo="([a-z0-9-]+)"([^>]*)>([^<]*)<\/\1>/g, (m, el, before, id, after, name) => {
-    const d = techDims(id, L.code);
-    if (!d) return m;
-    const wide = d.w / d.h >= 2;
-    const src = `${base}${TECH_DIR}/${id}.svg?v=${assetVersion(`${TECH_DIR}/${id}.svg`, L.code)}`;
-    const plate = `<span class="tech__plate"><img src="${src}" width="${d.w}" height="${d.h}" alt="" decoding="async"></span>`;
-    const label = `<span class="${wide ? "sr-only" : "tech__name"}"${L.code === "ar" ? ' lang="en"' : ""}>${name}</span>`;
-    return `<${el} class="tech${wide ? " is-wide" : ""}"${before}${after}>${plate}${label}</${el}>`;
-  });
   return html;
 }
 
@@ -200,22 +200,49 @@ function finish(html, L, vals, file) {
   return path.relative(ROOT, file);
 }
 
+// The WhatsApp address with a ready first message (the page the visitor comes from is named in it). Empty when no number is set in src/site.json.
+const waHref = (text) => (cfg.whatsapp ? `https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(text)}` : "");
+const chatIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg>`;
+// The three links to WhatsApp of a page (final block, phone bar, footer); each is written only when a number is set.
+function whatsapp(tr, textKey) {
+  const text = tr(textKey), href = waHref(text);
+  const parts = { waButton: tr("contact.wa"), quickWa: tr("quick.wa"), footWa: tr("foot.wa") };
+  if (!href) return { waButton: "", quickWa: "", footWa: "" };
+  return {
+    waButton: `<a class="btn btn-primary btn-lg" href="${href}" rel="noopener">${chatIcon}<span>${esc(parts.waButton)}</span></a>`,
+    quickWa: `<a class="btn btn-ghost" href="${href}" rel="noopener">${chatIcon}<span>${esc(parts.quickWa)}</span></a>`,
+    footWa: `<li><a href="${href}" rel="noopener" dir="ltr">${esc(parts.footWa)}</a></li>`
+  };
+}
+
+// The small pictures of the first screen and of "Follow one order". They are drawn in HTML and CSS (no image file), aria-hidden: the sentence under each
+// picture says the same thing in words. They hold no real data: skeleton bars stand for names and amounts, so the site invents no client, no figure and no price.
+function mocks(tr) {
+  const t = (k) => esc(tr(k));
+  const item = `<span class="mock__item"><span class="sk sk--img"></span><span class="sk-col"><span class="sk sk--l"></span><span class="sk sk--s"></span></span></span>`;
+  const line = `<span class="mock__line"><span class="sk sk--l"></span><span class="sk sk--xs"></span></span>`;
+  const check = `<svg viewBox="0 0 24 24"><use href="#i-check"/></svg>`;
+  return {
+    mockPhone: `<div class="mock mock--phone"><div class="phone"><span class="phone__bar"></span><span class="phone__brand">${t("mock.shop")}</span>${item}${item}<span class="mock__btn">${t("mock.order")}</span></div></div>`,
+    mockShop: `<div class="mock mock--shop"><div class="mock__bar"><span class="mock__dots"><i></i><i></i><i></i></span><span class="mock__title">${t("mock.shop")}</span></div><div class="mock__body">${item}${item}<div class="mock__sum"><span>${t("mock.cart")}</span><b>${t("mock.items")}</b></div><span class="mock__btn">${t("mock.order")}</span></div></div>`,
+    mockOdoo: `<div class="mock mock--odoo"><div class="mock__bar"><span class="mock__brand" dir="ltr">Odoo</span><span class="mock__title">${t("mock.sale")}</span><span class="pill">${t("mock.confirmed")}</span></div><div class="mock__body">${line}${line}${line}</div></div>`,
+    mockStock: `<div class="mock mock--stock"><div class="tile"><span class="tile__k">${t("mock.stock")}</span><span class="bars"><i style="--h:84%"></i><i style="--h:62%"></i><i style="--h:38%"></i></span></div><div class="tile"><span class="tile__k">${t("mock.invoice")}</span><span class="pill pill--ok">${check}${t("mock.ready")}</span><span class="sk sk--l"></span><span class="sk sk--s"></span></div></div>`,
+    mockTrack: `<div class="mock mock--phone"><div class="phone"><span class="phone__bar"></span><span class="phone__brand" dir="ltr">Odoo</span><ol class="track"><li class="is-done"><i>${check}</i>${t("mock.received")}</li><li class="is-done"><i>${check}</i>${t("mock.prepared")}</li><li class="is-now"><i></i>${t("mock.shipped")}</li></ol></div></div>`
+  };
+}
+
 function render(L) {
   const tr = makeTr(L);
   const base = L.path === "/" ? "" : "../";
-  const html = translate(HOME_TEMPLATE, L, tr, base);
+  const html = translate(HOME_TEMPLATE, L, tr);
 
-  // links to the developer's public pages; each one appears only when it is set in src/site.json
-  // rel="me" marks a link to the person's own profile (it lets search engines tie the profile to this page); the repository is a project, not a profile
-  const ext = (href, key, rel) => `<li><a class="btn btn-ghost" href="${esc(href)}" rel="${rel}">${esc(tr(key))}</a></li>`;
-  const devLinks = [
-    cfg.repo ? ext(cfg.repo, "dev.link.repo", "noopener") : (tr("dev.link.repo"), ""),
-    PROFILES.github ? ext(PROFILES.github, "dev.link.github", "me noopener") : (tr("dev.link.github"), ""),
-    PROFILES.linkedin ? ext(PROFILES.linkedin, "dev.link.linkedin", "me noopener") : (tr("dev.link.linkedin"), "")
-  ].filter(Boolean).join("\n          ");
-  const waButton = cfg.whatsapp
-    ? `<a class="btn btn-ghost btn-lg" href="https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(tr("contact.wa.text"))}" rel="noopener">${esc(tr("contact.wa"))}</a>`
-    : (tr("contact.wa"), tr("contact.wa.text"), "");
+  // First screen, under the button: the logos of the clients who agreed (src/site.json, "confirmed": true); with none, the first promise, which is true today.
+  const shown = CLIENTS.map((c, i) => ({ c, d: clientDims[i] })).filter((x) => x.c && x.c.confirmed === true && x.d);
+  const proofTitle = esc(tr("hero.proof"));
+  const heroProof = shown.length
+    ? `<div class="proof"><p class="proof__t">${proofTitle}</p><ul class="logos">${shown.map(({ c, d }) =>
+      `<li class="client"><img src="${base}assets/img/clients/${esc(c.logo)}?v=${assetVersion("assets/img/clients/" + c.logo, L.code)}" width="${d.w}" height="${d.h}" alt="${esc(c.name)}"${c.lang && c.lang !== L.code ? ` lang="${c.lang}"` : ""} decoding="async"></li>`).join("")}</ul></div>`
+    : `<p class="proof proof--promise"><b>${esc(tr("p1.t"))}.</b> ${esc(tr("p1.p"))}</p>`;
 
   const ogFile = `og-${L.code}.jpg`;
   if (!fs.existsSync(path.join(OUT, "assets/img", ogFile))) fail(`${L.code}: missing assets/img/${ogFile} (run: node tools/make-og.cjs)`);
@@ -235,16 +262,12 @@ function render(L) {
     preload: (cfg.preload[L.code] || []).map((f) => `<link rel="preload" href="${base}assets/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>`).join("\n"),
     entryAttrs: entry ? " data-entry" + others.map((o) => ` data-${o.code}="${rel(L, o)}"`).join("") : "",
     home: "", brandHref: "#top",
+    ...navVals(L, L.path, "home"), contactHref: "#contact",
     langLinks: cfg.langs.map((o) => `<a href="${o.code === L.code ? "#top" : rel(L, o)}" hreflang="${o.code}" lang="${o.code}" data-lang="${o.code}" title="${o.name}"${o.code === L.code ? ' aria-current="page"' : ""}>${o.label}</a>`).join(""),
-    clients: CLIENTS.map((c, i) => !clientDims[i] ? "" :
-      `<li class="client"><img src="${base}assets/img/clients/${esc(c.logo)}?v=${assetVersion("assets/img/clients/" + c.logo, L.code)}" width="${clientDims[i].w}" height="${clientDims[i].h}" alt="${esc(c.name)}"${c.lang && c.lang !== L.code ? ` lang="${c.lang}"` : ""} loading="lazy" decoding="async"></li>`
-    ).join("\n      "),
+    heroProof, ...mocks(tr),
     mailSubject: encodeURIComponent(tr("contact.mailsubject")),
     mailBody: encodeURIComponent(tr("contact.mailbody")),
-    mailSubject2: encodeURIComponent(tr("contact.mailsubject2")),
-    mailBody2: encodeURIComponent(tr("contact.mailbody2")),
-    devLinks, waButton,
-    productCards: PRODUCTS.map((P) => productCard(P, L, tr, base)).join("\n      "),
+    ...whatsapp(tr, "contact.wa.text"),
     footGithub: PROFILES.github ? `<li><a href="${esc(PROFILES.github)}" rel="me noopener" dir="ltr">GitHub</a></li>` : "",
     jsonld: JSON.stringify(jsonLd(cfg, D, L.code, { ogImage, lastmod: LASTMOD })).replace(/</g, "\\u003c")
   };
@@ -254,7 +277,7 @@ function render(L) {
 
 // ---------- product pages ----------
 // One page per product and language, from src/product.template.html and the "products" entries of src/site.json. The product's own text lives in the
-// dictionaries under "plx." (the Planifixator page) and "prod." (the card on the home page); the facts (name, version, system, download, pictures) live in site.json.
+// dictionaries under "plx." (the Planifixator page) and "prod." (the animation button); the facts (name, version, system, download, pictures) live in site.json.
 const PRODUCTS = Array.isArray(cfg.products) ? cfg.products : [];
 const MEDIA_DIR = "assets/media";
 const productImg = (P, file) => `assets/img/${P.id}/${file}`;
@@ -296,7 +319,32 @@ function checkProductConfig() {
 }
 checkProductConfig();
 
-// The picture/animation widget used by the card on the home page and by the product page. The animation is muted, loops and plays inline, and it is
+function checkPagesConfig() {
+  const ids = new Set(), folders = new Set([...PRODUCTS.map((P) => P.slug), ...cfg.langs.map((l) => l.path.replace(/\//g, "")).filter(Boolean), "assets"]);
+  for (const id of ["odoo", "web", "products", "contact", "legal"]) if (!PAGES.some((p) => p && p.id === id)) fail(`src/site.json "pages" must list the page "${id}": the menu, the footer and the home page link to it`);
+  PAGES.forEach((pg, i) => {
+    const where = `src/site.json pages[${i}]${pg && pg.id ? ` ("${pg.id}")` : ""}`;
+    if (!pg || !/^[a-z][a-z0-9-]*$/.test(pg.id || "")) return fail(`${where}: "id" must be lowercase letters, digits and hyphens`);
+    if (ids.has(pg.id)) fail(`${where}: duplicate id`);
+    ids.add(pg.id);
+    if (!/^[a-z][a-z0-9-]*$/.test(pg.folder || "")) fail(`${where}: "folder" must be lowercase letters, digits and hyphens (it is the address: /<folder>/)`);
+    else if (folders.has(pg.folder)) fail(`${where}: the folder "${pg.folder}" is already used (by a product, a language or assets)`);
+    else folders.add(pg.folder);
+    if (!KINDS.includes(pg.kind)) fail(`${where}: "kind" must be one of ${KINDS.join(", ")}`);
+    if (!/^[a-z]+$/.test(pg.dict || "")) fail(`${where}: "dict" is the prefix of the page's keys in src/i18n/*.json (lowercase letters)`);
+    else if (!(`${pg.dict}.meta.title` in D.fr)) fail(`${where}: src/i18n/fr.json has no "${pg.dict}.meta.title"`);
+    if (pg.kind === "service") {
+      if (!/^[a-z][a-z0-9-]*$/.test(pg.xid || "")) fail(`${where}: a service page needs "xid", the anchor of its extra offer`);
+      if (!Array.isArray(pg.stage) || pg.stage.length !== 2 || pg.stage.some((m) => !MOCK_NAMES.includes(m))) fail(`${where}: "stage" must name two of ${MOCK_NAMES.join(", ")}`);
+      if (pg.xLink !== "contact" && !PAGES.some((p) => p && p.id === pg.xLink)) fail(`${where}: "xLink" must be "contact" or the id of another page`);
+    }
+  });
+  const LG = cfg.legal;
+  if (LG !== undefined && (typeof LG !== "object" || Object.values(LG).some((v) => typeof v !== "string"))) fail(`src/site.json: "legal" must be an object of texts ("registration", "taxId", "address"); an empty text is left out of the page`);
+}
+checkPagesConfig();
+
+// The picture/animation widget used by the product page. The animation is muted, loops and plays inline, and it is
 // started by assets/js/media.js (only when it is on screen and the visitor has not asked for less motion), so that it is not downloaded before it is needed.
 // Without JavaScript, or with reduced motion, the poster stays: the same picture, standing still. The button pauses and resumes it (WCAG 2.2.2).
 function pmedia(P, L, tr, base) {
@@ -313,38 +361,11 @@ ${P.media.video.map((f) => `            <source src="${v(`${MEDIA_DIR}/${f}`)}" 
         </figure>`;
 }
 
-// The card of the "Our products" section on the home page: the animation, the name, a one-line pitch, three points, a button to the product's page and one to the contact section.
-function productCard(P, L, tr, base) {
-  const k = (s) => esc(tr(`${P.dict}.${s}`));
-  const href = relPath(L.path, productPath(cfg, P, L.code));
-  const id = `${P.id}-card-title`;
-  const arrow = `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>`;
-  return `<article class="pcard" aria-labelledby="${id}" data-reveal>
-        <div class="pcard__media">
-          ${pmedia(P, L, tr, base)}
-        </div>
-        <div class="pcard__body">
-          <p class="pcard__meta" dir="ltr">${esc(P.os)} · v${esc(P.version)}</p>
-          <h3 class="pcard__name" id="${id}" translate="no"${L.code === "ar" ? ' lang="en"' : ""}>${esc(P.name)}</h3>
-          <p class="pcard__pitch">${k("card.pitch")}</p>
-          <ul class="checks">
-            <li>${k("card.p1")}</li>
-            <li>${k("card.p2")}</li>
-            <li>${k("card.p3")}</li>
-          </ul>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="${href}"><span>${k("card.cta")}</span>${arrow}</a>
-            <a class="btn btn-ghost" href="#contact">${k("card.cta2")}</a>
-          </div>
-        </div>
-      </article>`;
-}
-
 function renderProduct(P, L) {
   const tr = makeTr(L);
   const pp = (o) => productPath(cfg, P, o.code);
   const base = "../".repeat(pp(L).split("/").filter(Boolean).length);
-  const html = translate(PRODUCT_TEMPLATE, L, tr, base);
+  const html = translate(PRODUCT_TEMPLATE, L, tr);
   const ogFile = `og-${P.id}-${L.code}.jpg`;
   if (!fs.existsSync(path.join(OUT, "assets/img", ogFile))) fail(`${L.code}: missing assets/img/${ogFile} (run: node tools/make-og.cjs)`);
   const ogImage = `${cfg.url}/assets/img/${ogFile}`;
@@ -373,6 +394,8 @@ function renderProduct(P, L) {
     preload: (cfg.preload[L.code] || []).map((f) => `<link rel="preload" href="${base}assets/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>`).join("\n"),
     entryAttrs: "",
     home, brandHref: home,
+    ...navVals(L, pp(L), "product", "products"),
+    ...whatsapp(tr, `${P.dict}.wa.text`),
     langLinks: cfg.langs.map((o) => `<a href="${o.code === L.code ? "#top" : relPath(pp(L), pp(o))}" hreflang="${o.code}" lang="${o.code}" data-lang="${o.code}" title="${o.name}"${o.code === L.code ? ' aria-current="page"' : ""}>${o.label}</a>`).join(""),
     footGithub: PROFILES.github ? `<li><a href="${esc(PROFILES.github)}" rel="me noopener" dir="ltr">GitHub</a></li>` : "",
     productName: esc(P.name), nameLang: L.code === "ar" ? ' lang="en"' : "", version: esc(P.version), os: esc(P.os), downloadUrl: esc(P.download.url),
@@ -380,6 +403,85 @@ function renderProduct(P, L) {
     jsonld: JSON.stringify(productJsonLd(cfg, D, L.code, P, { ogImage, lastmod: LASTMOD, tr, dims: productDims })).replace(/</g, "\\u003c")
   };
   const file = path.join(OUT, pp(L).slice(1), "index.html");
+  return finish(html, L, vals, file);
+}
+
+// ---------- the other pages ----------
+// One page per entry of "pages" in src/site.json and per language. The page's own text lives in the dictionaries under its "dict" prefix (odoo., web., products., cpage., legal.).
+// A page without a share image of its own (og-<id>-<lang>.jpg) uses the one of the home page in the same language.
+const waDisplay = (n) => { const d = String(n || ""); return /^216\d{8}$/.test(d) ? `+216 ${d.slice(3, 5)} ${d.slice(5, 8)} ${d.slice(8)}` : d ? `+${d}` : ""; };
+
+function renderPage(pg, L) {
+  const tr = makeTr(L), dk = (x) => `${pg.dict}.${x}`;
+  const here = subPath(cfg, pg, L.code);
+  const base = "../".repeat(here.split("/").filter(Boolean).length);
+  const home = "../" + (INDEX_LINKS ? "index.html" : "");
+  const tpl = PAGE_TEMPLATES[pg.kind].replace(/%%dict%%/g, pg.dict).replace(/%%crumb%%/g, crumbKey(pg)).replace(/%%xid%%/g, pg.xid || "plus");
+  const html = translate(tpl, L, tr);
+  const own = `og-${pg.id}-${L.code}.jpg`, ogFile = fs.existsSync(path.join(OUT, "assets/img", own)) ? own : `og-${L.code}.jpg`;
+  if (!fs.existsSync(path.join(OUT, "assets/img", ogFile))) fail(`${L.code}: missing assets/img/${ogFile} (run: node tools/make-og.cjs)`);
+  const ogImage = `${cfg.url}/assets/img/${ogFile}`;
+  const others = cfg.langs.filter((o) => o.code !== L.code);
+  const xdef = cfg.langs.find((o) => o.code === cfg.xDefault);
+  const nav = navVals(L, here, pg.id);
+  const row = (label, value) => `<div><dt>${esc(label)}</dt><dd>${value}</dd></div>`;
+  const arrow = `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>`;
+
+  // service pages: the two drawings, and where the button of the extra offer leads
+  const M = mocks(tr);
+  const [stageA, stageB] = (pg.stage || ["mockShop", "mockOdoo"]).map((n) => M[n]);
+  const xTo = pg.xLink && pg.xLink !== "contact" && pageOf(pg.xLink) ? relPath(here, subPath(cfg, pageOf(pg.xLink), L.code)) : "#contact";
+
+  // the products page: one card per product
+  const productCards = pg.kind !== "products" ? "" : PRODUCTS.map((P) => {
+    const d = productDims.get(`${P.id}/poster`) || { w: 480, h: 480 };
+    const src = `${base}${productImg(P, P.media.poster)}?v=${assetVersion(productImg(P, P.media.poster), L.code)}`;
+    return `<article class="pcard" data-reveal>
+        <img class="pcard__img" src="${src}" width="${d.w}" height="${d.h}" alt="" loading="lazy" decoding="async">
+        <div class="pcard__body">
+          <p class="pcard__k">${esc(tr(`${P.dict}.card.kind`))}</p>
+          <h2 translate="no"${L.code === "ar" ? ' lang="en"' : ""}>${esc(P.name)}</h2>
+          <p class="pcard__p">${esc(tr(`${P.dict}.card.p`))}</p>
+          <ul class="phero__note"><li dir="ltr">v${esc(P.version)}</li><li dir="ltr">${esc(P.os)}</li></ul>
+          <a class="btn btn-primary" href="${relPath(here, productPath(cfg, P, L.code))}"><span>${esc(tr("prod.card.cta"))}<span class="sr-only"> ${esc(P.name)}</span></span>${arrow}</a>
+        </div>
+      </article>`;
+  }).join("\n      ");
+
+  // the contact page: the WhatsApp line of the list of ways to reach us (left out when no number is set)
+  const factWa = pg.kind === "contact" && cfg.whatsapp ? row(tr(dk("k2")), `<a href="${waHref(tr(dk("wa.text")))}" rel="noopener" dir="ltr">${waDisplay(cfg.whatsapp)}</a>`) : "";
+
+  // the legal page: who publishes the site; the lines the company has not filled in ("legal" in src/site.json) are left out
+  let legalRows = "";
+  if (pg.kind === "legal") {
+    const LG = cfg.legal || {};
+    const rows = [[tr("legal.k.name"), esc(cfg.name)], [tr("legal.k.owner"), esc(tr("trust.name"))], [tr("legal.k.country"), esc(tr("legal.v.country"))], [tr("legal.k.mail"), `<a href="mailto:${esc(cfg.email)}" dir="ltr">${esc(cfg.email)}</a>`]];
+    for (const [key, field] of [["legal.k.reg", "registration"], ["legal.k.tax", "taxId"], ["legal.k.addr", "address"]]) { const label = tr(key); if (LG[field] && LG[field].trim()) rows.push([label, esc(LG[field].trim())]); }
+    legalRows = rows.map(([l, v]) => row(l, v)).join("\n        ");
+  }
+
+  const vals = {
+    lang: L.code, dir: L.dir, base,
+    themeDefault: THEME_DEFAULT,
+    themeColorInit: THEME_COLOR[THEME_DEFAULT === "light" ? "light" : "dark"], themeColorDark: THEME_COLOR.dark, themeColorLight: THEME_COLOR.light,
+    title: esc(tr(dk("meta.title"))), description: esc(tr(dk("meta.desc"))),
+    canonical: subUrl(cfg, pg, L.code), ogImage, ogAlt: esc(tr("meta.og.alt")), ogLocale: L.ogLocale,
+    ogAlternates: others.map((o) => `<meta property="og:locale:alternate" content="${o.ogLocale}">`).join("\n"),
+    hreflang: [...cfg.langs.map((o) => `<link rel="alternate" hreflang="${o.code}" href="${subUrl(cfg, pg, o.code)}">`),
+      `<link rel="alternate" hreflang="x-default" href="${subUrl(cfg, pg, xdef.code)}">`].join("\n"),
+    preload: (cfg.preload[L.code] || []).map((f) => `<link rel="preload" href="${base}assets/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>`).join("\n"),
+    entryAttrs: "",
+    home, brandHref: home,
+    ...nav, contactHref: HAS_CONTACT_BLOCK.includes(pg.kind) ? "#contact" : nav.contactPageHref,
+    langLinks: cfg.langs.map((o) => `<a href="${o.code === L.code ? "#top" : relPath(here, subPath(cfg, pg, o.code))}" hreflang="${o.code}" lang="${o.code}" data-lang="${o.code}" title="${o.name}"${o.code === L.code ? ' aria-current="page"' : ""}>${o.label}</a>`).join(""),
+    ...whatsapp(tr, dk("wa.text")),
+    mailSubject: encodeURIComponent(tr("contact.mailsubject")),
+    mailBody: encodeURIComponent(tr("contact.mailbody")),
+    footGithub: PROFILES.github ? `<li><a href="${esc(PROFILES.github)}" rel="me noopener" dir="ltr">GitHub</a></li>` : "",
+    stageA, stageB, xHref: xTo, productCards, factWa, legalRows,
+    jsonld: JSON.stringify(pageJsonLd(cfg, D, L.code, pg, { ogImage, lastmod: LASTMOD, tr })).replace(/</g, "\\u003c")
+  };
+  const file = path.join(OUT, here.slice(1), "index.html");
   return finish(html, L, vals, file);
 }
 
@@ -395,6 +497,7 @@ const written = [];
 for (const L of cfg.langs) {
   const dict = runtimeDict(L);   // the dictionary is written first: the page carries its version
   written.push(render(L));
+  for (const pg of PAGES) written.push(renderPage(pg, L));
   for (const P of PRODUCTS) written.push(renderProduct(P, L));
   written.push(dict);
 }
@@ -430,4 +533,4 @@ if (dead.length) console.warn("warning: unused keys:", dead.join(", "));
 
 console.log(written.map((f) => "  " + f).join("\n"));
 if (problems.length) { console.error("\nBUILD FAILED:\n - " + [...new Set(problems)].join("\n - ")); process.exit(1); }
-console.log(`\nOK — ${cfg.langs.length} pages${PRODUCTS.length ? ` + ${PRODUCTS.length * cfg.langs.length} product pages` : ""}, lastmod ${LASTMOD}${opt("--out") ? ", output: " + OUT : ""}`);
+console.log(`\nOK — ${cfg.langs.length} pages${PAGES.length ? ` + ${PAGES.length * cfg.langs.length} other pages` : ""}${PRODUCTS.length ? ` + ${PRODUCTS.length * cfg.langs.length} product pages` : ""}, lastmod ${LASTMOD}${opt("--out") ? ", output: " + OUT : ""}`);

@@ -1,0 +1,134 @@
+<!--include:head-->
+
+<!--include:header-->
+<!--include:icons-->
+
+<main id="main">
+
+<!-- A service page (Odoo, Websites): the offer, what you gain, what we set up, how a project goes, the extra offer, the questions, the last call -->
+<section class="phero" aria-labelledby="page-title">
+  <div class="wrap phero__grid">
+    <div class="phero__copy">
+      <nav class="crumbs" aria-label="Fil d’Ariane" data-i18n-attr="aria-label:bc.label">
+        <ol>
+          <li><a href="{{home}}" data-i18n="bc.home"></a></li>
+          <li><span aria-current="page" data-i18n="%%crumb%%"></span></li>
+        </ol>
+      </nav>
+      <p class="eyebrow" data-i18n="%%dict%%.eyebrow"></p>
+      <h1 id="page-title" data-i18n="%%dict%%.h1"></h1>
+      <p class="phero__lead" data-i18n="%%dict%%.lead"></p>
+      <div class="cta-row">
+        <a class="btn btn-primary btn-lg" href="#contact"><span data-i18n="%%dict%%.cta"></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost btn-lg" href="#comment" data-i18n="%%dict%%.cta2"></a>
+      </div>
+      <p class="phero__free" data-i18n="hero.free"></p>
+    </div>
+    <div class="phero__media">
+      <figure class="stage" aria-labelledby="stage-cap">
+        <div class="stage__art" aria-hidden="true">
+          {{stageA}}
+          <span class="stage__link"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span>
+          {{stageB}}
+        </div>
+        <figcaption id="stage-cap"><span data-i18n="%%dict%%.stage.cap"></span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="gains" aria-labelledby="gain-title">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <h2 class="h2" id="gain-title" data-i18n="%%dict%%.gain.title"></h2>
+    </div>
+    <div class="fgrid">
+      <article class="fcard" data-reveal><h3 data-i18n="%%dict%%.g1.t"></h3><p data-i18n="%%dict%%.g1.p"></p></article>
+      <article class="fcard" data-reveal style="--d:1"><h3 data-i18n="%%dict%%.g2.t"></h3><p data-i18n="%%dict%%.g2.p"></p></article>
+      <article class="fcard" data-reveal style="--d:2"><h3 data-i18n="%%dict%%.g3.t"></h3><p data-i18n="%%dict%%.g3.p"></p></article>
+      <article class="fcard" data-reveal style="--d:3"><h3 data-i18n="%%dict%%.g4.t"></h3><p data-i18n="%%dict%%.g4.p"></p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contenu" aria-labelledby="scope-title">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <h2 class="h2" id="scope-title" data-i18n="%%dict%%.scope.title"></h2>
+      <p class="lead" data-i18n="%%dict%%.scope.lead"></p>
+    </div>
+    <div class="fgrid fgrid--3">
+      <article class="fcard" data-reveal><span class="fcard__n">01</span><h3 data-i18n="%%dict%%.c1.t"></h3><p data-i18n="%%dict%%.c1.p"></p></article>
+      <article class="fcard" data-reveal style="--d:1"><span class="fcard__n">02</span><h3 data-i18n="%%dict%%.c2.t"></h3><p data-i18n="%%dict%%.c2.p"></p></article>
+      <article class="fcard" data-reveal style="--d:2"><span class="fcard__n">03</span><h3 data-i18n="%%dict%%.c3.t"></h3><p data-i18n="%%dict%%.c3.p"></p></article>
+      <article class="fcard" data-reveal><span class="fcard__n">04</span><h3 data-i18n="%%dict%%.c4.t"></h3><p data-i18n="%%dict%%.c4.p"></p></article>
+      <article class="fcard" data-reveal style="--d:1"><span class="fcard__n">05</span><h3 data-i18n="%%dict%%.c5.t"></h3><p data-i18n="%%dict%%.c5.p"></p></article>
+      <article class="fcard" data-reveal style="--d:2"><span class="fcard__n">06</span><h3 data-i18n="%%dict%%.c6.t"></h3><p data-i18n="%%dict%%.c6.p"></p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="comment" aria-labelledby="steps-title">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <h2 class="h2" id="steps-title" data-i18n="%%dict%%.steps.title"></h2>
+    </div>
+    <ol class="how">
+      <li class="how__step" data-reveal><span class="how__n" aria-hidden="true">01</span><h3 data-i18n="%%dict%%.s1.t"></h3><p data-i18n="%%dict%%.s1.p"></p></li>
+      <li class="how__step" data-reveal style="--d:1"><span class="how__n" aria-hidden="true">02</span><h3 data-i18n="%%dict%%.s2.t"></h3><p data-i18n="%%dict%%.s2.p"></p></li>
+      <li class="how__step" data-reveal style="--d:2"><span class="how__n" aria-hidden="true">03</span><h3 data-i18n="%%dict%%.s3.t"></h3><p data-i18n="%%dict%%.s3.p"></p></li>
+      <li class="how__step" data-reveal style="--d:3"><span class="how__n" aria-hidden="true">04</span><h3 data-i18n="%%dict%%.s4.t"></h3><p data-i18n="%%dict%%.s4.p"></p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- the extra offer: the paid diagnostic on the Odoo page, the link to Odoo on the Websites page -->
+<section class="section" id="%%xid%%" aria-labelledby="x-title">
+  <div class="wrap">
+    <div class="xpanel" data-reveal>
+      <div class="xpanel__copy">
+        <p class="eyebrow" data-i18n="%%dict%%.x.eyebrow"></p>
+        <h2 id="x-title" data-i18n="%%dict%%.x.title"></h2>
+        <p class="xpanel__p" data-i18n="%%dict%%.x.p"></p>
+        <p class="xpanel__note" data-i18n="%%dict%%.x.note"></p>
+        <div class="cta-row">
+          <a class="btn btn-primary btn-lg" href="{{xHref}}"><span data-i18n="%%dict%%.x.cta"></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      <ul class="checks">
+        <li data-i18n="%%dict%%.x.c1"></li>
+        <li data-i18n="%%dict%%.x.c2"></li>
+        <li data-i18n="%%dict%%.x.c3"></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq">
+    <div class="sec-head" data-reveal>
+      <h2 class="h2" id="faq-title" data-i18n="%%dict%%.faq.title"></h2>
+    </div>
+    <div class="faq__list" data-reveal>
+      <details class="qa" name="%%dict%%-faq"><summary><h3 data-i18n="%%dict%%.q1"></h3></summary><div class="qa__a"><p data-i18n="%%dict%%.a1"></p></div></details>
+      <details class="qa" name="%%dict%%-faq"><summary><h3 data-i18n="%%dict%%.q2"></h3></summary><div class="qa__a"><p data-i18n="%%dict%%.a2"></p></div></details>
+      <details class="qa" name="%%dict%%-faq"><summary><h3 data-i18n="%%dict%%.q3"></h3></summary><div class="qa__a"><p data-i18n="%%dict%%.a3"></p></div></details>
+      <details class="qa" name="%%dict%%-faq"><summary><h3 data-i18n="%%dict%%.q4"></h3></summary><div class="qa__a"><p data-i18n="%%dict%%.a4"></p></div></details>
+      <details class="qa" name="%%dict%%-faq"><summary><h3 data-i18n="%%dict%%.q5"></h3></summary><div class="qa__a"><p data-i18n="%%dict%%.a5"></p></div></details>
+    </div>
+  </div>
+</section>
+
+<!--include:final-->
+</main>
+
+<!--include:footer-->
+<!--include:quick-->
+
+<script src="{{base}}assets/js/dict-{{lang}}.js"></script>
+<script src="{{base}}assets/js/i18n.js"></script>
+<script src="{{base}}assets/js/ui.js"></script>
+<script src="{{base}}assets/js/theme.js"></script>
+<script src="{{base}}assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!--include:head-->
+
+<!--include:header-->
+<!--include:icons-->
+
+<main id="main">
+
+<!-- Legal notice and privacy: who publishes the site, where it is hosted, what happens to the data, what is stored on the visitor's device -->
+<section class="phero phero--solo" aria-labelledby="page-title">
+  <div class="wrap">
+    <div class="phero__copy">
+      <nav class="crumbs" aria-label="Fil d’Ariane" data-i18n-attr="aria-label:bc.label">
+        <ol>
+          <li><a href="{{home}}" data-i18n="bc.home"></a></li>
+          <li><span aria-current="page" data-i18n="%%crumb%%"></span></li>
+        </ol>
+      </nav>
+      <p class="eyebrow" data-i18n="%%dict%%.eyebrow"></p>
+      <h1 id="page-title" data-i18n="%%dict%%.h1"></h1>
+      <p class="phero__lead" data-i18n="%%dict%%.updated"></p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="mentions" style="padding-top:0">
+  <div class="wrap">
+    <div class="prose">
+      <h2 id="editeur" data-i18n="%%dict%%.pub.title"></h2>
+      <p data-i18n="%%dict%%.pub.p"></p>
+      <div class="facts"><dl>
+        {{legalRows}}
+      </dl></div>
+      <h2 id="hebergement" data-i18n="%%dict%%.host.title"></h2>
+      <p data-i18n="%%dict%%.host.p"></p>
+      <h2 id="donnees" data-i18n="%%dict%%.data.title"></h2>
+      <p data-i18n="%%dict%%.data.p1"></p>
+      <p data-i18n="%%dict%%.data.p2"></p>
+      <p data-i18n="%%dict%%.data.p3"></p>
+      <p data-i18n="%%dict%%.data.p4"></p>
+      <h2 id="cookies" data-i18n="%%dict%%.cookies.title"></h2>
+      <p data-i18n="%%dict%%.cookies.p"></p>
+      <h2 id="propriete" data-i18n="%%dict%%.ip.title"></h2>
+      <p data-i18n="%%dict%%.ip.p"></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<!--include:footer-->
+<!--include:quick-->
+
+<script src="{{base}}assets/js/dict-{{lang}}.js"></script>
+<script src="{{base}}assets/js/i18n.js"></script>
+<script src="{{base}}assets/js/ui.js"></script>
+<script src="{{base}}assets/js/theme.js"></script>
+<script src="{{base}}assets/js/main.js"></script>
+</body>
+</html>

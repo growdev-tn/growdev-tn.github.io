@@ -1,0 +1,78 @@
+<!--include:head-->
+
+<!--include:header-->
+<!--include:icons-->
+
+<main id="main">
+
+<!-- The contact page: the two ways to write first, then what to say, how to reach us, and what happens next. No form. -->
+<section class="phero phero--solo" aria-labelledby="page-title">
+  <div class="wrap">
+    <div class="phero__copy">
+      <nav class="crumbs" aria-label="Fil d’Ariane" data-i18n-attr="aria-label:bc.label">
+        <ol>
+          <li><a href="{{home}}" data-i18n="bc.home"></a></li>
+          <li><span aria-current="page" data-i18n="%%crumb%%"></span></li>
+        </ol>
+      </nav>
+      <p class="eyebrow" data-i18n="%%dict%%.eyebrow"></p>
+      <h1 id="page-title" data-i18n="%%dict%%.h1"></h1>
+      <p class="phero__lead" data-i18n="%%dict%%.lead"></p>
+      <div class="cta-row" id="contact">
+        {{waButton}}
+        <a class="btn btn-ghost btn-lg" href="mailto:contact@growdev.tn?subject={{mailSubject}}&amp;body={{mailBody}}" id="mail-cta"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg><span data-i18n="contact.mail"></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="infos" aria-labelledby="ask-title" style="padding-top:0">
+  <div class="wrap pdl">
+    <div data-reveal>
+      <h2 class="h2" id="ask-title" data-i18n="%%dict%%.ask.title"></h2>
+      <div class="next">
+        <ol>
+          <li><b data-i18n="%%dict%%.ask.1.t"></b><span data-i18n="%%dict%%.ask.1.p"></span></li>
+          <li><b data-i18n="%%dict%%.ask.2.t"></b><span data-i18n="%%dict%%.ask.2.p"></span></li>
+          <li><b data-i18n="%%dict%%.ask.3.t"></b><span data-i18n="%%dict%%.ask.3.p"></span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="facts" data-reveal style="--d:1">
+      <h3 class="facts__t" data-i18n="%%dict%%.facts.t"></h3>
+      <dl>
+        <div><dt data-i18n="%%dict%%.k1"></dt><dd><a href="mailto:contact@growdev.tn" dir="ltr">contact@growdev.tn</a></dd></div>
+        {{factWa}}
+        <div><dt data-i18n="%%dict%%.k3"></dt><dd data-i18n="%%dict%%.v3"></dd></div>
+        <div><dt data-i18n="%%dict%%.k4"></dt><dd data-i18n="%%dict%%.v4"></dd></div>
+        <div><dt data-i18n="%%dict%%.k5"></dt><dd data-i18n="foot.langs"></dd></div>
+        <div><dt data-i18n="%%dict%%.k6"></dt><dd data-i18n="%%dict%%.v6"></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="suite" aria-labelledby="next-title">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <h2 class="h2" id="next-title" data-i18n="%%dict%%.next.title"></h2>
+    </div>
+    <ol class="how how--3">
+      <li class="how__step" data-reveal><span class="how__n" aria-hidden="true">01</span><h3 data-i18n="%%dict%%.next.1.t"></h3><p data-i18n="%%dict%%.next.1.p"></p></li>
+      <li class="how__step" data-reveal style="--d:1"><span class="how__n" aria-hidden="true">02</span><h3 data-i18n="%%dict%%.next.2.t"></h3><p data-i18n="%%dict%%.next.2.p"></p></li>
+      <li class="how__step" data-reveal style="--d:2"><span class="how__n" aria-hidden="true">03</span><h3 data-i18n="%%dict%%.next.3.t"></h3><p data-i18n="%%dict%%.next.3.p"></p></li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<!--include:footer-->
+<!--include:quick-->
+
+<script src="{{base}}assets/js/dict-{{lang}}.js"></script>
+<script src="{{base}}assets/js/i18n.js"></script>
+<script src="{{base}}assets/js/ui.js"></script>
+<script src="{{base}}assets/js/theme.js"></script>
+<script src="{{base}}assets/js/main.js"></script>
+</body>
+</html>

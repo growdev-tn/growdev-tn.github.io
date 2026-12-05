@@ -6,81 +6,41 @@ Source: https://growdev.tn/ · Contact: contact@growdev.tn
 
 URL: https://growdev.tn/en/
 
-## GrowDev | Odoo ERP, Websites and Mobile Apps in Tunisia
+## GrowDev | Websites and Odoo ERP for Businesses in Tunisia
 
-GrowDev is a software company in Tunisia: Odoo ERP, websites, online shops and mobile apps for businesses in Tunisia, Africa and worldwide.
+GrowDev builds your showcase website or online shop and sets up Odoo for your sales, stock and invoices, in Tunisia. The first conversation is free.
 
-Retyping the same data, chasing your numbers? GrowDev, a software company in Tunisia, builds the custom tools that do that work for you: business management (Odoo), websites, online shops, mobile apps.
+Sell online. Run everything in one place.
 
-## Everything to digitalise your business, jargon-free.
+GrowDev builds your showcase website or online shop, and sets up Odoo for your sales, stock and invoices.
 
-Seven ways to save time, sell more and run your business better. Pick the one that speaks to you, or combine them.
+The first conversation is free
+
+## Two ways to move your business forward
+
+A site to sell, an ERP to run the business. The two can be connected.
 
 ### Odoo ERP
 
-Run your whole business in a single tool: sales, purchasing, stock, invoicing, production.
+Do you retype orders by hand?
 
-- Odoo set up around the way you work
-- Custom features when Odoo does not do it all
-- Bringing in your existing data (Excel, old software)
-- Links with your other tools (email, website…)
-- Hosting, backups and updates: we take care of them
-- Team training in French, Arabic or English
-- Multiple currencies, local taxes and an interface in French, Arabic or English
-- Build my Odoo
+We set up Odoo to bring your sales, stock and invoices together in one place.
 
-### Digital transformation
+- Sales, stock and invoices linked
+- Rolled out step by step, with training
+- Interface in Arabic, French and English
 
-We spot what wastes your time, then simplify it, step by step.
+### Websites
 
-- A review of your tools and working habits
-- A clear, step-by-step roadmap
-- The right tools, not gadgets
-- Support for your team
-- Let’s take stock together
+Customers cannot find you, or cannot order online?
 
-### Web development
+We build your showcase website or online shop, easy to use on a phone and in three languages.
 
-Custom websites and web applications, fast and secure.
+- Showcase site or online shop
+- Easy to read on a phone, in Arabic, French and English
+- Connected to Odoo if you wish
 
-- A showcase website and a private area for your customers
-- Custom tools for your business, usable from a browser
-- Fast, built to be found on Google and accessible to everyone
-- Your site in French, Arabic and English (right-to-left writing included)
-
-### WordPress websites
-
-A site you can edit yourself, without depending on anyone.
-
-- Custom design that fits your brand
-- Pages that are easy to update
-- Protected, backed up and fast
-
-### PrestaShop store
-
-Sell online with a clear shop, from catalogue to payment.
-
-- Product catalogue and a design that fits your brand
-- Online payment and delivery
-- Can be connected to your management tool (ERP)
-
-### Mobile apps
-
-An Android and iOS app connected to your data.
-
-- One app for Android phones and iPhones
-- Connected to your data (management tool, website…)
-- Published on Google Play and the App Store
-
-### Automation
-
-No more copy-paste: your repetitive tasks run on their own.
-
-- Your tools exchange data with each other, no copy-paste
-- Emails, reminders and reports sent automatically
-- Small custom programs for your repetitive tasks
-
-## Planifixator — The timer that reminds you to move.
+## Planifixator — Planifixator: focus and break timer for Windows 11 | GrowDev
 
 URL: https://growdev.tn/en/planifixator/
 
@@ -157,200 +117,305 @@ No, Planifixator is built for Windows 11 only. There is no version for macOS or 
 
 Open Windows Settings, then Apps, and uninstall Planifixator like any other program. It asks you before it deletes your settings and statistics.
 
-## They trust us.
+## Odoo ERP in Tunisia: sales, stock and invoices | GrowDev
 
-Businesses and brands that entrust us with their digital projects.
+URL: https://growdev.tn/en/odoo/
 
-- Bonayaty
-- Hijabella
-- Nutrichem
-- متجر المسلم
-- Galerie des Décors
+GrowDev sets up Odoo for shops and distributors in Tunisia: sales, purchases, stock and invoices in one place, with training. The first conversation is free.
 
-## Five steps, one direction: up.
+Odoo is business management software (ERP) that brings together your sales, purchases, stock and invoices. GrowDev sets it up for your business, trains your team and stays by your side.
 
-You always know where your project stands and what comes next.
+### What you gain
 
-1. Listen: We understand your business and goals before talking tech.
-2. Map: Processes, data, current tools: we spot what wastes your time.
-3. Build: Short, visible deliveries. You approve each step.
-4. Launch: Go-live, team training, backups and security in place.
-5. Grow: Follow-up, improvements and new modules, at the pace of your business.
+- No more retyping: An order entered once feeds the stock and the invoice.
+- Reliable stock: You know what is left, what is arriving and what to reorder.
+- Invoices without copy errors: Quote, order, delivery, invoice: each document picks up from the previous one.
+- An up-to-date overview: Sales, purchases and payments are followed in one place, without waiting for the end of the month.
 
-## Clean code, in service of your growth.
+### What we set up
 
-GrowDev is a software company based in Tunisia. We support businesses in Tunisia first, then across Africa and worldwide, remotely. We build our own products, such as Werchti, and bring the same standard to your projects: Odoo, websites, shops and apps.
+We start with the essentials, then add the rest step by step, as you need it.
 
-Founded by Aziz Chaibi, a full-stack developer specialised in Odoo.
+- Sales and quotes: Customers, quotes, orders and payment tracking.
+- Stock and warehouses: Stock in and out, inventory counts and reorder levels.
+- Purchasing and suppliers: Price requests, supplier orders and goods received.
+- Invoicing: Invoices, taxes, several currencies and payment tracking.
+- Shop till: A till linked to the stock and sales at your point of sale.
+- Link with your website: Orders from your online shop arrive directly in Odoo.
 
-### GrowDev at a glance
+### How an Odoo project works
 
-- Activity: Software development: Odoo ERP, web, mobile, automation
-- Based in: Tunisia
-- Coverage: Tunisia first, then Africa and worldwide, remotely
-- Languages: French, Arabic, English
-- Pricing and quotes: No fixed rate published, as the price depends on the client and the complexity of the project. Clear quote after a first conversation, in DT for Tunisia, in € or $ internationally
-- Contact: contact@growdev.tn
+1. We analyse your business: How you sell, buy and store today, and what makes you lose time.
+2. We configure Odoo: We install it and adjust it to the way you work, starting with the essentials.
+3. We bring over your data: Your products, customers, suppliers and starting stock are imported from your files.
+4. We train your team: Everyone learns to use the tool, then we stay available for fixes and improvements.
 
-## Which of these sounds like you?
+### Not sure what to automate? Start with an assessment.
 
-Pick the sentence that sounds like you. We show the solution that answers it, in plain language.
+We spend time with the people who do the work, spot the repetitive tasks and tell you which ones Odoo, or an artificial intelligence tool, can do for you.
 
-- I retype the same information in several files and programs. → One management tool (Odoo): Sales, purchasing, stock and invoicing in one place. Type it once and everything is up to date.
-- I spend my days copy-pasting, sending the same emails and rebuilding the same reports. → Automation: Your tools talk to each other and repetitive tasks run on their own.
-- I want to sell my products online. → An online shop (PrestaShop): Catalogue, cart, online payment and delivery in one clear shop.
-- I want a website that looks like me and that I can edit myself. → A WordPress website: A polished site where you change texts and photos without calling anyone.
-- No off-the-shelf software fits my line of work: I need an app of my own. → A custom web or mobile app: A tool built around the way you work, on computer and phone, connected to your data.
-- I feel I am losing time, but I don’t know where to start. → Taking stock together: We review your tools and habits, then suggest a simple step-by-step plan.
+- A written report: what takes you the most time and what can be automated
+- A quick demonstration on one of your tasks
+- A plan in steps, and monthly follow-up if you wish
 
-## Who writes the code?
+The assessment is paid; its cost is given after the first conversation. Before we look at any document, we sign a written confidentiality agreement, and your data is sent to an artificial intelligence tool only with your written consent.
 
-At GrowDev you talk to the person who writes the code: Aziz Chaibi, a full-stack developer specialised in Odoo. Here are our tools and the way we work, for recruiters and technical teams.
+### Frequently asked questions about Odoo
 
-### How we work
+#### How much does it cost to set up Odoo?
 
-- Remote, in French, Arabic or English.
-- A written scope before any code: goals, schedule, deliverables.
-- Short deliveries that you approve step by step.
-- Clean, documented code, versioned with Git.
-- Backups and security in place before go-live.
+The price depends on your business: number of features, data to migrate, custom development and training. That is why we do not publish a fixed rate. After a free first conversation, you receive a clear quote before any work starts.
 
-### Technologies, by area
+#### Is Odoo a good fit for a small Tunisian business?
 
-- Odoo and business management: Custom modules, links with other tools, data migration, hosting and updates.
-- Web and e-commerce: Websites, shops and web apps in three languages, with right-to-left Arabic.
-- Mobile: Android and iOS apps from a single codebase, or native Android apps, connected to your API or your ERP.
-- Servers and deployment: Deployment, backups, security and version-controlled code.
+Yes, as soon as your sales, stock or invoices are spread across separate files and tools. Odoo is rolled out step by step, and we start by analysing your business to confirm it is the right choice.
 
-### The proof: this website
+#### Is Odoo available in Arabic?
 
-This website is our technical business card: three languages including right-to-left Arabic, no cookies or trackers, and automatic checks (search visibility, basic accessibility, performance) before every release.
+Yes, the Odoo interface is available in Arabic, French and English, and each user picks their own language. Arabic is displayed from right to left.
 
-- See this website’s source code: https://github.com/growdev-tn/growdev-tn.github.io
-- GitHub profile: https://github.com/aziz-art
-- LinkedIn profile: https://www.linkedin.com/in/chaibi-mohamed-aziz/
+#### Can you bring over my current data?
+
+Yes, we import your products, customers, suppliers and stock levels from your files, for example Excel, after checking them with you.
+
+#### What happens after launch?
+
+We train your team, set up safe copies of your data and security, then stay available for fixes and new features, at the pace of your business.
+
+## Websites and online shops in Tunisia | GrowDev
+
+URL: https://growdev.tn/en/websites/
+
+GrowDev builds a showcase website or online shop in Tunisia: easy to read on a phone, in Arabic, French and English, with WhatsApp. The first conversation is free.
+
+GrowDev builds your showcase website or online shop: easy to read on a phone, in Arabic, French and English, with a WhatsApp button so your customers can write to you in one tap.
+
+### What you gain
+
+- A professional image: Your customers see who you are, what you sell and how to reach you.
+- Orders at any hour: With an online shop, your customers order when they want, even at night and on weekends.
+- Fewer repetitive messages: Your products, your opening hours and your usual answers are on the site: you only reply to what matters.
+- Designed for the phone: The site is designed first for the phone screen, then adapted to the computer.
+
+### What we build
+
+We choose with you what suits your business.
+
+- Showcase site: A few clear pages: your services, your products and your contact details.
+- Online shop: Catalogue, cart and orders, with cash on delivery or online payment depending on your needs.
+- Three languages: Arabic (right to left), French and English, with the same care.
+- WhatsApp in one tap: A button to write to you: your visitors contact you without leaving the site.
+- Ready for Google: Titles, descriptions and speed are looked after so that search engines understand your site.
+- The right tool: WordPress, PrestaShop or custom-built: we choose with you according to your need.
+
+### How a website project works
+
+1. We listen: Your business, your customers and what the site must do for you.
+2. We propose a mock-up: You see the pages and their content before we build.
+3. We build: Pages, photos and texts, in the chosen languages, tested on a phone.
+4. We put it online: You learn to edit your content, then we follow up: fixes and improvements.
+
+### Your website connected to Odoo
+
+An order placed on your website arrives directly in Odoo, and the rest happens without retyping. It is a separate service, itemised in your quote.
+
+- Orders arrive directly in your sales
+- Stock and invoice follow in Odoo
+- Nothing to retype by hand
+
+Don’t have Odoo yet? We can set it up for you too.
+
+### Frequently asked questions about websites
+
+#### How much does a website cost?
+
+The price depends on your project: type of site, number of pages, languages, sales features and content to prepare. That is why we do not publish a fixed rate. After a free first conversation, you receive a clear quote before any work starts.
+
+#### Will my website be easy to read on a phone?
+
+Yes, we design every page for the phone screen first, then adapt it to the tablet and the computer. We test it before it goes online.
+
+#### Can you build the site in Arabic, French and English?
+
+Yes, we build sites in three languages, with Arabic displayed from right to left. You choose the languages you need.
+
+#### Will I be able to edit my site myself?
+
+Yes, if the chosen tool allows it, such as WordPress: we train you to change your texts, photos and products. For a custom-built site, we agree together on what you manage yourself.
+
+#### Can my website connect to Odoo?
+
+Yes, we can connect your website or online shop to Odoo: orders then arrive directly in your sales, with no retyping. It is a separate service, itemised in your quote.
+
+## GrowDev products: simple software made in Tunisia
+
+URL: https://growdev.tn/en/products/
+
+The software GrowDev builds in Tunisia, including Planifixator, the focus and movement-break timer for Windows 11, with no account needed.
+
+On top of websites and Odoo, GrowDev builds its own software. Each one answers a specific need and is presented on a single page.
+
+- Planifixator: Focus and movement-break timer. Planifixator alternates work sessions and movement breaks on Windows 11, with Coach, its mascot. It works offline, needs no account and installs with a double-click. Version 1.3.1, Windows 11.
+
+### Need a tool for your team?
+
+GrowDev also builds custom tools: a website or web app, or automation for your repetitive tasks. Tell us what is missing.
+
+## Contact: let’s talk about your project in Tunisia | GrowDev
+
+URL: https://growdev.tn/en/contact/
+
+Write to GrowDev on WhatsApp or by email about your website or Odoo project in Tunisia. The first conversation is free, with a clear quote before any work.
+
+The first conversation is free. You get a clear quote before any work starts.
+
+### In your first message, tell us
+
+- Your business: Your field and the number of people in the company.
+- What you need: A site, a shop, Odoo, or simply what takes up your time.
+- By when: The date by which you would like to move forward, even a rough one.
+
+### What happens next
+
+1. We read your message: We come back to you with clear questions and a first direction.
+2. We talk: On WhatsApp or by email, whichever you prefer.
+3. You receive a clear quote: If you decide to go ahead, it is written down and agreed before any work starts.
+
+contact@growdev.tn · WhatsApp +21625135166
+
+## Legal notice and privacy | GrowDev
+
+URL: https://growdev.tn/en/legal/
+
+Publisher, hosting, personal data and cookies of the GrowDev website, a company based in Tunisia. No cookies, no trackers.
+
+Last updated: 4 December 2026
+
+### Site publisher
+
+This site is published by GrowDev, a company founded by Mohamed Aziz Chaibi and based in Tunisia.
+
+### Hosting and domain name
+
+The site is hosted by GitHub Pages (GitHub, Inc., United States). The company’s domain name and email are managed by OVHcloud (France). Like any hosting provider, GitHub may record technical data, such as the IP address, when a page is served: its privacy policy applies.
+
+### Personal data
+
+This site has no form and collects nothing by itself. When you write to us on WhatsApp or by email, we receive your message along with your number or your email address.
+
+We use them only to reply to you and prepare your quote. We do not sell them and we do not pass them to third parties for advertising purposes.
+
+WhatsApp is a Meta service, and your emails go through the email services involved: their own terms apply to these exchanges.
+
+You can ask for access to your data, for it to be corrected or for it to be deleted by writing to us at the address below.
+
+### Cookies and local storage
+
+This site uses no cookies, no visitor statistics tool and no advertising. It only keeps two items in your browser, on your device, to respect your choices: the light or dark theme (gd-theme) and the language (gd-lang). They are never sent to GrowDev or to a third party, and you can delete them at any time in your browser settings.
+
+### Intellectual property
+
+The texts, images and code of this site belong to GrowDev, unless stated otherwise. Client logos, when shown, belong to their owners and appear only with their agreement. Any reproduction requires our written agreement.
+
+## Follow one order, from the shop to the invoice
+
+An illustrated example, with no real data.
+
+1. The customer orders online: The customer picks items on your site or shop, then confirms.
+2. The sale lands in Odoo: The order is created on its own. No retyping.
+3. Stock and invoice follow: Stock goes down and the invoice is ready. Everyone sees the same thing.
+4. You follow it all from your phone: Orders, stock, invoices: the state of your business is always up to date.
+
+## How we work
+
+1. A first conversation: You tell us about your business and what takes your time. It is free.
+2. A clear quote: Goals, steps and deliverables are written down and agreed before work starts.
+3. Set up and training: We build in steps, train your team, then stay by your side.
+
+Not sure where to start? A paid assessment is possible: we listen to your team, spot the tasks worth automating and hand you a report. Its cost is given after the first conversation, under a written confidentiality agreement.
+
+## Why choose GrowDev
+
+Mohamed Aziz Chaibi, Founder of GrowDev, full stack developer specialised in Odoo.
+
+- A single point of contact: From the first conversation to launch, you talk to the person who does the work.
+- A clear scope: Goals, schedule and deliverables are agreed before we start. No surprises.
+- A tool that lasts: Clean, documented, backed up: your tool stays easy to evolve.
+- Support after launch: Team training, fixes and improvements at the pace of your business.
 
 ## Frequently asked questions
 
-### What is Odoo and what does it do for my business?
+### How much does a project cost?
 
-Odoo is a modular business management software (ERP). It brings sales, purchasing, stock, invoicing, manufacturing, human resources and your website into one tool. You only switch on the modules you need, and they share the same data: no more double entry, no more scattered files.
+The price depends on your project and its complexity: number of features, data to migrate, custom development and training. That is why we do not publish a fixed rate. After a free first conversation, you receive a clear quote before any work starts.
+
+### Is the first conversation really free?
+
+Yes, the first conversation is free. You describe your business, we reply with clear questions and a first direction, and a quote follows if you want one.
 
 ### Is Odoo a good fit for a Tunisian small or medium business?
 
 Yes, as soon as your sales, stock or invoicing are spread across separate files and tools. Odoo is rolled out step by step, handles several currencies and taxes, and its interface is available in Arabic, French and English. We start by analysing your business to confirm it is the right choice.
 
-### How much does an Odoo project, a website or an app cost?
+### Can my website connect to Odoo?
 
-The price depends on the client and the complexity of the project: number of modules, volume of data to migrate, custom development and training. That is why we do not publish a fixed rate. After a first conversation, we send a clear quote split into phases: in Tunisian dinars (DT) for Tunisia, in euros or dollars internationally.
+Yes, we can connect your website or online shop to Odoo. Orders then arrive directly in your sales, with no retyping. It is a separate service, itemised in your quote.
 
-### How long does it take to set up Odoo?
+### What if I know nothing about IT?
 
-The time it takes depends on the number of modules. As a rough guide, a simple scope (for example CRM, sales and invoicing) can be ready in a few weeks, while a full project with data migration and custom development takes several months. We deliver in short steps so you can use the first modules quickly.
+You can trust us with your project without knowing anything about IT. Simply describe what takes up your time or what you want to sell: we turn it into a solution, in clear language without jargon, then suggest a first split into steps.
 
-### Do you work with companies outside Tunisia?
-
-Yes, we work with companies outside Tunisia. We support Tunisian businesses first, then companies across Africa and the rest of the world, remotely. We work in French, Arabic and English, and run meetings by video call to suit your time zone.
-
-### Can my website or app be in Arabic, French and English?
-
-Yes, your website or app can be in Arabic, French and English. We build multilingual websites, shops and apps, with right-to-left layout for Arabic, several currencies and content that is easy to translate. Odoo, WordPress and PrestaShop all handle several languages, with dedicated extensions when needed.
-
-### WordPress, PrestaShop or a custom app: which one should I choose?
-
-WordPress suits showcase sites and blogs that you edit yourself. PrestaShop is built for selling online, with catalogue, cart and payment. A custom web or mobile app makes sense when your processes are specific and existing tools fall short. We advise you once we understand your need.
-
-### What happens after the launch?
+### And after launch?
 
 We train your team, set up backups and security, then keep following up: fixes, updates and new features, at the pace of your business. You keep the same point of contact from start to finish.
 
-### I know nothing about IT: can I still trust you with my project?
+## Let’s talk about your business.
 
-Yes, you can trust us with your project without knowing anything about IT. Simply describe what takes up your time or what you want to sell: we turn it into a solution, in clear language without jargon, then suggest a first split into steps. On this page, the “Which of these sounds like you?” section, the project builder and the simulator help you prepare that first conversation.
+The first conversation is free. You get a clear quote before any work starts.
 
-### Do you take on freelance development work for recruiters, agencies or technical teams?
+Tell us three things: your business, what you need and by when.
 
-Yes, we take on freelance development work for recruiters, agencies and technical teams. We work on Odoo, Python and Django, WordPress, PrestaShop or Flutter. Email us the context, the technology and the expected duration, and we will tell you frankly whether we can help. The technical profile is in the “Who writes the code?” section.
+contact@growdev.tn · WhatsApp +21625135166
 
 # GrowDev en français (fr)
 
 URL: https://growdev.tn/
 
-## GrowDev | Odoo, sites web et applications mobiles en Tunisie
+## GrowDev | Sites web et ERP Odoo pour entreprises en Tunisie
 
-GrowDev, société de développement en Tunisie : ERP Odoo, sites web, boutiques en ligne, applications mobiles. Pour la Tunisie, l’Afrique et le monde.
+GrowDev crée votre site vitrine ou votre boutique en ligne et met en place Odoo pour vos ventes, votre stock et vos factures, en Tunisie. Premier échange gratuit.
 
-Vous ressaisissez les mêmes données, vous courez après vos chiffres ? GrowDev, société de développement en Tunisie, crée les outils sur mesure qui font ce travail à votre place : gestion d’entreprise (Odoo), site web, boutique en ligne, application mobile.
+Vendez en ligne. Gérez tout au même endroit.
 
-## Tout pour digitaliser votre entreprise, sans jargon.
+GrowDev crée votre site vitrine ou votre boutique en ligne, et met en place Odoo pour vos ventes, votre stock et vos factures.
 
-Sept façons de gagner du temps, de vendre plus et de mieux piloter votre activité. Choisissez celle qui vous parle, ou combinez-les.
+Premier échange gratuit
+
+## Deux façons de faire avancer votre entreprise
+
+Un site pour vendre, un ERP pour gérer. Les deux peuvent être reliés.
 
 ### ERP Odoo
 
-Pilotez toute votre entreprise dans un seul outil : ventes, achats, stock, facturation, production.
+Vous ressaisissez vos commandes à la main ?
 
-- Mise en place d’Odoo adaptée à votre façon de travailler
-- Fonctions sur mesure quand Odoo ne fait pas tout
-- Récupération de vos données existantes (Excel, anciens logiciels)
-- Liaison avec vos autres outils (e-mail, site web…)
-- Hébergement, sauvegardes et mises à jour : nous nous en occupons
-- Formation de vos équipes en français, en arabe ou en anglais
-- Plusieurs devises, taxes locales et interface en français, arabe ou anglais
-- Composer mon Odoo
+Nous installons Odoo pour réunir vos ventes, votre stock et vos factures au même endroit.
 
-### Transformation digitale
+- Ventes, stock et factures reliés
+- Mise en route par étapes, avec formation
+- Interface en arabe, français et anglais
 
-On repère ce qui vous fait perdre du temps, puis on le simplifie, étape par étape.
+### Sites web
 
-- Un état des lieux de vos outils et de vos habitudes de travail
-- Feuille de route claire, par étapes
-- Les bons outils, pas des gadgets
-- Accompagnement des équipes
-- Faire le point ensemble
+Vos clients ne vous trouvent pas, ou ne peuvent pas commander en ligne ?
 
-### Développement web
+Nous créons votre site vitrine ou votre boutique en ligne, clair sur téléphone et en trois langues.
 
-Sites et applications web sur mesure, rapides et sécurisés.
+- Site vitrine ou boutique en ligne
+- Lisible sur téléphone, en arabe, français et anglais
+- Relié à Odoo si vous le souhaitez
 
-- Un site de présentation et un espace réservé à vos clients
-- Des outils sur mesure pour votre métier, utilisables depuis un navigateur
-- Rapide, pensé pour être trouvé sur Google et accessible à tous
-- Votre site en français, en arabe et en anglais (écriture de droite à gauche comprise)
-
-### Sites WordPress
-
-Un site que vous pouvez modifier vous-même, sans dépendre de personne.
-
-- Design sur mesure à votre image
-- Pages simples à mettre à jour
-- Protégé, sauvegardé et rapide
-
-### Boutique PrestaShop
-
-Vendez en ligne avec une boutique claire, du catalogue jusqu’au paiement.
-
-- Catalogue de produits et design à votre image
-- Paiement en ligne et livraison
-- Peut être relié à votre outil de gestion (ERP)
-
-### Applications mobiles
-
-Une application Android et iOS, connectée à vos données.
-
-- Une seule application pour les téléphones Android et iPhone
-- Reliée à vos données (outil de gestion, site web…)
-- Mise en ligne sur Google Play et l’App Store
-
-### Automatisation
-
-Fini les copier-coller : vos tâches répétitives se font toutes seules.
-
-- Vos outils échangent entre eux, sans copier-coller
-- E-mails, rappels et rapports envoyés automatiquement
-- Petits programmes sur mesure pour vos tâches répétitives
-
-## Planifixator — Le minuteur qui vous rappelle de bouger.
+## Planifixator — Planifixator : minuteur de pauses pour Windows 11 | GrowDev
 
 URL: https://growdev.tn/planifixator/
 
@@ -427,200 +492,305 @@ Non, Planifixator est conçu pour Windows 11 uniquement. Il n’existe pas de ve
 
 Ouvrez les Paramètres de Windows, puis Applications, et désinstallez Planifixator comme n’importe quel autre programme. Il vous demande avant de supprimer vos réglages et vos statistiques.
 
-## Ils nous font confiance.
+## ERP Odoo en Tunisie : ventes, stock et factures | GrowDev
 
-Des entreprises et des marques qui nous confient leurs projets numériques.
+URL: https://growdev.tn/odoo/
 
-- Bonayaty
-- Hijabella
-- Nutrichem
-- متجر المسلم
-- Galerie des Décors
+GrowDev installe Odoo pour les commerces et distributeurs en Tunisie : ventes, achats, stock et factures au même endroit, avec formation. Premier échange gratuit.
 
-## Cinq étapes, une seule direction : vers le haut.
+Odoo est un logiciel de gestion (ERP) qui réunit vos ventes, vos achats, votre stock et vos factures. GrowDev l’installe pour votre activité, forme vos équipes et reste à vos côtés.
 
-Vous savez toujours où en est votre projet et ce qui vient ensuite.
+### Ce que vous gagnez
 
-1. Écouter: On comprend votre métier et vos objectifs avant de parler technique.
-2. Cartographier: Processus, données, outils actuels : on repère ce qui vous fait perdre du temps.
-3. Construire: Des livraisons courtes et visibles. Vous validez à chaque étape.
-4. Lancer: Mise en ligne, formation de vos équipes, sauvegardes et sécurité en place.
-5. Faire grandir: Suivi, évolutions et nouveaux modules, au rythme de votre activité.
+- Plus de ressaisie: Une commande saisie une seule fois alimente le stock et la facture.
+- Un stock fiable: Vous savez ce qu’il reste, ce qui arrive et ce qu’il faut recommander.
+- Des factures sans erreur de copie: Devis, commande, livraison, facture : chaque document reprend le précédent.
+- Une vue d’ensemble à jour: Ventes, achats et paiements sont suivis au même endroit, sans attendre la fin du mois.
 
-## Du code propre, au service de votre croissance.
+### Ce que nous mettons en place
 
-GrowDev est une société de développement basée en Tunisie. Nous accompagnons les entreprises en Tunisie d’abord, puis en Afrique et dans le monde, à distance. Nous concevons nos propres produits, comme Werchti, et mettons la même exigence au service de vos projets : Odoo, sites, boutiques et applications.
+Nous commençons par l’essentiel, puis nous ajoutons le reste par étapes, selon vos besoins.
 
-Fondée par Aziz Chaibi, développeur full-stack spécialisé Odoo.
+- Ventes et devis: Clients, devis, commandes et suivi des paiements.
+- Stock et entrepôts: Entrées, sorties, inventaires et seuils de réapprovisionnement.
+- Achats et fournisseurs: Demandes de prix, commandes fournisseurs et réceptions.
+- Facturation: Factures, taxes, plusieurs devises et suivi des paiements.
+- Caisse de magasin: Une caisse reliée au stock et aux ventes de votre point de vente.
+- Liaison avec votre site: Les commandes de votre boutique en ligne arrivent directement dans Odoo.
 
-### GrowDev en bref
+### Comment se passe un projet Odoo
 
-- Activité: Développement logiciel : ERP Odoo, web, mobile, automatisation
-- Basée en: Tunisie
-- Intervention: Tunisie d’abord, puis Afrique et international, à distance
-- Langues: Français, arabe, anglais
-- Prix et devis: Pas de tarif fixe publié, car le prix dépend du client et de la complexité du projet. Devis clair après un premier échange, en DT pour la Tunisie, en € ou en $ à l’international
-- Contact: contact@growdev.tn
+1. Nous analysons votre activité: Comment vous vendez, achetez et stockez aujourd’hui, et ce qui vous fait perdre du temps.
+2. Nous configurons Odoo: Nous l’installons et le réglons sur votre façon de travailler, en commençant par l’essentiel.
+3. Nous reprenons vos données: Vos produits, clients, fournisseurs et stocks de départ sont importés depuis vos fichiers.
+4. Nous formons vos équipes: Chacun apprend à utiliser l’outil, puis nous restons disponibles pour les corrections et les évolutions.
 
-## Quelle est votre situation ?
+### Pas sûr de ce qu’il faut automatiser ? Commencez par un diagnostic.
 
-Choisissez la phrase qui vous ressemble. Nous vous montrons la solution qui y répond, en langage simple.
+Nous passons du temps avec les personnes qui font le travail, repérons les tâches répétitives et vous disons lesquelles Odoo, ou un outil d’intelligence artificielle, peut faire à votre place.
 
-- Je ressaisis les mêmes informations dans plusieurs fichiers et logiciels. → Un seul outil de gestion (Odoo): Ventes, achats, stock et facturation au même endroit. Vous saisissez une fois, tout est à jour partout.
-- Je passe mes journées à copier-coller, à envoyer les mêmes e-mails et à refaire les mêmes rapports. → Automatisation: Vos outils échangent entre eux et les tâches répétitives se font toutes seules.
-- Je veux vendre mes produits en ligne. → Une boutique en ligne (PrestaShop): Catalogue, panier, paiement en ligne et livraison, dans une boutique claire.
-- Je veux un site à mon image, que je peux modifier moi-même. → Un site WordPress: Un site soigné dont vous changez les textes et les photos sans appeler personne.
-- Aucun logiciel du marché ne correspond à mon métier : il me faut une application à moi. → Une application web ou mobile sur mesure: Un outil construit autour de votre façon de travailler, sur ordinateur et sur téléphone, relié à vos données.
-- Je sens que je perds du temps, mais je ne sais pas par où commencer. → Faire le point ensemble: On passe vos outils et vos habitudes en revue, puis on vous propose un plan simple, étape par étape.
+- Un rapport écrit : ce qui vous prend le plus de temps et ce qui peut être automatisé
+- Une démonstration rapide sur l’une de vos tâches
+- Un plan par étapes, et un suivi mensuel si vous le souhaitez
 
-## Qui écrit le code ?
+Le diagnostic est payant ; son coût est annoncé après le premier échange. Avant de regarder le moindre document, nous signons un accord de confidentialité écrit, et vos données ne sont envoyées à un outil d’intelligence artificielle qu’avec votre accord écrit.
 
-Chez GrowDev, vous parlez à la personne qui écrit le code : Aziz Chaibi, développeur full-stack spécialisé Odoo. Voici nos outils et notre façon de travailler, pour les recruteurs et les équipes techniques.
+### Questions fréquentes sur Odoo
 
-### Comment nous travaillons
+#### Combien coûte la mise en place d’Odoo ?
 
-- À distance, en français, en arabe ou en anglais.
-- Un cadrage écrit avant de coder : objectifs, planning, livrables.
-- Des livraisons courtes que vous validez étape par étape.
-- Du code propre, documenté et versionné avec Git.
-- Sauvegardes et sécurité en place avant la mise en ligne.
+Le prix dépend de votre activité : nombre de fonctions, données à reprendre, développements sur mesure et formation. Nous ne publions donc pas de tarif fixe. Après un premier échange gratuit, vous recevez un devis clair avant tout travail.
 
-### Technologies, par domaine
+#### Odoo convient-il à une petite entreprise tunisienne ?
 
-- Odoo et gestion d’entreprise: Modules sur mesure, liaisons avec d’autres outils, reprise de données, hébergement et mises à jour.
-- Web et e-commerce: Sites, boutiques et applications web en trois langues, avec l’arabe de droite à gauche.
-- Mobile: Applications Android et iOS à partir d’un seul code, ou applications Android natives, reliées à votre API ou à votre ERP.
-- Serveurs et déploiement: Déploiement, sauvegardes, sécurité et code versionné.
+Oui, dès que vos ventes, votre stock ou vos factures sont dispersés entre des fichiers et des outils séparés. Odoo se met en place par étapes, et nous commençons par analyser votre activité pour confirmer que c’est le bon choix.
 
-### La preuve : ce site
+#### Odoo existe-t-il en arabe ?
 
-Ce site est notre carte de visite technique : trois langues dont l’arabe de droite à gauche, aucun cookie ni traceur, et des contrôles automatiques (référencement, accessibilité de base, performance) avant chaque mise en ligne.
+Oui, l’interface d’Odoo existe en arabe, en français et en anglais, et chaque utilisateur choisit sa langue. L’arabe s’affiche de droite à gauche.
 
-- Voir le code source de ce site: https://github.com/growdev-tn/growdev-tn.github.io
-- Profil GitHub: https://github.com/aziz-art
-- Profil LinkedIn: https://www.linkedin.com/in/chaibi-mohamed-aziz/
+#### Pouvez-vous reprendre mes données actuelles ?
+
+Oui, nous importons vos produits, clients, fournisseurs et niveaux de stock depuis vos fichiers, par exemple Excel, après les avoir vérifiés avec vous.
+
+#### Que se passe-t-il après la mise en route ?
+
+Nous formons vos équipes, mettons en place les sauvegardes et la sécurité, puis restons disponibles pour les corrections et les nouvelles fonctions, au rythme de votre activité.
+
+## Sites web et boutiques en ligne en Tunisie | GrowDev
+
+URL: https://growdev.tn/websites/
+
+GrowDev crée votre site vitrine ou votre boutique en ligne en Tunisie : lisible sur téléphone, en arabe, français et anglais, avec WhatsApp. Premier échange gratuit.
+
+GrowDev crée votre site vitrine ou votre boutique en ligne : lisible sur téléphone, en arabe, en français et en anglais, avec un bouton WhatsApp pour que vos clients vous écrivent en un geste.
+
+### Ce que vous gagnez
+
+- Une image sérieuse: Vos clients voient qui vous êtes, ce que vous vendez et comment vous joindre.
+- Des commandes à toute heure: Avec une boutique en ligne, vos clients commandent quand ils veulent, même la nuit et le week-end.
+- Moins de messages répétitifs: Vos produits, vos horaires et vos réponses courantes sont sur le site : vous répondez à l’essentiel.
+- Pensé pour le téléphone: Le site est conçu d’abord pour l’écran du téléphone, puis adapté à l’ordinateur.
+
+### Ce que nous créons
+
+Nous choisissons avec vous ce qui convient à votre activité.
+
+- Site vitrine: Quelques pages claires : vos services, vos produits et vos coordonnées.
+- Boutique en ligne: Catalogue, panier et commandes, avec paiement à la livraison ou en ligne selon vos besoins.
+- Trois langues: Arabe (de droite à gauche), français et anglais, avec le même soin.
+- WhatsApp en un geste: Un bouton pour vous écrire : vos visiteurs vous contactent sans quitter le site.
+- Préparé pour Google: Titres, descriptions et rapidité sont soignés pour que les moteurs de recherche comprennent votre site.
+- L’outil qui convient: WordPress, PrestaShop ou sur mesure : nous choisissons avec vous selon votre besoin.
+
+### Comment se passe un projet de site
+
+1. Nous écoutons: Votre activité, vos clients et ce que le site doit faire pour vous.
+2. Nous proposons une maquette: Vous voyez les pages et leur contenu avant la construction.
+3. Nous construisons: Pages, photos et textes, dans les langues choisies, testés sur téléphone.
+4. Nous mettons en ligne: Vous apprenez à modifier votre contenu, puis nous assurons le suivi : corrections et évolutions.
+
+### Votre site relié à Odoo
+
+Une commande passée sur votre site arrive directement dans Odoo, et la suite se fait sans ressaisie. C’est un service à part, détaillé dans votre devis.
+
+- Les commandes arrivent directement dans vos ventes
+- Le stock et la facture suivent dans Odoo
+- Rien à ressaisir à la main
+
+Vous n’avez pas encore Odoo ? Nous pouvons aussi l’installer pour vous.
+
+### Questions fréquentes sur les sites web
+
+#### Combien coûte un site web ?
+
+Le prix dépend de votre projet : type de site, nombre de pages, langues, fonctions de vente et contenus à préparer. Nous ne publions donc pas de tarif fixe. Après un premier échange gratuit, vous recevez un devis clair avant tout travail.
+
+#### Mon site sera-t-il lisible sur téléphone ?
+
+Oui, nous concevons chaque page d’abord pour l’écran du téléphone, puis nous l’adaptons à la tablette et à l’ordinateur. Nous le testons avant la mise en ligne.
+
+#### Pouvez-vous créer le site en arabe, en français et en anglais ?
+
+Oui, nous créons des sites en trois langues, l’arabe s’affichant de droite à gauche. Vous choisissez les langues dont vous avez besoin.
+
+#### Pourrai-je modifier mon site moi-même ?
+
+Oui, si l’outil choisi le permet, comme WordPress : nous vous formons pour changer vos textes, vos photos et vos produits. Pour un site sur mesure, nous convenons ensemble de ce que vous gérez vous-même.
+
+#### Mon site peut-il se connecter à Odoo ?
+
+Oui, nous pouvons relier votre site ou votre boutique à Odoo : les commandes arrivent alors directement dans vos ventes, sans ressaisie. C’est un service à part, détaillé dans votre devis.
+
+## Produits GrowDev : des logiciels simples, créés en Tunisie
+
+URL: https://growdev.tn/products/
+
+Les logiciels créés par GrowDev en Tunisie, dont Planifixator, le minuteur de concentration et de pauses mouvement pour Windows 11, sans compte.
+
+En plus des sites web et d’Odoo, GrowDev crée ses propres logiciels. Chacun répond à un besoin précis et se présente en une page.
+
+- Planifixator: Minuteur de concentration et de pauses mouvement. Planifixator alterne sessions de travail et pauses mouvement sur Windows 11, avec Coach, sa mascotte. Il fonctionne hors connexion, sans compte, et s’installe en un double-clic. Version 1.3.1, Windows 11.
+
+### Besoin d’un outil pour votre équipe ?
+
+GrowDev crée aussi des outils sur mesure : un site, une application web ou l’automatisation de vos tâches répétitives. Racontez-nous ce qui vous manque.
+
+## Contact : parlons de votre projet en Tunisie | GrowDev
+
+URL: https://growdev.tn/contact/
+
+Écrivez à GrowDev sur WhatsApp ou par e-mail pour votre site web ou votre projet Odoo en Tunisie. Premier échange gratuit, devis clair avant tout travail.
+
+Premier échange gratuit. Vous recevez un devis clair avant tout travail.
+
+### Dans votre premier message, dites-nous
+
+- Votre activité: Votre domaine et le nombre de personnes dans l’entreprise.
+- Ce dont vous avez besoin: Un site, une boutique, Odoo, ou simplement ce qui vous prend du temps.
+- Pour quand: La date à laquelle vous aimeriez avancer, même approximative.
+
+### Ce qui se passe ensuite
+
+1. Nous lisons votre message: Nous revenons vers vous avec des questions claires et une première piste.
+2. Nous en parlons: Par WhatsApp ou par e-mail, comme vous préférez.
+3. Vous recevez un devis clair: Si vous décidez d’avancer, il est écrit et validé avant tout travail.
+
+contact@growdev.tn · WhatsApp +21625135166
+
+## Mentions légales et confidentialité | GrowDev
+
+URL: https://growdev.tn/legal/
+
+Éditeur, hébergement, données personnelles et cookies du site GrowDev, société basée en Tunisie. Aucun cookie, aucun traceur.
+
+Dernière mise à jour : 4 décembre 2026
+
+### Éditeur du site
+
+Ce site est édité par GrowDev, société fondée par Mohamed Aziz Chaibi et basée en Tunisie.
+
+### Hébergement et nom de domaine
+
+Le site est hébergé par GitHub Pages (GitHub, Inc., États-Unis). Le nom de domaine et la messagerie de l’entreprise sont gérés chez OVHcloud (France). Comme tout hébergeur, GitHub peut enregistrer des données techniques, telles que l’adresse IP, quand une page est servie : sa politique de confidentialité s’applique.
+
+### Données personnelles
+
+Ce site ne contient aucun formulaire et ne collecte rien de lui-même. Quand vous nous écrivez sur WhatsApp ou par e-mail, nous recevons votre message ainsi que votre numéro ou votre adresse e-mail.
+
+Nous les utilisons uniquement pour vous répondre et préparer votre devis. Nous ne les vendons pas et ne les transmettons pas à des tiers à des fins publicitaires.
+
+WhatsApp est un service de Meta, et vos e-mails passent par les services de messagerie concernés : leurs propres conditions s’appliquent à ces échanges.
+
+Vous pouvez demander l’accès à vos données, leur correction ou leur suppression en nous écrivant à l’adresse ci-dessous.
+
+### Cookies et stockage local
+
+Ce site n’utilise aucun cookie, aucun outil de mesure d’audience et aucune publicité. Il garde seulement deux informations dans votre navigateur, sur votre appareil, pour respecter vos choix : le thème clair ou sombre (gd-theme) et la langue (gd-lang). Elles ne sont jamais envoyées à GrowDev ni à un tiers, et vous pouvez les effacer à tout moment dans les réglages de votre navigateur.
+
+### Propriété intellectuelle
+
+Les textes, les images et le code de ce site appartiennent à GrowDev, sauf mention contraire. Les logos de clients, lorsqu’ils sont affichés, appartiennent à leurs propriétaires et ne le sont qu’avec leur accord. Toute reproduction demande notre accord écrit.
+
+## Suivez une commande, de la boutique à la facture
+
+Un exemple illustré, sans données réelles.
+
+1. Le client commande en ligne: Il choisit ses articles sur votre site ou votre boutique, puis valide.
+2. La vente arrive dans Odoo: La commande est créée toute seule. Plus de ressaisie.
+3. Le stock et la facture suivent: Le stock baisse, la facture est prête. Chacun voit la même chose.
+4. Vous suivez tout depuis votre téléphone: Commandes, stock, factures : l’état de votre activité est toujours à jour.
+
+## Comment nous travaillons
+
+1. Un premier échange: Vous nous racontez votre activité et ce qui vous prend du temps. C’est gratuit.
+2. Un devis clair: Objectifs, étapes et livrables sont écrits et validés avant le début du travail.
+3. Mise en place et formation: Nous construisons par étapes, formons vos équipes, puis restons à vos côtés.
+
+Vous ne savez pas par où commencer ? Un diagnostic payant est possible : nous écoutons vos équipes, repérons les tâches à automatiser et vous remettons un rapport. Son coût est annoncé après le premier échange, avec un accord de confidentialité écrit.
+
+## Pourquoi choisir GrowDev
+
+Mohamed Aziz Chaibi, Fondateur de GrowDev, développeur full stack spécialisé Odoo.
+
+- Un seul interlocuteur: Du premier échange à la mise en ligne, vous parlez à la personne qui fait le travail.
+- Un périmètre clair: Objectifs, planning et livrables sont validés avant de commencer. Pas de surprise.
+- Un outil qui dure: Propre, documenté, sauvegardé : votre outil reste simple à faire évoluer.
+- Un suivi après la mise en ligne: Formation de vos équipes, correctifs et évolutions au rythme de votre activité.
 
 ## Questions fréquentes
 
-### Qu’est-ce qu’Odoo et à quoi sert-il dans mon entreprise ?
+### Combien coûte un projet ?
 
-Odoo est un logiciel de gestion (ERP) modulaire. Il regroupe dans un seul outil les ventes, les achats, le stock, la facturation, la fabrication, les ressources humaines et le site web. Vous n’activez que les modules utiles, et ils partagent les mêmes données : plus de double saisie, plus de fichiers dispersés.
+Le prix dépend de votre projet et de sa complexité : nombre de fonctions, données à reprendre, développements sur mesure et formation. Nous ne publions donc pas de tarif fixe. Après un premier échange gratuit, vous recevez un devis clair avant tout travail.
 
-### Odoo convient-il à une PME tunisienne ?
+### Le premier échange est vraiment gratuit ?
+
+Oui, le premier échange est gratuit. Vous décrivez votre activité, nous répondons avec des questions claires et une première piste, et un devis suit si vous le souhaitez.
+
+### Odoo est adapté à une PME tunisienne ?
 
 Oui, dès que vos ventes, votre stock ou votre facturation sont dispersés entre des fichiers et des outils séparés. Odoo se met en place par étapes, gère plusieurs devises et plusieurs taxes, et son interface existe en arabe, en français et en anglais. Nous commençons par analyser votre activité pour confirmer que c’est le bon choix.
 
-### Combien coûte un projet Odoo, un site web ou une application ?
+### Mon site peut se connecter à Odoo ?
 
-Le prix dépend du client et de la complexité du projet : nombre de modules, volume de données à reprendre, développements sur mesure et formation. Nous ne publions donc pas de tarif fixe. Après un premier échange, nous vous remettons un devis clair, découpé en phases : en dinars tunisiens (DT) pour la Tunisie, en euros ou en dollars à l’international.
+Oui, nous pouvons relier votre site ou votre boutique à Odoo. Les commandes arrivent alors directement dans vos ventes, sans ressaisie. C’est un service à part, détaillé dans votre devis.
 
-### Combien de temps faut-il pour mettre en place Odoo ?
+### Et si je ne connais rien à l’informatique ?
 
-La durée dépend du nombre de modules. À titre indicatif, un périmètre simple (par exemple CRM, ventes et facturation) peut être prêt en quelques semaines, alors qu’un projet complet avec reprise de données et développements spécifiques s’étale sur plusieurs mois. Nous livrons par étapes courtes, pour que vous utilisiez rapidement les premiers modules.
+Vous pouvez nous confier votre projet sans rien connaître à l’informatique. Décrivez simplement ce qui vous prend du temps ou ce que vous voulez vendre : nous le traduisons en solution, en langage clair et sans jargon, puis nous proposons un premier découpage par étapes.
 
-### Travaillez-vous avec des entreprises hors de Tunisie ?
-
-Oui, nous travaillons avec des entreprises hors de Tunisie. Nous accompagnons d’abord les entreprises tunisiennes, puis celles d’Afrique et du reste du monde, à distance. Nous échangeons en français, en arabe et en anglais, et nous organisons les réunions en visioconférence selon votre fuseau horaire.
-
-### Mon site ou mon application peut-il être en arabe, en français et en anglais ?
-
-Oui, votre site ou votre application peut être en arabe, en français et en anglais. Nous créons des sites, des boutiques et des applications multilingues, avec l’écriture de droite à gauche pour l’arabe, plusieurs devises et des contenus faciles à traduire. Odoo, WordPress et PrestaShop gèrent plusieurs langues, avec des extensions dédiées si besoin.
-
-### WordPress, PrestaShop ou application sur mesure : lequel choisir ?
-
-WordPress convient aux sites vitrines et aux blogs que vous modifiez vous-même. PrestaShop est conçu pour vendre en ligne, avec catalogue, panier et paiement. Une application sur mesure, web ou mobile, se justifie quand vos processus sont spécifiques et que les outils existants ne suffisent pas. Nous vous conseillons après avoir compris votre besoin.
-
-### Que se passe-t-il après la mise en ligne ?
+### Et après la mise en ligne ?
 
 Nous formons vos équipes, mettons en place les sauvegardes et la sécurité, puis assurons le suivi : corrections, mises à jour et nouvelles fonctionnalités, au rythme de votre activité. Vous gardez le même interlocuteur du début à la fin.
 
-### Je ne connais rien à l’informatique : puis-je quand même vous confier mon projet ?
+## Parlons de votre activité.
 
-Oui, vous pouvez nous confier votre projet sans rien connaître à l’informatique. Décrivez simplement ce qui vous prend du temps ou ce que vous voulez vendre : nous le traduisons en solution, en langage clair et sans jargon, puis nous proposons un premier découpage par étapes. Sur cette page, la rubrique « Quelle est votre situation ? », le composeur de projet et le simulateur vous aident à préparer ce premier échange.
+Premier échange gratuit. Vous recevez un devis clair avant tout travail.
 
-### Acceptez-vous des missions de développement en freelance pour un recruteur, une agence ou une équipe technique ?
+Indiquez trois choses : votre activité, ce dont vous avez besoin et pour quand.
 
-Oui, nous acceptons des missions de développement en freelance pour un recruteur, une agence ou une équipe technique. Nous intervenons sur Odoo, Python et Django, WordPress, PrestaShop ou Flutter. Écrivez-nous le contexte, la technologie et la durée prévue : nous vous disons franchement si nous pouvons vous aider. Le profil technique se trouve dans la rubrique « Qui écrit le code ? ».
+contact@growdev.tn · WhatsApp +21625135166
 
 # GrowDev بالعربية (ar)
 
 URL: https://growdev.tn/ar/
 
-## GrowDev | نظام Odoo ERP ومواقع الويب وتطبيقات الجوال في تونس
+## GrowDev | مواقع الويب ونظام Odoo ERP للمؤسسات في تونس
 
-GrowDev شركة تطوير برمجيات في تونس: نظام Odoo ERP ومواقع الويب والمتاجر الإلكترونية وتطبيقات الجوال للمؤسسات في تونس وإفريقيا والعالم.
+تصمّم GrowDev موقعك التعريفي أو متجرك الإلكتروني وتركّب Odoo لمبيعاتك ومخزونك وفواتيرك في تونس. اللقاء الأول مجاني.
 
-هل تعيد إدخال البيانات نفسها وتلاحق أرقامك؟ GrowDev شركة تطوير برمجيات في تونس، تبني لك أدوات على المقاس تقوم بهذا العمل بدلًا منك: تسيير المؤسسة (Odoo)، مواقع الويب، المتاجر الإلكترونية وتطبيقات الجوال.
+بِع عبر الإنترنت. وأدِر كل شيء من مكان واحد.
 
-## كل ما تحتاجه لرقمنة مؤسستك، دون مصطلحات معقّدة.
+تصمّم GrowDev موقعك التعريفي أو متجرك الإلكتروني، وتركّب Odoo لمبيعاتك ومخزونك وفواتيرك.
 
-سبع طرق لربح الوقت وزيادة المبيعات وتسيير نشاطك بشكل أفضل. اختر ما يناسبك أو اجمع بينها.
+اللقاء الأول مجاني
 
-### نظام Odoo ERP
+## طريقتان لدفع نشاطك إلى الأمام
 
-سيّر مؤسستك بأكملها من أداة واحدة: المبيعات، المشتريات، المخزون، الفوترة، الإنتاج.
+موقع للبيع ونظام لإدارة العمل. ويمكن الربط بينهما.
 
-- إعداد Odoo على قياس طريقة عملك
-- وظائف على المقاس عندما لا يغطي Odoo كل شيء
-- استيراد بياناتك الحالية (Excel، البرامج القديمة)
-- ربط مع أدواتك الأخرى (البريد الإلكتروني، الموقع…)
-- الاستضافة والنسخ الاحتياطي والتحديثات: نتكفّل بها
-- تكوين فرقك بالعربية أو الفرنسية أو الإنجليزية
-- عدة عملات وضرائب محلية وواجهة بالعربية أو الفرنسية أو الإنجليزية
-- صمّم نظام Odoo الخاص بك
+### نظام Odoo
 
-### التحول الرقمي
+هل تعيد كتابة الطلبيات يدويًا؟
 
-نرصد ما يُضيّع وقتك، ثم نبسّطه خطوة بخطوة.
+نركّب Odoo ليجمع مبيعاتك ومخزونك وفواتيرك في مكان واحد.
 
-- مراجعة لأدواتك وعاداتك في العمل
-- خارطة طريق واضحة على مراحل
-- الأدوات المناسبة، لا الكماليات
-- مرافقة فرقك
-- لنقف على وضعك معًا
+- المبيعات والمخزون والفواتير مترابطة
+- تشغيل على مراحل مع تكوين الفريق
+- واجهة بالعربية والفرنسية والإنجليزية
 
-### تطوير الويب
+### مواقع الويب
 
-مواقع وتطبيقات ويب مخصصة، سريعة وآمنة.
+زبائنك لا يجدونك، أو لا يستطيعون الطلب عبر الإنترنت؟
 
-- موقع تعريفي وفضاء خاص بزبائنك
-- أدوات على المقاس لمهنتك، تعمل من أي متصفح
-- سريع، ومصمم ليسهل العثور عليه في Google، ومتاح للجميع
-- موقعك بالعربية والفرنسية والإنجليزية (مع الكتابة من اليمين إلى اليسار)
+ننشئ موقعك التعريفي أو متجرك الإلكتروني، واضحًا على الهاتف وبثلاث لغات.
 
-### مواقع WordPress
+- موقع تعريفي أو متجر إلكتروني
+- واضح على الهاتف، بالعربية والفرنسية والإنجليزية
+- مرتبط بـ Odoo إن رغبت
 
-موقع تعدّله بنفسك دون الاعتماد على أحد.
-
-- تصميم مخصص يعكس هويتك
-- صفحات يسهل تحديثها
-- محمي ومحفوظ بنسخ احتياطية وسريع
-
-### متجر PrestaShop
-
-بِع عبر الإنترنت بمتجر واضح، من الكتالوج إلى الدفع.
-
-- كتالوج المنتجات وتصميم يعكس هويتك
-- الدفع عبر الإنترنت والتوصيل
-- يمكن ربطه بأداة التسيير (ERP) لديك
-
-### تطبيقات الجوال
-
-تطبيق Android و iOS مرتبط ببياناتك.
-
-- تطبيق واحد لهواتف Android و iPhone
-- مرتبط ببياناتك (أداة التسيير، الموقع…)
-- النشر على Google Play و App Store
-
-### الأتمتة
-
-وداعًا للنسخ واللصق: مهامك المتكررة تُنجز من تلقاء نفسها.
-
-- أدواتك تتبادل البيانات فيما بينها دون نسخ ولصق
-- رسائل وتذكيرات وتقارير تُرسل تلقائيًا
-- برامج صغيرة على المقاس لمهامك المتكررة
-
-## Planifixator — المؤقّت الذي يذكّرك بأن تتحرّك.
+## Planifixator — Planifixator: مؤقّت العمل والاستراحة لنظام Windows 11 | GrowDev
 
 URL: https://growdev.tn/ar/planifixator/
 
@@ -697,117 +867,262 @@ Planifixator مؤقّت للتركيز واستراحات الحركة لنظا�
 
 افتح إعدادات Windows ثم التطبيقات، وأزِل Planifixator كأي برنامج آخر. وهو يسألك قبل أن يحذف إعداداتك وإحصاءاتك.
 
-## يثقون بنا.
+## نظام Odoo في تونس: المبيعات والمخزون والفواتير | GrowDev
 
-شركات وعلامات تجارية تُسند إلينا مشاريعها الرقمية.
+URL: https://growdev.tn/ar/odoo/
 
-- Bonayaty
-- Hijabella
-- Nutrichem
-- متجر المسلم
-- Galerie des Décors
+تركّب GrowDev نظام Odoo للمتاجر والموزعين في تونس: المبيعات والمشتريات والمخزون والفواتير في مكان واحد، مع التكوين. اللقاء الأول مجاني.
 
-## خمس خطوات، اتجاه واحد: نحو الأعلى.
+Odoo برنامج لإدارة العمل (ERP) يجمع مبيعاتك ومشترياتك ومخزونك وفواتيرك. تركّبه GrowDev لنشاطك، وتكوّن فريقك، وتبقى إلى جانبك.
 
-تعرف دائمًا أين وصل مشروعك وما الذي سيأتي بعده.
+### ما تكسبه
 
-1. الإصغاء: نفهم مجال عملك وأهدافك قبل أن نتحدث عن التقنية.
-2. التحليل: الإجراءات والبيانات والأدوات الحالية: نرصد ما يُضيّع وقتك.
-3. البناء: تسليمات قصيرة وملموسة. تصادق على كل مرحلة.
-4. الإطلاق: النشر وتكوين فرقك، مع نسخ احتياطي وأمان جاهزين.
-5. النمو: المتابعة والتطوير ووحدات جديدة، بإيقاع نشاطك.
+- لا إعادة كتابة: طلبية تُدخَل مرة واحدة تغذّي المخزون والفاتورة.
+- مخزون موثوق: تعرف ما تبقّى وما سيصل وما يجب إعادة طلبه.
+- فواتير بلا أخطاء نسخ: عرض السعر ثم الطلبية ثم التسليم ثم الفاتورة: كل وثيقة تأخذ من التي قبلها.
+- رؤية شاملة محدّثة: تُتابَع المبيعات والمشتريات والمدفوعات في مكان واحد، دون انتظار نهاية الشهر.
 
-## شفرة نظيفة في خدمة نموّك.
+### ما نركّبه لك
 
-GrowDev شركة تطوير برمجيات مقرّها تونس. نرافق المؤسسات في تونس أولًا، ثم في إفريقيا والعالم، عن بُعد. نصمّم منتجاتنا الخاصة مثل Werchti، ونضع المعيار نفسه من الجودة في خدمة مشاريعكم: Odoo والمواقع والمتاجر والتطبيقات.
+نبدأ بالأساس، ثم نضيف الباقي على مراحل حسب حاجتك.
 
-أسّسها عزيز الشايبي، مطوّر Full-stack متخصص في Odoo.
+- المبيعات وعروض الأسعار: العملاء وعروض الأسعار والطلبيات ومتابعة المدفوعات.
+- المخزون والمستودعات: الدخول والخروج والجرد وحدود إعادة التموين.
+- المشتريات والموردون: طلبات الأسعار وطلبيات الموردين والاستلام.
+- الفوترة: الفواتير والضرائب وعدة عملات ومتابعة المدفوعات.
+- صندوق المتجر: صندوق مرتبط بمخزون نقطة البيع ومبيعاتها.
+- الربط بموقعك: طلبات متجرك الإلكتروني تصل مباشرة إلى Odoo.
 
-### GrowDev في سطور
+### كيف يسير مشروع Odoo
 
-- النشاط: تطوير البرمجيات: Odoo ERP والويب والجوال والأتمتة
-- المقر: تونس
-- مجال التدخل: تونس أولًا، ثم إفريقيا والعالم، عن بُعد
-- اللغات: العربية، الفرنسية، الإنجليزية
-- الأسعار وعروض الأسعار: لا ننشر تعريفة ثابتة لأن السعر يتوقف على العميل ودرجة تعقيد المشروع. عرض سعر واضح بعد أول لقاء، بالدينار التونسي (د.ت) لتونس، وباليورو أو الدولار دوليًا
-- التواصل: contact@growdev.tn
+1. نحلّل نشاطك: كيف تبيع وتشتري وتخزّن اليوم، وما الذي يضيّع وقتك.
+2. نضبط Odoo: نركّبه ونضبطه على طريقة عملك، بدءًا بالأساس.
+3. نرحّل بياناتك: تُستورد منتجاتك وعملاؤك وموردوك ومخزونك الابتدائي من ملفاتك.
+4. نكوّن فريقك: يتعلّم كل واحد استعمال الأداة، ثم نبقى متاحين للتصحيحات والتطويرات.
 
-## أيٌّ من هذه الجمل تشبهك؟
+### لا تعرف ما الذي يجب أتمتته؟ ابدأ بتشخيص.
 
-اختر الجملة التي تشبهك، ونُريك الحلّ المناسب بلغة بسيطة.
+نقضي وقتًا مع من ينجزون العمل، ونحدّد المهام المتكررة، ونقول لك أيّها يستطيع Odoo أو أداة ذكاء اصطناعي القيام به نيابةً عنك.
 
-- أعيد إدخال المعلومات نفسها في عدة ملفات وبرامج. → أداة تسيير واحدة (Odoo): المبيعات والمشتريات والمخزون والفوترة في مكان واحد. تُدخل المعلومة مرة واحدة فيتحدّث كل شيء.
-- أقضي أيامي في النسخ واللصق، وإرسال الرسائل نفسها، وإعداد التقارير نفسها. → الأتمتة: تتواصل أدواتك فيما بينها وتُنجز المهام المتكررة من تلقاء نفسها.
-- أريد بيع منتجاتي عبر الإنترنت. → متجر إلكتروني (PrestaShop): كتالوج وسلة ودفع إلكتروني وتوصيل، في متجر واضح.
-- أريد موقعًا يشبهني ويمكنني تعديله بنفسي. → موقع WordPress: موقع أنيق تغيّر نصوصه وصوره دون أن تطلب مساعدة أحد.
-- لا يوجد برنامج جاهز يناسب مهنتي: أحتاج إلى تطبيق خاص بي. → تطبيق ويب أو جوال على المقاس: أداة مبنية على طريقة عملك، تعمل على الحاسوب والهاتف، ومرتبطة ببياناتك.
-- أشعر أنني أضيّع وقتي، لكنني لا أعرف من أين أبدأ. → لنقف على وضعك معًا: نراجع أدواتك وعاداتك، ثم نقترح عليك خطة بسيطة على مراحل.
+- تقرير مكتوب: ما يستغرق أكثر وقتك وما يمكن أتمتته
+- عرض سريع على إحدى مهامك
+- خطة على مراحل، ومتابعة شهرية إن رغبت
 
-## من يكتب الشفرة؟
+التشخيص مدفوع، وتُعلَن كلفته بعد اللقاء الأول. قبل الاطلاع على أي وثيقة نوقّع اتفاق سرّية مكتوبًا، ولا تُرسَل بياناتك إلى أداة ذكاء اصطناعي إلا بموافقتك الكتابية.
 
-في GrowDev تتحدّث مع الشخص الذي يكتب الشفرة: عزيز الشايبي، مطوّر Full-stack متخصص في Odoo. إليك أدواتنا وطريقة عملنا، لمسؤولي التوظيف والفرق التقنية.
+### أسئلة شائعة حول Odoo
 
-### كيف نعمل
+#### كم يكلّف تركيب Odoo؟
 
-- عن بُعد، بالعربية أو الفرنسية أو الإنجليزية.
-- نطاق مكتوب قبل كتابة أي شفرة: الأهداف والجدول الزمني والمخرجات.
-- تسليمات قصيرة تصادق عليها خطوة بخطوة.
-- شفرة نظيفة وموثّقة، مُدارة بإصدارات Git.
-- نسخ احتياطي وأمان جاهزان قبل الإطلاق.
+يتوقف السعر على نشاطك: عدد الوظائف والبيانات المراد ترحيلها والتطويرات المخصصة والتكوين. لذلك لا ننشر تعريفة ثابتة. بعد لقاء أول مجاني تتلقى عرض سعر واضحًا قبل أي عمل.
 
-### التقنيات حسب المجال
+#### هل يناسب Odoo مؤسسة تونسية صغيرة؟
 
-- Odoo وتسيير المؤسسة: وحدات على المقاس، ربط مع أدوات أخرى، استيراد البيانات، الاستضافة والتحديثات.
-- الويب والتجارة الإلكترونية: مواقع ومتاجر وتطبيقات ويب بثلاث لغات، مع العربية من اليمين إلى اليسار.
-- الجوال: تطبيقات Android و iOS من شفرة واحدة، أو تطبيقات Android أصلية، مرتبطة بواجهة API أو بنظام ERP الخاص بك.
-- الخوادم والنشر: النشر والنسخ الاحتياطي والأمان، وشفرة مُدارة بالإصدارات.
+نعم، متى كانت مبيعاتك أو مخزونك أو فواتيرك موزعة بين ملفات وأدوات منفصلة. يُركَّب Odoo على مراحل، ونبدأ بتحليل نشاطك للتأكد من أنه الخيار المناسب.
 
-### الدليل: هذا الموقع
+#### هل يتوفر Odoo بالعربية؟
 
-هذا الموقع بطاقتنا التقنية: ثلاث لغات منها العربية من اليمين إلى اليسار، دون ملفات تعريف ارتباط أو أدوات تتبّع، وفحوصات آلية (محركات البحث، إمكانية الوصول الأساسية، الأداء) قبل كل نشر.
+نعم، واجهة Odoo متوفرة بالعربية والفرنسية والإنجليزية، ويختار كل مستخدم لغته. وتُعرض العربية من اليمين إلى اليسار.
 
-- اطّلع على الشفرة المصدرية لهذا الموقع: https://github.com/growdev-tn/growdev-tn.github.io
-- الملف الشخصي على GitHub: https://github.com/aziz-art
-- الملف الشخصي على LinkedIn: https://www.linkedin.com/in/chaibi-mohamed-aziz/
+#### هل تستطيعون ترحيل بياناتي الحالية؟
+
+نعم، نستورد منتجاتك وعملاءك وموردينك ومستويات مخزونك من ملفاتك، مثل Excel، بعد مراجعتها معك.
+
+#### ماذا يحدث بعد التشغيل؟
+
+نكوّن فريقك، ونضبط النسخ الاحتياطية والحماية، ثم نبقى متاحين للتصحيحات والوظائف الجديدة بإيقاع نشاطك.
+
+## مواقع ومتاجر إلكترونية في تونس | GrowDev
+
+URL: https://growdev.tn/ar/websites/
+
+تنشئ GrowDev موقعك التعريفي أو متجرك الإلكتروني في تونس: واضح على الهاتف، بالعربية والفرنسية والإنجليزية، مع واتساب. اللقاء الأول مجاني.
+
+تنشئ GrowDev موقعك التعريفي أو متجرك الإلكتروني: واضحًا على الهاتف، بالعربية والفرنسية والإنجليزية، مع زر واتساب ليراسلك زبائنك بنقرة.
+
+### ما تكسبه
+
+- صورة جادة: يرى زبائنك من أنت وماذا تبيع وكيف يتصلون بك.
+- طلبات في كل وقت: مع متجر إلكتروني يطلب زبائنك متى شاؤوا، حتى ليلًا وفي عطلة نهاية الأسبوع.
+- رسائل متكررة أقل: منتجاتك ومواعيدك وأجوبتك المعتادة على الموقع، فتجيب عن الأهم فقط.
+- مصمّم للهاتف: يُصمَّم الموقع أولًا لشاشة الهاتف ثم يُكيَّف مع الحاسوب.
+
+### ما ننشئه لك
+
+نختار معك ما يناسب نشاطك.
+
+- موقع تعريفي: صفحات قليلة واضحة: خدماتك ومنتجاتك وبيانات الاتصال بك.
+- متجر إلكتروني: كتالوج وسلة وطلبات، مع الدفع عند الاستلام أو عبر الإنترنت حسب حاجتك.
+- ثلاث لغات: العربية (من اليمين إلى اليسار) والفرنسية والإنجليزية، بالعناية نفسها.
+- واتساب بنقرة: زر للمراسلة: يتواصل زوارك معك دون مغادرة الموقع.
+- مهيّأ لـ Google: العناوين والأوصاف والسرعة معتنى بها لتفهم محركات البحث موقعك.
+- الأداة المناسبة: WordPress أو PrestaShop أو برمجة مخصصة: نختار معك حسب حاجتك.
+
+### كيف يسير مشروع موقع
+
+1. نصغي إليك: نشاطك وزبائنك وما يجب أن يفعله الموقع لك.
+2. نقترح نموذجًا: ترى الصفحات ومحتواها قبل البناء.
+3. نبني: صفحات وصور ونصوص باللغات المختارة، مع اختبارها على الهاتف.
+4. ننشر الموقع: تتعلّم تعديل محتواك، ثم نتابع معك: تصحيحات وتطويرات.
+
+### موقعك مرتبطًا بـ Odoo
+
+طلب يُقدَّم على موقعك يصل مباشرة إلى Odoo، ويستمر الباقي دون إعادة كتابة. وهي خدمة مستقلة، تُفصَّل في عرض السعر.
+
+- تصل الطلبات مباشرة إلى مبيعاتك
+- يتبعها المخزون والفاتورة في Odoo
+- لا شيء يُعاد كتابته يدويًا
+
+ليس لديك Odoo بعد؟ يمكننا أيضًا تركيبه لك.
+
+### أسئلة شائعة حول مواقع الويب
+
+#### كم يكلّف موقع ويب؟
+
+يتوقف السعر على مشروعك: نوع الموقع وعدد الصفحات واللغات ووظائف البيع والمحتوى الواجب إعداده. لذلك لا ننشر تعريفة ثابتة. بعد لقاء أول مجاني تتلقى عرض سعر واضحًا قبل أي عمل.
+
+#### هل سيكون موقعي واضحًا على الهاتف؟
+
+نعم، نصمّم كل صفحة أولًا لشاشة الهاتف ثم نكيّفها مع الجهاز اللوحي والحاسوب. ونختبره قبل النشر.
+
+#### هل تستطيعون إنشاء الموقع بالعربية والفرنسية والإنجليزية؟
+
+نعم، ننشئ مواقع بثلاث لغات، وتُعرض العربية من اليمين إلى اليسار. وتختار اللغات التي تحتاج إليها.
+
+#### هل أستطيع تعديل موقعي بنفسي؟
+
+نعم، إن كانت الأداة المختارة تتيح ذلك مثل WordPress: نكوّنك لتغيّر نصوصك وصورك ومنتجاتك. أما الموقع المبرمج خصيصًا فنتفق معًا على ما تديره بنفسك.
+
+#### هل يمكن ربط موقعي بـ Odoo؟
+
+نعم، نستطيع ربط موقعك أو متجرك بـ Odoo: فتصل الطلبات مباشرة إلى مبيعاتك دون إعادة كتابة. وهي خدمة مستقلة، تُفصَّل في عرض السعر.
+
+## منتجات GrowDev: برامج بسيطة صُنعت في تونس
+
+URL: https://growdev.tn/ar/products/
+
+برامج صنعتها GrowDev في تونس، منها Planifixator، مؤقّت التركيز واستراحات الحركة لنظام Windows 11، دون حساب.
+
+إضافةً إلى مواقع الويب ونظام Odoo، تصنع GrowDev برامجها الخاصة. كل برنامج يلبّي حاجة محددة ويُعرَض في صفحة واحدة.
+
+- Planifixator: مؤقّت للتركيز واستراحات الحركة. يتناوب Planifixator بين جلسات العمل واستراحات الحركة على Windows 11، مع Coach التميمة. يعمل دون اتصال وبلا حساب، ويُثبَّت بنقرتين. Version 1.3.1, Windows 11.
+
+### تحتاج أداة لفريقك؟
+
+تصنع GrowDev أيضًا أدوات مخصّصة: موقعًا أو تطبيق ويب أو أتمتة لمهامك المتكررة. أخبرنا بما ينقصك.
+
+## تواصل معنا: لنتحدث عن مشروعك في تونس | GrowDev
+
+URL: https://growdev.tn/ar/contact/
+
+راسل GrowDev على واتساب أو بالبريد الإلكتروني لموقعك أو مشروع Odoo في تونس. اللقاء الأول مجاني وعرض سعر واضح قبل أي عمل.
+
+اللقاء الأول مجاني. وتتلقى عرض سعر واضحًا قبل أي عمل.
+
+### في رسالتك الأولى، أخبرنا بـ
+
+- نشاطك: مجالك وعدد الأشخاص في المؤسسة.
+- ما تحتاج إليه: موقع أو متجر أو Odoo، أو ببساطة ما يستهلك وقتك.
+- متى تريده: التاريخ الذي تودّ التقدّم فيه، ولو كان تقريبيًا.
+
+### ما يحدث بعد ذلك
+
+1. نقرأ رسالتك: نعود إليك بأسئلة واضحة وتصوّر أولي.
+2. نتحدث معك: عبر واتساب أو البريد الإلكتروني، كما تفضّل.
+3. تتلقى عرض سعر واضحًا: إن قررت المتابعة، يُكتب ويُعتمد قبل أي عمل.
+
+contact@growdev.tn · WhatsApp +21625135166
+
+## الإشعار القانوني والخصوصية | GrowDev
+
+URL: https://growdev.tn/ar/legal/
+
+الناشر والاستضافة والبيانات الشخصية وملفات تعريف الارتباط لموقع GrowDev، شركة مقرها تونس. لا ملفات تعريف ارتباط ولا أدوات تتبّع.
+
+آخر تحديث: 4 ديسمبر 2026
+
+### ناشر الموقع
+
+يُنشر هذا الموقع من قِبل GrowDev، شركة أسسها محمد عزيز الشايبي ومقرها تونس.
+
+### الاستضافة واسم النطاق
+
+يُستضاف الموقع لدى GitHub Pages (GitHub, Inc.، الولايات المتحدة). ويُدار اسم النطاق والبريد الإلكتروني للشركة لدى OVHcloud (فرنسا). وكأي مستضيف، قد تسجّل GitHub بيانات تقنية مثل عنوان IP عند تقديم صفحة: وتنطبق سياسة الخصوصية الخاصة بها.
+
+### البيانات الشخصية
+
+لا يحتوي هذا الموقع على أي استمارة ولا يجمع شيئًا بنفسه. عندما تراسلنا على واتساب أو بالبريد الإلكتروني، نستلم رسالتك مع رقمك أو عنوان بريدك الإلكتروني.
+
+نستعملها فقط للرد عليك وإعداد عرض السعر. ولا نبيعها ولا نحيلها إلى أطراف أخرى لأغراض إعلانية.
+
+واتساب خدمة تابعة لشركة Meta، وتمرّ رسائل بريدك عبر خدمات البريد المعنية: وتنطبق شروطها الخاصة على هذه المراسلات.
+
+يمكنك طلب الاطلاع على بياناتك أو تصحيحها أو حذفها بمراسلتنا على العنوان أدناه.
+
+### ملفات تعريف الارتباط والتخزين المحلي
+
+لا يستعمل هذا الموقع أي ملف تعريف ارتباط ولا أداة لقياس الزيارات ولا إعلانات. ويحتفظ فقط بمعلومتين في متصفحك، على جهازك، لاحترام اختياراتك: السمة الفاتحة أو الداكنة (gd-theme) واللغة (gd-lang). لا تُرسَلان أبدًا إلى GrowDev ولا إلى طرف ثالث، ويمكنك محوهما في أي وقت من إعدادات متصفحك.
+
+### الملكية الفكرية
+
+نصوص هذا الموقع وصوره وشفرته ملك لـ GrowDev ما لم يُذكر خلاف ذلك. وشعارات العملاء، عند عرضها، ملك لأصحابها ولا تُعرض إلا بموافقتهم. وكل نسخ يتطلب موافقتنا الكتابية.
+
+## تتبّع طلبية واحدة، من المتجر إلى الفاتورة
+
+مثال مرسوم، دون بيانات حقيقية.
+
+1. الزبون يطلب عبر الإنترنت: يختار مشترياته في موقعك أو متجرك ثم يؤكد الطلب.
+2. تصل عملية البيع إلى Odoo: تُنشأ الطلبية تلقائيًا. دون إعادة كتابة.
+3. يتبعها المخزون والفاتورة: ينقص المخزون وتصبح الفاتورة جاهزة. والجميع يرى المعلومة نفسها.
+4. تتابع كل شيء من هاتفك: الطلبيات والمخزون والفواتير: وضع نشاطك محدَّث دائمًا.
+
+## كيف نعمل
+
+1. لقاء أول: تحدّثنا عن نشاطك وعمّا يستهلك وقتك. وهو مجاني.
+2. عرض سعر واضح: تُكتب الأهداف والمراحل والمخرجات وتُعتمد قبل بدء العمل.
+3. التركيب والتكوين: نبني على مراحل، ونكوّن فريقك، ثم نبقى إلى جانبك.
+
+لا تعرف من أين تبدأ؟ يمكن إجراء تشخيص مدفوع: نستمع إلى فريقك، ونحدّد المهام التي تستحق الأتمتة، ونسلّمك تقريرًا. تُحدَّد كلفته بعد اللقاء الأول، بموجب اتفاق سرّية مكتوب.
+
+## لماذا تختار GrowDev
+
+محمد عزيز الشايبي, مؤسس GrowDev، مطوّر Full stack متخصص في Odoo.
+
+- محاور واحد: من أول لقاء إلى الإطلاق، تتحدث مع الشخص الذي ينفّذ العمل.
+- نطاق واضح: تُعتمد الأهداف والجدول الزمني والمخرجات قبل البدء. دون مفاجآت.
+- أداة تدوم: نظيفة وموثّقة ومحفوظة بنسخ احتياطية: تبقى أداتك سهلة التطوير.
+- متابعة بعد الإطلاق: تكوين فرقك وإصلاحات وتحسينات بإيقاع نشاطك.
 
 ## الأسئلة الشائعة
 
-### ما هو Odoo وما فائدته لمؤسستي؟
+### كم يكلّف المشروع؟
 
-Odoo برنامج لتسيير المؤسسات (ERP) مبني على وحدات مستقلة. يجمع في أداة واحدة المبيعات والمشتريات والمخزون والفوترة والتصنيع والموارد البشرية والموقع الإلكتروني. تفعّل فقط الوحدات التي تحتاجها، وتتشارك كلها البيانات نفسها: لا إدخال مزدوج ولا ملفات متناثرة.
+يتوقف السعر على مشروعك ودرجة تعقيده: عدد الوظائف وحجم البيانات المراد ترحيلها والتطويرات المخصصة والتكوين. لذلك لا ننشر تعريفة ثابتة. بعد لقاء أول مجاني، تتلقى عرض سعر واضحًا قبل أي عمل.
+
+### هل اللقاء الأول مجاني فعلًا؟
+
+نعم، اللقاء الأول معنا مجاني. تصف لنا نشاطك فنردّ عليك بأسئلة واضحة وتصوّر أولي، ثم يصلك عرض سعر إن رغبت.
 
 ### هل يناسب Odoo المؤسسات الصغرى والمتوسطة في تونس؟
 
 نعم، متى كانت مبيعاتك أو مخزونك أو فواتيرك موزعة بين ملفات وأدوات منفصلة. يُركَّب Odoo على مراحل، ويدعم عدة عملات وضرائب، وتتوفر واجهته بالعربية والفرنسية والإنجليزية. نبدأ بتحليل نشاطك للتأكد من أنه الخيار الصحيح.
 
-### كم تبلغ كلفة مشروع Odoo أو موقع ويب أو تطبيق؟
+### هل يمكن ربط موقعي بـ Odoo؟
 
-يتوقف السعر على العميل ودرجة تعقيد المشروع: عدد الوحدات وحجم البيانات المراد ترحيلها والتطويرات المخصصة والتكوين. لذلك لا ننشر تعريفة ثابتة. بعد أول لقاء نرسل لك عرض أسعار واضحًا مقسّمًا إلى مراحل: بالدينار التونسي (د.ت) لتونس، وباليورو أو الدولار دوليًا.
+نعم، يمكننا ربط موقعك أو متجرك الإلكتروني بـ Odoo. تصل الطلبيات حينها مباشرة إلى مبيعاتك دون إعادة كتابة. وهي خدمة مستقلة تُفصَّل في عرض السعر.
 
-### كم يستغرق إعداد Odoo؟
+### ماذا لو لم أكن أعرف شيئًا في المعلوماتية؟
 
-تتوقف مدة الإعداد على عدد الوحدات. على سبيل التقريب، يمكن أن يكون نطاق بسيط (مثل إدارة العملاء والمبيعات والفوترة) جاهزًا في بضعة أسابيع، أما مشروع كامل مع ترحيل البيانات وتطويرات خاصة فيمتد على عدة أشهر. نسلّم على مراحل قصيرة لتستعمل الوحدات الأولى بسرعة.
+يمكنك أن تعهد إلينا بمشروعك دون أي معرفة بالمعلوماتية. صِف لنا ببساطة ما يستهلك وقتك أو ما تريد بيعه، فنحوّله إلى حل بلغة واضحة ودون مصطلحات معقّدة، ثم نقترح تقسيمًا أوليًا على مراحل.
 
-### هل تعملون مع مؤسسات خارج تونس؟
-
-نعم، نعمل مع مؤسسات خارج تونس. نرافق المؤسسات التونسية أولًا، ثم مؤسسات إفريقيا وبقية العالم عن بُعد. نتواصل بالعربية والفرنسية والإنجليزية، ونعقد الاجتماعات عبر المكالمات المرئية بما يناسب توقيتك.
-
-### هل يمكن أن يكون موقعي أو تطبيقي بالعربية والفرنسية والإنجليزية؟
-
-نعم، يمكن أن يكون موقعك أو تطبيقك بالعربية والفرنسية والإنجليزية. نصمّم مواقع ومتاجر وتطبيقات متعددة اللغات، مع تخطيط من اليمين إلى اليسار للعربية وعدة عملات ومحتوى سهل الترجمة. يدعم Odoo و WordPress و PrestaShop عدة لغات، مع إضافات مخصصة عند الحاجة.
-
-### WordPress أم PrestaShop أم تطبيق مخصص: ماذا أختار؟
-
-يناسب WordPress المواقع التعريفية والمدونات التي تعدّلها بنفسك. أما PrestaShop فمصمم للبيع عبر الإنترنت مع الكتالوج والسلة والدفع. ويُبرَّر التطبيق المخصص، سواء كان ويب أو جوالًا، حين تكون إجراءاتك خاصة ولا تكفي الأدوات الموجودة. ننصحك بعد أن نفهم احتياجك.
-
-### ماذا يحدث بعد الإطلاق؟
+### وماذا بعد الإطلاق؟
 
 نكوّن فريقك، ونعدّ النسخ الاحتياطي والأمان، ثم نواصل المتابعة: إصلاحات وتحديثات وميزات جديدة بإيقاع نشاطك. يبقى محاورك هو نفسه من البداية إلى النهاية.
 
-### لا أفهم شيئًا في المعلوماتية: هل يمكنني مع ذلك أن أعهد إليكم بمشروعي؟
+## لنتحدث عن نشاطك.
 
-نعم، يمكنك أن تعهد إلينا بمشروعك دون أي معرفة بالمعلوماتية. صِف لنا ببساطة ما يستهلك وقتك أو ما تريد بيعه، فنحوّله إلى حل بلغة واضحة ودون مصطلحات معقّدة، ثم نقترح تقسيمًا أوليًا على مراحل. في هذه الصفحة تساعدك فقرة «أيٌّ من هذه الجمل تشبهك؟» ومُركّب المشروع والمحاكي على تحضير هذا اللقاء الأول.
+اللقاء الأول مجاني. وتتلقى عرض سعر واضحًا قبل أي عمل.
 
-### هل تقبلون مهام تطوير مستقلة (فريلانس) لفائدة مسؤولي التوظيف أو الوكالات أو الفرق التقنية؟
+أخبرنا بثلاثة أمور: نشاطك، وما تحتاج إليه، ومتى تريده.
 
-نعم، نقبل مهام التطوير المستقلة (فريلانس) لفائدة مسؤولي التوظيف والوكالات والفرق التقنية. نعمل على Odoo أو Python وDjango أو WordPress أو PrestaShop أو Flutter. راسلنا مبيّنًا السياق والتقنية والمدة المتوقعة، ونخبرك بصراحة إن كان بإمكاننا المساعدة. الملف التقني موجود في فقرة «من يكتب الشفرة؟».
+contact@growdev.tn · WhatsApp +21625135166

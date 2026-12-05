@@ -5,13 +5,11 @@
       <span class="brand-word">Grow<span>Dev</span></span>
     </a>
     <nav class="nav" id="menu" aria-label="Navigation principale" data-i18n-attr="aria-label:nav.aria">
-      <a href="{{home}}#services" data-i18n="nav.services"></a>
-      <a href="{{home}}#composer" data-i18n="nav.composer"></a>
-      <a href="{{home}}#methode" data-i18n="nav.method"></a>
-      <a href="{{home}}#simulateur" data-i18n="nav.sim"></a>
+      <a href="{{odooHref}}"{{odooAttr}} data-i18n="nav.odoo"></a>
+      <a href="{{webHref}}"{{webAttr}} data-i18n="nav.web"></a>
+      <a href="{{productsHref}}"{{productsAttr}} data-i18n="nav.products"></a>
       <a href="{{home}}#about" data-i18n="nav.about"></a>
-      <a href="{{home}}#produits" data-i18n="nav.products"></a>
-      <a class="nav__cta" href="{{home}}#contact" data-i18n="nav.cta"></a>
+      <a class="nav__cta" href="{{contactHref}}" data-i18n="nav.cta"></a>
     </nav>
     <div class="header-tools">
       <div class="lang" role="group" aria-label="" data-i18n-attr="aria-label:lang.aria" translate="no">{{langLinks}}</div>
@@ -23,10 +21,9 @@
         </svg>
         <span class="theme-toggle__label"><span class="to-light" data-i18n="theme.toLight"></span><span class="to-dark" data-i18n="theme.toDark"></span></span>
       </button>
-      <a class="btn btn-primary btn-sm" href="{{home}}#contact" data-i18n="nav.cta"></a>
+      <a class="btn btn-primary btn-sm" href="{{contactHref}}" data-i18n="nav.cta"></a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu" data-i18n-attr="aria-label:menu.aria"><span></span><span></span><span></span></button>
     </div>
   </div>
-  <div class="progress" aria-hidden="true"></div>
   <p class="sr-only" id="theme-status" role="status"></p>
 </header>

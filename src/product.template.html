@@ -8,10 +8,10 @@
 <section class="phero" aria-labelledby="plx-title">
   <div class="wrap phero__grid">
     <div class="phero__copy">
-      <nav class="crumbs" aria-label="Fil d’Ariane" data-i18n-attr="aria-label:plx.bc.label">
+      <nav class="crumbs" aria-label="Fil d’Ariane" data-i18n-attr="aria-label:bc.label">
         <ol>
-          <li><a href="{{home}}" data-i18n="plx.bc.home"></a></li>
-          <li><a href="{{home}}#produits" data-i18n="nav.products"></a></li>
+          <li><a href="{{home}}" data-i18n="bc.home"></a></li>
+          <li><a href="{{productsHref}}" data-i18n="nav.products"></a></li>
           <li><span aria-current="page"{{nameLang}}>{{productName}}</span></li>
         </ol>
       </nav>
@@ -175,10 +175,10 @@
       <h2 id="custom-title" data-i18n="plx.custom.title"></h2>
       <p data-i18n="plx.custom.p"></p>
       <div class="cta-row">
-        <a class="btn btn-primary btn-lg" href="{{home}}#contact"><span data-i18n="plx.custom.cta"></span>
+        <a class="btn btn-primary btn-lg" href="{{contactPageHref}}"><span data-i18n="plx.custom.cta"></span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn-ghost btn-lg" href="{{home}}#svc-web" data-i18n="svc.web.t"></a>
-        <a class="btn btn-ghost btn-lg" href="{{home}}#svc-auto" data-i18n="svc.auto.t"></a>
+        <a class="btn btn-ghost btn-lg" href="{{webHref}}" data-i18n="svc.web.t"></a>
+        <a class="btn btn-ghost btn-lg" href="{{odooHref}}" data-i18n="svc.odoo.t"></a>
       </div>
     </div>
   </div>
@@ -186,6 +186,7 @@
 </main>
 
 <!--include:footer-->
+<!--include:quick-->
 
 <script src="{{base}}assets/js/dict-{{lang}}.js"></script>
 <script src="{{base}}assets/js/i18n.js"></script>

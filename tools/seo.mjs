@@ -2,24 +2,15 @@
 // Pure functions: (site config, dictionaries) -> strings. No dependencies.
 
 export const SERVICES = [
-  { id: "odoo", key: "svc.odoo", anchor: "svc-odoo" },
-  { id: "digital", key: "svc.digital", anchor: "svc-digital" },
-  { id: "web", key: "svc.web", anchor: "svc-web" },
-  { id: "wordpress", key: "svc.wp", anchor: "svc-wp" },
-  { id: "prestashop", key: "svc.shop", anchor: "svc-shop" },
-  { id: "mobile", key: "svc.mobile", anchor: "svc-mobile" },
-  { id: "automation", key: "svc.auto", anchor: "svc-auto" }
+  { id: "odoo", key: "svc.odoo", anchor: "odoo" },
+  { id: "web", key: "svc.web", anchor: "web" }
 ];
-export const FAQ_COUNT = 10;
-// "Which of these sounds like you?" (section #situations): the sentence a visitor recognises and the service card it leads to.
-// The text is in the dictionaries (sit.<n>.q / .t / .p); tools/check.mjs compares the page with this list.
-export const SITUATIONS = [
-  { n: 1, anchor: "svc-odoo" }, { n: 2, anchor: "svc-auto" }, { n: 3, anchor: "svc-shop" },
-  { n: 4, anchor: "svc-wp" }, { n: 5, anchor: "svc-web" }, { n: 6, anchor: "svc-digital" }
-];
-// The four areas of the technical profile (section #developpeur; dictionary keys dev.s<n>.t / .p)
-export const DEV_AREAS = [1, 2, 3, 4];
-const KNOWS = ["Odoo", "Python", "Django", "PostgreSQL", "Docker", "Nginx", "Linux", "Git", "JavaScript", "WordPress", "PrestaShop", "Flutter", "Java", "Kotlin", "Jetpack Compose"];
+export const FAQ_COUNT = 6;
+// The four promises of the "Why choose GrowDev" block (dictionary keys p<n>.t / p<n>.p) and the four pictures of "Follow one order" (story.<n>.t / .p)
+export const PROMISES = [1, 2, 3, 4];
+export const STORY = [1, 2, 3, 4];
+export const PLAN = [1, 2, 3];
+const KNOWS = ["Odoo", "Python", "Django", "PostgreSQL", "Docker", "Nginx", "Linux", "Git", "JavaScript", "WordPress", "PrestaShop"];
 
 const AREA = [
   { "@type": "Country", name: "Tunisia" },
@@ -40,6 +31,18 @@ export function productPath(cfg, P, lang) {
 export function productUrl(cfg, P, lang) {
   return cfg.url + productPath(cfg, P, lang);
 }
+
+// The other pages ("pages" in src/site.json): /<folder>/ in French, /ar/<folder>/ and /en/<folder>/ beside the home pages.
+// "kind" picks the template and the structured data: service (Odoo, Websites), products, contact, legal.
+export const pagesOf = (cfg) => (Array.isArray(cfg.pages) ? cfg.pages : []);
+export const pageById = (cfg, id) => pagesOf(cfg).find((p) => p && p.id === id);
+export const subPath = (cfg, pg, lang) => cfg.langs.find((l) => l.code === lang).path + pg.folder + "/";
+export const subUrl = (cfg, pg, lang) => cfg.url + subPath(cfg, pg, lang);
+// The blocks a service page writes (dictionary keys <dict>.g<n>, c<n>, s<n>, x.c<n>, q<n> and a<n>)
+export const SERVICE = { gains: [1, 2, 3, 4], scope: [1, 2, 3, 4, 5, 6], steps: [1, 2, 3, 4], extra: [1, 2, 3], faq: 5 };
+// The name of a page in the breadcrumb and in the lists: the word the menu already uses
+const CRUMB = { odoo: "nav.odoo", web: "nav.web", products: "nav.products", contact: "nav.contact", legal: "legal.crumb" };
+export const crumbKey = (pg) => CRUMB[pg.id] || `${pg.dict}.crumb`;
 
 /** The founder's own public profiles (src/site.json "profiles"); empty entries are left out. */
 export const personProfiles = (cfg) => ["github", "linkedin"].map((k) => cfg.profiles && cfg.profiles[k]).filter(Boolean);
@@ -63,7 +66,7 @@ export function jsonLd(cfg, D, lang, ctx) {
       address: { "@type": "PostalAddress", addressCountry: "TN" },
       areaServed: AREA,
       knowsLanguage: cfg.langs.map((l) => l.code),
-      knowsAbout: ["Odoo", "ERP", "Digital transformation", "WordPress", "PrestaShop", "Flutter", "Kotlin", "Jetpack Compose", "Python", "Django", "Business automation"],
+      knowsAbout: ["Odoo", "ERP", "Websites", "Online shops", "WordPress", "PrestaShop", "Python", "Django", "Business automation"],
       founder: { "@id": founder },
       contactPoint: {
         "@type": "ContactPoint", contactType: "sales", email: cfg.email,
@@ -76,7 +79,7 @@ export function jsonLd(cfg, D, lang, ctx) {
       ...(cfg.sameAs && cfg.sameAs.length ? { sameAs: cfg.sameAs } : {})
     },
     {
-      "@type": "Person", "@id": founder, name: cfg.founder, jobTitle: T("ld.founder.job"), url: page + "#developpeur",
+      "@type": "Person", "@id": founder, name: cfg.founder, jobTitle: T("ld.founder.job"), url: page + "#about",
       worksFor: { "@id": org }, knowsLanguage: cfg.langs.map((l) => l.code), knowsAbout: KNOWS,
       ...(personProfiles(cfg).length ? { sameAs: personProfiles(cfg) } : {})
     },
@@ -92,7 +95,7 @@ export function jsonLd(cfg, D, lang, ctx) {
     },
     ...SERVICES.map((s) => ({
       "@type": "Service", "@id": url + "/#service-" + s.id, name: T(s.key + ".t"), description: T(s.key + ".p"),
-      provider: { "@id": org }, areaServed: AREA, url: page + "#" + s.anchor
+      provider: { "@id": org }, areaServed: AREA, url: pageById(cfg, s.id) ? subUrl(cfg, pageById(cfg, s.id), lang) : page + "#" + s.anchor
     })),
     {
       "@type": "FAQPage", "@id": page + "#faq", url: page + "#faq", inLanguage: lang, isPartOf: { "@id": webpage },
@@ -113,6 +116,7 @@ export function productJsonLd(cfg, D, lang, P, ctx) {
   const url = cfg.url, page = productUrl(cfg, P, lang), home = pageUrl(cfg, lang);
   const org = url + "/#organization", website = url + "/#website", founder = url + "/#founder";
   const webpage = page + "#webpage", app = page + "#software", crumbs = page + "#breadcrumb";
+  const listing = pagesOf(cfg).find((p) => p.kind === "products");   // the products page, the middle level of the breadcrumb
   const shot = (s) => {
     const d = ctx.dims && ctx.dims.get(`${P.id}/${s.id}`);
     return { "@type": "ImageObject", url: `${url}/assets/img/${P.id}/${s.file}`, caption: tr(k(`shot.${s.id}.cap`)), ...(d ? { width: d.w, height: d.h } : {}) };
@@ -125,7 +129,7 @@ export function productJsonLd(cfg, D, lang, P, ctx) {
       ...(cfg.sameAs && cfg.sameAs.length ? { sameAs: cfg.sameAs } : {})
     },
     {
-      "@type": "Person", "@id": founder, name: cfg.founder, jobTitle: tr("ld.founder.job"), url: home + "#developpeur", worksFor: { "@id": org },
+      "@type": "Person", "@id": founder, name: cfg.founder, jobTitle: tr("ld.founder.job"), url: home + "#about", worksFor: { "@id": org },
       ...(personProfiles(cfg).length ? { sameAs: personProfiles(cfg) } : {})
     },
     { "@type": "WebSite", "@id": website, url: url + "/", name: cfg.name, publisher: { "@id": org }, inLanguage: cfg.langs.map((l) => l.code) },
@@ -138,9 +142,9 @@ export function productJsonLd(cfg, D, lang, P, ctx) {
     {
       "@type": "BreadcrumbList", "@id": crumbs,
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: tr(k("bc.home")), item: home },
-        { "@type": "ListItem", position: 2, name: tr("nav.products"), item: home + "#produits" },
-        { "@type": "ListItem", position: 3, name: P.name, item: page }
+        { "@type": "ListItem", position: 1, name: tr("bc.home"), item: home },
+        ...(listing ? [{ "@type": "ListItem", position: 2, name: tr("nav.products"), item: subUrl(cfg, listing, lang) }] : []),
+        { "@type": "ListItem", position: listing ? 3 : 2, name: P.name, item: page }
       ]
     },
     {
@@ -163,9 +167,61 @@ export function productJsonLd(cfg, D, lang, P, ctx) {
   return { "@context": "https://schema.org", "@graph": graph };
 }
 
+/** One @graph for one of the other pages ("pages" in src/site.json): the organisation, the founder, the site, the page and its breadcrumb, plus what the kind adds:
+ *  service -> a Service (same @id as on the home page) and a FAQPage; products -> an ItemList of the products; contact -> a ContactPage with its contact point; legal -> nothing more.
+ *  No price anywhere. ctx.tr(key) reads the page's own language and records the key as used. */
+export function pageJsonLd(cfg, D, lang, pg, ctx) {
+  const tr = ctx.tr, k = (x) => `${pg.dict}.${x}`;
+  const url = cfg.url, page = subUrl(cfg, pg, lang), home = pageUrl(cfg, lang);
+  const org = url + "/#organization", website = url + "/#website", founder = url + "/#founder";
+  const webpage = page + "#webpage", crumbs = page + "#breadcrumb", service = url + "/#service-" + pg.id, list = page + "#products";
+  const isService = pg.kind === "service", isList = pg.kind === "products";
+  const graph = [
+    {
+      "@type": ["Organization", "ProfessionalService"], "@id": org, name: cfg.name, url: url + "/",
+      logo: { "@type": "ImageObject", url: url + "/assets/img/icon-512.png", width: 512, height: 512 },
+      email: cfg.email, founder: { "@id": founder },
+      ...(pg.kind === "contact" ? { contactPoint: { "@type": "ContactPoint", contactType: "sales", email: cfg.email, description: tr(k("ld.desc")), availableLanguage: cfg.langs.map((l) => l.englishName), areaServed: ["TN", "Africa", "Worldwide"] } } : {}),
+      ...(cfg.sameAs && cfg.sameAs.length ? { sameAs: cfg.sameAs } : {})
+    },
+    {
+      "@type": "Person", "@id": founder, name: cfg.founder, jobTitle: tr("ld.founder.job"), url: home + "#about", worksFor: { "@id": org },
+      ...(personProfiles(cfg).length ? { sameAs: personProfiles(cfg) } : {})
+    },
+    { "@type": "WebSite", "@id": website, url: url + "/", name: cfg.name, publisher: { "@id": org }, inLanguage: cfg.langs.map((l) => l.code) },
+    {
+      "@type": pg.kind === "contact" ? ["WebPage", "ContactPage"] : isList ? ["WebPage", "CollectionPage"] : "WebPage",
+      "@id": webpage, url: page, name: tr(k("meta.title")), description: tr(k("meta.desc")), inLanguage: lang,
+      isPartOf: { "@id": website }, about: { "@id": isService ? service : org }, breadcrumb: { "@id": crumbs },
+      ...(isService ? { mainEntity: { "@id": service } } : isList ? { mainEntity: { "@id": list } } : {}),
+      primaryImageOfPage: { "@type": "ImageObject", url: ctx.ogImage, width: 1200, height: 630 },
+      dateModified: ctx.lastmod
+    },
+    {
+      "@type": "BreadcrumbList", "@id": crumbs,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: tr("bc.home"), item: home },
+        { "@type": "ListItem", position: 2, name: tr(crumbKey(pg)), item: page }
+      ]
+    }
+  ];
+  if (isService) {
+    graph.push({ "@type": "Service", "@id": service, name: tr(`svc.${pg.id}.t`), description: tr(k("ld.desc")), provider: { "@id": org }, areaServed: AREA, url: page });
+    graph.push({
+      "@type": "FAQPage", "@id": page + "#faq", url: page + "#faq", inLanguage: lang, isPartOf: { "@id": webpage },
+      mainEntity: Array.from({ length: SERVICE.faq }, (_, i) => ({ "@type": "Question", name: tr(k(`q${i + 1}`)), acceptedAnswer: { "@type": "Answer", text: tr(k(`a${i + 1}`)) } }))
+    });
+  }
+  if (isList) graph.push({
+    "@type": "ItemList", "@id": list, name: tr(k("h1")), description: tr(k("ld.desc")),
+    itemListElement: (cfg.products || []).map((P, i) => ({ "@type": "ListItem", position: i + 1, name: P.name, url: productUrl(cfg, P, lang) }))
+  });
+  return { "@context": "https://schema.org", "@graph": graph };
+}
+
 export function sitemap(cfg, lastmod) {
   // one group per page: the home page, then every product page; each page lists all its language versions and x-default
-  const groups = [(l) => cfg.url + l.path, ...(cfg.products || []).map((P) => (l) => productUrl(cfg, P, l.code))];
+  const groups = [(l) => cfg.url + l.path, ...pagesOf(cfg).map((pg) => (l) => subUrl(cfg, pg, l.code)), ...(cfg.products || []).map((P) => (l) => productUrl(cfg, P, l.code))];
   const xdef = cfg.langs.find((l) => l.code === cfg.xDefault);
   const urls = groups.flatMap((loc) => cfg.langs.map((l) => [
     "  <url>", `    <loc>${loc(l)}</loc>`, `    <lastmod>${lastmod}</lastmod>`,
@@ -204,41 +260,44 @@ export function robots(cfg) {
 const firstSentence = (s) => (s.match(/^.+?[.!?](\s|$)/) || [s])[0].trim();
 // "Full-stack developer specialised in Odoo" -> "full-stack developer specialised in Odoo": only the first letter changes, so a product name keeps its capital
 const lcFirst = (s) => s.charAt(0).toLowerCase() + s.slice(1);
-// The founder's public profiles as plain "label: address" text. Never a markdown link: llms.txt only links to this site (the build check enforces it).
-const profileText = (cfg, T) => ["github", "linkedin"].filter((k) => cfg.profiles && cfg.profiles[k]).map((k) => `${T[`dev.link.${k}`]}: ${cfg.profiles[k]}`);
+
+// Only the clients that agreed to be shown ("confirmed": true in src/site.json) are named anywhere.
+export const shownClients = (cfg) => (Array.isArray(cfg.clients) ? cfg.clients : []).filter((c) => c && c.confirmed === true);
 
 export function llms(cfg, D) {
   const E = D.en, url = cfg.url;
   const en = cfg.langs.find((l) => l.code === "en");
+  const clients = shownClients(cfg);
   const lines = [
     `# ${cfg.name}`, "",
     `> ${E["ld.desc"]}`, "",
     "## Key facts", "",
     `- Name: ${cfg.name} (slogan: "${E["foot.tag"]}")`,
-    `- ${E["facts.k2"]}: ${E["facts.v2"]}`,
-    `- ${E["facts.k1"]}: ${E["facts.v1"]}`,
-    `- ${E["facts.k3"]}: ${E["facts.v3"]}`,
-    `- ${E["facts.k4"]}: ${E["facts.v4"]}`,
-    `- ${E["facts.k5"]}: ${E["facts.v5"]}`,
+    `- Services: ${E["ld.fact.services"]}`,
+    `- Based in: ${E["foot.where"]}`,
+    `- Languages: ${E["foot.langs"]}`,
+    `- How it starts: ${E["ld.fact.talk"]}`,
     `- Founder: ${cfg.founder}, ${lcFirst(E["ld.founder.job"])}`,
-    `- ${E["facts.k6"]}: ${cfg.email}`, "",
+    ...["github", "linkedin"].filter((k) => cfg.profiles && cfg.profiles[k]).map((k) => `- Founder's ${k === "github" ? "GitHub" : "LinkedIn"}: ${cfg.profiles[k]}`),
+    `- Contact: ${cfg.email}`, "",
     "## Pages", "",
     ...cfg.langs.map((l) => `- [${l.nativeName}](${url + l.path}): ${D[l.code]["meta.desc"]}`), "",
     "## Services", "",
-    ...SERVICES.map((s) => `- [${E[s.key + ".t"]}](${url + en.path}#${s.anchor}): ${E[s.key + ".p"]}`), "",
+    ...SERVICES.flatMap((s) => {
+      const pg = pageById(cfg, s.id);
+      if (!pg) return [`- [${E[s.key + ".t"]}](${url + en.path}#${s.anchor}): ${E[s.key + ".p"]}`];
+      return [`- [${E[s.key + ".t"]}](${subUrl(cfg, pg, "en")}): ${E[s.key + ".p"]}`,
+        ...cfg.langs.filter((l) => l.code !== "en").map((l) => `- [${D[l.code][s.key + ".t"]} (${l.name})](${subUrl(cfg, pg, l.code)}): ${D[l.code][`${pg.dict}.meta.desc`]}`)];
+    }), "",
     ...(cfg.products && cfg.products.length ? ["## Products", "", ...cfg.products.flatMap((P) => [
       `- [${P.name}](${productUrl(cfg, P, "en")}): ${E[`${P.dict}.ld.desc`]} Version ${P.version}, ${P.os}.`,
       ...cfg.langs.filter((l) => l.code !== "en").map((l) => `- [${P.name} (${l.name})](${productUrl(cfg, P, l.code)}): ${D[l.code][`${P.dict}.meta.desc`]}`)
     ]), ""] : []),
-    `## ${E["sit.title"]}`, "",
-    ...SITUATIONS.map(({ n, anchor }) => `- [${E[`sit.${n}.t`]}](${url + en.path}#${anchor}): ${E[`sit.${n}.q`]} ${E[`sit.${n}.p`]}`), "",
-    "## Developer profile", "",
-    `- ${E["dev.lead"]}`,
-    `- ${E["dev.how.t"]}: ${[1, 2, 3, 4, 5].map((i) => E[`dev.how.${i}`]).join(" ")}`,
-    ...DEV_AREAS.map((i) => `- ${E[`dev.s${i}.t`]}: ${E[`dev.s${i}.p`]}`),
-    ...(cfg.repo ? [`- ${E["dev.link.repo"]}: ${cfg.repo}`] : []),
-    ...profileText(cfg, E).map((l) => `- ${l}`), "",
-    ...(cfg.clients && cfg.clients.length ? ["## Clients", "", `${E["clients.lead"]}`, "", ...cfg.clients.map((c) => `- ${c.name}`), ""] : []),
+    ...(pagesOf(cfg).some((pg) => pg.kind !== "service") ? ["## More pages", "", ...pagesOf(cfg).filter((pg) => pg.kind !== "service").flatMap((pg) => [
+      `- [${E[crumbKey(pg)]}](${subUrl(cfg, pg, "en")}): ${E[`${pg.dict}.meta.desc`]}`,
+      ...cfg.langs.filter((l) => l.code !== "en").map((l) => `- [${D[l.code][crumbKey(pg)]} (${l.name})](${subUrl(cfg, pg, l.code)}): ${D[l.code][`${pg.dict}.meta.desc`]}`)
+    ]), ""] : []),
+    ...(clients.length ? ["## Clients", "", ...clients.map((c) => `- ${c.name}`), ""] : []),
     "## FAQ", "",
     ...Array.from({ length: FAQ_COUNT }, (_, i) => `- [${E[`faq.q${i + 1}`]}](${url + en.path}#faq): ${firstSentence(E[`faq.a${i + 1}`])}`), "",
     "## Optional", "",
@@ -250,20 +309,55 @@ export function llms(cfg, D) {
 
 const strip = (s) => s.replace(/<[^>]+>/g, "");
 
+// One section per page and language in llms-full.txt: what the page says, in the words of the page.
+function pageSection(out, cfg, T, L, pg) {
+  const k = (x) => strip(T[`${pg.dict}.${x}`]);
+  out.push(`## ${k("meta.title")}`, "", `URL: ${subUrl(cfg, pg, L.code)}`, "", k("meta.desc"), "");
+  if (pg.kind === "service") {
+    out.push(k("lead"), "", `### ${k("gain.title")}`, "");
+    for (const n of SERVICE.gains) out.push(`- ${k(`g${n}.t`)}: ${k(`g${n}.p`)}`);
+    out.push("", `### ${k("scope.title")}`, "", k("scope.lead"), "");
+    for (const n of SERVICE.scope) out.push(`- ${k(`c${n}.t`)}: ${k(`c${n}.p`)}`);
+    out.push("", `### ${k("steps.title")}`, "");
+    for (const n of SERVICE.steps) out.push(`${n}. ${k(`s${n}.t`)}: ${k(`s${n}.p`)}`);
+    out.push("", `### ${k("x.title")}`, "", k("x.p"), "");
+    for (const n of SERVICE.extra) out.push(`- ${k(`x.c${n}`)}`);
+    out.push("", k("x.note"), "", `### ${k("faq.title")}`, "");
+    for (let i = 1; i <= SERVICE.faq; i++) out.push(`#### ${k(`q${i}`)}`, "", k(`a${i}`), "");
+  } else if (pg.kind === "products") {
+    out.push(k("lead"), "");
+    for (const P of cfg.products || []) out.push(`- ${P.name}: ${strip(T[`${P.dict}.card.kind`])}. ${strip(T[`${P.dict}.card.p`])} Version ${P.version}, ${P.os}.`);
+    out.push("", `### ${k("custom.title")}`, "", k("custom.p"), "");
+  } else if (pg.kind === "contact") {
+    out.push(k("lead"), "", `### ${k("ask.title")}`, "");
+    for (const n of [1, 2, 3]) out.push(`- ${k(`ask.${n}.t`)}: ${k(`ask.${n}.p`)}`);
+    out.push("", `### ${k("next.title")}`, "");
+    for (const n of [1, 2, 3]) out.push(`${n}. ${k(`next.${n}.t`)}: ${k(`next.${n}.p`)}`);
+    out.push("", `${cfg.email}${cfg.whatsapp ? ` · WhatsApp +${cfg.whatsapp}` : ""}`, "");
+  } else if (pg.kind === "legal") {
+    out.push(k("updated"), "");
+    for (const [t, ps] of [["pub.title", ["pub.p"]], ["host.title", ["host.p"]], ["data.title", ["data.p1", "data.p2", "data.p3", "data.p4"]], ["cookies.title", ["cookies.p"]], ["ip.title", ["ip.p"]]]) {
+      out.push(`### ${k(t)}`, "");
+      for (const p of ps) out.push(k(p), "");
+    }
+  }
+}
+
 export function llmsFull(cfg, D) {
   const out = [`# ${cfg.name} — full text`, "", `Source: ${cfg.url}/ · Contact: ${cfg.email}`, ""];
+  const clients = shownClients(cfg);
   for (const L of [cfg.langs.find((l) => l.code === "en"), ...cfg.langs.filter((l) => l.code !== "en")]) {
     const T = D[L.code];
-    out.push(`# ${L.nativeName} (${L.code})`, "", `URL: ${cfg.url + L.path}`, "", `## ${T["meta.title"]}`, "", T["meta.desc"], "", strip(T["hero.lead"]), "", `## ${T["svc.title"]}`, "", T["svc.lead"], "");
+    out.push(`# ${L.nativeName} (${L.code})`, "", `URL: ${cfg.url + L.path}`, "", `## ${T["meta.title"]}`, "", T["meta.desc"], "", `${T["hero.l1"]} ${T["hero.l2"]}`, "", strip(T["hero.lead"]), "", T["hero.free"], "", `## ${T["svc.title"]}`, "", T["svc.lead"], "");
     for (const s of SERVICES) {
-      out.push(`### ${T[s.key + ".t"]}`, "", T[s.key + ".p"], "");
-      const bullets = Object.keys(T).filter((k) => k.startsWith(s.key + ".c")).sort();
+      out.push(`### ${T[s.key + ".t"]}`, "", T[s.key + ".q"], "", T[s.key + ".p"], "");
+      const bullets = Object.keys(T).filter((k) => k.startsWith(s.key + ".c") && k !== s.key + ".cta").sort();
       bullets.forEach((k) => out.push(`- ${T[k]}`));
       if (bullets.length) out.push("");
     }
     for (const P of cfg.products || []) {
       const k = (s) => strip(T[`${P.dict}.${s}`]);
-      out.push(`## ${P.name} — ${k("card.pitch")}`, "", `URL: ${productUrl(cfg, P, L.code)}`, "", `${k("ld.desc")} Version ${P.version}, ${P.os}.`, "", k("lead"), "", `### ${k("how.title")}`, "");
+      out.push(`## ${P.name} — ${k("meta.title")}`, "", `URL: ${productUrl(cfg, P, L.code)}`, "", `${k("ld.desc")} Version ${P.version}, ${P.os}.`, "", k("lead"), "", `### ${k("how.title")}`, "");
       for (const n of PRODUCT.steps) out.push(`${n}. ${k(`s${n}.t`)}: ${k(`s${n}.p`)}`);
       out.push("", `### ${k("why.title")}`, "");
       for (const n of PRODUCT.why) out.push(`- ${k(`w${n}.t`)}: ${k(`w${n}.p`)}`);
@@ -276,22 +370,18 @@ export function llmsFull(cfg, D) {
       out.push("", `### ${k("faq.title")}`, "");
       for (let i = 1; i <= PRODUCT.faq; i++) out.push(`#### ${k(`q${i}`)}`, "", k(`a${i}`), "");
     }
-    if (cfg.clients && cfg.clients.length) out.push(`## ${T["clients.title"]}`, "", T["clients.lead"], "", ...cfg.clients.map((c) => `- ${c.name}`), "");
-    out.push(`## ${T["method.title"]}`, "", T["method.lead"], "");
-    for (let i = 1; i <= 5; i++) out.push(`${i}. ${T[`m${i}.t`]}: ${T[`m${i}.p`]}`);
-    out.push("", `## ${T["about.title"]}`, "", T["about.p1"], "", T["about.who"], "", `### ${T["facts.t"]}`, "");
-    for (let i = 1; i <= 5; i++) out.push(`- ${T[`facts.k${i}`]}: ${T[`facts.v${i}`]}`);
-    out.push(`- ${T["facts.k6"]}: ${cfg.email}`, "", `## ${T["sit.title"]}`, "", T["sit.lead"], "");
-    for (const { n } of SITUATIONS) out.push(`- ${T[`sit.${n}.q`]} → ${T[`sit.${n}.t`]}: ${T[`sit.${n}.p`]}`);
-    out.push("", `## ${T["dev.title"]}`, "", T["dev.lead"], "", `### ${T["dev.how.t"]}`, "");
-    for (let i = 1; i <= 5; i++) out.push(`- ${T[`dev.how.${i}`]}`);
-    out.push("", `### ${T["dev.stack.t"]}`, "");
-    for (const i of DEV_AREAS) out.push(`- ${T[`dev.s${i}.t`]}: ${T[`dev.s${i}.p`]}`);
-    out.push("", `### ${T["dev.proof.t"]}`, "", T["dev.proof.p"], "");
-    const links = [cfg.repo && `${T["dev.link.repo"]}: ${cfg.repo}`, ...profileText(cfg, T)].filter(Boolean);
-    if (links.length) out.push(...links.map((l) => `- ${l}`), "");
-    out.push(`## ${T["faq.eyebrow"]}`, "");
+    for (const pg of pagesOf(cfg)) pageSection(out, cfg, T, L, pg);
+    out.push(`## ${T["story.title"]}`, "", T["story.lead"], "");
+    for (const n of STORY) out.push(`${n}. ${T[`story.${n}.t`]}: ${T[`story.${n}.p`]}`);
+    out.push("", `## ${T["how.title"]}`, "");
+    for (const n of PLAN) out.push(`${n}. ${T[`how.${n}.t`]}: ${T[`how.${n}.p`]}`);
+    out.push("", T["how.audit"], "", `## ${T["trust.title"]}`, "", `${T["trust.name"]}, ${T["trust.role"]}.`, "");
+    for (const n of PROMISES) out.push(`- ${T[`p${n}.t`]}: ${T[`p${n}.p`]}`);
+    out.push("");
+    if (clients.length) out.push(`## ${T["hero.proof"]}`, "", ...clients.map((c) => `- ${c.name}`), "");
+    out.push(`## ${T["faq.title"]}`, "");
     for (let i = 1; i <= FAQ_COUNT; i++) out.push(`### ${T[`faq.q${i}`]}`, "", T[`faq.a${i}`], "");
+    out.push(`## ${T["contact.title"]}`, "", T["contact.lead"], "", T["contact.ask"], "", `${cfg.email}${cfg.whatsapp ? ` · WhatsApp +${cfg.whatsapp}` : ""}`, "");
   }
   return out.join("\n");
 }

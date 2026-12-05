@@ -8,32 +8,28 @@
       <div>
         <h2 data-i18n="foot.nav"></h2>
         <ul>
-          <li><a href="{{home}}#clients" data-i18n="nav.clients"></a></li>
-          <li><a href="{{home}}#situations" data-i18n="nav.sit"></a></li>
-          <li><a href="{{home}}#services" data-i18n="nav.services"></a></li>
-          <li><a href="{{home}}#composer" data-i18n="nav.composer"></a></li>
-          <li><a href="{{home}}#methode" data-i18n="nav.method"></a></li>
-          <li><a href="{{home}}#simulateur" data-i18n="nav.sim"></a></li>
+          <li><a href="{{odooHref}}" data-i18n="nav.odoo"></a></li>
+          <li><a href="{{webHref}}" data-i18n="nav.web"></a></li>
+          <li><a href="{{productsHref}}" data-i18n="nav.products"></a></li>
           <li><a href="{{home}}#about" data-i18n="nav.about"></a></li>
-          <li><a href="{{home}}#produits" data-i18n="nav.products"></a></li>
-          <li><a href="{{home}}#developpeur" data-i18n="nav.dev"></a></li>
           <li><a href="{{home}}#faq" data-i18n="nav.faq"></a></li>
+          <li><a href="{{contactPageHref}}" data-i18n="nav.contact"></a></li>
         </ul>
       </div>
       <div>
         <h2 data-i18n="foot.contact"></h2>
         <ul>
           <li><a href="mailto:contact@growdev.tn" dir="ltr">contact@growdev.tn</a></li>
+          {{footWa}}
           {{footGithub}}
           <li data-i18n="foot.where"></li>
           <li data-i18n="foot.langs"></li>
         </ul>
       </div>
     </div>
-    <p class="credits" data-i18n="foot.logos"></p>
     <div class="legal">
       <span>© <span id="year">2026</span> GrowDev. <span data-i18n="foot.rights"></span></span>
-      <span data-i18n="foot.priv"></span>
+      <span class="legal__links"><a href="{{legalHref}}" data-i18n="foot.legal"></a><span data-i18n="foot.priv"></span></span>
     </div>
   </div>
 </footer>

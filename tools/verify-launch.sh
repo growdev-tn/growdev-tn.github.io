@@ -104,8 +104,27 @@ expect_text /sitemap.xml "https://$D/ar/"
 expect_text /sitemap.xml "https://$D/en/"
 expect_text /robots.txt  "Sitemap: https://$D/sitemap.xml"
 expect_text /robots.txt  "User-agent: GPTBot"
+echo "Other pages"
+# every page listed in src/site.json ("folder" appears only there): Odoo, Websites, Products, Contact and Legal, each in the three languages
+PAGE_FOLDERS=$(grep -o '"folder" *: *"[^"]*"' src/site.json 2>/dev/null | sed 's/^[^:]*: *"\(.*\)"$/\1/')
+if [ -z "$PAGE_FOLDERS" ]; then pass "src/site.json lists no other page to check"; fi
+for f in $PAGE_FOLDERS; do
+  for pre in / /ar/ /en/; do
+    expect_code "$pre$f/" 200
+    expect_text "$pre$f/" "rel=\"canonical\" href=\"https://$D$pre$f/\""
+    expect_text "$pre$f/" 'application/ld+json'
+    expect_absent "$pre$f/" '"offers"' "a price in the structured data (the price depends on the project)"
+    expect_text /sitemap.xml "https://$D$pre$f/"
+    if [ -n "$EMAIL" ]; then expect_text "$pre$f/" "mailto:$EMAIL"; fi
+    for h in $LEGACY; do expect_absent "$pre$f/" "$h" "the earlier address $h"; done
+  done
+  expect_text "/$f/" 'lang="fr" dir="ltr"'
+  expect_text "/ar/$f/" 'lang="ar" dir="rtl"'
+  expect_text "/en/$f/" 'lang="en" dir="ltr"'
+  expect_text "/en/$f/" "hreflang=\"x-default\" href=\"https://$D/en/$f/\""
+done
 echo "Products"
-# every product listed in src/site.json ("slug" appears only there): its three pages, its card on each home page, its share image in each language and its video
+# every product listed in src/site.json ("slug" appears only there): its three pages, its card on the Products page, its share image in each language and its video
 # (the files are the ones the live page itself points to, so a renamed file cannot slip through)
 PRODUCT_SLUGS=$(grep -o '"slug" *: *"[^"]*"' src/site.json 2>/dev/null | sed 's/^[^:]*: *"\(.*\)"$/\1/')
 if [ -z "$PRODUCT_SLUGS" ]; then pass "src/site.json lists no product page to check"; fi
@@ -116,7 +135,7 @@ for s in $PRODUCT_SLUGS; do
     expect_text "$pre$s/" 'application/ld+json'
     expect_text "$pre$s/" '"@type":"SoftwareApplication"'
     expect_absent "$pre$s/" '"offers"' "a price in the structured data (the price is not confirmed)"
-    expect_text "$pre" "href=\"$s/\""
+    expect_text "${pre}products/" "/$s/\""   # the home page leads to the Products page, which leads to each product
     expect_text /sitemap.xml "https://$D$pre$s/"
   done
   expect_text "/$s/" 'lang="fr" dir="ltr"'
