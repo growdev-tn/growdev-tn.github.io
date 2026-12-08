@@ -408,7 +408,8 @@ function renderProduct(P, L) {
 
 // ---------- the other pages ----------
 // One page per entry of "pages" in src/site.json and per language. The page's own text lives in the dictionaries under its "dict" prefix (odoo., web., products., cpage., legal.).
-// A page without a share image of its own (og-<id>-<lang>.jpg) uses the one of the home page in the same language.
+// A page without a share image of its own (og-<id>-<lang>.jpg) uses the one of the home page in the same language, and the alt text of that image (meta.og.alt);
+// a page with its own image has the alt text of it in the dictionary: <dict>.meta.og.alt.
 const waDisplay = (n) => { const d = String(n || ""); return /^216\d{8}$/.test(d) ? `+216 ${d.slice(3, 5)} ${d.slice(5, 8)} ${d.slice(8)}` : d ? `+${d}` : ""; };
 
 function renderPage(pg, L) {
@@ -418,7 +419,7 @@ function renderPage(pg, L) {
   const home = "../" + (INDEX_LINKS ? "index.html" : "");
   const tpl = PAGE_TEMPLATES[pg.kind].replace(/%%dict%%/g, pg.dict).replace(/%%crumb%%/g, crumbKey(pg)).replace(/%%xid%%/g, pg.xid || "plus");
   const html = translate(tpl, L, tr);
-  const own = `og-${pg.id}-${L.code}.jpg`, ogFile = fs.existsSync(path.join(OUT, "assets/img", own)) ? own : `og-${L.code}.jpg`;
+  const own = `og-${pg.id}-${L.code}.jpg`, hasOwn = fs.existsSync(path.join(OUT, "assets/img", own)), ogFile = hasOwn ? own : `og-${L.code}.jpg`;
   if (!fs.existsSync(path.join(OUT, "assets/img", ogFile))) fail(`${L.code}: missing assets/img/${ogFile} (run: node tools/make-og.cjs)`);
   const ogImage = `${cfg.url}/assets/img/${ogFile}`;
   const others = cfg.langs.filter((o) => o.code !== L.code);
@@ -465,7 +466,7 @@ function renderPage(pg, L) {
     themeDefault: THEME_DEFAULT,
     themeColorInit: THEME_COLOR[THEME_DEFAULT === "light" ? "light" : "dark"], themeColorDark: THEME_COLOR.dark, themeColorLight: THEME_COLOR.light,
     title: esc(tr(dk("meta.title"))), description: esc(tr(dk("meta.desc"))),
-    canonical: subUrl(cfg, pg, L.code), ogImage, ogAlt: esc(tr("meta.og.alt")), ogLocale: L.ogLocale,
+    canonical: subUrl(cfg, pg, L.code), ogImage, ogAlt: esc(tr(hasOwn ? `${pg.dict}.meta.og.alt` : "meta.og.alt")), ogLocale: L.ogLocale,
     ogAlternates: others.map((o) => `<meta property="og:locale:alternate" content="${o.ogLocale}">`).join("\n"),
     hreflang: [...cfg.langs.map((o) => `<link rel="alternate" hreflang="${o.code}" href="${subUrl(cfg, pg, o.code)}">`),
       `<link rel="alternate" hreflang="x-default" href="${subUrl(cfg, pg, xdef.code)}">`].join("\n"),

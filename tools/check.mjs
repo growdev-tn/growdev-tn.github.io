@@ -11,6 +11,7 @@ import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { FAQ_COUNT, SERVICES, PROMISES, STORY, PLAN, shownClients, PRODUCT, productPath, productUrl, pageUrl, AI_SEARCH, AI_TRAINING, pagesOf, subPath, subUrl, SERVICE, crumbKey } from "./seo.mjs";
 import { imageSize } from "./imgsize.mjs";
+import heroText from "./hero-text.cjs";   // the words of a page's first screen: the same reader as tools/make-og.cjs, which writes them on the share image
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const siteArg = process.argv.indexOf("--site");
@@ -108,6 +109,17 @@ function jpegComments(b) {
   return out;
 }
 
+// The share images a page points at (the orphans are reported at the end), and the check that an image of its own still says what its page says: tools/make-og.cjs
+// writes a fingerprint of the first screen into the JPEG ("wording <fingerprint>"), and a page edited since then no longer matches it. A warning, not a failure: an edit to
+// the first screen should not stop a deploy, but the image then shows the old words until npm run og (it needs Playwright) and the build have run again.
+const ogUsed = new Set();
+function checkWording(tag, ogRel, html) {
+  const hero = heroText.readHero(html);
+  if (!check(!!hero, `${tag} the first screen of the page (section.hero / section.phero) could not be read`)) return;
+  const stamp = jpegComments(fs.readFileSync(path.join(SITE, ogRel))).find((c) => c.startsWith("wording "));
+  check(stamp === `wording ${heroText.fingerprint(hero)}`, `${tag} ${ogRel} was made from other words than the first screen of the page says now. Run npm run og (it needs Playwright), then the build`, "warn");
+}
+
 // ---------- per-page checks ----------
 const pages = [];
 const seen = { title: new Map(), desc: new Map() };
@@ -175,6 +187,9 @@ function checkPage(L) {
     check(size <= BUDGET.ogKB, `${tag} ${ogRel} is ${kb(size)} (budget ${BUDGET.ogKB} KB: heavier images are skipped by some chat apps)`, "warn");
     // The image prints the site's address. tools/make-og.cjs tags each JPEG with the host it was made for, so a stale image is caught here.
     check(jpegComments(fs.readFileSync(path.join(SITE, ogRel))).includes(`GrowDev share image for ${hostname}`), `${tag} ${ogRel} was not made for ${hostname}, so it prints another address. Run npm run og (it needs Playwright) after changing "url" in src/site.json, then run the build`);
+    ogUsed.add(path.basename(ogRel));
+    check(og === `${origin}/assets/img/og-${L.code}.jpg`, `${tag} og:image should be ${origin}/assets/img/og-${L.code}.jpg (found ${og}): the home page has the image og-<language>.jpg`);
+    checkWording(tag, ogRel, html);
   }
   check(meta("geo.region") === "TN", `${tag} geo.region should be TN`);
 
@@ -362,7 +377,10 @@ function checkPage(L) {
       const frames = story.html.split(/(?=<li\b[^>]*class="frame")/).slice(1);   // not a lazy match up to </li>: picture 4 holds a list of its own
       check(/<ol class="story"/.test(story.html) && frames.length === STORY.length, `${tag} #commande should be an ordered list (<ol class="story">) of ${STORY.length} pictures (found ${frames.length})`);
       frames.forEach((f, i) => check(/<div class="frame__art" aria-hidden="true">/.test(f) && /<h3\b[^>]*>[^<]+<\/h3>/.test(f) && /<p\b(?![^>]*frame__n)[^>]*>[^<]+<\/p>/.test(f), `${tag} picture ${i + 1} of #commande: the drawing must be aria-hidden="true", and a title and a sentence must say the same in words`));
+      frames.forEach((f, i) => check(new RegExp(`<p class="frame__n" aria-hidden="true">${i + 1}</p>`).test(f), `${tag} picture ${i + 1} of #commande needs its number (<p class="frame__n" aria-hidden="true">${i + 1}</p>): the number sits on the line that runs along the steps`));
       check(/<div class="story__cta"[\s\S]*?\shref="#contact"/.test(story.html), `${tag} #commande should end with the quote button (to #contact)`);
+      // the box that assets/js/story.js grows into a pinned stage on a wide, tall window: it holds the list and nothing else, and it exists once on the page
+      check(count(body, /<[a-z]+\b[^>]*\sdata-story\b/g) === 1 && count(story.html, /<div class="story-box" data-story>\s*<ol class="story"/g) === 1 && /<\/ol>\s*<\/div>\s*<div class="story__cta"/.test(story.html), `${tag} #commande: the list of pictures must sit alone inside one <div class="story-box" data-story> (assets/js/story.js builds the pinned stage from it), followed by the quote button`);
     }
     const plan = section("methode");
     if (plan) {
@@ -574,6 +592,8 @@ function checkProduct(P, L) {
     check(dim && dim.w === 1200 && dim.h === 630, `${tag} ${ogRel} should be a 1200x630 JPEG (found ${dim ? dim.w + "x" + dim.h : "not a JPEG"})`);
     check(fs.statSync(path.join(SITE, ogRel)).size / 1024 <= BUDGET.ogKB, `${tag} ${ogRel} is over ${BUDGET.ogKB} KB`, "warn");
     check(jpegComments(fs.readFileSync(path.join(SITE, ogRel))).includes(`GrowDev share image for ${hostname}`), `${tag} ${ogRel} was not made for ${hostname}. Run npm run og, then the build`);
+    ogUsed.add(path.basename(ogRel));
+    checkWording(tag, ogRel, html);
   }
 
   // headings: one h1 that names the product, no skipped level; the sections a visitor expects, each labelled by its own <h2>
@@ -798,9 +818,19 @@ function checkSubpage(pg, L) {
   check(alts.length === Object.keys(want).length, `${tag} unexpected number of hreflang links (${alts.length})`);
   check(meta("og:url") === url && meta("og:locale") === L.ogLocale && flat(meta("og:title") || "") === title && flat(meta("og:description") || "") === flat(desc), `${tag} og:url, og:locale, og:title and og:description should match the page (${url}, ${L.ogLocale}, title, description)`);
   check(metas.filter((a) => a.property === "og:locale:alternate").map((a) => a.content).sort().join(",") === cfg.langs.filter((o) => o.code !== L.code).map((o) => o.ogLocale).sort().join(","), `${tag} og:locale:alternate should list the two other languages`);
-  const og = meta("og:image") || "";
-  check(og.startsWith(origin + "/") && has(og.replace(origin + "/", "")), `${tag} og:image must be an absolute URL on ${origin} and the file must exist (found ${og})`);
+  // The share image: the page's own (og-<id>-<lang>.jpg) when that file exists, else the home page's of the same language. The alt text describes the image that is shown.
+  const og = meta("og:image") || "", ownRel = `assets/img/og-${pg.id}-${L.code}.jpg`, ownOg = has(ownRel), wantRel = ownOg ? ownRel : `assets/img/og-${L.code}.jpg`, altWanted = D[ownOg ? `${pg.dict}.meta.og.alt` : "meta.og.alt"];
+  check(og === `${origin}/${wantRel}`, `${tag} og:image should be ${origin}/${wantRel} (found ${og}). ${ownOg ? "This page has its own share image: run the build again after npm run og, so that the page points at it" : "This page has no share image of its own, so it uses the one of the home page"}`);
   check(meta("twitter:image") === og && meta("twitter:card") === "summary_large_image" && !!meta("og:image:alt") && meta("twitter:image:alt") === meta("og:image:alt"), `${tag} twitter card should reuse og:image (summary_large_image) with its alt text`);
+  check(meta("og:image:alt") === altWanted, `${tag} og:image:alt should be the text of ${ownOg ? `${pg.dict}.meta.og.alt` : "meta.og.alt"} in src/i18n/${L.code}.json (found "${meta("og:image:alt")}")`);
+  if (has(wantRel)) {
+    const dim = jpegSize(path.join(SITE, wantRel));
+    check(dim && dim.w === 1200 && dim.h === 630, `${tag} ${wantRel} should be a 1200x630 JPEG (found ${dim ? dim.w + "x" + dim.h : "not a JPEG"})`);
+    check(fs.statSync(path.join(SITE, wantRel)).size / 1024 <= BUDGET.ogKB, `${tag} ${wantRel} is over ${BUDGET.ogKB} KB (heavier images are skipped by some chat apps)`, "warn");
+    check(jpegComments(fs.readFileSync(path.join(SITE, wantRel))).includes(`GrowDev share image for ${hostname}`), `${tag} ${wantRel} was not made for ${hostname}. Run npm run og, then the build`);
+    ogUsed.add(path.basename(wantRel));
+    if (ownOg) checkWording(tag, wantRel, html);
+  } else check(false, `${tag} ${wantRel} is missing`);
   check(meta("geo.region") === "TN", `${tag} geo.region should be TN`);
 
   // headings: one h1, no skipped levels; every labelled section points at a heading that exists
@@ -1119,15 +1149,14 @@ if (check(has("llms.txt") && has("llms-full.txt"), "llms.txt and llms-full.txt a
   for (const f of files) {
     const text = read(f);
     const others = [...new Set((text.match(MAIL) || []).filter((a) => a.toLowerCase() !== mail.toLowerCase()))];
-    check(others.length === 0, `${f} contains an e-mail address other than ${mail}: ${others.join(", ")}. Change it at the source: the template, the three src/i18n files, site/assets/js/config.js and site/404.html each write the address`);
+    check(others.length === 0, `${f} contains an e-mail address other than ${mail}: ${others.join(", ")}. Change it at the source: src/site.json, src/partials/final.html, src/partials/footer.html, src/contact.template.html and site/404.html (once per language) each write the address`);
     // the address of the source repository may contain an old host name (the repository kept its name when the site moved to its own domain)
     const scan = cfg.repo ? text.split(cfg.repo).join("") : text;
     const old = legacy.filter((h) => scan.includes(h));
     check(old.length === 0, `${f} still mentions an earlier address of the site: ${old.join(", ")}`);
   }
-  // every page and the 404 page offer the configured address; the runtime brief (composer.js) reads it from config.js
+  // every page and the 404 page offer the configured address
   for (const f of [...pageFiles, "404.html"].filter(has)) check(read(f).includes(`href="mailto:${mail}`), `${f} has no mailto: link to ${mail}`);
-  if (has("assets/js/config.js")) check((/\bemail:\s*"([^"]+)"/.exec(read("assets/js/config.js")) || [])[1] === mail, `site/assets/js/config.js: "email" should be exactly ${mail} (the brief's mail button uses it)`);
 }
 // GitHub Pages essentials
 check(new URL(origin).pathname === "/", `"url" in src/site.json must be the root of a host, without a path (got ${origin})`);
@@ -1155,6 +1184,10 @@ if (check(has("site.webmanifest"), "site.webmanifest is missing")) {
     check(fs.existsSync(path.join(SITE, "assets/css", m[1])), `styles.css references a missing file: ${m[1]}`);
   }
   check(!/https?:\/\//.test(css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/xmlns=['"]?http[^'" >)]+/g, "")), "styles.css loads something from another host");
+  // a font file that no @font-face asks for is weight for nothing, and a licence line for a font the site no longer uses
+  if (has("assets/fonts")) for (const f of fs.readdirSync(path.join(SITE, "assets/fonts"))) check(css.includes(`fonts/${f}`), `assets/fonts/${f} is not used by styles.css (delete the file, and its credit in README.md)`, "warn");
+  // a share image that no page points at (a page that was removed, or renamed)
+  if (has("assets/img")) for (const f of fs.readdirSync(path.join(SITE, "assets/img"))) if (/^og-.*\.jpg$/.test(f)) check(ogUsed.has(f), `assets/img/${f} is not used by any page (delete the file, or check "pages" in src/site.json)`, "warn");
 }
 // ---------- the workflows that publish the site and watch it ----------
 // live-check.yml starts after the deploy workflow, found by its NAME: rename one and not the other and the live check silently stops running.
@@ -1186,8 +1219,8 @@ if (check(has("site.webmanifest"), "site.webmanifest is missing")) {
 }
 
 // ---------- clients (the logo wall) ----------
-// The list lives in src/site.json ("clients": [{ "name", "logo", "lang"? }]). The build turns it into the #clients section on every page and into the
-// lists in llms.txt; the per-page checks (checkPage above) compare each page with it, and the CSS checks are in the theme section below.
+// The list lives in src/site.json ("clients": [{ "name", "logo", "lang"?, "confirmed" }]). The build turns the clients with "confirmed": true into the row of logos under the
+// button of the home page's first screen and into the lists in llms.txt; the per-page checks (checkPage above) compare each home page with it, and the CSS checks are in the theme section below.
 {
   const CL = CLIENTS, dir = "assets/img/clients";
   check(cfg.clients === undefined || Array.isArray(cfg.clients), `src/site.json: "clients" must be a list`);
@@ -1300,10 +1333,10 @@ if (check(has("site.webmanifest"), "site.webmanifest is missing")) {
   check(strayMarkup.length === 0, `the templates (src/index.template.html, src/product.template.html, src/partials/): colour(s) written in the markup: ${strayMarkup.join(", ")}. Colours belong in styles.css, where each theme can change them`);
 
   // --- every page: default theme, browser-bar colours, toggle, scripts in the right order ---
-  const themePages = [...cfg.langs.map((Lg) => ({ Lg, rel: Lg.path === "/" ? "index.html" : Lg.path.slice(1) + "index.html", tag: `[${Lg.code}]`, product: false })),
+  const themePages = [...cfg.langs.map((Lg) => ({ Lg, rel: Lg.path === "/" ? "index.html" : Lg.path.slice(1) + "index.html", tag: `[${Lg.code}]`, product: false, home: true })),
     ...PAGES.flatMap((pg) => cfg.langs.map((Lg) => ({ Lg, rel: subPath(cfg, pg, Lg.code).slice(1) + "index.html", tag: `[${Lg.code}/${pg.id}]`, product: false }))),
     ...PRODUCTS.flatMap((P) => cfg.langs.map((Lg) => ({ Lg, rel: productPath(cfg, P, Lg.code).slice(1) + "index.html", tag: `[${Lg.code}/${P.id}]`, product: true })))];
-  for (const { Lg, rel, tag, product } of themePages) {
+  for (const { Lg, rel, tag, product, home } of themePages) {
     if (!has(rel)) continue;
     const html = read(rel);
     const root = parseAttrs((html.match(/<html\b[^>]*>/) || [""])[0]);
@@ -1317,6 +1350,10 @@ if (check(has("site.webmanifest"), "site.webmanifest is missing")) {
     check(!!boot && !/\b(defer|async)\b/.test(boot), `${tag} boot.js must be a plain <script> in <head> (no defer/async): it sets the theme before the first paint, so the page never flashes`);
     const iTheme = html.search(/<script\b[^>]*assets\/js\/theme\.js/), iMain = html.search(/<script\b[^>]*assets\/js\/main\.js/);
     check(iTheme > -1 && iMain > -1 && iTheme < iMain, `${tag} theme.js must load before main.js`);
+    // story.js moves the order story of the home page and nothing else: the home page loads it once, between theme.js and main.js (main.js starts it); no other page loads it
+    const iStory = html.search(/<script\b[^>]*assets\/js\/story\.js/), nStory = (html.match(/<script\b[^>]*assets\/js\/story\.js/g) || []).length;
+    if (home) check(nStory === 1 && iStory > iTheme && iStory < iMain, `${tag} assets/js/story.js must load once, after theme.js and before main.js (main.js starts it)`);
+    else check(nStory === 0, `${tag} loads assets/js/story.js, which moves the order story of the home page: no other page has that story, so no other page should pay for the script`);
     // the toggle
     const btnHtml = (html.match(/<button\b[^>]*id="theme-toggle"[\s\S]*?<\/button>/) || [""])[0];
     const ba = parseAttrs((btnHtml.match(/^<button\b[^>]*>/) || [""])[0]);
@@ -1363,6 +1400,111 @@ if (check(has("site.webmanifest"), "site.webmanifest is missing")) {
     const cssBp = (css.match(/@media\s*\(max-width:\s*(\d+)px\)\s*\{\s*\.menu-btn\s*\{\s*display:\s*block/) || [])[1];
     check(!!jsBp && !!cssBp, "the menu breakpoint could not be read: expected `MENU_BREAKPOINT = <px>` in assets/js/ui.js and `@media (max-width:<px>px){ .menu-btn{display:block` in styles.css");
     if (jsBp && cssBp) check(jsBp === cssBp, `the Menu button appears below ${cssBp}px in styles.css but ui.js closes the menu above ${jsBp}px. Make the two numbers equal`);
+  }
+
+  // --- the order story (home page, #commande): assets/js/story.js and the rules it relies on in styles.css ---
+  // The still version is what everybody gets first: four pictures in plain HTML, on a phone, with "reduce motion", without JavaScript, in an old browser.
+  // On a window at least MIN_W wide and MIN_H tall, story.js adds .is-live to .story-box and builds one stage that is pinned beside the steps and follows the
+  // scroll. That window size is written twice (in the script and in one media query of styles.css) and every rule of the live version must sit inside that
+  // query: written outside it, a rule would also change the still pictures. The maths of the camera runs here, in Node, like the wave of theme.js.
+  {
+    const sjs = has("assets/js/story.js") ? read("assets/js/story.js") : "";
+    if (check(!!sjs, "assets/js/story.js is missing: the home page loads it")) {
+      const code = sjs.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");   // the comments do not run
+      const bare = css.replace(/\/\*[\s\S]*?\*\//g, "");
+      const win = (code.match(/MIN_W\s*=\s*(\d+)\s*,\s*MIN_H\s*=\s*(\d+)/) || []).slice(1);
+      const queries = [...bare.matchAll(/@media\s*\(min-width:\s*(\d+)px\)\s*and\s*\(min-height:\s*(\d+)px\)\s*\{/g)];
+      check(win.length === 2 && queries.length === 1, "the window size of the order story could not be read: expected `MIN_W = <px>, MIN_H = <px>` in assets/js/story.js and exactly one `@media (min-width:<px>px) and (min-height:<px>px){` in styles.css");
+      if (win.length === 2 && queries.length === 1) {
+        const q = queries[0];
+        check(q[1] === win[0] && q[2] === win[1], `the order story starts at ${q[1]} x ${q[2]} px in styles.css but at ${win[0]} x ${win[1]} px in story.js. Make the numbers equal: otherwise the script could build a stage that the stylesheet does not lay out`);
+        let depth = 1, end = q.index + q[0].length;
+        while (end < bare.length && depth > 0) { const ch = bare[end++]; if (ch === "{") depth++; else if (ch === "}") depth--; }
+        const inside = bare.slice(q.index + q[0].length, end - 1), outside = bare.slice(0, q.index) + bare.slice(end);
+        // outside the query only the two rules of the still version may mention the story
+        const STORY_SEL = /story-(?:box|stage|world|scene)|\.is-live\b|\.frame\.is-/;
+        const stray = [...outside.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => [m[1].trim().replace(/\s+/g, " "), m[2].trim().replace(/\s+/g, "").replace(/;$/, "")])
+          .filter(([sel]) => STORY_SEL.test(sel)).filter(([sel, decl]) => !(sel === ".story-box" && decl === "position:relative") && !(sel === ".story-stage" && decl === "display:none"));
+        check(stray.length === 0, `styles.css: rule(s) of the live order story outside its media query: ${stray.map(([s]) => s).join(" | ")}. Only \`.story-box{position:relative}\` and \`.story-stage{display:none}\` belong outside it; anything else would change the still pictures that phones, "reduce motion" and no-JavaScript visitors see`);
+        check(/\.story-box\.is-live\b/.test(inside) && /\.story-stage\b/.test(inside) && /\.story-world\b/.test(inside) && /\.story-scene\b/.test(inside), "styles.css: the live order story (.story-box.is-live, .story-stage, .story-world, .story-scene) is not inside its media query");
+        // one curve and two durations, like the rest of the design: movement 0.5 s, colour and opacity 0.3 s, any delay under 0.5 s
+        const slow = [], badDelay = [];
+        for (const m of inside.matchAll(/transition(-delay)?\s*:\s*([^;}]+)/g)) {
+          const v = m[2].trim();
+          if (m[1]) { if (!/^\d+ms$/.test(v) || parseInt(v, 10) >= 500) badDelay.push(v); continue; }
+          if (v === "none") continue;
+          for (const part of v.split(",").map((s) => s.trim())) {
+            const p = /^([a-z-]+) (\.3s|\.5s) var\(--ease\)$/.exec(part);
+            const want = p && (/^(?:transform|height|width|top|left|translate|scale)$/.test(p[1]) ? ".5s" : ".3s");
+            if (!p || p[2] !== want) slow.push(part);
+          }
+        }
+        check(slow.length === 0, `styles.css (order story): transition(s) off the design's rhythm: ${slow.join(" | ")}. Use \`<property> .5s var(--ease)\` for movement (transform, height, width) and \`<property> .3s var(--ease)\` for colour and opacity`);
+        check(badDelay.length === 0, `styles.css (order story): transition-delay ${badDelay.join(", ")} is not a whole number of milliseconds under 500: the picture would wait too long to move`);
+      }
+
+      // what the script must do, and must not do (the privacy rules above already forbid cookies, stored keys and network requests in every script)
+      check(/prefers-reduced-motion:\s*reduce/.test(code) && /matchMedia/.test(code), "assets/js/story.js: must look at prefers-reduced-motion: a visitor who asks for less motion keeps the still pictures");
+      check(/setAttribute\(\s*"aria-hidden"\s*,\s*"true"\s*\)/.test(code), "assets/js/story.js: the stage it builds is a copy of drawings that the steps already say in words, so it must be aria-hidden (a screen reader would read the pictures twice)");
+      check(!/\b(textContent|innerText|createTextNode|insertAdjacentText)\b|document\.write/.test(code), "assets/js/story.js: writes text. The script only copies the pictures (the HTML of .frame__art), which is how the three languages come along; words belong in src/i18n");
+      check(/requestAnimationFrame/.test(code) && /IntersectionObserver/.test(code) && /addEventListener\(\s*"scroll"\s*,[^;]*passive\s*:\s*true/.test(code), "assets/js/story.js: the scroll work must be throttled with requestAnimationFrame, listen passively, and run only while the story is on screen (IntersectionObserver)");
+      check(/if\s*\(\s*GD\.story\s*\)\s*GD\.story\.init\(\)/.test(has("assets/js/main.js") ? read("assets/js/main.js") : ""), "assets/js/main.js: must start the order story (`if (GD.story) GD.story.init();`), after theme.js, so the toggle works even if the story fails");
+
+      // the maths, run here: the camera, the crossfade and the line along the steps
+      const sandbox = { window: {}, document: { querySelector: () => null }, Math, Array, Object, Number, String };
+      sandbox.window = sandbox;
+      let S = null;
+      try { vm.runInNewContext(sjs, sandbox, { filename: "story.js", timeout: 2000 }); S = sandbox.GD && sandbox.GD.story; } catch (e) { check(false, `assets/js/story.js does not load: ${e.message}`); }
+      if (check(!!S && ["ease", "camAt", "showAt", "fillAt", "init"].every((f) => typeof S[f] === "function"), "assets/js/story.js: GD.story must offer ease, camAt, showAt, fillAt and init (tools/check.mjs runs them)")) {
+        const near = (a, b) => Math.abs(a - b) < 1e-9, clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+        check(S.QUERY === `(min-width:${S.MIN_W}px) and (min-height:${S.MIN_H}px)` && String(S.MIN_W) === win[0] && String(S.MIN_H) === win[1], "story.js: the query it asks the browser (GD.story.QUERY) must be built from MIN_W and MIN_H, in the form `(min-width:Npx) and (min-height:Npx)`");
+
+        // ease: rests during the first and last 30 % of the way between two steps, is level at the middle, never goes back
+        let easeOk = near(S.ease(0), 0) && near(S.ease(0.3), 0) && near(S.ease(0.5), 0.5) && near(S.ease(0.7), 1) && near(S.ease(1), 1) && near(S.ease(-5), 0) && near(S.ease(5), 1);
+        for (let i = 1; i <= 400; i++) if (S.ease(i / 400) < S.ease((i - 1) / 400)) easeOk = false;
+        check(easeOk, "story.js: ease() should rest for the first 30 % and the last 30 % of the way between two steps, pass 0.5 at the middle and never go backwards");
+
+        // camAt: from 0 to n - 1, exactly k when the reader is level with step k, moves only forward as the reader goes down, no invalid number even for steps on top of each other
+        let camBad = "";
+        for (const c of [[100, 300, 500, 700], [60, 130, 560, 640, 1000], [0, 1], [250], [100, 100, 300]]) {
+          let prev = -1;
+          for (let line = -50; line <= c[c.length - 1] + 50 && !camBad; line += 0.5) {
+            const v = S.camAt(c, line);
+            if (!Number.isFinite(v) || v < 0 || v > c.length - 1 || v < prev - 1e-9) camBad = `${JSON.stringify(c)} at ${line} gives ${v}`;
+            prev = v;
+          }
+          if (new Set(c).size === c.length) c.forEach((x, k) => { if (!camBad && !near(S.camAt(c, x), k)) camBad = `${JSON.stringify(c)}: ${S.camAt(c, x)} at its own centre ${x} (expected ${k})`; });
+        }
+        if (!camBad && !(S.camAt([], 10) === 0 && near(S.camAt([0, 100], 29), 0) && near(S.camAt([0, 100], 71), 1) && near(S.camAt([0, 100], 50), 0.5))) camBad = "the camera does not rest on a step for the first and last 30 % of the gap, or is not at the middle halfway";
+        check(!camBad, `story.js: camAt() ${camBad}`);
+
+        // showAt: the picture the camera is on shows whole, the next one fades in while this one fades out, and the pair never leaves the stage blank
+        let showBad = "";
+        if (!(S.showAt(0) === 1 && near(S.showAt(0.5), 0.5) && S.showAt(1) === 0 && S.showAt(3) === 0)) showBad = "does not show a picture whole up close, half at half a step and not at all one step away";
+        for (let f = 0; f <= 1 && !showBad; f += 0.01) if (S.showAt(f) + S.showAt(1 - f) < 1 - 1e-9) showBad = `leaves the stage dim between two pictures (camera ${f.toFixed(2)} of the way)`;
+        check(!showBad, `story.js: showAt() ${showBad}`);
+
+        // fillAt: the line along the steps starts at the first number, ends at the last one and is continuous: stacked steps fill exactly as far as the reader has gone
+        const F = S.fillAt;
+        let fillOk = near(F(50, 100, 200, false, false), 0) && near(F(200, 100, 200, false, false), 0.5) && near(F(999, 100, 200, false, false), 1)
+          && near(F(150, 100, 200, true, false), 0) && near(F(250, 100, 200, true, false), 0.5) && near(F(300, 100, 200, true, false), 1)
+          && near(F(100, 100, 200, false, true), 0) && near(F(150, 100, 200, false, true), 0.5) && near(F(900, 100, 200, false, true), 1)
+          && F(5, 0, 0, false, false) === 0;
+        for (let line = -100; line <= 900 && fillOk; line += 7) {
+          let drawn = 0;
+          for (let k = 0; k < 4; k++) drawn += F(line, k * 200, 200, k === 0, k === 3) * (k === 0 || k === 3 ? 100 : 200);   // the rail is half a step long on the first and on the last step
+          if (!near(drawn, clamp(line - 100, 0, 600))) fillOk = false;
+        }
+        check(fillOk, "story.js: fillAt() should fill the line from the first number to the last one, continuously from one step to the next, and be 0 for a step with no height");
+
+        // init: does nothing when the page has no [data-story] box, and leaves the still pictures alone in a browser without matchMedia or IntersectionObserver
+        let initOk = true;
+        try { S.init(); } catch (e) { initOk = false; }
+        sandbox.document = { querySelector: () => ({ querySelector() { throw new Error("touched"); }, querySelectorAll() { throw new Error("touched"); } }) };
+        try { S.init(); } catch (e) { initOk = false; }
+        check(initOk, "story.js: init() must do nothing when the page has no [data-story] box, and must not touch the box in a browser without matchMedia, IntersectionObserver or requestAnimationFrame");
+      }
+    }
   }
 
   // --- header: it hosts the fixed mobile menu. A blur, filter, transform or containment on the header itself makes the header the menu's container, and the

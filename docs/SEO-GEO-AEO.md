@@ -1,5 +1,7 @@
 # SEO · GEO · AEO — GrowDev
 
+> **Note of 7 Dec 2026.** Written on 25 Nov for the three-page site. The principles, the no-price rule, canonical and `hreflang`, the answer-first FAQ, `robots.txt`, `llms.txt`, the launch checklist (§3) and the off-page signals (§6) still apply and are still enforced by `tools/check.mjs`. What the redesign changed: there are now **21 pages** (Odoo, Websites, Products, Contact, Legal and Planifixator, each in three languages) with their own titles and descriptions (unique, 20 to 65 and 70 to 165 characters) and structured data by page type (Service with FAQPage, ItemList, ContactPage, SoftwareApplication); **15 share images**, one per page type and language, drawn from the built pages; `llms.txt` names only the clients who agreed to be shown; the technical profile for recruiters left the site (the founder's Person node stays); and the home page, services and FAQ were rewritten. Page counts, check counts and wording quoted below are those of 25 Nov.
+
 Tunisia first, then Africa, then the world. Three languages, one URL each: `/` (français), `/ar/` (العربية), `/en/` (English).
 
 **GEO** is used in both senses, because the term means two things today:
@@ -92,7 +94,7 @@ The plain-language headlines of the situation guide are deliberate: visitors sea
 - To add a FAQ item: add `faq.qN` and `faq.aN` to the three JSON files, add the `<details>` block to `src/index.template.html`, and raise `FAQ_COUNT` in `tools/seo.mjs`. The build and the checker tell you if something is missing. Write the answer so that its **first sentence answers the question on its own** ("Yes, we work with companies outside Tunisia." and not "Yes."): the checker requires at least five words.
 - Each month: look at Search Console (Performance → by country and by language), turn real queries into new FAQ entries, and refresh the facts block when something changes (services, languages, the pricing wording).
 - Next content step: one short case study per project in the three languages, once clients agree to be named. The Clients section (17 Nov 2026) shows names and logos only; a case study per client is the natural next step. Real case studies are the best source of citations for both search and AI answers.
-- To add a client: one line in `"clients"` in `src/site.json` and the logo in `site/assets/img/clients/` (see `ARCHITECTURE.md` §5.6). The build puts the name in `llms.txt` and `llms-full.txt` by itself.
+- To add a client: one line in `"clients"` in `src/site.json` and the logo in `site/assets/img/clients/` (see `docs/LOGOS.md`, and `ARCHITECTURE.md` §6.9 for the design rules). The build puts the name in `llms.txt` and `llms-full.txt` by itself.
 
 ## 5. AI crawlers
 

@@ -1,5 +1,7 @@
 # MARKETING PLAN — GrowDev (one page, nine squares)
 
+> **Snapshot of 24 Nov 2026.** The framework (nine squares), the rules we never break and the way to measure without trackers still hold. The offer and the site have changed since: on 1 and 2 Dec the target became **businesses that sell or distribute goods in Tunisia** (Odoo first); there are two services (Odoo ERP, websites and online shops) and a Products page; the recruiter door, the simulator and the technical profile are gone; the way in is WhatsApp or e-mail with no form; "free" is allowed for the **first conversation** only; no price is published; and a paid AI assessment is an **entry offer inside the method**, not a third service (`docs/HANDOVER.md`). Read the decisions of §5 against that direction before acting on them.
+
 | | |
 |---|---|
 | **Business** | GrowDev: custom software for businesses (Odoo, websites, shops, mobile apps, automation), run by Aziz Chaibi |

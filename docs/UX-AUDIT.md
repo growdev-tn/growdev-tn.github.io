@@ -1,5 +1,7 @@
 # UX/UI audit
 
+> **Snapshot of 15 Nov 2026, with addenda of 17, 18, 24 and 25 Nov.** It measured the single-page site in the dark theme. The redesign of December 2026 replaced that page: the hero chart, the project builder, the simulator, the situation guide, the clients carousel, the technical profile and the technology logos no longer exist, and the site now opens in light. Scores and measurements below describe the old page. What still holds: the method and its stated limits, the lessons of the two defects found on a real iPhone (the open menu turning see-through once scrolled; a stretched logo), and the findings on contrast, keyboard focus and asset versions, which `tools/check.mjs` now enforces (`docs/ARCHITECTURE.md` §6 and §8).
+
 **Project:** GrowDev portfolio site: French `/`, Arabic `/ar/` (right-to-left) and English `/en/`, in the dark theme (default) and the new light theme.
 **Target user:** owner or manager of a small or mid-size business in Tunisia, then Africa and the world. Not technical. Often on a phone. Reads Arabic, French or English.
 **Main action:** write to GrowDev ("Parler de mon projet", then the composer and its e-mail brief).

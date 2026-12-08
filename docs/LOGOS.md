@@ -1,71 +1,57 @@
-# Technology logos
+# Client logos
 
-Recognisable names (Odoo, WordPress, PrestaShop, Python…) help a visitor trust that GrowDev works with real, common tools. They appear in three places: the marquee under the hero, the tag lists on the service cards, and the "Technologies, by area" list of the technical profile (`#developpeur`).
+The only logos on the site are those of **clients who agreed to be shown**. They sit in one row under the main button of the home page's first screen, below a short line ("Ils nous font confiance", "Trusted by", «يثق بنا»). No other page shows them. Logos of technologies (Odoo, WordPress, Python…) existed until the redesign of December 2026 and were removed with the old technical profile, the marquee and the service tags; see "What is not here" at the end.
+
+## The rule that matters
+
+**A logo goes live only when the client has said yes, in writing** (a message is enough; keep it). For work delivered through an employer, the employer must agree too. This is what `"confirmed"` records in `src/site.json`:
+
+- `"confirmed": false` (every client today): the logo is **not** in the page, **not** in `llms.txt`, **not** in `llms-full.txt`. The first screen shows the first promise in text instead ("Un seul interlocuteur…", `p1.t` and `p1.p`, class `.proof--promise`).
+- `"confirmed": true`: the logo appears, in the order of the list, and the name goes into `llms.txt` and `llms-full.txt`.
+
+The build and the checker cannot know whether a client agreed. They only make sure nothing is shown while the answer is `false`.
 
 ## Where things are
 
 | What | Where |
 |---|---|
-| The fourteen logo files | `site/assets/img/tech/<id>.svg` |
-| The names and ids used on the page | `data-logo="<id>"` on a `<li>` in `src/index.template.html` |
-| The build step that turns it into an image | `tools/build.mjs` (`TECH_DIR`, `techDims`, the `data-logo` replacement) |
-| The checks | `tools/check.mjs` (search for `assets/img/tech`) |
-| The credit line in the footer | `foot.logos` in `src/i18n/{fr,ar,en}.json` |
-| The look | `.tech*` rules in `site/assets/css/styles.css` |
+| The list | `"clients"` in `src/site.json`: `{ "name", "logo", "confirmed", "lang"? }`, in display order |
+| The files | `site/assets/img/clients/` (WebP, PNG, JPEG or SVG) |
+| The row under the button | `tools/build.mjs` (search for `heroProof`), the line above it is `hero.proof` in the three dictionaries |
+| The text shown while nobody is confirmed | `p1.t` and `p1.p` in the dictionaries |
+| The look | `.proof`, `.logos` and `.client` in `site/assets/css/styles.css` (block "Home: 1. first screen") |
+| The checks | `tools/check.mjs`: "clients (the logo wall)", the first-screen block of the per-page checks, and "client logos" in the theme section |
 
-## The fourteen logos
+Today's five (all `confirmed: false`): Bonayaty, Hijabella, Nutrichem, متجر المسلم (`"lang": "ar"`), Galerie des Décors (`"lang": "fr"`). The smallest file is 238 px on its long side and four of the five are under 400 px, so on a high-density phone they look a little soft: **ask each client for an SVG, or at least 400 px**, when you ask for the agreement.
 
-`django`, `docker`, `flutter`, `git`, `javascript`, `jetpackcompose`, `kotlin`, `linux`, `nginx`, `odoo`, `postgresql`, `prestashop`, `python`, `wordpress`.
+## Showing a logo that is already in the list
 
-`kotlin` and `jetpackcompose` were added on 27 Nov 2026 for the Mobile row of the technical profile (Simple Icons 16.38.0, CC0 for the drawings). **Java has no logo file**: it is a plain chip (`<li>Java</li>`, no `data-logo`), because none was added from the collection. A chip without a logo is allowed; do not invent a drawing for it.
+1. Get the client's written agreement.
+2. In `src/site.json`, change that client to `"confirmed": true`.
+3. `node tools/build.mjs`, then `node tools/check.mjs`. When the first logo is confirmed, the promise line disappears and the row of logos takes its place. Look at the home page in the three languages, in both themes, at 390 px and 1440 px.
+The share images do not show the logos or the promise line, so they need no new run.
 
-| Licence | Files | What it needs |
-|---|---|---|
-| CC0 1.0 (the Simple Icons collection, version 16.38.0). The *drawings* are free to use; the *trademarks* still belong to their owners | all except the two below | Nothing legally, but the footer says where they come from |
-| CC BY 3.0, by Jason Long | `git.svg` | **The footer must name the author.** The checker fails the build if "Jason Long" is missing from `foot.logos` |
-| MIT, © 2015 Chris Williams | `javascript.svg` | Keep the comment in the file |
+To take a logo down, set `"confirmed": false` and rebuild.
 
-Each file begins with a comment that says where it comes from. The checker fails if a file has no such comment.
+## Adding a new client
 
-**Trademarks.** The logos show that GrowDev *works with* these technologies. They do not say that GrowDev is endorsed by, certified by or a partner of their owners. The copy never claims it (see `docs/CREATIVE-BRIEF.md` §3, "claims to avoid"); keep it that way until a real partnership exists.
+1. Put the logo in `site/assets/img/clients/` (lower case, no spaces; WebP is best: lossless for flat artwork, high-quality lossy otherwise; at most 40 KB).
+2. Add one line to `"clients"`: `{ "name": "Acme", "logo": "acme.webp", "confirmed": false }`. Add `"lang": "ar"` (or `"fr"`, `"en"`) when the name is written in a language that is not the page's, so a screen reader pronounces it correctly. The build writes `lang` only on the pages in another language, and the checker fails an Arabic name without `"lang": "ar"`.
+3. Build and check. Switch it to `true` only after step 1 of the section above.
 
-## Using a logo
+Check a new logo's edges: the Bonayaty file once had its drop shadow cut by the bottom edge, which shows as a hard line on a white plate, so its last rows were faded to white.
 
-In the template, write the name and the id on a list item:
+## How a logo is drawn
 
-```html
-<li data-logo="python">Python</li>
-```
+- The build opens every logo and writes its **real** `width` and `height` (`tools/imgsize.mjs`: PNG, JPEG, WebP, GIF and SVG, no dependency) and ends its URL with `?v=` and a hash of the file. **Never type these by hand.**
+- `alt` is the client's name. The logo is not a link (no extra tab stop). It is on the first screen, so it is `decoding="async"` and never `loading="lazy"`.
+- **A white plate in both themes.** The files have white backgrounds and some drawings are dark, so each logo sits on a plate (`--logo-plate`, `#fff` in both token blocks): 56 px high, 8 px radius, a 1 px border (`--line-2`), the picture fitted inside with `object-fit: contain`, so a logo of any shape is neither stretched nor cropped. The plates are a grid of at least 96 px each, 8 px apart.
+- **Never recolour a logo**: no `filter`, blend mode or `opacity`, not even to suit the dark theme.
 
-At build time this becomes a chip with the picture and the name:
+## What the checker enforces
 
-```html
-<li class="tech"><span class="tech__plate"><img src="…/assets/img/tech/python.svg?v=1a2b3c4d" width="24" height="24" alt="" decoding="async"></span><span class="tech__name">Python</span></li>
-```
-
-- The picture is decoration (`alt=""`); the visible name is the label. For a very wide logo (width at least twice the height, such as Odoo's wordmark) the name is kept for screen readers only (`sr-only`) because the logo already spells it.
-- On the Arabic page the name carries `lang="en"`, so a screen reader pronounces it correctly.
-- `width` and `height` are read from the file, and `?v=` is a hash of its content. **Do not type them by hand.**
-- Every logo sits on a white plate in both themes (`--logo-plate`), because some of the drawings are dark and would vanish on the dark canvas. Never recolour a logo, and never put a filter or opacity on it.
-- The marquee holds two copies of the same list; the second is `aria-hidden` and is the copy that makes the loop.
-- A name without a logo (for example "API", "SEO") is a plain `<li>`; it is centred in the same row.
-
-## Adding a logo
-
-1. Get an SVG whose licence allows it, from the Simple Icons collection (`https://simpleicons.org/`, CC0 for the drawings) or from the owner's brand page. Check the licence of that specific file.
-2. Save it as `site/assets/img/tech/<id>.svg`, lower case, no spaces.
-3. The file must be a plain drawing: a `viewBox`, a `width` and a `height`, a fill colour, **no script, no external reference, no embedded image**. Keep it **under 6 KB**.
-4. Add one comment right after the opening `<svg>` tag that names the logo, the source, the licence (CC0, MIT, CC BY, Apache or BSD) and, for a trademark, that it belongs to its owner. Copy the form from an existing file.
-5. Use it with `data-logo="<id>"` in the template.
-6. If the licence requires a credit (CC BY), add the author's name to `foot.logos` in the three dictionaries.
-7. Run `node tools/build.mjs && node tools/check.mjs`.
-
-The build stops if `data-logo` names a file that does not exist. The checker fails when: the size or version in a page differs from the file; a logo has an `alt` text; a file has no source comment, contains a script, a link, a style sheet or an image, or is over 6 KB; a CC BY author is missing from the footer; the footer does not name Simple Icons; the marquee's two lists differ; or a `data-logo` attribute is still in a built page. A file that no page uses raises a warning only.
-
-## Removing or replacing one
-
-Delete the `data-logo` item from the template (the marquee, the service cards and the technical profile may each hold one), delete the file, rebuild. The checker expects at least 12 logo files; if you go below that on purpose, lower the number in `tools/check.mjs` (search for `fewer than 12 logos`).
+The home page's row equals the confirmed clients of `src/site.json` (same number, same order, `alt` = name, file in `assets/img/clients/`, `width` and `height` equal to the real file, version up to date, right `lang`); with no confirmed client there is no logo and the promise line is present. In `src/site.json`: `"confirmed"` is a true or false on every client, no two clients share a name or a file, an Arabic name carries `"lang": "ar"`. Each logo is at most 40 KB (a warning under 200 px on the long side). A file that no client uses is reported as a warning. In `styles.css`: `--logo-plate` is `#fff` in both themes, `.client` uses it, `.client img` keeps `object-fit: contain` and has no filter, blend mode or opacity. `llms.txt` lists only the confirmed clients.
 
 ## What is not here
 
-The logos of **clients** are a different thing (`site/assets/img/clients/`, `docs/ARCHITECTURE.md` §5.6). Those need the client's agreement; the technology logos do not, but follow the trademark note above.
+The fourteen technology logos (`site/assets/img/tech/`, the `data-logo` attribute, the footer credit line `foot.logos`) were deleted in the redesign, with the checks that went with them. If technology logos ever come back, read the previous version of this file first (`git log -- docs/LOGOS.md`): it records the licences (most are CC0 from Simple Icons; the Git logo is CC BY 3.0 and needs its author's name in the footer; the JavaScript logo is MIT) and the trademark note (a logo says GrowDev *works with* a tool, never that it is endorsed by or partnered with its owner).

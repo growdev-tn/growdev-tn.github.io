@@ -1,5 +1,7 @@
 # CREATIVE BRIEF — GrowDev portfolio site
 
+> **Snapshot of the first version (November 2026).** The audience, the tone of voice, the claims to avoid and the open questions below still hold. The **visual direction and the signature ideas do not**: the redesign of December 2026 replaced the dark navy and green-to-sky gradient, the gold coin, the asymmetric corners, Sora and IBM Plex, the growth-chart hero, the project builder and the simulator with a flat, light-first design (Manrope, IBM Plex Sans Arabic for Arabic, a deep green accent, 16 px cards), two services and one animation that follows an order. The current design system is in `docs/ARCHITECTURE.md` §6 and the decisions in `docs/HANDOVER.md`.
+
 | | |
 |---|---|
 | **Project** | GrowDev portfolio: one animated page in three languages (`/` français, `/ar/` العربية, `/en/` English) |
@@ -165,7 +167,7 @@
 
 **Things to avoid:** invented proof, a pricing table, jargon in headlines, auto-playing sound, any pop-up.
 
-**Brand guidelines.** The emblem disc is used as drawn, on either theme; never recoloured or stretched. Wordmark: "Grow" in the text colour (white on dark, dark ink on light) and "Dev" in green (the bright green on dark, the deeper text green on light, so it stays readable). Colours and type as in §4 and `docs/ARCHITECTURE.md` §5.1.
+**Brand guidelines.** The emblem disc is used as drawn, on either theme; never recoloured or stretched. Wordmark: "Grow" in the text colour (white on dark, dark ink on light) and "Dev" in green (the bright green on dark, the deeper text green on light, so it stays readable). Colours and type as in §4 and `docs/ARCHITECTURE.md` §6.2 and §6.3.
 
 **Compliance.** The site sets no cookies and collects nothing. The only storage is the visitor's two choices, language and theme (`localStorage`, keys `gd-lang` and `gd-theme`, written only when they press the matching control). The project brief is composed in the visitor's own mail client and only leaves their device when they press send. If forms, analytics or newsletters are added later, review Tunisian personal-data rules (organic law 2004-63) and get legal advice first.
 

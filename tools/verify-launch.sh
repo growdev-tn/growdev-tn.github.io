@@ -61,6 +61,13 @@ expect_redirect() {   # $1 = address to request, $2 = where it must lead
     *) fail "$1 should redirect to $2 (it answered $c)";;
   esac
 }
+og_seen=" "
+expect_og_of() {   # $1 = a page that was already downloaded: every share image it names must answer 200 (each file once, however many pages use it)
+  local f
+  for f in $(grep -Eo 'assets/img/og-[A-Za-z0-9-]+\.jpg' "$T/$(key "$1").body" 2>/dev/null | sort -u); do
+    case "$og_seen" in *" $f "*) ;; *) og_seen="$og_seen$f "; expect_code "/$f" 200;; esac
+  done
+}
 expect_same_as_checkout() {   # every stylesheet and script the live pages load is byte for byte the one in this checkout's site/ folder
   local what="the live stylesheet and scripts are the ones in this checkout"
   if [ ! -d site/assets ]; then skip "$what" "there is no site/ folder here: run the build first (node tools/build.mjs)"; return; fi
@@ -91,12 +98,14 @@ expect_text /ar/ "rel=\"canonical\" href=\"https://$D/ar/\""
 expect_text /en/ "rel=\"canonical\" href=\"https://$D/en/\""
 expect_text /en/ 'hreflang="x-default"'
 for p in / /ar/ /en/; do expect_text "$p" 'application/ld+json'; done
+for p in / /ar/ /en/; do expect_text "$p" 'class="story-box" data-story'; expect_text "$p" 'assets/js/story.js?v='; done   # the order story: its box, and the script that pins and moves it
 echo "Contact, profiles and earlier addresses"
 if [ -n "$EMAIL" ]; then for p in / /ar/ /en/; do expect_text "$p" "mailto:$EMAIL"; done
 else fail '"email" could not be read from src/site.json (run the script from the repository)'; fi
 if [ -n "$WHATSAPP" ]; then for p in / /ar/ /en/; do expect_text "$p" "href=\"https://wa.me/$WHATSAPP"; done; fi
-if [ -n "$REPO" ]; then expect_text / "href=\"$REPO\""; fi
-if [ -n "$LINKEDIN" ]; then expect_text / "href=\"$LINKEDIN\""; fi
+GITHUB=$(setting github)
+if [ -n "$GITHUB" ]; then expect_text / "href=\"$GITHUB\""; fi   # the footer links to the founder's GitHub profile
+if [ -n "$LINKEDIN" ]; then expect_text /llms.txt "$LINKEDIN"; fi   # LinkedIn is written out in llms.txt only (the site speaks to clients, not recruiters)
 for p in / /ar/ /en/; do for h in $LEGACY; do expect_absent "$p" "$h" "the earlier address $h"; done; done
 echo "Search and AI files"
 for f in /sitemap.xml /robots.txt /llms.txt /llms-full.txt; do expect_code "$f" 200; done
@@ -108,20 +117,20 @@ echo "Other pages"
 # every page listed in src/site.json ("folder" appears only there): Odoo, Websites, Products, Contact and Legal, each in the three languages
 PAGE_FOLDERS=$(grep -o '"folder" *: *"[^"]*"' src/site.json 2>/dev/null | sed 's/^[^:]*: *"\(.*\)"$/\1/')
 if [ -z "$PAGE_FOLDERS" ]; then pass "src/site.json lists no other page to check"; fi
-for f in $PAGE_FOLDERS; do
+for pf in $PAGE_FOLDERS; do
   for pre in / /ar/ /en/; do
-    expect_code "$pre$f/" 200
-    expect_text "$pre$f/" "rel=\"canonical\" href=\"https://$D$pre$f/\""
-    expect_text "$pre$f/" 'application/ld+json'
-    expect_absent "$pre$f/" '"offers"' "a price in the structured data (the price depends on the project)"
-    expect_text /sitemap.xml "https://$D$pre$f/"
-    if [ -n "$EMAIL" ]; then expect_text "$pre$f/" "mailto:$EMAIL"; fi
-    for h in $LEGACY; do expect_absent "$pre$f/" "$h" "the earlier address $h"; done
+    expect_code "$pre$pf/" 200
+    expect_text "$pre$pf/" "rel=\"canonical\" href=\"https://$D$pre$pf/\""
+    expect_text "$pre$pf/" 'application/ld+json'
+    expect_absent "$pre$pf/" '"offers"' "a price in the structured data (the price depends on the project)"
+    expect_text /sitemap.xml "https://$D$pre$pf/"
+    if [ -n "$EMAIL" ]; then expect_text "$pre$pf/" "mailto:$EMAIL"; fi
+    for h in $LEGACY; do expect_absent "$pre$pf/" "$h" "the earlier address $h"; done
   done
-  expect_text "/$f/" 'lang="fr" dir="ltr"'
-  expect_text "/ar/$f/" 'lang="ar" dir="rtl"'
-  expect_text "/en/$f/" 'lang="en" dir="ltr"'
-  expect_text "/en/$f/" "hreflang=\"x-default\" href=\"https://$D/en/$f/\""
+  expect_text "/$pf/" 'lang="fr" dir="ltr"'
+  expect_text "/ar/$pf/" 'lang="ar" dir="rtl"'
+  expect_text "/en/$pf/" 'lang="en" dir="ltr"'
+  expect_text "/en/$pf/" "hreflang=\"x-default\" href=\"https://$D/en/$pf/\""
 done
 echo "Products"
 # every product listed in src/site.json ("slug" appears only there): its three pages, its card on the Products page, its share image in each language and its video
@@ -143,10 +152,15 @@ for s in $PRODUCT_SLUGS; do
   expect_text "/en/$s/" 'lang="en" dir="ltr"'
   expect_text "/en/$s/" "hreflang=\"x-default\" href=\"https://$D/en/$s/\""
   for f in $(grep -Eo 'assets/media/[A-Za-z0-9_.-]+' "$T/$(key "/$s/").body" 2>/dev/null | sort -u); do expect_code "/$f" 200; done
-  for pre in / /ar/ /en/; do for f in $(grep -Eo 'assets/img/og-[A-Za-z0-9-]+\.jpg' "$T/$(key "$pre$s/").body" 2>/dev/null | sort -u); do expect_code "/$f" 200; done; done
+  for pre in / /ar/ /en/; do expect_og_of "$pre$s/"; done
 done
 echo "Share images"
-for f in /assets/img/og-fr.jpg /assets/img/og-ar.jpg /assets/img/og-en.jpg; do expect_code "$f" 200; done
+# the share image each page names (home, Odoo, Websites, Products, Contact, Legal; the product pages were done above), each file once: a picture that was never
+# committed would answer 404 here, and WhatsApp or LinkedIn would show a page with no preview
+for pre in / /ar/ /en/; do
+  expect_og_of "$pre"
+  for pf in $PAGE_FOLDERS; do expect_og_of "$pre$pf/"; done
+done
 echo "HTTPS, other addresses and 404"
 loc=$(curl -sI --max-time 25 "http://$D/" | tr -d '\r' | awk 'tolower($1)=="location:"{print $2}')
 case "$loc" in https://*) pass "http redirects to https";; *) fail "http does not redirect to https (GitHub Pages should force HTTPS: Settings, Pages, Enforce HTTPS)";; esac

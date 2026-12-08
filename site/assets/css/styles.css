@@ -250,7 +250,9 @@ html:not([lang="ar"]) .lang a[lang="ar"]{font-family:system-ui,"Segoe UI",Tahoma
 @media (min-width:640px){.svc{padding:32px}.svc h3{font-size:1.5rem;line-height:2rem}}
 @media (min-width:900px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* ---------- Home: 3. follow one order (four still pictures; the scroll movement comes in step 3) ---------- */
+/* ---------- Home: 3. follow one order ----------
+   The rules right below are the still version: four pictures stacked on a phone, in a grid on a tablet. A phone, reduced motion and a browser without
+   JavaScript keep exactly that. The block after them is the moving version (see "the order story on a wide screen"). */
 .story{display:grid;grid-template-columns:minmax(0,1fr);gap:32px 24px}
 .frame{display:flex;flex-direction:column;gap:12px;min-width:0}
 .frame__n{order:-1;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--tint);color:var(--grow-ink);font:700 .875rem/1.25rem var(--font-body)}
@@ -260,6 +262,64 @@ html:not([lang="ar"]) .lang a[lang="ar"]{font-family:system-ui,"Segoe UI",Tahoma
 .story__cta{display:flex;justify-content:center;margin-top:48px}
 @media (min-width:640px){.story{grid-template-columns:repeat(2,minmax(0,1fr))}.frame__art{min-height:272px}}
 @media (min-width:1024px){.story{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* The order story on a wide screen. assets/js/story.js adds .is-live to .story-box when the window is at least 1024 px wide and 600 px tall and the visitor has
+   not asked for less motion (those two numbers are MIN_W and MIN_H in the script; tools/check.mjs compares them), and builds .story-stage from copies of the
+   four pictures. The stage is pinned beside the steps. While the page scrolls, the script sets:
+   --cam on the stage: 0 to 3, the picture the camera is on (a whole number while a step is level with the stage, a fraction while the camera travels to the next);
+   --v on each scene: how much of it shows; --p on each step: how far the rail along it is filled (0 to 1; the rail starts at the first number and ends at
+   the last one); .is-on on the scene whose small animation should play. */
+.story-box{position:relative}
+.story-stage{display:none}
+@media (min-width:1024px) and (min-height:600px){
+  .story-box.is-live{--story-h:min(460px,calc(100vh - var(--header-h) - 48px));--step-h:calc(var(--story-h) * .8);--zoom:1.35;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
+  .story-box.is-live .story{grid-column:1;grid-row:1;grid-template-columns:minmax(0,1fr);gap:0;padding-block:calc((var(--story-h) - var(--step-h)) / 2)}
+
+  /* the steps: a rail runs along them and fills as the reader passes; the number sits on the rail. The space above the first step and below the last one is
+     what puts the first number level with the middle of the stage when the stage is pinned, and the last number level with it when it lets go. */
+  .story-box.is-live .frame,.js .story-box.is-live .frame[data-reveal]{position:relative;justify-content:center;gap:12px;min-height:var(--step-h);padding-block:24px;padding-inline:48px 0;opacity:1;transform:none;transition:none}
+  .story-box.is-live .frame::before,.story-box.is-live .frame::after{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:2px;background:var(--line)}
+  .story-box.is-live .frame::after{background:var(--btn);transform:scaleY(var(--p,0));transform-origin:top}
+  .story-box.is-live .frame:first-child::before,.story-box.is-live .frame:first-child::after{inset-block-start:50%}
+  .story-box.is-live .frame:last-child::before,.story-box.is-live .frame:last-child::after{inset-block-end:50%}
+  .story-box.is-live .frame__art{display:none}
+  .story-box.is-live .frame__n{position:absolute;inset-inline-start:-15px;top:calc(50% - 16px);z-index:1;border:2px solid var(--bg);transition:background-color .3s var(--ease),color .3s var(--ease)}
+  .story-box.is-live .frame.is-reached .frame__n{background:var(--btn);color:var(--on-btn)}
+  .story-box.is-live .frame h3{margin-top:0;font-size:1.5rem;line-height:2rem;color:var(--ink-2);transition:color .3s var(--ease)}
+  .story-box.is-live .frame.is-active h3{color:var(--ink)}
+  .story-box.is-live .frame p:not(.frame__n){max-width:40ch}
+
+  /* the stage: one tall column of scenes, moved up as the camera goes down the order */
+  .story-box.is-live .story-stage{grid-column:2;grid-row:1;display:block;position:sticky;top:calc(var(--header-h) + 24px);height:var(--story-h);overflow:hidden;border:1px solid var(--line);border-radius:var(--r-card);background:var(--panel-2)}
+  .story-world{position:absolute;inset-inline:0;top:0;height:calc(var(--n,4) * 100%);will-change:transform;transform:translateY(calc(var(--cam,0) / var(--n,4) * -100%))}
+  .story-scene{position:relative;display:grid;place-items:center;height:calc(100% / var(--n,4));padding:32px;opacity:var(--v,0)}
+  .story-scene__art{width:min(calc(100% / var(--zoom)),340px);transform:scale(var(--zoom))}
+  .story-scene .stage__link{position:absolute;inset-inline-start:calc(50% - 16px);bottom:16px}
+
+  /* a picture plays when its scene is current: its parts rise, slide, fill or tick one after another. Until then they wait in their starting place.
+     (The still version, above, shows the finished state, so a scene without .is-on is the only one that has anything to undo.) */
+  .story-scene .mock__item,.story-scene .mock__sum,.story-scene .mock--shop .mock__btn,.story-scene .mock--odoo .mock__line,.story-scene .mock--odoo .pill,.story-scene .tile .pill,.story-scene .tile .sk,.story-scene .track i,.story-scene .track svg{transition:opacity .3s var(--ease),transform .5s var(--ease),background-color .3s var(--ease),border-color .3s var(--ease)}
+  .story-scene .bars i{transition:height .5s var(--ease)}
+  .story-scene:not(.is-on) .mock--shop .mock__item,.story-scene:not(.is-on) .mock--shop .mock__sum,.story-scene:not(.is-on) .mock--shop .mock__btn{opacity:0;transform:translateY(16px)}
+  .story-scene:not(.is-on) .mock--odoo .mock__line{opacity:0;transform:translateY(-16px)}
+  .story-scene:not(.is-on) .mock--odoo .pill,.story-scene:not(.is-on) .tile .pill{opacity:0;transform:scale(.8)}
+  .story-scene:not(.is-on) .tile .sk{transform:scaleX(0);transform-origin:0 50%}
+  [dir="rtl"] .story-scene:not(.is-on) .tile .sk{transform-origin:100% 50%}
+  .story-scene:not(.is-on) .bars i{height:calc(var(--h) + 16%)}
+  .story-scene:not(.is-on) .track .is-done i{border-color:var(--line-2);background:var(--panel)}
+  .story-scene:not(.is-on) .track svg{opacity:0;transform:scale(.5)}
+  .story-scene.is-on .mock--shop .mock__body>:nth-child(2){transition-delay:80ms}
+  .story-scene.is-on .mock--shop .mock__body>:nth-child(3){transition-delay:160ms}
+  .story-scene.is-on .mock--shop .mock__body>:nth-child(4){transition-delay:240ms}
+  .story-scene.is-on .mock--odoo .mock__line:nth-child(2){transition-delay:100ms}
+  .story-scene.is-on .mock--odoo .mock__line:nth-child(3){transition-delay:200ms}
+  .story-scene.is-on .mock--odoo .pill{transition-delay:300ms}
+  .story-scene.is-on .tile .pill{transition-delay:200ms}
+  .story-scene.is-on .tile .sk{transition-delay:300ms}
+  .story-scene.is-on .tile .sk+.sk{transition-delay:400ms}
+  .story-scene.is-on .track li:nth-child(2) i,.story-scene.is-on .track li:nth-child(2) svg{transition-delay:150ms}
+  .story-scene.is-on .track li:nth-child(3) i{transition-delay:300ms}
+}
 
 /* ---------- Home: 4. how we work ---------- */
 .plan{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}

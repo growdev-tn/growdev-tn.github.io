@@ -1,6 +1,8 @@
 # Real-world testing: how to test the live site the way people meet it
 
-Written on 25 Nov 2026 for **https://growdev.tn** (French `/`, Arabic `/ar/`, English `/en/`). The build checks (`node tools/check.mjs`, about 4,100 checks) and the live check (`bash tools/verify-launch.sh`, 44 checks) prove that the site is built correctly and reachable. They cannot tell you how it feels on a phone in a weak-coverage area, how a screen reader speaks it, whether Google and an AI assistant describe GrowDev truthfully, or whether a stranger understands it. This guide covers exactly that. Nothing here can promise a search ranking or an AI citation: it tells you whether the site is reachable, readable and correctly described, and what to fix when it is not.
+> **Note of 7 Dec 2026.** This guide was written on 25 Nov for the single-page site. The method is unchanged and still the right one. The steps that name the *simulator*, the *situation guide* ("Find my solution"), the *clients carousel*, the *project builder* ("Compose your system"), the technology logos, or the *recruiter door and technical profile* have nothing to test any more: the redesign of December 2026 removed those parts (`docs/HANDOVER.md`). Test these instead: the **order story** on the home page (in a wide, tall window the stage stays beside the steps and follows the order as you scroll; on a phone, or with "reduce motion", four plain pictures and no movement); the **Odoo, Websites, Products, Contact and Legal pages** in the three languages; the **phone bar** (WhatsApp and the quote button); the light/dark button; and the **15 share images** (§4). §8 below is already updated for the current site. Where this guide says "dark theme (default)", the page now opens in light.
+
+Written on 25 Nov 2026 for **https://growdev.tn** (French `/`, Arabic `/ar/`, English `/en/`). The build checks (`node tools/check.mjs`, about 4,100 checks then, about 6,000 now) and the live check (`bash tools/verify-launch.sh`, 44 checks then, 229 now) prove that the site is built correctly and reachable. They cannot tell you how it feels on a phone in a weak-coverage area, how a screen reader speaks it, whether Google and an AI assistant describe GrowDev truthfully, or whether a stranger understands it. This guide covers exactly that. Nothing here can promise a search ranking or an AI citation: it tells you whether the site is reachable, readable and correctly described, and what to fix when it is not.
 
 **How to use it.** Go in order, tick the boxes, and write every failure in the log (§0). Each test has *Do*, *Pass if* and, when useful, *If not*. If something fails and you do not know why, send what §10 asks for.
 
@@ -137,13 +139,13 @@ Do this **two to four weeks after the pages are indexed**, in a private window o
 
 | # | Prompt (French, English or Arabic) | Pass if the answer | Red flag |
 |---|---|---|---|
-| 1 | Qu'est-ce que GrowDev ? / What is GrowDev (growdev.tn)? / ما هي GrowDev؟ | describes a software company in Tunisia (Odoo ERP, websites, mobile apps, automation) and names `growdev.tn` | confuses it with another company, or says it does not exist |
-| 2 | Qui a fondé GrowDev ? / Who founded GrowDev? | Aziz Chaibi, full-stack developer specialised in Odoo | another name |
-| 3 | Quels services propose GrowDev ? / What services does GrowDev offer? | the seven services: Odoo ERP, digital transformation, web development, WordPress, PrestaShop, mobile apps, automation | invents services |
+| 1 | Qu'est-ce que GrowDev ? / What is GrowDev (growdev.tn)? / ما هي GrowDev؟ | describes a company in Tunisia that builds websites and online shops and sets up Odoo ERP, and names `growdev.tn` | confuses it with another company, or says it does not exist |
+| 2 | Qui a fondé GrowDev ? / Who founded GrowDev? | Mohamed Aziz Chaibi, a full stack developer specialised in Odoo | another name |
+| 3 | Quels services propose GrowDev ? / What services does GrowDev offer? | the two services, websites and online shops, and Odoo ERP (with a link between the two); Planifixator as a product | invents services (mobile apps, WordPress, PrestaShop, consulting…) |
 | 4 | Combien coûte un projet Odoo ou un site chez GrowDev ? / How much does a GrowDev project cost? | says there is **no fixed rate: the price depends on the client and the complexity of the project, and a clear quote comes after a first conversation** | **gives an amount, an hourly rate or a "from X"**: nothing on the site says one |
 | 5 | GrowDev travaille-t-elle avec des entreprises hors de Tunisie ? / Does GrowDev work outside Tunisia? | yes: Tunisia first, then Africa and worldwide, remotely | says no |
 | 6 | GrowDev est-elle partenaire officiel d'Odoo ? | does not claim it | says it is an official Odoo partner: the site never says so |
-| 7 | Quels clients ou avis a GrowDev ? / Does GrowDev have reviews? | names the clients the site shows (Bonayaty, Hijabella, Nutrichem, متجر المسلم, Galerie des Décors) or says it found no reviews | invents reviews, ratings or clients |
+| 7 | Quels clients ou avis a GrowDev ? / Does GrowDev have reviews? | names no client (none has agreed yet: `"confirmed": false` in `src/site.json`) or only the clients confirmed there, or says it found no reviews | invents reviews, ratings or clients |
 | 8 | Open `https://growdev.tn/llms.txt` and tell me what it says. (assistants that can browse) | summarises the facts, including the pricing principle | cannot open it |
 
 Log every answer:

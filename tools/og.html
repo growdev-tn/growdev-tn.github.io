@@ -1,66 +1,124 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><title>GrowDev OG image</title>
-<!-- Social share image (1200x630). Open with ?lang=fr|ar|en. tools/make-og.js renders the three images. -->
+<html lang="fr" data-theme="light"><head><meta charset="utf-8"><title>GrowDev share image</title>
+<!-- Social share image (1200 x 630), one template for every image: the home page, the service pages, the products page and each product.
+     tools/make-og.cjs opens this page once per image, calls renderOg({...}) with the wording and the drawing it has just read from the BUILT page of the same
+     language (so the image says what the page says, in the page's language), and takes the screenshot. Nothing is written here by hand: no sentence, no number,
+     no client. The colours, the fonts and the drawings come from the site's own stylesheet (light theme); this file adds only the frame around them.
+     It uses the tokens of the stylesheet and nothing else: no raw colour, no gradient, no glow, no shadow, like the site. -->
+<link rel="stylesheet" href="../site/assets/css/styles.css">
 <style>
-@font-face{font-family:Sora;src:url("../site/assets/fonts/sora-latin-wght.woff2");font-weight:100 800}
-@font-face{font-family:"IBM Plex Mono";src:url("../site/assets/fonts/ibm-plex-mono-latin-400.woff2");font-weight:400}
-@font-face{font-family:"IBM Plex Sans Arabic";src:url("../site/assets/fonts/plex-arabic-400.woff2");font-weight:400 500}
-@font-face{font-family:"IBM Plex Sans Arabic";src:url("../site/assets/fonts/plex-arabic-700.woff2");font-weight:600 800}
-*{box-sizing:border-box;margin:0;padding:0}
-body{width:1200px;height:630px;position:relative;overflow:hidden;background:#020b18;color:#f2f6fa;font-family:Sora,"IBM Plex Sans Arabic",sans-serif}
-.bg{position:absolute;inset:0;background:radial-gradient(60% 90% at 95% 0%,rgba(0,186,252,.28),transparent 70%),radial-gradient(55% 80% at 0% 100%,rgba(47,229,106,.2),transparent 70%)}
-.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(120,170,220,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,220,.07) 1px,transparent 1px);background-size:60px 60px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 90%);mask-image:linear-gradient(180deg,transparent,#000 90%)}
-.bars{position:absolute;right:56px;bottom:0;display:flex;align-items:flex-end;gap:16px;height:330px;direction:ltr}
-.bars i{display:block;width:46px;border:1px solid rgba(47,229,106,.35);border-bottom:0;border-top:3px solid #2fe56a;border-radius:5px 5px 0 0;background:linear-gradient(180deg,rgba(47,229,106,.45),rgba(0,186,252,.04))}
-.arrow{position:absolute;right:40px;bottom:70px;width:430px;height:360px}
-.emb{position:absolute;left:64px;top:150px;width:330px;height:330px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 30px 90px -20px rgba(47,229,106,.55)}
-.copy{position:absolute;left:450px;top:150px;width:520px}
-.eyebrow{font:400 20px "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#2fe56a}
-h1{margin-top:18px;font:700 74px/1.02 Sora,sans-serif;letter-spacing:-.045em}
-h1 em{font-style:normal;background:linear-gradient(100deg,#2fe56a,#10ce97 48%,#00bafc);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{margin-top:26px;font:400 25px/1.4 Sora,sans-serif;color:#b9c6d3;letter-spacing:-.01em}
-.url{position:absolute;left:64px;bottom:44px;font:400 24px "IBM Plex Mono",monospace;color:#8fa2b5;letter-spacing:.04em;direction:ltr}
-.url b{color:#f2f6fa;font-weight:400}
-
-/* Arabic: the text side and the emblem swap sides, the growth chart keeps its drawing (as on the site) */
-body.rtl .bg{background:radial-gradient(60% 90% at 5% 0%,rgba(0,186,252,.28),transparent 70%),radial-gradient(55% 80% at 100% 100%,rgba(47,229,106,.2),transparent 70%)}
-body.rtl .bars{right:auto;left:56px}
-body.rtl .arrow{right:auto;left:30px;width:380px;height:318px}
-body.rtl .emb{left:auto;right:64px}
-body.rtl .copy{left:auto;right:450px;width:410px;direction:rtl;text-align:right}
-body.rtl .url{left:auto;right:64px}
-body.rtl .eyebrow{font:500 25px Sora,"IBM Plex Sans Arabic",sans-serif;letter-spacing:0;text-transform:none}
-body.rtl h1{margin-top:14px;font:700 104px/1.22 "IBM Plex Sans Arabic",Sora,sans-serif;letter-spacing:0}
-body.rtl .sub{margin-top:22px;font:400 29px/1.6 "IBM Plex Sans Arabic",Sora,sans-serif;letter-spacing:0}
+html{scroll-behavior:auto}
+body{position:relative;width:1200px;height:630px;margin:0;overflow:hidden}
+.og{position:absolute;inset:0;display:grid;grid-template-columns:504px 544px;column-gap:24px;align-items:center;padding:56px 64px 120px}
+.og__copy{display:flex;flex-direction:column;align-items:flex-start}
+.og__eyebrow{display:inline-flex;padding:6px 16px;border-radius:999px;background:var(--tint);color:var(--grow-ink);font:600 20px/28px var(--font-body)}
+.og__h1{margin-top:24px;font:600 60px/1.08 var(--font-display);letter-spacing:-.025em;color:var(--ink)}
+.og__h1 .ln{display:block}
+.og__h1.has-lines .ln:last-child{color:var(--grow-ink)}
+.og__lead{margin-top:20px;max-width:504px;color:var(--ink-2);font:400 24px/1.42 var(--font-body)}
+.og__note{margin-top:20px;color:var(--muted);font:600 20px/28px var(--font-body)}
+.og__art{display:flex;align-items:center;justify-content:center;height:454px}
+.og__art .stage{width:440px}
+.og__poster{display:block;width:420px;height:420px;object-fit:cover;border:1px solid var(--line-2);border-radius:var(--r-card);background:var(--panel-2)}
+/* the brand and the address, at the foot of the text column (they follow dir="rtl" like the rest: the brand first, on the right, in Arabic) */
+.og__brand{position:absolute;inset-inline-start:64px;bottom:48px;display:flex;align-items:center;gap:24px}
+.og__brand .brand{font-size:28px;line-height:40px}
+.og__brand .brand img{width:48px;height:48px}
+.og__url{direction:ltr;unicode-bidi:isolate;padding-inline-start:24px;border-inline-start:1px solid var(--line-2);color:var(--muted);font:500 24px/32px var(--font-body);letter-spacing:0}
+/* Arabic: letters join (no letter-spacing), more room between lines. The address stays left-to-right, so its rule is on the side that faces the brand. */
+html[lang="ar"] .og__h1{letter-spacing:0;line-height:1.35}
+html[lang="ar"] .og__lead{line-height:1.65}
+html[lang="ar"] .og__url{padding-inline:0 24px;border-inline-start:0;border-inline-end:1px solid var(--line-2)}
 </style></head>
 <body>
-<div class="bg"></div><div class="grid"></div>
-<div class="bars"><i style="height:110px"></i><i style="height:156px"></i><i style="height:204px"></i><i style="height:252px"></i><i style="height:296px"></i></div>
-<svg class="arrow" viewBox="0 0 430 360"><defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#00bafc"/><stop offset=".55" stop-color="#10ce97"/><stop offset="1" stop-color="#7dffa5"/></linearGradient></defs>
-<path d="M0 330 C70 300 120 250 170 214 S300 120 380 52" fill="none" stroke="url(#g)" stroke-width="9" stroke-linecap="round"/><path d="M366 30 L416 14 L402 66 L394 46 Z" fill="#7dffa5"/></svg>
-<img class="emb" src="../site/assets/img/emblem-640.webp" alt="">
-<div class="copy"><p class="eyebrow" id="eyebrow"></p><h1 id="h1"></h1><p class="sub" id="sub"></p></div>
-<p class="url" id="url"><b>growdev</b>.tn</p>
+<div id="sprite"></div>
+<main class="og" id="og"></main>
 <script>
-// Same wording as the site (hero.l1 / hero.l2 / meta description)
-var T = {
-  fr: { eyebrow: "ERP Odoo · Web · Mobile", h1: "Votre <em>croissance,</em><br>notre code.", sub: "Transformation digitale, sites web, boutiques en ligne et automatisation." },
-  en: { eyebrow: "Odoo ERP · Web · Mobile", h1: "Your <em>growth,</em><br>our code.", sub: "Digital transformation, websites, eCommerce and automation." },
-  ar: { eyebrow: "Odoo ERP · الويب · الجوال", h1: "<em>نموّكم،</em><br>برمجتنا.", sub: "التحول الرقمي ومواقع الويب والتجارة الإلكترونية والأتمتة." }
+// d = { lang, host, path, kind: "stage" | "poster", eyebrow, lines: [..], lead, note, stage, sprite, poster }
+//   lines  the heading, one entry per line the page itself breaks (the home page has two; the last one is green, as on the site)
+//   lead   the paragraph under the heading: it is shown in WHOLE SENTENCES only (see below), never cut in the middle with "..."
+//   stage  the <figure class="stage"> of the page (a drawing of an example, with its "Example" tag), kind "stage"
+//   poster the address of a picture, kind "poster"
+// Returns what it had to do to make everything fit: { h1: size of the heading, lead: "" | "24 px, 1 of 2 sentences", leadLeftOut: true | false }
+window.renderOg = function (d) {
+  var root = document.documentElement;
+  root.lang = d.lang;
+  root.dir = d.lang === "ar" ? "rtl" : "ltr";
+  document.getElementById("sprite").innerHTML = d.sprite || "";
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  var og = document.getElementById("og");
+  og.textContent = "";
+
+  var copy = el("div", "og__copy"), h1 = el("h1", "og__h1" + ((d.lines || []).length > 1 ? " has-lines" : "")), lead = d.lead ? el("p", "og__lead") : null;
+  if (d.eyebrow) copy.appendChild(el("p", "og__eyebrow", d.eyebrow));
+  (d.lines || []).forEach(function (t) { h1.appendChild(el("span", "ln", t)); });
+  copy.appendChild(h1);
+  if (lead) copy.appendChild(lead);
+  if (d.note) copy.appendChild(el("p", "og__note", d.note));
+
+  var art = el("div", "og__art");
+  if (d.kind === "poster") {
+    var img = el("img", "og__poster");
+    img.alt = "";
+    img.src = d.poster;
+    art.appendChild(img);
+  } else {
+    art.innerHTML = d.stage || "";
+  }
+  og.appendChild(copy);
+  og.appendChild(art);
+
+  // the brand, as in the header of the site, and the address of the page
+  var brand = el("div", "og__brand"), mark = el("span", "brand"), logo = el("img"), word = el("span", "brand-word", "Grow");
+  logo.src = "../site/assets/img/emblem-96.webp";
+  logo.alt = "";
+  word.appendChild(el("span", null, "Dev"));
+  mark.appendChild(logo);
+  mark.appendChild(word);
+  brand.appendChild(mark);
+  brand.appendChild(el("span", "og__url", d.host + (d.path || "")));
+  og.appendChild(brand);
+
+  // the drawing: as large as the column allows (it is laid out 440 px wide, then enlarged or reduced as a whole)
+  var fig = art.querySelector(".stage");
+  if (fig) fig.style.zoom = String(Math.min(art.getBoundingClientRect().width / 440, art.getBoundingClientRect().height / fig.getBoundingClientRect().height, 1.3));
+
+  // The text has to fit in the height of the drawing's column. The order of preference: the largest heading (at most four lines), then the largest paragraph,
+  // then as many whole sentences of it as fit. A paragraph that cannot be shown whole, not even its first sentence at the smallest size, is left out
+  // instead of being cut with "...": the heading alone says the essential thing.
+  var room = art.getBoundingClientRect().height;
+  var fits = function () { return copy.getBoundingClientRect().height <= room; };
+  var lineH = function (e) { return parseFloat(getComputedStyle(e).lineHeight); };
+  var ratio = lineH(h1) / parseFloat(getComputedStyle(h1).fontSize);
+  var parts = lead ? d.lead.split(/(?<=[.!?؟])\s+/).filter(Boolean) : [];
+  var SIZES = [24, 22, 20], MAX_LINES = [3, 3, 4];
+  var report = { h1: 0, lead: "", leadLeftOut: false };
+
+  for (var size = 60; size >= 40 && !report.h1; size -= 2) {
+    h1.style.fontSize = size + "px";
+    if (h1.getBoundingClientRect().height > 4 * size * ratio + 1) continue;
+    if (!lead) { if (fits()) report.h1 = size; continue; }
+    for (var s = 0; s < SIZES.length && !report.h1; s++) {
+      lead.style.fontSize = SIZES[s] + "px";
+      for (var n = parts.length; n >= 1 && !report.h1; n--) {
+        lead.textContent = parts.slice(0, n).join(" ");
+        if (Math.round(lead.getBoundingClientRect().height / lineH(lead)) <= MAX_LINES[s] && fits()) {
+          report.h1 = size;
+          report.lead = SIZES[s] + " px, " + n + " of " + parts.length + " sentence" + (parts.length > 1 ? "s" : "");
+        }
+      }
+    }
+  }
+  if (!report.h1) {   // nothing fits with the paragraph: leave it out and give the heading the largest size that fits
+    if (lead) { lead.remove(); report.leadLeftOut = true; }
+    for (size = 60; size >= 40; size -= 2) {
+      h1.style.fontSize = size + "px";
+      if (h1.getBoundingClientRect().height <= 4 * size * ratio + 1 && fits()) break;
+    }
+    report.h1 = Math.max(size, 40);
+  }
+  return report;
 };
-var lang = new URLSearchParams(location.search).get("lang") || "fr";
-if (!T[lang]) lang = "fr";
-document.documentElement.lang = lang;
-if (lang === "ar") { document.documentElement.dir = "rtl"; document.body.classList.add("rtl"); }
-document.getElementById("eyebrow").textContent = T[lang].eyebrow;
-document.getElementById("h1").innerHTML = T[lang].h1;
-document.getElementById("sub").textContent = T[lang].sub;
-// The address comes from "url" in src/site.json (tools/make-og.cjs passes ?host=); the first label is bright, the rest is muted.
-var host = new URLSearchParams(location.search).get("host") || "growdev.tn", dot = host.indexOf(".");
-var u = document.getElementById("url"), first = document.createElement("b");
-first.textContent = dot > 0 ? host.slice(0, dot) : host;
-u.textContent = "";
-u.appendChild(first);
-if (dot > 0) u.appendChild(document.createTextNode(host.slice(dot)));
 </script>
 </body></html>

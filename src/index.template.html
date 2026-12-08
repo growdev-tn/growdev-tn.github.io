@@ -64,39 +64,42 @@
   </div>
 </section>
 
-<!-- 3. Follow one order: four still pictures (step 3 of the build plan adds the scroll movement) -->
+<!-- 3. Follow one order. The four pictures below are the whole story in plain HTML: stacked on a phone, in a grid on a tablet, and the same
+     with reduced motion or without JavaScript. On a wide, tall screen assets/js/story.js copies them into one stage that is pinned beside the steps and follows the scroll. -->
 <section class="section" id="commande" aria-labelledby="story-title">
   <div class="wrap">
     <div class="sec-head" data-reveal>
       <h2 class="h2" id="story-title" data-i18n="story.title"></h2>
       <p class="lead" data-i18n="story.lead"></p>
     </div>
-    <ol class="story">
-      <li class="frame" data-reveal>
-        <div class="frame__art" aria-hidden="true">{{mockShop}}</div>
-        <p class="frame__n" aria-hidden="true">1</p>
-        <h3 data-i18n="story.1.t"></h3>
-        <p data-i18n="story.1.p"></p>
-      </li>
-      <li class="frame" data-reveal style="--d:1">
-        <div class="frame__art" aria-hidden="true">{{mockOdoo}}</div>
-        <p class="frame__n" aria-hidden="true">2</p>
-        <h3 data-i18n="story.2.t"></h3>
-        <p data-i18n="story.2.p"></p>
-      </li>
-      <li class="frame" data-reveal style="--d:2">
-        <div class="frame__art" aria-hidden="true">{{mockStock}}</div>
-        <p class="frame__n" aria-hidden="true">3</p>
-        <h3 data-i18n="story.3.t"></h3>
-        <p data-i18n="story.3.p"></p>
-      </li>
-      <li class="frame" data-reveal style="--d:3">
-        <div class="frame__art" aria-hidden="true">{{mockTrack}}</div>
-        <p class="frame__n" aria-hidden="true">4</p>
-        <h3 data-i18n="story.4.t"></h3>
-        <p data-i18n="story.4.p"></p>
-      </li>
-    </ol>
+    <div class="story-box" data-story>
+      <ol class="story">
+        <li class="frame" data-reveal>
+          <div class="frame__art" aria-hidden="true">{{mockShop}}</div>
+          <p class="frame__n" aria-hidden="true">1</p>
+          <h3 data-i18n="story.1.t"></h3>
+          <p data-i18n="story.1.p"></p>
+        </li>
+        <li class="frame" data-reveal style="--d:1">
+          <div class="frame__art" aria-hidden="true">{{mockOdoo}}</div>
+          <p class="frame__n" aria-hidden="true">2</p>
+          <h3 data-i18n="story.2.t"></h3>
+          <p data-i18n="story.2.p"></p>
+        </li>
+        <li class="frame" data-reveal style="--d:2">
+          <div class="frame__art" aria-hidden="true">{{mockStock}}</div>
+          <p class="frame__n" aria-hidden="true">3</p>
+          <h3 data-i18n="story.3.t"></h3>
+          <p data-i18n="story.3.p"></p>
+        </li>
+        <li class="frame" data-reveal style="--d:3">
+          <div class="frame__art" aria-hidden="true">{{mockTrack}}</div>
+          <p class="frame__n" aria-hidden="true">4</p>
+          <h3 data-i18n="story.4.t"></h3>
+          <p data-i18n="story.4.p"></p>
+        </li>
+      </ol>
+    </div>
     <div class="story__cta" data-reveal>
       <a class="btn btn-primary btn-lg" href="#contact"><span data-i18n="nav.cta"></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
@@ -170,6 +173,7 @@
 <script src="{{base}}assets/js/i18n.js"></script>
 <script src="{{base}}assets/js/ui.js"></script>
 <script src="{{base}}assets/js/theme.js"></script>
+<script src="{{base}}assets/js/story.js"></script>
 <script src="{{base}}assets/js/main.js"></script>
 </body>
 </html>

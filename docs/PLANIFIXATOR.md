@@ -4,13 +4,13 @@
 |---|---|
 | **What** | Planifixator v1.3.1 (focus and movement-break timer for Windows 11, repository `aziz-art/Planifixator`) shown as GrowDev's first product: a card on the home page ("Our products") and one page per language |
 | **Pages** | `/planifixator/` (fr), `/ar/planifixator/`, `/en/planifixator/` |
-| **Added** | 26 to 30 Nov 2026 |
-| **Status** | Built and checked. **Not published until the questions at the end are answered** (none blocks the build; two block the wording) |
+| **Added** | 26 to 30 Nov 2026. Since the redesign of December 2026 (step 2, 5 Dec) the product has its place on the **Products page** (`/products/`) and in the header menu; the home page no longer has a product section |
+| **Status** | Live on `growdev.tn`. The questions at the end are still open: none blocks the build, two decide the wording |
 | **Companion files** | `docs/PLANIFIXATOR-MARKETING.md` (the GitHub and star plan), `docs/SEO-GEO-AEO.md`, `docs/CREATIVE-BRIEF.md` |
 
 ## 1. What a visitor sees
 
-- **Home page:** a section "Our products" (`#produits`) between the services and the clients: the animated mascot, the name, one line, three points, a button to the product page and a second to the contact section. A "Products" link was added to the header (and the header was tightened between 1141 and 1279 px so it still fits on one line).
+- **Products page** (`/products/`, `/ar/products/`, `/en/products/`): Planifixator is the only product for now. Its card shows the name, one line, three points, a button to the product page and a second to the Contact page; below it, the offer of a custom tool. "Products" is a link in the header and the footer. The product page has a three-level breadcrumb (Home, Products, Planifixator).
 - **Product page:** the hero (headline, one line, the animation, a "Download" button that scrolls to `#telecharger`), how it works in four steps, why it is different, the features, who it is for, the nine routines, screenshots (Routine, Appearance, Messages, General) and the tray menu, a FAQ (including the Windows security warning), the download block with the requirements, and a closing door to a custom tool from GrowDev (`#contact`, `#svc-web`, `#svc-auto`).
 - **Arabic:** the product name stays in Latin letters (`lang="en"`), the page is right-to-left like the rest of the site.
 - **No price, no "free", no licence, no rating, no user or download count, no testimonial, no health promise.** The checker fails the build if any of them appears.
@@ -20,14 +20,14 @@
 | What | Where |
 |---|---|
 | The facts of the product (name, slug, version, OS, UI languages, download address, media, screenshots, tray menu, the nine presets) | `"products"` in `src/site.json` |
-| The text, in three languages | the `plx.*` keys in `src/i18n/{fr,ar,en}.json` (132 per language, same keys everywhere); `prod.*` for the home section |
+| The text, in three languages | the `plx.*` keys in `src/i18n/{fr,ar,en}.json` (120 per language, same keys everywhere); `prod.*` for the card on the Products page; `bc.*` for the breadcrumb |
 | The page structure | `src/product.template.html` |
-| The shared parts (head, header, icons, footer) | `src/partials/{head,header,icons,footer}.html` (used by the home page and the product pages) |
-| The home card | `productCard` in `tools/build.mjs` (filled from `src/site.json`) and `#produits` in `src/index.template.html` |
+| The shared parts (head, header, icons, footer, last call, phone bar) | `src/partials/{head,header,icons,footer,final,quick}.html` (used by every page) |
+| The card on the Products page | `productCards` in `tools/build.mjs` (filled from `src/site.json`) and `src/products.template.html` |
 | Structured data, sitemap, `llms.txt` | `tools/seo.mjs` (`productJsonLd`, the product groups in the sitemap, the product sections in `llms*.txt`) |
 | Pictures and video | `site/assets/img/planifixator/` (poster, four settings screens, tray menu), `site/assets/media/planifixator.{webm,mp4}` |
 | The video's start/pause logic | `site/assets/js/media.js` |
-| Share images | `site/assets/img/og-planifixator-{fr,ar,en}.jpg`, made by `tools/make-og.cjs` from `tools/og-product.html` (`npm run og`, developer machine only) |
+| Share images | `site/assets/img/og-planifixator-{fr,ar,en}.jpg` (the product's poster, its heading, the first sentence of its lead and its facts, all read from the built page), made by `tools/make-og.cjs` from `tools/og.html` (`npm run og`, developer machine only; README, "Share images"). The Products page has its own image too, `og-products-{fr,ar,en}.jpg`, which shows the same poster |
 | The look | the product block in `site/assets/css/styles.css`, before the `prefers-reduced-motion` rule |
 | The checks | the "products" block of `tools/check.mjs`; the live checks of `tools/verify-launch.sh` ("Products") |
 
@@ -37,7 +37,7 @@
 - **One real download link.** The hero button goes to `#telecharger`; the block there holds the only link that downloads. Its address is `download.url` in `src/site.json`.
 - **Structured data.** A `SoftwareApplication` and a `BreadcrumbList`. No `offers` (no price), no `aggregateRating`, no review. `downloadUrl` appears only when `download.confirmed` is `true`.
 - **Privacy.** No cookie, tracker, font or script from another site. The page uses the same content-security policy as the rest.
-- **The connected WhatsApp button** is on the home page only; the number is never printed or put in structured data.
+- **WhatsApp.** The number (`whatsapp` in `src/site.json`) appears only as the link of the WhatsApp buttons (the phone bar, the last call, the Contact page); it is never printed as text or put in structured data.
 
 ## 4. Confirming the download address
 
@@ -61,7 +61,7 @@ Keep the site and the repository saying the same thing.
 ## 6. Changing the version, or adding a second product
 
 - **New version of Planifixator:** change `"version"` in `src/site.json` (it feeds the page, the JSON-LD and `llms.txt`). One sentence is typed by hand in the three dictionaries and does not follow it: `plx.shots.lead` ("Screenshots of version 1.3.1"). Change it with the version, and replace the screenshots only if the settings window changed.
-- **A second product:** add an entry to `"products"` in `src/site.json` (a new `id`, `dict` and `slug`), add its `<dict>.*` keys to the three dictionaries (the build lists what is missing), add its pictures under `site/assets/img/<id>/` and its media under `site/assets/media/`, make its share images with `npm run og`, and run the build and the checks. The home card, the header link, the sitemap, `llms.txt` and the live checks pick it up by themselves.
+- **A second product:** add an entry to `"products"` in `src/site.json` (a new `id`, `dict` and `slug`), add its `<dict>.*` keys to the three dictionaries (the build lists what is missing), add its pictures under `site/assets/img/<id>/` and its media under `site/assets/media/`, make its share images with `npm run og` (build, `npm run og`, build again), and run the build and the checks. Its card on the Products page, the sitemap, `llms.txt` and the live checks pick it up by themselves. Note that the Products page's own share image shows the poster of the **first** product in the list.
 
 ## 7. What the checker enforces (products)
 
@@ -79,7 +79,7 @@ Everything below has a default that keeps the site true and publishable. Change 
 | 4 | **Pictures and the mascot.** The four settings screenshots and the tray menu are used as supplied; the animated mascot is the hero picture and the card picture. The tray-icons screenshot was left out because it shows other vendors' icons | Used as supplied. Say if you want another picture or a different crop |
 | 5 | **Arabic review.** A native reader should read `plx.*` in `src/i18n/ar.json`, including the Windows security-warning button names and the sentence saying that French and Arabic interfaces are planned | Written, not reviewed |
 | 6 | **The "planned" claim.** The site and the README say French and Arabic interfaces are planned. Is that still true, and do you want a date or no date? | "Planned", no date |
-| 7 | **The About paragraph on the home page** still mentions only Werchti. Add Planifixator there? | Unchanged |
+| 7 | ~~The About paragraph on the home page~~ | Settled by the redesign of December 2026: the home page has no product section and its About block names no project; Planifixator is on the Products page |
 
 Things this work could not do, and should be done once on your side:
 
