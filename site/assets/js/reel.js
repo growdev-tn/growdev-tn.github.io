@@ -1,4 +1,4 @@
-/* GrowDev — the animated overview ("reel", #ecosysteme on the Odoo page).
+/* GrowDev — the animated overview ("reel", #ecosysteme on the Odoo and Websites pages).
    The panel is a short film of the applications of a tool lighting up around a central disc. The page already holds everything it says as plain HTML
    (the four captions as a list under the panel, the module names in the end card); this script only MOVES that text into the animation and writes no words
    of its own, so the three languages come along. The whole film is one pure function of time, timeline(t): any frame can be reproduced exactly, and pausing,

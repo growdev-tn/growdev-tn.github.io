@@ -1,4 +1,4 @@
-/* GrowDev — the animated overview ("reel", #ecosysteme on the Odoo page). Loaded only by a page that carries a reel; driven by assets/js/reel.js.
+/* GrowDev — the animated overview ("reel", #ecosysteme on the Odoo and Websites pages). Loaded only by a page that carries a reel; driven by assets/js/reel.js.
    This file is the ONE place where the flat design rule of styles.css (no gradient, no glow, no shadow, colours only from tokens) is lifted: the panel is a
    small dark film, lit like one, and it stays dark in both themes. tools/check.mjs keeps the exception contained: every selector here starts with .reel, so
    nothing outside the panel can change, and this file may not load anything from another host. The words around the panel (title, list, note) use the tokens.
@@ -9,12 +9,14 @@
   --bg-a:1;--hd:240px;--nd:110px;
   --rl-night:#050d1c;--rl-ink:#f4f8fb;--rl-ink-2:rgba(244,248,251,.78);--rl-ink-3:rgba(244,248,251,.58);--rl-line:rgba(255,255,255,.16);
   --rl-em:#34e0aa;--rl-cy:#6fe6f2;--rl-go:#f2c768;
-  --rl-hub-1:#e27ec3;--rl-hub-2:#c653a6;--rl-hub-3:#bd469a;--rl-hub-4:#93317b;--rl-hub-5:#6f2160;--rl-hub-rgb:189,70,154;
+  --rl-hub-1:#e27ec3;--rl-hub-2:#c653a6;--rl-hub-3:#bd469a;--rl-hub-4:#93317b;--rl-hub-5:#6f2160;--rl-hub-rgb:189,70,154;--rl-hub-deep:63,10,52;--rl-hub-lit:255,210,244;--rl-hub-shade:70,10,58;
   --rl-track:.16em;--rl-case:uppercase;--rl-tight:-.03em;
   position:relative;isolation:isolate;overflow:hidden;height:clamp(540px,100vw,680px);
   border:1px solid var(--line);border-radius:var(--r-card);background:var(--rl-night);color:var(--rl-ink);
   user-select:none;-webkit-user-select:none;touch-action:pan-y
 }
+/* The centre disc's colours belong to the film (data-hub): the base values above are the Odoo disc's, GrowDev's own disc is teal */
+.reel[data-hub="growdev"]{--rl-hub-1:#8ff3d6;--rl-hub-2:#2fd9a8;--rl-hub-3:#14b5a0;--rl-hub-4:#0a7f93;--rl-hub-5:#075a78;--rl-hub-rgb:20,181,160;--rl-hub-deep:3,38,52;--rl-hub-lit:190,255,236;--rl-hub-shade:2,40,52}
 /* Arabic joins its letters: no tracking and no capitals there */
 .reel:lang(ar){--rl-track:0;--rl-case:none;--rl-tight:0}
 @media (min-width:869px){.reel{height:auto;min-height:480px;aspect-ratio:16/9}}
@@ -61,8 +63,8 @@
 .reel__hub{position:absolute;left:0;top:0;width:var(--hd);height:var(--hd);opacity:0;will-change:transform,opacity,filter;z-index:3}
 .reel__hub-glow{position:absolute;inset:-72%;border-radius:50%;background:radial-gradient(circle,rgba(var(--rl-hub-rgb),.40) 0,rgba(var(--rl-hub-rgb),.13) 38%,transparent 66%);opacity:var(--glow,0);will-change:opacity}
 .reel__hub-body{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 30% 22%,var(--rl-hub-1) 0,var(--rl-hub-2) 26%,var(--rl-hub-3) 46%,var(--rl-hub-4) 80%,var(--rl-hub-5) 100%);
-  box-shadow:inset 0 2px 0 rgba(255,255,255,.38),inset -2.4vmin -3.4vmin 7vmin rgba(63,10,52,.55),inset 1.8vmin 2.4vmin 5vmin rgba(255,210,244,.26),0 5vmin 12vmin -2vmin rgba(0,0,0,.65)}
-.reel__hub-mark{position:absolute;inset:0;width:100%;height:100%;color:#fff;filter:drop-shadow(0 3px 4px rgba(70,10,58,.38))}
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.38),inset -2.4vmin -3.4vmin 7vmin rgba(var(--rl-hub-deep),.55),inset 1.8vmin 2.4vmin 5vmin rgba(var(--rl-hub-lit),.26),0 5vmin 12vmin -2vmin rgba(0,0,0,.65)}
+.reel__hub-mark{position:absolute;inset:0;width:100%;height:100%;color:#fff;filter:drop-shadow(0 3px 4px rgba(var(--rl-hub-shade),.38))}
 .reel__hub-sweep{position:absolute;top:-20%;bottom:-20%;left:-30%;width:60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55) 50%,transparent);transform:translateX(var(--sw,-200%)) skewX(-12deg);opacity:var(--swo,0);will-change:transform,opacity}
 
 /* The modules: dark glass discs with a luminous drawing; the script places and scales them */
@@ -103,6 +105,8 @@
 .reel__big em{font-style:normal;background:linear-gradient(96deg,var(--rl-em),var(--rl-cy) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .reel__endp{max-width:30em;margin:18px 0 24px;font:500 clamp(15px,1.25vw,17px)/1.6 var(--font-body);color:var(--rl-ink-2)}
 .reel__cta{display:flex;flex-wrap:wrap;gap:12px}
+.reel__cta .btn{max-width:100%;white-space:normal;text-align:center;text-wrap:balance}
+@media (max-width:400px){.reel__cta .btn{padding-inline:16px;font-size:1rem;line-height:1.5rem}}
 .reel__legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
 .reel__legend li{border:1px solid var(--rl-line);border-radius:999px;transition:background-color .3s var(--ease),border-color .3s var(--ease)}
 .reel__legend li:hover,.reel__legend li:focus-within{border-color:var(--rl-cy);background:rgba(111,230,242,.1)}

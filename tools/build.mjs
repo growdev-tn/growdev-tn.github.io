@@ -4,7 +4,7 @@
 //   src/product.template.html + the "products" of src/site.json  ->  one page per product and language (site/planifixator/, site/ar/planifixator/, site/en/planifixator/)
 //   src/{service,products,contact,legal}.template.html + the "pages" of src/site.json  ->  one page per page and language (site/odoo/, site/websites/, site/products/, site/contact/, site/legal/ and their /ar/ and /en/ twins)
 //   src/partials/*.html (head, header, footer, phone bar, last call, icon sprite) are shared by all the templates.
-//   a page with a "reel" in src/site.json (the Odoo page) also gets the animated overview built from "reels" (see reelSection below) and loads assets/css/reel.css and assets/js/reel.js.
+//   a page with a "reel" in src/site.json (the Odoo and Websites pages) also gets the animated overview built from "reels" (see reelSection below) and loads assets/css/reel.css and assets/js/reel.js.
 //   plus runtime dictionaries, sitemap.xml, robots.txt, llms.txt, llms-full.txt and (custom domains only) CNAME.
 //   The site address is the single "url" setting in src/site.json; everything above is derived from it.
 // Usage: node tools/build.mjs [--out DIR] [--index-links]
@@ -347,12 +347,12 @@ function checkPagesConfig() {
 checkPagesConfig();
 
 // ---------- the animated overview ("reel") of a page ----------
-// A page with "reel": "<id>" in src/site.json (the Odoo page) carries a section #ecosysteme between "What you gain" and "What we set up": a dark cinematic panel in which
+// A page with "reel": "<id>" in src/site.json (the Odoo and Websites pages) carries a section #ecosysteme between "What you gain" and "What we set up": a dark cinematic panel in which
 // the applications of a tool light up one after another around a central disc. The data lives in "reels" of src/site.json (the modules, where each one sits, which four
 // are highlighted); the words live in the dictionaries under "<page dict>.reel." (the panel, the module names, the four captions) and "reel." (the three buttons).
 // Everything a visitor can read is in the page as plain HTML: the four captions as a list under the panel, the module names in the end card. assets/js/reel.js only
 // MOVES that text (it copies it into the captions of the animation); it writes no words of its own, so the three languages come along. The drawings are the <symbol>s
-// of src/partials/reel-icons.html; a page receives only the ones its reel uses. The same markup serves any later reel (the website and mobile page): add an entry to "reels".
+// of src/partials/reel-icons.html; a page receives only the ones its reel uses. The same markup serves every film: add an entry to "reels", its drawings to the partial and its words to the dictionaries. The centre disc is chosen by "hub" (the drawing reel-hub-<hub>), and the colours of the disc by [data-hub="<hub>"] in assets/css/reel.css.
 const REELS = cfg.reels && typeof cfg.reels === "object" && !Array.isArray(cfg.reels) ? cfg.reels : {};
 const REEL_TONES = ["emerald", "cyan", "gold"];
 const REEL_SYMBOLS = (() => {
@@ -405,7 +405,7 @@ function reelSection(pg, R, L, tr, base) {
       <h2 class="h2" id="reel-title">${t(rk("title"))}</h2>
       <p class="lead">${t(rk("lead"))}</p>
     </div>
-    <div class="reel" data-reel="${pg.reel}" role="group" aria-label="${t(rk("label"))}">
+    <div class="reel" data-reel="${pg.reel}" data-hub="${R.hub}" role="group" aria-label="${t(rk("label"))}">
       ${sprite}
       <div class="reel__scene" aria-hidden="true">
         <div class="reel__bg"><div class="reel__glow"></div><div class="reel__floor"></div><canvas class="reel__dust"></canvas></div>

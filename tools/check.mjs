@@ -786,6 +786,7 @@ const SECTIONS = { service: (pg) => ["gains", ...(pg.reel ? ["ecosysteme"] : [])
 // ---------- the animated overview ("reel") of a page: the words it needs, and the markup the build writes ----------
 // "reels" in src/site.json holds the data (modules, where each sits, which are highlighted); the words are in the dictionaries under "<dict>.reel." and "reel.".
 const REELS = cfg.reels && typeof cfg.reels === "object" ? cfg.reels : {};
+const HUB_OWNERS = { odoo: /Odoo S\.A\./ };   // centre discs that imitate a third party's mark, with the owner the note must name; "growdev" is our own
 const reelKeys = (pg) => {
   const R = REELS[pg.reel] || { modules: [], highlights: [] }, d = `${pg.dict}.reel.`;
   return [...["title", "lead", "label", "kicker", "end.a", "end.b", "endp", "legend", "facts", "note"].map((k) => d + k), ...R.modules.map((m) => `${d}m.${m.id}`), ...R.highlights.flatMap((h) => [`${d}h.${h}.t`, `${d}h.${h}.tip`]), "reel.play", "reel.pause", "reel.replay", `${pg.dict}.cta`];
@@ -799,7 +800,7 @@ function checkReelMarkup(tag, pg, L, D, sec, html) {
   check(h.length === 1 && h[0][1] === "2" && textOf(h[0][2]) === d("title"), `${t} should hold exactly one heading, an h2 saying "${d("title")}" (the panel itself carries no heading, so the outline of the page stays right)`);
   check(textOf((sec.match(/<p class="lead">([\s\S]*?)<\/p>/) || [])[1] || "") === d("lead"), `${t} the lead under the title should be ${pg.dict}.reel.lead`);
   const panel = parseAttrs((sec.match(/<div class="reel"[^>]*>/) || [""])[0]);
-  check(panel["data-reel"] === pg.reel && panel.role === "group" && panel["aria-label"] === d("label"), `${t} the panel needs data-reel="${pg.reel}", role="group" and the aria-label of ${pg.dict}.reel.label`);
+  check(panel["data-reel"] === pg.reel && panel["data-hub"] === R.hub && panel.role === "group" && panel["aria-label"] === d("label"), `${t} the panel needs data-reel="${pg.reel}", data-hub="${R.hub}", role="group" and the aria-label of ${pg.dict}.reel.label`);
   check(/<div class="reel__scene" aria-hidden="true">/.test(sec) && /<div class="reel__cap" aria-hidden="true">/.test(sec), `${t} the drawn scene and its captions must be aria-hidden: the words are in the end card and in the list under the panel, so a screen reader would read everything twice`);
   // the modules: one per entry of "reels", in order, with the geometry of the config and the name from the dictionary
   const nodes = [...sec.matchAll(/<li class="reel__node reel__tone-(\w+)"([^>]*)>([\s\S]*?)<\/li>/g)].map((m) => ({ tone: m[1], a: parseAttrs(`<li${m[2]}>`), label: textOf((m[3].match(/class="reel__label">([\s\S]*?)<\/span>/) || [])[1] || ""), glyph: (m[3].match(/<use href="#reel-g-(\w+)"/) || [])[1] }));
@@ -825,7 +826,9 @@ function checkReelMarkup(tag, pg, L, D, sec, html) {
   const factItems = [...(facts[2] || "").matchAll(/<li data-for="(\w+)" data-tip="([^"]*)"><b>([\s\S]*?)<\/b><span>([\s\S]*?)<\/span><\/li>/g)].map((m) => [m[1], decode(m[2]), textOf(m[3]), textOf(m[4])]);
   check(decode(facts[1] || "") === d("facts") && JSON.stringify(factItems) === JSON.stringify(R.highlights.map((id) => [id, d(`h.${id}.tip`), d(`m.${id}`), d(`h.${id}.t`)])), `${t} the list under the panel should say the ${R.highlights.length} highlights of "reels.${pg.reel}.highlights" in words (module name, caption, and the chip text in data-tip)`);
   const note = textOf((sec.match(/<p class="reel__note">([\s\S]*?)<\/p>/) || [])[1] || "");
-  check(note === d("note") && /Odoo S\.A\./.test(note) && sec.indexOf('class="reel__note"') > sec.indexOf('class="reel__facts"'), `${t} the trademark note ("${d("note")}") must stand under the panel: the drawing of the centre disc is unofficial and the page claims no partnership`);
+  const hubOwner = HUB_OWNERS[R.hub];   // a centre disc that draws somebody else's mark must say whose it is and that no partnership is claimed; GrowDev's own mark needs no such sentence
+  check(R.hub === "growdev" || !!hubOwner, `${t} the centre disc reel-hub-${R.hub} is not GrowDev's own: name the owner of the mark it imitates in HUB_OWNERS of tools/check.mjs, and write the trademark sentence in ${pg.dict}.reel.note`);
+  check(note === d("note") && (!hubOwner || hubOwner.test(note)) && sec.indexOf('class="reel__note"') > sec.indexOf('class="reel__facts"'), `${t} the note under the panel ("${d("note")}") must stand under the list of highlights${hubOwner ? ", and must name the owner of the mark the centre disc imitates (the drawing is unofficial and the page claims no partnership)" : ""}`);
   check(!/#[0-9a-fA-F]{3,8}\b/.test(sec.replace(/\shref="#[^"]*"/g, "").replace(/\sid="[^"]*"/g, "")) && !/<(?:linear|radial)Gradient\b/.test(sec), `${t} the markup carries no colour and no gradient: the drawings read custom properties set in assets/css/reel.css`);
 }
 
@@ -1696,6 +1699,8 @@ if (check(has("site.webmanifest"), "site.webmanifest is missing")) {
     check(/@media\s*\(\s*prefers-reduced-motion\s*:\s*reduce\s*\)[^{]*\{[\s\S]*?animation\s*:\s*none/.test(code), "reel.css: the floor must stop for prefers-reduced-motion: reduce (animation: none)");
     check(["is-live", "is-end", "is-paused", "is-portrait"].every((c) => code.includes(`.${c}`)), "reel.css: must style the states the script sets: .is-live, .is-end, .is-paused and .is-portrait");
     check(/\.reel:lang\(ar\)\s*\{[^}]*--rl-track\s*:\s*0/.test(code), "reel.css: Arabic must have no letter-spacing (.reel:lang(ar) sets --rl-track to 0): spaced letters break Arabic joining");
+    const ownHubs = [...new Set(reelPages.map((p) => (REELS[p.reel] || {}).hub).filter((h) => h && h !== "odoo"))];   // the base colours are the Odoo disc's; any other disc names its own
+    check(ownHubs.every((h) => new RegExp(`\\.reel\\[data-hub="${h}"\\]\\s*\\{[^}]*--rl-hub-1[^}]*--rl-hub-5[^}]*--rl-hub-rgb[^}]*--rl-hub-deep[^}]*--rl-hub-lit[^}]*--rl-hub-shade`).test(code)), `reel.css: the centre disc of ${ownHubs.join(", ") || "(none)"} needs its own colours: a .reel[data-hub="<hub>"] rule setting --rl-hub-1 to --rl-hub-5, --rl-hub-rgb, --rl-hub-deep, --rl-hub-lit and --rl-hub-shade`);
     check(gzKB(Buffer.from(raw)) <= REEL_BUDGET.cssKB, `reel.css is ${kb(gzKB(Buffer.from(raw)))} gzipped (budget ${REEL_BUDGET.cssKB} KB)`);
   }
 

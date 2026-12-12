@@ -21,7 +21,7 @@
   ],
   "pages": [
     { "id": "odoo", "folder": "odoo", "kind": "service", "dict": "odoo", "xid": "diagnostic", "xLink": "contact", "stage": ["mockOdoo", "mockStock"], "reel": "odoo" },
-    { "id": "web", "folder": "websites", "kind": "service", "dict": "web", "xid": "liaison-odoo", "xLink": "odoo", "stage": ["mockShop", "mockPhone"] },
+    { "id": "web", "folder": "websites", "kind": "service", "dict": "web", "xid": "liaison-odoo", "xLink": "odoo", "stage": ["mockShop", "mockPhone"], "reel": "web" },
     { "id": "products", "folder": "products", "kind": "products", "dict": "products" },
     { "id": "contact", "folder": "contact", "kind": "contact", "dict": "cpage" },
     { "id": "legal", "folder": "legal", "kind": "legal", "dict": "legal" }
@@ -41,6 +41,21 @@
         { "id": "report", "glyph": "report", "tone": "gold",    "a": 230, "r": 0.98, "z": 160,  "s": 1.08 }
       ],
       "highlights": ["crm", "sales", "stock", "books"]
+    },
+    "web": {
+      "hub": "growdev",
+      "modules": [
+        { "id": "site",   "glyph": "browser", "tone": "emerald", "a": -90, "r": 1.00, "z": 40,   "s": 1.00 },
+        { "id": "shop",   "glyph": "shop",    "tone": "emerald", "a": -50, "r": 1.02, "z": -170, "s": 0.92 },
+        { "id": "lang",   "glyph": "globe",   "tone": "emerald", "a": -10, "r": 1.00, "z": 140,  "s": 1.10 },
+        { "id": "chat",   "glyph": "chat",    "tone": "emerald", "a": 30,  "r": 1.04, "z": -90,  "s": 0.95 },
+        { "id": "pay",    "glyph": "card",    "tone": "cyan",    "a": 70,  "r": 0.98, "z": 120,  "s": 1.10 },
+        { "id": "seo",    "glyph": "search",  "tone": "cyan",    "a": 110, "r": 1.02, "z": -200, "s": 0.90 },
+        { "id": "link",   "glyph": "link",    "tone": "gold",    "a": 150, "r": 1.00, "z": 90,   "s": 1.05 },
+        { "id": "speed",  "glyph": "bolt",    "tone": "cyan",    "a": 190, "r": 1.03, "z": -120, "s": 0.94 },
+        { "id": "phone",  "glyph": "phone",   "tone": "gold",    "a": 230, "r": 0.98, "z": 160,  "s": 1.08 }
+      ],
+      "highlights": ["site", "shop", "pay", "link"]
     }
   },
   "legal": { "registration": "", "taxId": "", "address": "" },

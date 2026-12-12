@@ -68,12 +68,12 @@ expect_og_of() {   # $1 = a page that was already downloaded: every share image 
     case "$og_seen" in *" $f "*) ;; *) og_seen="$og_seen$f "; expect_code "/$f" 200;; esac
   done
 }
-expect_same_as_checkout() {   # every stylesheet and script the live pages load is byte for byte the one in this checkout's site/ folder
+expect_same_as_checkout() {   # every stylesheet and script the live home pages (and the pages with an animated overview) load is byte for byte the one in this checkout's site/ folder
   local what="the live stylesheet and scripts are the ones in this checkout"
   if [ ! -d site/assets ]; then skip "$what" "there is no site/ folder here: run the build first (node tools/build.mjs)"; return; fi
   if [ -z "$(sha8 /dev/null)" ]; then skip "$what" "this computer has neither sha256sum nor shasum"; return; fi
   local refs="" p f ref file live here n=0 stale=""
-  for p in / /ar/ /en/; do
+  for p in / /ar/ /en/ $FILM_PAGES; do
     f="$T/$(key "$p").body"
     [ -s "$f" ] && refs="$refs $(grep -Eo 'assets/(css|js)/[A-Za-z0-9_.-]+\?v=[0-9a-f]{8}' "$f")"
   done
@@ -131,6 +131,28 @@ for pf in $PAGE_FOLDERS; do
   expect_text "/ar/$pf/" 'lang="ar" dir="rtl"'
   expect_text "/en/$pf/" 'lang="en" dir="ltr"'
   expect_text "/en/$pf/" "hreflang=\"x-default\" href=\"https://$D/en/$pf/\""
+done
+echo "Animated overviews"
+# a page whose entry in src/site.json has a "reel" (the Odoo page and the Websites page today) carries an animated overview: the panel, and the stylesheet and
+# script that drive it. The panel and the two files must be on every language of the page; the files themselves are compared with this checkout at the end,
+# together with the home pages' files (FILM_PAGES, below). Each page is one line of src/site.json, so its folder and its film are read from the same line.
+FILMS=""; FILM_PAGES=""
+while IFS= read -r line; do
+  [ -n "$line" ] || continue
+  ff=$(printf '%s' "$line" | grep -o '"folder" *: *"[^"]*"' | sed 's/^[^:]*: *"\(.*\)"$/\1/')
+  fr=$(printf '%s' "$line" | grep -o '"reel" *: *"[^"]*"' | sed 's/^[^:]*: *"\(.*\)"$/\1/')
+  if [ -n "$ff" ] && [ -n "$fr" ]; then FILMS="$FILMS $ff:$fr"; FILM_PAGES="$FILM_PAGES /$ff/ /ar/$ff/ /en/$ff/"; fi
+done <<FILMLINES
+$(grep '"reel" *:' src/site.json 2>/dev/null | grep '"folder"')
+FILMLINES
+if [ -z "$FILMS" ]; then pass "src/site.json lists no page with an animated overview"; fi
+for fp in $FILMS; do
+  pf=${fp%%:*}; rid=${fp##*:}
+  for pre in / /ar/ /en/; do
+    expect_text "$pre$pf/" "data-reel=\"$rid\""
+    expect_text "$pre$pf/" 'assets/css/reel.css?v='
+    expect_text "$pre$pf/" 'assets/js/reel.js?v='
+  done
 done
 echo "Products"
 # every product listed in src/site.json ("slug" appears only there): its three pages, its card on the Products page, its share image in each language and its video
