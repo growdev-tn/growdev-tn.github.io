@@ -7,6 +7,7 @@
     GD.ui.init();
     if (GD.media) GD.media.init(); // the product pages only
     if (GD.story) GD.story.init(); // the home page only
+    if (GD.reel) GD.reel.init(); // a page with an animated overview (the Odoo page)
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();

@@ -20,12 +20,29 @@
     { "name": "Galerie des Décors", "logo": "galerie-des-decors.webp", "lang": "fr", "confirmed": false }
   ],
   "pages": [
-    { "id": "odoo", "folder": "odoo", "kind": "service", "dict": "odoo", "xid": "diagnostic", "xLink": "contact", "stage": ["mockOdoo", "mockStock"] },
+    { "id": "odoo", "folder": "odoo", "kind": "service", "dict": "odoo", "xid": "diagnostic", "xLink": "contact", "stage": ["mockOdoo", "mockStock"], "reel": "odoo" },
     { "id": "web", "folder": "websites", "kind": "service", "dict": "web", "xid": "liaison-odoo", "xLink": "odoo", "stage": ["mockShop", "mockPhone"] },
     { "id": "products", "folder": "products", "kind": "products", "dict": "products" },
     { "id": "contact", "folder": "contact", "kind": "contact", "dict": "cpage" },
     { "id": "legal", "folder": "legal", "kind": "legal", "dict": "legal" }
   ],
+  "reels": {
+    "odoo": {
+      "hub": "odoo",
+      "modules": [
+        { "id": "crm",    "glyph": "crm",    "tone": "emerald", "a": -90, "r": 1.00, "z": 40,   "s": 1.00 },
+        { "id": "sales",  "glyph": "sales",  "tone": "emerald", "a": -50, "r": 1.02, "z": -170, "s": 0.92 },
+        { "id": "shop",   "glyph": "shop",   "tone": "emerald", "a": -10, "r": 1.00, "z": 140,  "s": 1.10 },
+        { "id": "pos",    "glyph": "pos",    "tone": "emerald", "a": 30,  "r": 1.04, "z": -90,  "s": 0.95 },
+        { "id": "stock",  "glyph": "stock",  "tone": "cyan",    "a": 70,  "r": 0.98, "z": 120,  "s": 1.10 },
+        { "id": "buy",    "glyph": "buy",    "tone": "cyan",    "a": 110, "r": 1.02, "z": -200, "s": 0.90 },
+        { "id": "books",  "glyph": "books",  "tone": "gold",    "a": 150, "r": 1.00, "z": 90,   "s": 1.05 },
+        { "id": "team",   "glyph": "team",   "tone": "cyan",    "a": 190, "r": 1.03, "z": -120, "s": 0.94 },
+        { "id": "report", "glyph": "report", "tone": "gold",    "a": 230, "r": 0.98, "z": 160,  "s": 1.08 }
+      ],
+      "highlights": ["crm", "sales", "stock", "books"]
+    }
+  },
   "legal": { "registration": "", "taxId": "", "address": "" },
   "products": [
     {

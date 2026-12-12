@@ -1,0 +1,152 @@
+/* GrowDev — the animated overview ("reel", #ecosysteme on the Odoo page). Loaded only by a page that carries a reel; driven by assets/js/reel.js.
+   This file is the ONE place where the flat design rule of styles.css (no gradient, no glow, no shadow, colours only from tokens) is lifted: the panel is a
+   small dark film, lit like one, and it stays dark in both themes. tools/check.mjs keeps the exception contained: every selector here starts with .reel, so
+   nothing outside the panel can change, and this file may not load anything from another host. The words around the panel (title, list, note) use the tokens.
+   Layers, back to front: glow, floor, dust (canvas), lines (SVG), central disc, modules, vignette, captions, end card, controls.
+   Without JavaScript the panel is the dark box with the end card in it (the scene and the controls are hidden): that is also what an old browser sees. */
+
+.reel{
+  --bg-a:1;--hd:240px;--nd:110px;
+  --rl-night:#050d1c;--rl-ink:#f4f8fb;--rl-ink-2:rgba(244,248,251,.78);--rl-ink-3:rgba(244,248,251,.58);--rl-line:rgba(255,255,255,.16);
+  --rl-em:#34e0aa;--rl-cy:#6fe6f2;--rl-go:#f2c768;
+  --rl-hub-1:#e27ec3;--rl-hub-2:#c653a6;--rl-hub-3:#bd469a;--rl-hub-4:#93317b;--rl-hub-5:#6f2160;--rl-hub-rgb:189,70,154;
+  --rl-track:.16em;--rl-case:uppercase;--rl-tight:-.03em;
+  position:relative;isolation:isolate;overflow:hidden;height:clamp(540px,100vw,680px);
+  border:1px solid var(--line);border-radius:var(--r-card);background:var(--rl-night);color:var(--rl-ink);
+  user-select:none;-webkit-user-select:none;touch-action:pan-y
+}
+/* Arabic joins its letters: no tracking and no capitals there */
+.reel:lang(ar){--rl-track:0;--rl-case:none;--rl-tight:0}
+@media (min-width:869px){.reel{height:auto;min-height:480px;aspect-ratio:16/9}}
+.reel :focus-visible{outline:2px solid var(--rl-cy);outline-offset:3px}
+.reel__sprite{position:absolute;width:0;height:0;overflow:hidden}
+.reel__tone-emerald{--tone:#34e0aa}
+.reel__tone-cyan{--tone:#6fe6f2}
+.reel__tone-gold{--tone:#f2c768}
+
+/* ---------- the scene: hidden until the script takes over (.is-live) ---------- */
+.reel__scene,.reel__bg,.reel__shade{position:absolute;inset:0}
+.reel__bg>*{position:absolute;inset:0}
+.reel__scene{z-index:2}
+.reel__glow{opacity:var(--bg-a);background:
+  radial-gradient(60% 55% at 80% 14%,rgba(18,188,208,.24),transparent 66%),
+  radial-gradient(56% 52% at 12% 90%,rgba(12,138,101,.30),transparent 62%),
+  radial-gradient(52% 52% at 50% 48%,rgba(22,62,138,.58),transparent 72%)}
+.reel__floor,.reel__dust,.reel__links,.reel__hub,.reel__nodes,.reel__tip,.reel__cap,.reel__ui,.reel__shade{display:none}
+.reel.is-live .reel__floor,.reel.is-live .reel__dust,.reel.is-live .reel__links,.reel.is-live .reel__hub,.reel.is-live .reel__nodes,.reel.is-live .reel__tip,.reel.is-live .reel__cap,.reel.is-live .reel__shade{display:block}
+.reel.is-live .reel__ui{display:flex}
+
+/* A floor of fine lines that slides toward the viewer: one transform on the compositor, looping every 60px */
+.reel__floor{left:-45%;right:-45%;top:auto;height:60%;perspective:560px;perspective-origin:50% 0;overflow:hidden;opacity:calc(var(--bg-a) * .75);
+  -webkit-mask-image:linear-gradient(to top,#000 0,rgba(0,0,0,.55) 40%,transparent 92%);mask-image:linear-gradient(to top,#000 0,rgba(0,0,0,.55) 40%,transparent 92%)}
+.reel__floor::before{content:"";position:absolute;left:0;right:0;top:-120px;bottom:0;transform-origin:50% 100%;transform:rotateX(68deg);
+  background:linear-gradient(rgba(111,230,242,.5) 1px,transparent 1px) 0 0/100% 60px,linear-gradient(90deg,rgba(111,230,242,.5) 1px,transparent 1px) 0 0/90px 100%;
+  animation:reel-floor 3.6s linear infinite}
+@keyframes reel-floor{from{transform:rotateX(68deg) translateY(0)}to{transform:rotateX(68deg) translateY(60px)}}
+.reel.is-paused .reel__floor::before{animation-play-state:paused}
+.reel__dust{width:100%;height:100%}
+
+/* A vignette: static, so it costs nothing per frame */
+.reel__shade{z-index:4;pointer-events:none;background:radial-gradient(120% 100% at 50% 46%,transparent 54%,rgba(2,6,14,.7) 100%);opacity:calc(.35 + .65 * var(--bg-a))}
+
+.reel__links{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.reel__link{fill:none;stroke-linecap:round}
+.reel__link--base{stroke:rgba(255,255,255,.1);stroke-width:1.2}
+.reel__link--lit{stroke:var(--tone);stroke-width:2.2;opacity:.9}
+.reel__pulse{fill:var(--tone);stroke:var(--tone);stroke-opacity:.28;stroke-width:9px}
+.reel__shock{fill:none;stroke:#fff}
+.reel__ping{stroke:var(--tone)}
+
+/* The central disc: shaded with CSS, the word on top */
+.reel__hub{position:absolute;left:0;top:0;width:var(--hd);height:var(--hd);opacity:0;will-change:transform,opacity,filter;z-index:3}
+.reel__hub-glow{position:absolute;inset:-72%;border-radius:50%;background:radial-gradient(circle,rgba(var(--rl-hub-rgb),.40) 0,rgba(var(--rl-hub-rgb),.13) 38%,transparent 66%);opacity:var(--glow,0);will-change:opacity}
+.reel__hub-body{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 30% 22%,var(--rl-hub-1) 0,var(--rl-hub-2) 26%,var(--rl-hub-3) 46%,var(--rl-hub-4) 80%,var(--rl-hub-5) 100%);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.38),inset -2.4vmin -3.4vmin 7vmin rgba(63,10,52,.55),inset 1.8vmin 2.4vmin 5vmin rgba(255,210,244,.26),0 5vmin 12vmin -2vmin rgba(0,0,0,.65)}
+.reel__hub-mark{position:absolute;inset:0;width:100%;height:100%;color:#fff;filter:drop-shadow(0 3px 4px rgba(70,10,58,.38))}
+.reel__hub-sweep{position:absolute;top:-20%;bottom:-20%;left:-30%;width:60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55) 50%,transparent);transform:translateX(var(--sw,-200%)) skewX(-12deg);opacity:var(--swo,0);will-change:transform,opacity}
+
+/* The modules: dark glass discs with a luminous drawing; the script places and scales them */
+.reel__nodes{position:absolute;inset:0}
+.reel__node{position:absolute;left:0;top:0;width:var(--nd);height:var(--nd);opacity:0;will-change:transform,opacity,filter;pointer-events:none}
+.reel.is-end .reel__node{pointer-events:auto}
+.reel__halo{position:absolute;inset:-64%;border-radius:50%;background:radial-gradient(circle,var(--tone) 0,transparent 62%);opacity:calc(var(--hl,0) * .55);pointer-events:none;will-change:opacity}
+.reel__disc{position:relative;display:grid;place-items:center;width:100%;height:100%;border-radius:50%;
+  background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.26),rgba(255,255,255,.04) 40%,rgba(7,26,58,0) 62%),linear-gradient(158deg,#14346d 0,#0a1f45 60%,#07142e 100%);
+  border:1px solid rgba(255,255,255,.2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1.2vmin 2.4vmin rgba(0,0,0,.4),0 2.2vmin 4.4vmin rgba(0,0,0,.5)}
+.reel__disc svg{width:56%;height:56%;--g1:#34e0aa;--g2:#6fe6f2;--g3:#f2c768;--gd:#e9f7ff}
+.reel__label{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%) scale(var(--is,1));transform-origin:50% 0;font:800 11.5px/1 var(--font-body);letter-spacing:var(--rl-track);text-transform:var(--rl-case);color:var(--rl-ink);white-space:nowrap;opacity:var(--lb,0);text-shadow:0 1px 8px rgba(0,0,0,.7);will-change:opacity,transform}
+
+/* The small chip that follows the lit module */
+.reel__tip{position:absolute;left:0;top:0;z-index:5;align-items:center;gap:9px;padding:9px 16px 9px 12px;border-radius:999px;background:rgba(8,26,56,.74);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:700 13px/1 var(--font-body);white-space:nowrap;opacity:0;will-change:transform,opacity;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.reel.is-live .reel__tip{display:flex}
+.reel__tip i{width:8px;height:8px;border-radius:50%;background:var(--tone,var(--rl-em));box-shadow:0 0 0 4px rgba(255,255,255,.08)}
+
+/* Chapter captions: the same words as the list under the panel */
+.reel__cap{position:absolute;z-index:6;inset-inline-start:clamp(20px,4.5vw,56px);bottom:78px;max-width:min(360px,72%);opacity:0;pointer-events:none;will-change:transform,opacity}
+.reel__cap-k{margin-bottom:10px;font:800 11.5px/1 var(--font-body);letter-spacing:var(--rl-track);text-transform:var(--rl-case);color:var(--tone,var(--rl-cy))}
+.reel__cap-line{font:800 clamp(22px,2.6vw,34px)/1.1 var(--font-display);letter-spacing:var(--rl-tight);text-wrap:balance}
+
+/* ---------- the end card: real content, in the page from the start; the finale reveals it ---------- */
+.reel__end{position:absolute;z-index:8;inset-block:0 60px;inset-inline-start:clamp(20px,4.5vw,56px);width:min(520px,46%);display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.reel.is-live .reel__end{visibility:hidden}
+.reel.is-live.is-end .reel__end{visibility:visible}
+.reel.is-live .reel__end>*{opacity:0;transform:translateY(18px);filter:blur(8px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease)}
+.reel.is-live.is-end .reel__end>*{opacity:1;transform:none;filter:none}
+.reel.is-end .reel__end>:nth-child(2){transition-delay:.1s}
+.reel.is-end .reel__end>:nth-child(3){transition-delay:.22s}
+.reel.is-end .reel__end>:nth-child(4){transition-delay:.34s}
+.reel.is-end .reel__end>:nth-child(5){transition-delay:.46s}
+.reel__kicker{margin-bottom:14px;font:800 12px/1.3 var(--font-body);letter-spacing:var(--rl-track);text-transform:var(--rl-case);color:var(--rl-cy)}
+.reel__big{font:800 clamp(30px,3.7vw,50px)/1.04 var(--font-display);letter-spacing:var(--rl-tight)}
+.reel__big span,.reel__big em{display:block}
+.reel__big em{font-style:normal;background:linear-gradient(96deg,var(--rl-em),var(--rl-cy) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.reel__endp{max-width:30em;margin:18px 0 24px;font:500 clamp(15px,1.25vw,17px)/1.6 var(--font-body);color:var(--rl-ink-2)}
+.reel__cta{display:flex;flex-wrap:wrap;gap:12px}
+.reel__legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.reel__legend li{border:1px solid var(--rl-line);border-radius:999px;transition:background-color .3s var(--ease),border-color .3s var(--ease)}
+.reel__legend li:hover,.reel__legend li:focus-within{border-color:var(--rl-cy);background:rgba(111,230,242,.1)}
+.reel__legend span{display:inline-flex;align-items:center;min-height:34px;padding:0 14px;font:700 12.5px/1 var(--font-body);color:var(--rl-ink-2);transition:color .3s var(--ease)}
+.reel__legend li:hover span,.reel__legend li:focus-within span{color:var(--rl-ink)}
+.reel__legend button{display:block;border-radius:inherit;color:inherit;font:inherit;cursor:pointer}
+
+/* ---------- the controls: play / pause, replay, a thin line that shows how far the film has gone ---------- */
+.reel__ui{position:absolute;z-index:20;inset-inline:clamp(14px,2.4vw,28px);bottom:14px;align-items:center;gap:12px}
+.reel__btn{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--rl-line);background:rgba(5,13,28,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--rl-ink);cursor:pointer;transition:border-color .3s var(--ease),background-color .3s var(--ease)}
+.reel__btn:hover{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.1)}
+.reel__btn svg{width:18px;height:18px}
+.reel__i-play{display:none}
+.reel.is-paused .reel__i-pause{display:none}
+.reel.is-paused .reel__i-play{display:block}
+.reel__bar{position:relative;flex:1;height:2px;border-radius:2px;background:rgba(255,255,255,.2)}
+.reel__bar i{position:absolute;inset-block:0;inset-inline-start:0;width:calc(var(--p,0) * 100%);border-radius:inherit;background:var(--rl-em)}
+
+/* ---------- a window narrower than the film's wide layout (the script adds .is-portrait): the modules ride high and the end card sits under them ---------- */
+@media (max-width:868px){
+  .reel__end{inset-block:0 20px;inset-inline:20px;width:auto;align-items:center;text-align:center}
+  .reel__cta{justify-content:center}
+  .reel__legend{justify-content:center}
+}
+.reel.is-portrait.is-live .reel__end{inset-block:auto 70px;inset-inline:20px;width:auto;align-items:center;text-align:center;justify-content:flex-end}
+.reel.is-portrait .reel__big{font-size:clamp(28px,8.4vw,44px)}
+.reel.is-portrait.is-live .reel__kicker,.reel.is-portrait.is-live .reel__endp,.reel.is-portrait.is-live .reel__legend{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.reel.is-portrait .reel__cap{inset-inline:20px;bottom:72px;max-width:none;text-align:center}
+.reel.is-portrait .reel__label{font-size:9.5px;letter-spacing:calc(var(--rl-track) * .5)}
+.reel.is-portrait.is-live .reel__cta{margin-top:20px}
+@media (max-width:1000px){.reel.is-live .reel__legend{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}}
+
+/* ---------- the words around the panel: the captions as a plain list, and the trademark note. These use the site's tokens, so both themes read them ---------- */
+.reel__facts{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:24px}
+.reel__facts li{display:flex;flex-direction:column;gap:4px;padding-top:16px;border-top:1px solid var(--line)}
+.reel__facts b{font:600 .875rem/1.25rem var(--font-body);color:var(--grow-ink)}
+.reel__facts span{color:var(--ink-2)}
+@media (min-width:640px){.reel__facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1024px){.reel__facts{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}}
+.reel__note{max-width:680px;margin-top:24px;color:var(--muted);font-size:.875rem;line-height:1.25rem}
+
+/* ---------- reduced motion: the script shows the finished frame and keeps everything still; the floor stops and nothing fades in ---------- */
+@media (prefers-reduced-motion:reduce){
+  .reel__floor::before{animation:none}
+  .reel.is-live .reel__end>*{transition:none}
+  .reel__legend li,.reel__legend span,.reel__btn{transition:none}
+}

@@ -1,6 +1,6 @@
 # GrowDev site: architecture constitution
 
-Version: 1.0 | Date: 2026-12-07 | Author: Aziz Chaibi (with Claude). Replaces version 0.4 of 18 Nov 2026, which described the single-page site that the redesign of December 2026 replaced.
+Version: 1.1 | Date: 2026-12-11 | Author: Aziz Chaibi (with Claude). Replaces version 0.4 of 18 Nov 2026, which described the single-page site that the redesign of December 2026 replaced. Version 1.1 adds the animated overview of the Odoo page (§6.10).
 
 Written with the *dev-architect* method: constitution first, then architecture, security, performance, the share images, the design system and the checker. The discovery questions are answered by the brief:
 
@@ -23,12 +23,12 @@ A fast, accessible site that tells an owner who does not work in IT, in one scre
 
 ### Core principles
 
-1. **Readable without JavaScript.** Every page is prerendered HTML. Scripts add behaviour, never content. The animated order story is a layer over four plain pictures that are already in the page.
+1. **Readable without JavaScript.** Every page is prerendered HTML. Scripts add behaviour, never content. The animated order story is a layer over four plain pictures that are already in the page, and the Odoo overview film is a layer over a finished card and a list of words that are already in the page.
 2. **No runtime dependencies, no third-party requests.** No framework, CDN, analytics or web-font service. (Privacy, speed, security, nothing to patch.)
 3. **One source of truth.** `src/` generates everything. Generated files are output; nobody edits them by hand.
 4. **Three languages are equal.** Same keys, same structure; the build fails if a key, a placeholder or an HTML tag differs between languages. Arabic is right-to-left by design, not a mirror afterthought.
 5. **Say less.** One offer and one action per screen; short sections; plain words. The checker fails IT jargon where a visitor reads first.
-6. **Motion has a job and can be switched off.** Animation explains (the order story) or answers a click (the theme wave), and every moving part respects `prefers-reduced-motion`.
+6. **Motion has a job and can be switched off.** Animation explains (the order story, the Odoo overview film) or answers a click (the theme wave), and every moving part respects `prefers-reduced-motion`.
 7. **Honesty.** No invented clients, reviews, counts, response times or prices. A client logo is shown only after the client agreed (`docs/LOGOS.md`). "Free" means the first conversation, nothing else.
 8. **Simple enough for a junior.** Change copy in a JSON file, run two commands, push.
 
@@ -64,8 +64,8 @@ A fast, accessible site that tells an owner who does not work in IT, in one scre
 | Layer | Options considered | Chosen | Why |
 |---|---|---|---|
 | Rendering | Client-side i18n · Astro or Eleventy · a small custom build | **Custom Node build (`tools/build.mjs`, zero dependencies)** | Templates and three dictionaries produce 21 real HTML pages. No `node_modules`, CI runs in seconds. Astro or Eleventy become worth it only when a blog arrives |
-| Runtime JS | React · Alpine · vanilla | **Vanilla, 7 small scripts, 5 to 9 KB gzipped per page** | Interactions are few and local; no framework to load |
-| CSS | Tailwind · CSS-in-JS · one hand-written stylesheet | **One stylesheet (11.3 KB gzipped), custom properties, logical properties** | Logical properties give RTL almost for free; no build step; tokens keep two themes in step |
+| Runtime JS | React · Alpine · vanilla | **Vanilla, 8 small scripts, 5 to 13.5 KB gzipped per page** | Interactions are few and local; no framework to load |
+| CSS | Tailwind · CSS-in-JS · one hand-written stylesheet | **One stylesheet (11.3 KB gzipped), custom properties, logical properties; a second one (4.5 KB) on the Odoo page only, for the overview film** | Logical properties give RTL almost for free; no build step; tokens keep two themes in step. The film's stylesheet is scoped to `.reel` so it cannot touch the rest |
 | Hosting | GitHub Pages · Cloudflare Pages · Netlify · OVH hosting | **GitHub Pages** | Free, automatic HTTPS, deploy from Actions |
 | Fonts | Google Fonts · self-hosted woff2 | **Self-hosted: Manrope (variable, Latin) and IBM Plex Sans Arabic 400/600/700** | Privacy and one less connection. The Arabic files load only on the Arabic pages: the French and English pages draw their one Arabic word (the language link) with the system font, and `unicode-range` keeps the files out of any text without Arabic letters |
 | Images | PNG · WebP · SVG | **WebP and SVG for the page, JPEG for share images** | Smallest sizes; share images 70 to 102 KB each for reliable chat previews |
@@ -77,12 +77,14 @@ A fast, accessible site that tells an owner who does not work in IT, in one scre
 
 **Decision record: one animation, built from the pictures already in the page.** The order story (§6.8) does not draw new scenes. The script copies the four plain pictures into a pinned stage and moves a camera over them. So there is one source for each picture, the three languages and both themes come along for free, and a visitor who gets no script (or no motion) sees exactly the content the animation was made from.
 
+**Decision record: the overview film (11 Dec 2026).** The owner asked for motion on the Odoo page after the first redesign felt "basic". Two concepts were built as standalone demos (a cinematic reel and a slider, outside the repository) and compared on the same nine modules; the owner chose the reel. It was ported with one change of principle: the demo wrote its words with script, the site's rule is that scripts never write text, so the build now writes every word as plain HTML and `reel.js` only moves it. Dropped on the way: the range scrubber (the site has no form field, §3) and the film-grain picture (one more request for a barely visible gain). The same component is meant for the Websites page: a second entry in `"reels"`, not a second script.
+
 ### 2.2 System overview
 
 ```
  src/*.template.html  (home, service, products, contact, legal, product)
  src/partials/*.html  (head, header, icons, footer, final, quick)  ─┐
- src/i18n/{fr,ar,en}.json  (445 keys each, identical)               ├─► tools/build.mjs ─┬─► site/index.html · ar/ · en/        home
+ src/i18n/{fr,ar,en}.json  (475 keys each, identical)               ├─► tools/build.mjs ─┬─► site/index.html · ar/ · en/        home
  src/site.json  (address, e-mail, pages, products, clients, …)      │   (strict: fails   ├─► site/{odoo,websites,products,contact,legal}/ × 3 languages
  tools/seo.mjs  (JSON-LD, sitemap, robots, llms)                    ┘    on any gap)      ├─► site/planifixator/ × 3 languages (a product page)
                                                                                            ├─► site/assets/js/dict-{fr,ar,en}.js   the runtime strings
@@ -103,10 +105,11 @@ A fast, accessible site that tells an owner who does not work in IT, in one scre
 | Piece | Where | Rules |
 |---|---|---|
 | Templates | `src/index.template.html` (home), `service`, `products`, `contact`, `legal`, `product` | `data-i18n="key"` shells, `data-i18n-attr="attr:key"`, `{{placeholder}}` filled by `tools/build.mjs`, `<!--include:name-->` for partials. One template per page *kind* |
-| Partials | `src/partials/{head,header,icons,footer,final,quick}.html` | Shared by every page: the head, the header, the icon sprite, the footer, the last call, the phone bar. Written once |
-| Dictionaries | `src/i18n/{fr,ar,en}.json`, flat keys | Same keys in all three (445 each); same `{vars}` and tags. Families: `meta`, `ld`, `nav`, `quick`, `hero`, `mock`, `svc`, `story`, `how`, `trust`, `p1`–`p4`, `faq`, `contact`, `foot`, `theme`, `odoo`, `web`, `products`, `cpage`, `legal`, `plx`, `prod`, `bc` |
-| Site facts | `src/site.json` | `url`, `email`, `legacyHosts`, `allowAiTraining`, `defaultTheme`, `themeColor`, `name`, `founder`, `xDefault`, `sameAs`, `repo`, `profiles` (github, linkedin), `whatsapp`, `clients`, `pages`, `legal`, `products`, `langs`, `preload`, `runtimeKeys`. Empty means "leave it out"; the build validates their shape and the checker verifies the pages |
-| Pages | `src/site.json` → `pages`: `{ id, folder, kind, dict, xid, xLink, stage }` | `kind` picks the template (`service`, `products`, `contact`, `legal`); `dict` is the key family; for a service page `xid` names its extra block (`diagnostic`, `liaison-odoo`), `xLink` the page its button leads to, and `stage` the small pictures in its first screen. A new page of an existing kind is one entry plus its keys |
+| Partials | `src/partials/{head,header,icons,footer,final,quick}.html` | Shared by every page: the head, the header, the icon sprite, the footer, the last call, the phone bar. Written once. `src/partials/reel-icons.html` is the exception: the nine module glyphs and the hub mark of the overview film; the build copies into a page only the symbols its film uses |
+| Dictionaries | `src/i18n/{fr,ar,en}.json`, flat keys | Same keys in all three (475 each); same `{vars}` and tags. Families: `meta`, `ld`, `nav`, `quick`, `hero`, `mock`, `svc`, `story`, `how`, `trust`, `p1`–`p4`, `faq`, `contact`, `foot`, `theme`, `reel`, `odoo`, `web`, `products`, `cpage`, `legal`, `plx`, `prod`, `bc` |
+| Site facts | `src/site.json` | `url`, `email`, `legacyHosts`, `allowAiTraining`, `defaultTheme`, `themeColor`, `name`, `founder`, `xDefault`, `sameAs`, `repo`, `profiles` (github, linkedin), `whatsapp`, `clients`, `pages`, `reels`, `legal`, `products`, `langs`, `preload`, `runtimeKeys`. Empty means "leave it out"; the build validates their shape and the checker verifies the pages |
+| Pages | `src/site.json` → `pages`: `{ id, folder, kind, dict, xid, xLink, stage, reel }` | `kind` picks the template (`service`, `products`, `contact`, `legal`); `dict` is the key family; for a service page `xid` names its extra block (`diagnostic`, `liaison-odoo`), `xLink` the page its button leads to, `stage` the small pictures in its first screen, and `reel` the overview film shown between `#gains` and `#contenu` (an id from `reels`). A new page of an existing kind is one entry plus its keys |
+| Overview films | `src/site.json` → `reels` | `{ hub, modules: [{ id, glyph, tone, a, r, z, s }], highlights }`: each module's glyph, colour tone and place in space (angle, radius, depth, size), and which four or so light up, in order. The words are the page's `<dict>.reel.*` keys. §6.10 |
 | Products | `src/site.json` → `products` | Facts, media, screenshots and the download address of each product; one page per language from `product.template.html`. `docs/PLANIFIXATOR.md` |
 | Clients | `src/site.json` → `clients`, logos in `site/assets/img/clients/` | `{ name, logo, confirmed, lang? }`; shown only when `confirmed` is true. `docs/LOGOS.md` |
 | Runtime slice | `site/assets/js/dict-<lang>.js` (generated) | Only the keys that scripts create text from: `theme.` (the sentence the toggle announces). `runtimeKeys` in `src/site.json` |
@@ -127,6 +130,7 @@ A fast, accessible site that tells an owner who does not work in IT, in one scre
 | `theme.js` | 3.1 KB | Light/dark toggle, memory, the wave (View Transitions), fallbacks, the announcement. **Unchanged since 15 Nov (7,727 bytes) by the owner's explicit request** | every page |
 | `story.js` | 2.9 KB | "Follow one order": builds the pinned stage and moves it with the scroll (§6.8) | home only |
 | `media.js` | 1.0 KB | A muted looping video that plays only on screen and only when motion is allowed, with a Pause/Play button | product pages only |
+| `reel.js` | 8.9 KB | The overview film (§6.10): reads the panel's plain HTML, moves nine modules in a small 3D space, lights four of them, plays or rests on the final frame | pages with a `reel` entry (Odoo), between `theme.js` and `main.js` |
 | `main.js` | 0.3 KB | Starts the modules in order (`theme` first, so the toggle works even if something below fails) | every page |
 | `404.js` | 0.8 KB | Chooses the 404 language | `404.html` only |
 
@@ -160,14 +164,14 @@ There are no accounts, no database, no uploads, no forms and no secrets, so the 
 
 | Metric | Target | Alert | Measured 2026-12-07 |
 |---|---|---|---|
-| LCP (phone 390 px, CPU 4× slower, slow 4G) | < 2.5 s | > 4 s | French home 0.71 to 0.78 s; Odoo page 0.67 to 0.70 s; Planifixator 0.70 to 0.76 s; Arabic home 1.03 to 1.30 s (it loads the Arabic font files). The November design: 1.30 s |
+| LCP (phone 390 px, CPU 4× slower, slow 4G) | < 2.5 s | > 4 s | French home 0.71 to 0.78 s; Odoo page 0.67 to 0.70 s (0.68 to 0.77 s with the overview film); Planifixator 0.70 to 0.76 s; Arabic home 1.03 to 1.30 s (it loads the Arabic font files). The November design: 1.30 s |
 | LCP (desktop, no throttling) | | | 0.07 to 0.10 s |
-| CLS | < 0.1 | > 0.25 | 0 on every run |
+| CLS | < 0.1 | > 0.25 | 0 on every run, except an intermittent 0.03 on the Arabic Odoo page's first screen when the Arabic font arrives (3 runs in 20 without the film too) |
 | INP | < 200 ms | > 500 ms | not measured (needs a real device or field data) |
-| Transferred before scrolling (phone) | | | French home 60 KB; Odoo 56 KB; Planifixator 187 KB (its poster); Arabic home 191 KB. The November design: about 250 KB |
-| HTML, gzipped | ≤ 45 KB per page | checker fails | 4.5 to 9.4 KB |
-| CSS, gzipped | ≤ 22 KB | checker fails | 11.3 KB (one file for every page) |
-| JavaScript, gzipped | ≤ 30 KB | checker fails | 5.0 KB (service, products, contact, legal pages), 7.0 KB (product pages), 8.8 to 8.9 KB (home, with the order story) |
+| Transferred before scrolling (phone) | | | French home 60 KB; Odoo 56 KB (72 KB with the overview film; Arabic 203 KB); Planifixator 187 KB (its poster); Arabic home 191 KB. The November design: about 250 KB |
+| HTML, gzipped | ≤ 45 KB per page | checker fails | 4.5 to 9.7 KB |
+| CSS, gzipped | ≤ 22 KB | checker fails | 11.3 KB on every page; 14.9 KB on the Odoo page (`styles.css` with `reel.css`, which is 4.5 KB alone) |
+| JavaScript, gzipped | ≤ 30 KB | checker fails | 5.0 KB (service, products, contact, legal pages), 7.0 KB (product pages), 8.8 to 8.9 KB (home, with the order story), 13.4 to 13.5 KB (Odoo, with the overview film: `reel.js` is 9.2 KB alone) |
 | Share images | ≤ 200 KB each | checker warns | 70 to 102 KB each, 15 files |
 | Client logos | ≤ 40 KB each | checker fails | 7.7 to 11.8 KB each; none is shown until its client agrees |
 | Third-party requests | 0 | any | 0 |
@@ -175,7 +179,7 @@ There are no accounts, no database, no uploads, no forms and no secrets, so the 
 **How the speed numbers were taken** (`speed.cjs`, kept in the session's scratch folder, not in the repo): headless Chromium against the built `site/` on a local server with gzip, median of three runs, LCP and CLS read from the browser's own entries. Two sets of runs on 7 Dec gave the ranges above; the spread between runs is 10 to 25 %. **A local server has no network distance: the numbers compare builds, they do not predict what a visitor in Sfax sees.** Re-measure with Lighthouse or PageSpeed Insights on the live address (`docs/HANDOVER.md`, open tasks).
 
 - **Rendering:** content is in the HTML, so first paint does not wait for scripts. Only the critical font is preloaded (Manrope; the Arabic pages also preload two Plex Arabic weights). `font-display: swap`.
-- **Animation:** transforms and opacity only (the theme wave animates one `clip-path` on the browser's own snapshot, not the page). `story.js` does nothing until the order story is on screen (`IntersectionObserver`), works in `requestAnimationFrame` with a passive scroll listener, and does not start at all on a phone, on a window smaller than 1024 × 600 px, or with reduced motion.
+- **Animation:** transforms and opacity only (plus the SVG lines of the overview film, whose paths follow the moving modules) (the theme wave animates one `clip-path` on the browser's own snapshot, not the page). `story.js` does nothing until the order story is on screen (`IntersectionObserver`), works in `requestAnimationFrame` with a passive scroll listener, and does not start at all on a phone, on a window smaller than 1024 × 600 px, or with reduced motion. `reel.js` does nothing until 25 % of the film's panel is on screen, draws nothing while it is off screen, and with reduced motion shows a still final frame (Play runs it); on a phone it plays, in the portrait layout. Measured on 11 Dec in headless Chromium without a GPU, with the film playing: 44 frames a second at 1440 px (31 with the CPU 4× slower), 55 at 390 px with the CPU 4× slower; the script itself costs 36 ms of every second (78 to 102 ms at 4× slower). Frame rates there are a floor, not a real device.
 - **Caching:** GitHub Pages sends a short cache lifetime (about 10 minutes) that cannot be changed, and file names carry no hash. Every local stylesheet, script and client logo is therefore requested as `file?v=<first eight hex digits of its SHA-256>`: `tools/build.mjs` writes the versions into every page and into `404.html`, and `tools/check.mjs` recomputes them and fails on a missing or stale one, so a file edited without a build cannot reach the live site. A changed file has a new URL, so a fresh page can no longer pair with an old cached file. What is left is the reverse (an old cached page whose old file left the cache gets the new file, because the server ignores the query), which heals itself within 10 minutes. **The hash is taken over the file's raw bytes**, so a Windows checkout with CRLF line endings hashes differently from the Linux CI (`docs/HANDOVER.md`, gotchas); the CI rebuilds before it checks, so both pass, and `verify-launch.sh` compares with line endings ignored.
 - **Database, queues, workers:** not applicable.
 - **Scalability ceiling:** GitHub Pages documents soft limits of 1 GB of site size (today 2.9 MB) and 100 GB of bandwidth per month. At about 60 KB per first visit of the home page that is over a million visits a month, far above the goal. Past that, put a CDN in front.
@@ -205,7 +209,7 @@ Fifteen JPEGs of 1200 × 630 px in `site/assets/img/`:
 
 ### 6.1 Principles
 
-Mobile-first. RTL-native. Flat: a 1 px border all around, no gradient, no glow, no shadow (the toggle's tooltip is the one exception). Two themes with the same token names: **light is what a first-time visitor sees** (`"defaultTheme": "light"` in `src/site.json`; `"dark"` or `"system"` are possible) and dark is behind the toggle. WCAG 2.2 AA is the target. One accent family (a deep green); nothing else carries meaning by colour alone.
+Mobile-first. RTL-native. Flat: a 1 px border all around, no gradient, no glow, no shadow (the toggle's tooltip is one exception; the overview film's dark panel is the other, §6.10). Two themes with the same token names: **light is what a first-time visitor sees** (`"defaultTheme": "light"` in `src/site.json`; `"dark"` or `"system"` are possible) and dark is behind the toggle. WCAG 2.2 AA is the target. One accent family (a deep green); nothing else carries meaning by colour alone.
 
 ### 6.2 Colour tokens
 
@@ -275,6 +279,20 @@ Blocks, in this order (the checker enforces it): the **first screen** (eyebrow, 
 
 A row of white plates under the first screen's button, only for clients who agreed. Everything about it (the list, the rule, the plate, the checks): `docs/LOGOS.md`.
 
+### 6.10 The overview film (Odoo page, `#ecosysteme`)
+
+A dark panel of about 15 seconds between `#gains` and `#contenu`. One hub (the word "odoo", redrawn as an original mark) and nine modules (customers, sales, online shop, shop till, stock, purchasing, invoicing, team, reports) arrive one after the other and connect to it; four of them (customers, sales, stock, invoicing) light up in turn, each with a one-line caption; the film ends on a held card, "Every operation. Connected.", with the page's quote button. The owner chose it on 11 Dec 2026 over a second concept (decision record, §2.1).
+
+- **Data and words.** The film is data: `"reels"` in `src/site.json` (§2.3) and `reelSection()` in `tools/build.mjs`, which writes the whole panel as HTML. Words are the `odoo.reel.*` keys (title, lead, label, kicker, end card, legend, facts, note, nine module names, four captions with their chips) and the shared `reel.play`, `reel.pause`, `reel.replay`. `checkReelsConfig()` fails the build on a film with fewer than 4 or more than 12 modules, an unknown tone or glyph, a number out of range, or fewer than 2 or more than 6 highlights.
+- **The base without script.** A dark box showing the end card (title, the line, the button, the legend), and under it the list of module captions and a note. Nothing is hidden behind the script, nothing needs it to be read. Old browsers, no JavaScript and no `IntersectionObserver` all give this.
+- **The live version.** `reel.js` adds `.is-live`, which switches on the scene and the controls. It starts when 25 % of the panel is on screen (`IntersectionObserver`), draws nothing while off screen, and caps each step at 0.05 s so a slow machine plays in slow motion instead of jumping. Controls: Play/Pause and Replay (buttons), and a progress line that is not interactive (a range scrubber would be a form field, and the site has none). The legend becomes buttons that light the matching module on hover, focus or click, and hovering a module lights it too. The mouse tilts the scene a little (not on touch, not in calm mode).
+- **Reduced motion.** The film rests on its final frame; Play runs it once from the start.
+- **Phones and right-to-left.** A panel narrower than 821 px, or taller than wide, takes the portrait layout (`is-portrait`): the cluster above, the card below, a smaller label size, no legend. In Arabic the script mirrors the layout and the style uses logical properties; `.reel:lang(ar)` sets letter spacing to 0.
+- **Look.** The panel stays dark in both themes and is the one place on the site where a gradient and a glow are allowed. Its colours are local to `reel.css` (`--rl-*`), every selector starts with `.reel`, keyframes start with `reel-`. Never put its rules in `styles.css`.
+- **The timeline** is a pure function, `timeline(t, plan, out)`, with `plan(n, highlights)` fixing the times: modules every 0.34 s from 3.0 s, highlights 1.3 s each, the end card at 12.1 s, the end at 14.6 s for nine modules and four highlights. They are exported as `GD.reel` with `project()`, and the checker runs them in Node (§8).
+- **Honesty.** The hub is drawn by GrowDev, not copied from Odoo's files. The note under the panel says Odoo is a trademark of Odoo S.A. and that the page claims no partnership. Odoo S.A.'s permission to use the word as a mark was not asked (`docs/HANDOVER.md`, question for the owner).
+- **Seen so far** in headless Chromium only (no GPU, so the frame rate is a floor), at 390, 768, 1024 and 1440 px, in French, English and Arabic, in both themes, with reduced motion and without JavaScript. Not seen: a real GPU, Safari, Firefox, a real phone.
+
 ---
 
 ## 7. What each page kind holds
@@ -282,7 +300,7 @@ A row of white plates under the first screen's button, only for clients who agre
 | Kind | Template | Blocks (ids) |
 |---|---|---|
 | Home | `index.template.html` | first screen · `#services` · `#commande` · `#methode` · `#about` · `#faq` · last call (`final`) |
-| Service (Odoo, Websites) | `service.template.html` | first screen with two small pictures · `#gains` · `#contenu` · `#comment` · the extra block (`#diagnostic` on Odoo: the paid assessment, no price; `#liaison-odoo` on Websites: the link with Odoo as a service of its own) · `#faq` (five questions) · last call |
+| Service (Odoo, Websites) | `service.template.html` | first screen with two small pictures · `#gains` · `#ecosysteme` (only on a page that has a `reel`: Odoo, §6.10) · `#contenu` · `#comment` · the extra block (`#diagnostic` on Odoo: the paid assessment, no price; `#liaison-odoo` on Websites: the link with Odoo as a service of its own) · `#faq` (five questions) · last call |
 | Products | `products.template.html` | `#catalogue` (a card per product) · `#sur-mesure` (a custom tool) |
 | Contact | `contact.template.html` | WhatsApp and e-mail first (no form) · `#infos` (what to say in the first message, the details) · `#suite` (what happens next) |
 | Legal | `legal.template.html` | `#mentions`: publisher, hosting (GitHub Pages and OVHcloud), data, cookies and local storage, intellectual property. A line appears only when its `legal` field in `src/site.json` is filled. **It is not legal advice; have it read** |
@@ -293,7 +311,7 @@ A row of white plates under the first screen's button, only for clients who agre
 
 ## 8. The checker (`tools/check.mjs`)
 
-Zero dependencies; reads `site/` and `src/`; prints a table of sizes per page, then the number of checks and every failure or warning; **exit code 1 on any failure, which stops the deploy**. 5,982 checks on 7 Dec 2026, one intended warning (Planifixator's download address is a placeholder). It runs in the same job as the build, before the upload.
+Zero dependencies; reads `site/` and `src/`; prints a table of sizes per page, then the number of checks and every failure or warning; **exit code 1 on any failure, which stops the deploy**. 6,166 checks on 11 Dec 2026 (5,982 before the overview film), one intended warning (Planifixator's download address is a placeholder). It runs in the same job as the build, before the upload.
 
 | Section | What it enforces |
 |---|---|
@@ -306,12 +324,15 @@ Zero dependencies; reads `site/` and `src/`; prints a table of sizes per page, t
 | Clients | `src/site.json` shape, `confirmed`, no duplicates, Arabic names carry `lang`; the logo row equals the confirmed list; logo files and sizes; unused files (`docs/LOGOS.md`) |
 | Keyboard focus | The global `:focus-visible` ring is present |
 | Theme and design | Every token in both themes; contrast of text (4.5:1) and graphics (3:1) on every surface; browser-bar colour equals `--bg`; no colour written in a rule; spacing, radius and type values on their scales; no gradient, glow or shadow; one curve and the motion rhythm; the menu breakpoint equal in CSS and JS; nothing on `.site-header` can become the menu's container; the open menu is opaque; an image with width and height attributes also gets a height; the toggle and wave code present, and **the wave's geometry** (`theme.js` run in Node over 12 screen sizes, 6 starting points and 12 seeds: it must cover the screen, start small and never shrink); reduced-motion code; **the order story** (one `data-story` box holding the list then the quote button; the script once, after `theme.js` and before `main.js`, on the home page only; `MIN_W` and `MIN_H` equal to the media query; no moving rule outside it; the script respects reduced motion, writes no text, keeps the stage `aria-hidden`, uses `requestAnimationFrame`, `IntersectionObserver` and a passive listener; and its maths run in Node: the camera goes from 0 to 3, never back, and rests on each step; the fade never leaves an empty stage; the rail runs continuously from the first number to the last; `init()` is harmless without a box, `matchMedia` or `IntersectionObserver`) |
+| The overview film (pages with a `reel`) | The block between `#gains` and `#contenu`: a labelled heading and a lead; the panel's attributes and its `aria-hidden` scene and captions; every module's markup equal to its `reels` entry, its glyph symbol present and used; the end card's words and a button to `#contact`; the legend; two buttons and no `input`, `form`, `select` or `textarea`; the facts list and a note that names Odoo S.A.; no colour or gradient written in the markup; a page without a `reel` has none of it. **`reel.css`:** every selector starts with `.reel`, keyframes start with `reel-`, no `@import`, `@font-face`, outside address or `url()` (except `data:` and `#`), no `!important`, no `position: fixed`, `animation: none` under reduced motion, the four state classes styled, Arabic letter spacing 0, 8 KB gzipped at most. **`reel.js`:** respects reduced motion, uses `requestAnimationFrame` and `IntersectionObserver`, no `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `createTextNode`, `document.write`, `eval` or `new Function`, no literal assigned to `textContent`, sets the four state classes, 9 KB gzipped at most, started from `main.js`; and its maths run in Node: `plan(9, 4 highlights)` gives 6.9, 12.1 and 14.6 s; over four plan shapes every value is finite and in range, modules arrive in order and never leave, one highlight at a time, nothing lights before the modules are in or after the end card starts, and the film starts and ends clean; `project()` keeps the middle in place; `init()` is harmless without a panel or without the browser APIs. A sub-page's HTML, CSS and JS budgets are now measured on the files the page really loads |
 | Share images and fonts | Host stamp, wording stamp, size, 1200 × 630; warnings for an unused share image or font file |
 | Asset versions | Every stylesheet, script and client logo URL ends in `?v=` and the right hash, in every page and in `404.html` |
 
 **How the rules were tested.** Each new rule is run against a copy of the site broken on purpose, and must catch it: 10 breakages for the order story (wrong window size, a rule outside the query, a camera that overshoots, a wrong rail, a fade that goes dark, `aria-hidden` removed, text written, the script on another page, a box without `data-story`, a transition off the rhythm), 5 for the share-image and font rules, and many more for the earlier rules (the theme wave, the header, prices, the address, the logos, the keyboard focus). The mutation scripts and the browser tests (Chromium: layout at many widths in both themes and three languages, the story, an axe scan, speed) were run from a scratch folder and are not in the repo; their results are in the project notes and in `docs/UX-AUDIT.md`.
 
-**What it cannot see.** How the order story feels (smoothness on a weak machine), contrast on photos, how the wave looks frame by frame, Safari and real phones, how a screen reader speaks the pages, whether the Arabic reads well to a native reader, whether the legal text is right, and **whether a client agrees to be shown**.
+**How the film's rules were tested (11 Dec).** Five breakages on a copy of the built site, each caught: a script that writes HTML, `!important` in `reel.css`, a bare selector in `reel.css`, a changed word in the end card, an `input` in the panel. (The first attempt at the last one changed text that is not in the markup and so tested nothing; it was redone against the real markup.)
+
+**What it cannot see.** How the order story and the overview film feel (smoothness on a weak machine), contrast on photos, how the wave looks frame by frame, Safari and real phones, how a screen reader speaks the pages, whether the Arabic reads well to a native reader, whether the legal text is right, and **whether a client agrees to be shown**.
 
 ---
 
@@ -325,6 +346,7 @@ Zero dependencies; reads `site/` and `src/`; prints a table of sizes per page, t
 | **3 Launch** (Nov 2026) | `growdev.tn` on GitHub Pages, HTTPS enforced, mailbox, Live check workflow | ✅ Search Console and Bing: see `docs/HANDOVER.md` |
 | **4 Products** (30 Nov) | Planifixator pages, video, structured data | ✅ |
 | **5 Redesign** (3 to 7 Dec 2026) | Step 1 base and home · step 2 five pages · step 3 the order story · step 4 clean-up, share images, docs | ✅ |
+| **5b Overview film** (10 to 11 Dec 2026) | Two concepts built as demos, the owner chose the cinematic one, ported into the Odoo page as `#ecosysteme` (§6.10); the same for the Websites page is next | ✅ Odoo · planned: Websites |
 | **6 Iteration** | Confirmed client logos; a first measured case and the page for the paid assessment; native Arabic review; real-device tests; Lighthouse on the live address; the founder's personal portfolio (a separate site); case studies or a blog once there is real material | Backlog |
 
 ### Risk matrix
@@ -334,6 +356,8 @@ Zero dependencies; reads `site/` and `src/`; prints a table of sizes per page, t
 | Arabic copy reads stiff to native readers | Medium | Medium | A native reader reviews `ar.json`, above all the new pages; wording changes need no code |
 | A client logo shown without the client's agreement | Low | High | `"confirmed": false` shows nothing; the checker keeps the page equal to the list; the agreement is the owner's to obtain |
 | Search visibility is slow on a new site | High | Medium | Search Console and Bing, off-page signals (`docs/SEO-GEO-AEO.md` §6), steady content |
+| The overview film is slow on a weak phone or computer | Medium | Low | Steps are capped at 0.05 s (slow motion, no jump); nothing runs while off screen; reduced motion gets a still frame and a Play button; raise the portrait threshold or drop the dust layer if a real device shows a problem |
+| The hub mark is read as an Odoo endorsement | Low | Medium | The mark is redrawn, the note says no partnership and names Odoo S.A.'s trademark, and no "partner" claim is made anywhere; if Odoo S.A. objects, swap the symbol `reel-hub-odoo` for plain text |
 | The order story stutters on a weak computer | Low | Low | It starts only at 1024 × 600 px with motion allowed and does nothing off screen; if needed, raise `MIN_W` and `MIN_H` together |
 | A share image says something its page no longer says | Medium | Low | The wording stamp: the checker warns until the images are made again |
 | Visitors without WhatsApp or a mail app cannot write | Low | Medium | Both channels, the address visible as text; add a form endpoint only if real data shows friction (it would add a third party and a privacy notice) |
@@ -351,6 +375,7 @@ Acceptable now, to be repaid:
 - Share images need Playwright on a developer machine; CI cannot make them (it only checks them).
 - No automated visual regression tests: the checker covers structure, tokens, the wave's geometry and the story's maths, not looks.
 - The browser-level test scripts are not in the repo.
+- The overview film has been seen in headless Chromium only: no GPU, no Safari or Firefox, no real phone (`docs/HANDOVER.md`).
 
 Never acceptable, even in an MVP: invented proof, third-party trackers, content that needs JavaScript to be read, an untested language.
 

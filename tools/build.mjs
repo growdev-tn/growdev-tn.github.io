@@ -4,6 +4,7 @@
 //   src/product.template.html + the "products" of src/site.json  ->  one page per product and language (site/planifixator/, site/ar/planifixator/, site/en/planifixator/)
 //   src/{service,products,contact,legal}.template.html + the "pages" of src/site.json  ->  one page per page and language (site/odoo/, site/websites/, site/products/, site/contact/, site/legal/ and their /ar/ and /en/ twins)
 //   src/partials/*.html (head, header, footer, phone bar, last call, icon sprite) are shared by all the templates.
+//   a page with a "reel" in src/site.json (the Odoo page) also gets the animated overview built from "reels" (see reelSection below) and loads assets/css/reel.css and assets/js/reel.js.
 //   plus runtime dictionaries, sitemap.xml, robots.txt, llms.txt, llms-full.txt and (custom domains only) CNAME.
 //   The site address is the single "url" setting in src/site.json; everything above is derived from it.
 // Usage: node tools/build.mjs [--out DIR] [--index-links]
@@ -264,6 +265,7 @@ function render(L) {
     home: "", brandHref: "#top",
     ...navVals(L, L.path, "home"), contactHref: "#contact",
     langLinks: cfg.langs.map((o) => `<a href="${o.code === L.code ? "#top" : rel(L, o)}" hreflang="${o.code}" lang="${o.code}" data-lang="${o.code}" title="${o.name}"${o.code === L.code ? ' aria-current="page"' : ""}>${o.label}</a>`).join(""),
+    headExtra: "",
     heroProof, ...mocks(tr),
     mailSubject: encodeURIComponent(tr("contact.mailsubject")),
     mailBody: encodeURIComponent(tr("contact.mailbody")),
@@ -344,6 +346,108 @@ function checkPagesConfig() {
 }
 checkPagesConfig();
 
+// ---------- the animated overview ("reel") of a page ----------
+// A page with "reel": "<id>" in src/site.json (the Odoo page) carries a section #ecosysteme between "What you gain" and "What we set up": a dark cinematic panel in which
+// the applications of a tool light up one after another around a central disc. The data lives in "reels" of src/site.json (the modules, where each one sits, which four
+// are highlighted); the words live in the dictionaries under "<page dict>.reel." (the panel, the module names, the four captions) and "reel." (the three buttons).
+// Everything a visitor can read is in the page as plain HTML: the four captions as a list under the panel, the module names in the end card. assets/js/reel.js only
+// MOVES that text (it copies it into the captions of the animation); it writes no words of its own, so the three languages come along. The drawings are the <symbol>s
+// of src/partials/reel-icons.html; a page receives only the ones its reel uses. The same markup serves any later reel (the website and mobile page): add an entry to "reels".
+const REELS = cfg.reels && typeof cfg.reels === "object" && !Array.isArray(cfg.reels) ? cfg.reels : {};
+const REEL_TONES = ["emerald", "cyan", "gold"];
+const REEL_SYMBOLS = (() => {
+  const f = path.join(ROOT, "src/partials/reel-icons.html");
+  if (!fs.existsSync(f)) return {};
+  return Object.fromEntries([...fs.readFileSync(f, "utf8").matchAll(/<symbol id="([^"]+)"[\s\S]*?<\/symbol>/g)].map((m) => [m[1], m[0]]));
+})();
+function checkReelsConfig() {
+  for (const pg of PAGES) if (pg && pg.reel !== undefined) {
+    const where = `src/site.json pages[${PAGES.indexOf(pg)}] ("${pg.id}")`;
+    if (pg.kind !== "service") fail(`${where}: only a service page can carry a "reel"`);
+    if (!REELS[pg.reel]) fail(`${where}: "reel" names "${pg.reel}", which is not in "reels"`);
+  }
+  for (const [id, R] of Object.entries(REELS)) {
+    const where = `src/site.json reels.${id}`;
+    if (!/^[a-z][a-z0-9-]*$/.test(id)) fail(`${where}: the id must be lowercase letters, digits and hyphens`);
+    if (!REEL_SYMBOLS[`reel-hub-${R && R.hub}`]) fail(`${where}: "hub" must name a drawing "reel-hub-<hub>" of src/partials/reel-icons.html`);
+    const mods = Array.isArray(R && R.modules) ? R.modules : [];
+    if (mods.length < 4 || mods.length > 12) fail(`${where}: "modules" needs 4 to 12 entries (found ${mods.length})`);
+    const seen = new Set();
+    mods.forEach((m, i) => {
+      const w = `${where}.modules[${i}]`;
+      if (!m || !/^[a-z][a-z0-9]*$/.test(m.id || "")) return fail(`${w}: "id" must be lowercase letters and digits`);
+      if (seen.has(m.id)) fail(`${w}: duplicate id "${m.id}"`);
+      seen.add(m.id);
+      if (!REEL_SYMBOLS[`reel-g-${m.glyph}`]) fail(`${w}: "glyph" must name a drawing "reel-g-<glyph>" of src/partials/reel-icons.html`);
+      if (!REEL_TONES.includes(m.tone)) fail(`${w}: "tone" must be one of ${REEL_TONES.join(", ")}`);
+      const rng = { a: [-360, 360], r: [0.5, 1.5], z: [-400, 400], s: [0.5, 1.5] };
+      for (const [k, [lo, hi]] of Object.entries(rng)) if (typeof m[k] !== "number" || !(m[k] >= lo && m[k] <= hi)) fail(`${w}: "${k}" must be a number from ${lo} to ${hi}`);
+    });
+    const hl = Array.isArray(R && R.highlights) ? R.highlights : [];
+    if (hl.length < 2 || hl.length > 6 || new Set(hl).size !== hl.length || hl.some((h) => !seen.has(h))) fail(`${where}: "highlights" needs 2 to 6 different module ids (found ${JSON.stringify(R && R.highlights)})`);
+  }
+}
+checkReelsConfig();
+const REEL_ANCHOR = "ecosysteme";   // the id of the section; tools/check.mjs expects it between #gains and #contenu
+
+function reelSection(pg, R, L, tr, base) {
+  const t = (k) => esc(tr(k)), rk = (k) => `${pg.dict}.reel.${k}`;
+  const mods = R.modules, byId = Object.fromEntries(mods.map((m) => [m.id, m]));
+  const used = [`reel-hub-${R.hub}`, ...new Set(mods.map((m) => `reel-g-${m.glyph}`))];
+  const sprite = `<svg class="reel__sprite" width="0" height="0" aria-hidden="true" focusable="false">${used.map((id) => REEL_SYMBOLS[id]).join("")}</svg>`;
+  const nodes = mods.map((m) => `<li class="reel__node reel__tone-${m.tone}" data-m="${m.id}" data-a="${m.a}" data-r="${m.r}" data-z="${m.z}" data-s="${m.s}"><i class="reel__halo"></i><span class="reel__disc"><svg viewBox="0 0 64 64" focusable="false"><use href="#reel-g-${m.glyph}"/></svg></span><span class="reel__label">${t(rk(`m.${m.id}`))}</span></li>`).join("\n          ");
+  const legend = mods.map((m) => `<li data-hl="${m.id}"><span>${t(rk(`m.${m.id}`))}</span></li>`).join("\n          ");
+  const facts = R.highlights.map((id) => `<li data-for="${id}" data-tip="${t(rk(`h.${id}.tip`))}"><b>${t(rk(`m.${id}`))}</b><span>${t(rk(`h.${id}.t`))}</span></li>`).join("\n      ");
+  const arrow = `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>`;
+  return `<section class="section" id="${REEL_ANCHOR}" aria-labelledby="reel-title">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <h2 class="h2" id="reel-title">${t(rk("title"))}</h2>
+      <p class="lead">${t(rk("lead"))}</p>
+    </div>
+    <div class="reel" data-reel="${pg.reel}" role="group" aria-label="${t(rk("label"))}">
+      ${sprite}
+      <div class="reel__scene" aria-hidden="true">
+        <div class="reel__bg"><div class="reel__glow"></div><div class="reel__floor"></div><canvas class="reel__dust"></canvas></div>
+        <svg class="reel__links" focusable="false"></svg>
+        <div class="reel__hub"><div class="reel__hub-glow"></div><div class="reel__hub-body"><svg class="reel__hub-mark" focusable="false"><use href="#reel-hub-${R.hub}" width="100%" height="100%"/></svg><i class="reel__hub-sweep"></i></div></div>
+        <ul class="reel__nodes">
+          ${nodes}
+        </ul>
+        <div class="reel__tip"><i></i><span></span></div>
+        <div class="reel__shade"></div>
+      </div>
+      <div class="reel__cap" aria-hidden="true"><p class="reel__cap-k"></p><p class="reel__cap-line"></p></div>
+      <div class="reel__end">
+        <p class="reel__kicker">${t(rk("kicker"))}</p>
+        <p class="reel__big"><span>${t(rk("end.a"))}</span> <em>${t(rk("end.b"))}</em></p>
+        <p class="reel__endp">${t(rk("endp"))}</p>
+        <div class="reel__cta"><a class="btn btn-primary btn-lg" href="#contact"><span>${t(`${pg.dict}.cta`)}</span>${arrow}</a></div>
+        <ul class="reel__legend" aria-label="${t(rk("legend"))}">
+          ${legend}
+        </ul>
+      </div>
+      <div class="reel__ui">
+        <button class="reel__btn" type="button" data-reel-play data-play="${t("reel.play")}" data-pause="${t("reel.pause")}" aria-label="${t("reel.pause")}">
+          <svg class="reel__i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+          <svg class="reel__i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+        </button>
+        <button class="reel__btn" type="button" data-reel-replay aria-label="${t("reel.replay")}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg>
+        </button>
+        <div class="reel__bar" aria-hidden="true"><i></i></div>
+      </div>
+    </div>
+    <ul class="reel__facts" aria-label="${t(rk("facts"))}">
+      ${facts}
+    </ul>
+    <p class="reel__note">${t(rk("note"))}</p>
+  </div>
+</section>
+
+`;
+}
+
 // The picture/animation widget used by the product page. The animation is muted, loops and plays inline, and it is
 // started by assets/js/media.js (only when it is on screen and the visitor has not asked for less motion), so that it is not downloaded before it is needed.
 // Without JavaScript, or with reduced motion, the poster stays: the same picture, standing still. The button pauses and resumes it (WCAG 2.2.2).
@@ -398,6 +502,7 @@ function renderProduct(P, L) {
     ...whatsapp(tr, `${P.dict}.wa.text`),
     langLinks: cfg.langs.map((o) => `<a href="${o.code === L.code ? "#top" : relPath(pp(L), pp(o))}" hreflang="${o.code}" lang="${o.code}" data-lang="${o.code}" title="${o.name}"${o.code === L.code ? ' aria-current="page"' : ""}>${o.label}</a>`).join(""),
     footGithub: PROFILES.github ? `<li><a href="${esc(PROFILES.github)}" rel="me noopener" dir="ltr">GitHub</a></li>` : "",
+    headExtra: "",
     productName: esc(P.name), nameLang: L.code === "ar" ? ' lang="en"' : "", version: esc(P.version), os: esc(P.os), downloadUrl: esc(P.download.url),
     pmedia: pmedia(P, L, tr, base), screens, tray, presets,
     jsonld: JSON.stringify(productJsonLd(cfg, D, L.code, P, { ogImage, lastmod: LASTMOD, tr, dims: productDims })).replace(/</g, "\\u003c")
@@ -425,6 +530,7 @@ function renderPage(pg, L) {
   const others = cfg.langs.filter((o) => o.code !== L.code);
   const xdef = cfg.langs.find((o) => o.code === cfg.xDefault);
   const nav = navVals(L, here, pg.id);
+  const reel = pg.reel ? REELS[pg.reel] : null;   // the animated overview of this page, if it has one
   const row = (label, value) => `<div><dt>${esc(label)}</dt><dd>${value}</dd></div>`;
   const arrow = `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>`;
 
@@ -480,6 +586,9 @@ function renderPage(pg, L) {
     mailBody: encodeURIComponent(tr("contact.mailbody")),
     footGithub: PROFILES.github ? `<li><a href="${esc(PROFILES.github)}" rel="me noopener" dir="ltr">GitHub</a></li>` : "",
     stageA, stageB, xHref: xTo, productCards, factWa, legalRows,
+    headExtra: reel ? `\n<link rel="stylesheet" href="${base}assets/css/reel.css">` : "",
+    reelSection: reel ? reelSection(pg, reel, L, tr, base) : "",
+    reelScript: reel ? `<script src="${base}assets/js/reel.js"></script>\n` : "",
     jsonld: JSON.stringify(pageJsonLd(cfg, D, L.code, pg, { ogImage, lastmod: LASTMOD, tr })).replace(/</g, "\\u003c")
   };
   const file = path.join(OUT, here.slice(1), "index.html");

@@ -781,7 +781,53 @@ const PAGE_IDS = ["odoo", "web", "products", "contact", "legal"];
 const pgOf = (id) => PAGES.find((p) => p && p.id === id);
 const subRel = (pg, code) => subPath(cfg, pg, code).slice(1) + "index.html";
 const homeRel = (L) => (L.path === "/" ? "index.html" : L.path.slice(1) + "index.html");
-const SECTIONS = { service: (pg) => ["gains", "contenu", "comment", pg.xid, "faq", "contact"], products: () => ["catalogue", "sur-mesure", "contact"], contact: () => ["contact", "infos", "suite"], legal: () => ["mentions"] };
+const SECTIONS = { service: (pg) => ["gains", ...(pg.reel ? ["ecosysteme"] : []), "contenu", "comment", pg.xid, "faq", "contact"], products: () => ["catalogue", "sur-mesure", "contact"], contact: () => ["contact", "infos", "suite"], legal: () => ["mentions"] };
+
+// ---------- the animated overview ("reel") of a page: the words it needs, and the markup the build writes ----------
+// "reels" in src/site.json holds the data (modules, where each sits, which are highlighted); the words are in the dictionaries under "<dict>.reel." and "reel.".
+const REELS = cfg.reels && typeof cfg.reels === "object" ? cfg.reels : {};
+const reelKeys = (pg) => {
+  const R = REELS[pg.reel] || { modules: [], highlights: [] }, d = `${pg.dict}.reel.`;
+  return [...["title", "lead", "label", "kicker", "end.a", "end.b", "endp", "legend", "facts", "note"].map((k) => d + k), ...R.modules.map((m) => `${d}m.${m.id}`), ...R.highlights.flatMap((h) => [`${d}h.${h}.t`, `${d}h.${h}.tip`]), "reel.play", "reel.pause", "reel.replay", `${pg.dict}.cta`];
+};
+function checkReelMarkup(tag, pg, L, D, sec, html) {
+  const R = REELS[pg.reel], d = (k) => D[`${pg.dict}.reel.${k}`];
+  if (!check(!!R && R.modules && R.highlights, `${tag} "reel": "${pg.reel}" is not defined in "reels" of src/site.json`)) return;
+  const t = tag + " (animated overview)";
+  check(/^[^>]*\saria-labelledby="reel-title"/.test(sec) && (html.match(/\sid="reel-title"/g) || []).length === 1, `${t} the section must be labelled by its one title, #reel-title`);
+  const h = [...sec.matchAll(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/g)];
+  check(h.length === 1 && h[0][1] === "2" && textOf(h[0][2]) === d("title"), `${t} should hold exactly one heading, an h2 saying "${d("title")}" (the panel itself carries no heading, so the outline of the page stays right)`);
+  check(textOf((sec.match(/<p class="lead">([\s\S]*?)<\/p>/) || [])[1] || "") === d("lead"), `${t} the lead under the title should be ${pg.dict}.reel.lead`);
+  const panel = parseAttrs((sec.match(/<div class="reel"[^>]*>/) || [""])[0]);
+  check(panel["data-reel"] === pg.reel && panel.role === "group" && panel["aria-label"] === d("label"), `${t} the panel needs data-reel="${pg.reel}", role="group" and the aria-label of ${pg.dict}.reel.label`);
+  check(/<div class="reel__scene" aria-hidden="true">/.test(sec) && /<div class="reel__cap" aria-hidden="true">/.test(sec), `${t} the drawn scene and its captions must be aria-hidden: the words are in the end card and in the list under the panel, so a screen reader would read everything twice`);
+  // the modules: one per entry of "reels", in order, with the geometry of the config and the name from the dictionary
+  const nodes = [...sec.matchAll(/<li class="reel__node reel__tone-(\w+)"([^>]*)>([\s\S]*?)<\/li>/g)].map((m) => ({ tone: m[1], a: parseAttrs(`<li${m[2]}>`), label: textOf((m[3].match(/class="reel__label">([\s\S]*?)<\/span>/) || [])[1] || ""), glyph: (m[3].match(/<use href="#reel-g-(\w+)"/) || [])[1] }));
+  check(nodes.length === R.modules.length && R.modules.every((m, i) => { const n = nodes[i]; return n && n.a["data-m"] === m.id && n.tone === m.tone && n.glyph === m.glyph && Number(n.a["data-a"]) === m.a && Number(n.a["data-r"]) === m.r && Number(n.a["data-z"]) === m.z && Number(n.a["data-s"]) === m.s && n.label === d(`m.${m.id}`); }), `${t} the ${R.modules.length} modules should follow "reels.${pg.reel}.modules" of src/site.json (id, colour, drawing, place) and carry the name from ${pg.dict}.reel.m.<id>`);
+  const sym = new Set([...sec.matchAll(/<symbol id="([^"]+)"/g)].map((m) => m[1])), uses = [...sec.matchAll(/<use href="#([^"]+)"/g)].map((m) => m[1]).filter((u) => u.startsWith("reel-"));
+  check(uses.length > 0 && uses.every((u) => sym.has(u)) && sym.has(`reel-hub-${R.hub}`), `${t} every drawing the panel uses (${[...new Set(uses)].join(", ")}) must be a <symbol> of the page, with the centre disc reel-hub-${R.hub}`);
+  check(sym.size === new Set(uses).size, `${t} the page carries drawings that its panel does not use (${[...sym].filter((u) => !uses.includes(u)).join(", ")}): the build copies only the ones a reel needs`);
+  // the end card: real content that the film only reveals
+  const end = (sec.match(/<div class="reel__end">([\s\S]*?)<div class="reel__ui">/) || [])[1] || "";
+  check(textOf((end.match(/class="reel__kicker">([\s\S]*?)<\/p>/) || [])[1] || "") === d("kicker") && textOf((end.match(/class="reel__big">([\s\S]*?)<\/p>/) || [])[1] || "") === `${d("end.a")} ${d("end.b")}` && textOf((end.match(/class="reel__endp">([\s\S]*?)<\/p>/) || [])[1] || "") === d("endp"), `${t} the end card should say ${pg.dict}.reel.kicker, end.a + end.b and endp`);
+  const cta = parseAttrs((end.match(/<a\b[^>]*class="btn btn-primary[^"]*"[^>]*>/) || [""])[0]);
+  check(cta.href === "#contact" && textOf((end.match(/<a\b[^>]*class="btn btn-primary[\s\S]*?<\/a>/) || [""])[0]) === D[`${pg.dict}.cta`], `${t} the end card needs one button, to #contact, saying "${D[`${pg.dict}.cta`]}"`);
+  const legend = (end.match(/<ul class="reel__legend" aria-label="([^"]*)">([\s\S]*?)<\/ul>/) || []);
+  const legendItems = [...(legend[2] || "").matchAll(/<li data-hl="(\w+)"><span>([\s\S]*?)<\/span><\/li>/g)].map((m) => [m[1], textOf(m[2])]);
+  check(decode(legend[1] || "") === d("legend") && JSON.stringify(legendItems) === JSON.stringify(R.modules.map((m) => [m.id, d(`m.${m.id}`)])), `${t} the end card should list the ${R.modules.length} modules by name (a plain list: without JavaScript it is all a visitor gets), labelled "${d("legend")}"`);
+  // the controls: a pause button (WCAG 2.2.2) and a replay button, each named; no field of any kind
+  const btns = [...sec.matchAll(/<button\b[^>]*>/g)].map((m) => parseAttrs(m[0]));
+  const play = btns.find((b) => "data-reel-play" in b) || {}, replay = btns.find((b) => "data-reel-replay" in b) || {};
+  check(btns.length === 2 && btns.every((b) => b.type === "button") && play["data-play"] === D["reel.play"] && play["data-pause"] === D["reel.pause"] && play["aria-label"] === D["reel.pause"] && replay["aria-label"] === D["reel.replay"], `${t} the panel needs exactly two buttons: play / pause (data-play, data-pause, aria-label reel.pause at first) and replay (aria-label reel.replay)`);
+  check(!/<(?:input|textarea|select)\b/.test(sec), `${t} no input in the panel (no scrubber: the film is 15 seconds long and has a pause button)`);
+  // under the panel: the highlights as a plain list (what the film's captions copy), and the trademark note
+  const facts = (sec.match(/<ul class="reel__facts" aria-label="([^"]*)">([\s\S]*?)<\/ul>/) || []);
+  const factItems = [...(facts[2] || "").matchAll(/<li data-for="(\w+)" data-tip="([^"]*)"><b>([\s\S]*?)<\/b><span>([\s\S]*?)<\/span><\/li>/g)].map((m) => [m[1], decode(m[2]), textOf(m[3]), textOf(m[4])]);
+  check(decode(facts[1] || "") === d("facts") && JSON.stringify(factItems) === JSON.stringify(R.highlights.map((id) => [id, d(`h.${id}.tip`), d(`m.${id}`), d(`h.${id}.t`)])), `${t} the list under the panel should say the ${R.highlights.length} highlights of "reels.${pg.reel}.highlights" in words (module name, caption, and the chip text in data-tip)`);
+  const note = textOf((sec.match(/<p class="reel__note">([\s\S]*?)<\/p>/) || [])[1] || "");
+  check(note === d("note") && /Odoo S\.A\./.test(note) && sec.indexOf('class="reel__note"') > sec.indexOf('class="reel__facts"'), `${t} the trademark note ("${d("note")}") must stand under the panel: the drawing of the centre disc is unofficial and the page claims no partnership`);
+  check(!/#[0-9a-fA-F]{3,8}\b/.test(sec.replace(/\shref="#[^"]*"/g, "").replace(/\sid="[^"]*"/g, "")) && !/<(?:linear|radial)Gradient\b/.test(sec), `${t} the markup carries no colour and no gradient: the drawings read custom properties set in assets/css/reel.css`);
+}
 
 function checkSubpage(pg, L) {
   const rel = subRel(pg, L.code), tag = `[${L.code}/${pg.id}]`, D = DICT[L.code];
@@ -892,8 +938,10 @@ function checkSubpage(pg, L) {
   }
   for (const m of body.matchAll(/<img\b[^>]*>/g)) { const a = parseAttrs(m[0]); check("alt" in a && a.width && a.height, `${tag} <img> needs alt, width and height: ${m[0].slice(0, 80)}`); }
   const scripts = [...html.matchAll(/<script\b[^>]*\ssrc="([^"]+)"/g)].map((m) => m[1].split("?")[0].split("/").pop());
-  const wantScripts = ["boot.js", `dict-${L.code}.js`, "i18n.js", "ui.js", "theme.js", "main.js"];
-  check(JSON.stringify(scripts) === JSON.stringify(wantScripts), `${tag} scripts should be ${wantScripts.join(", ")} in this order (found ${scripts.join(", ")})`);
+  const wantScripts = ["boot.js", `dict-${L.code}.js`, "i18n.js", "ui.js", "theme.js", ...(pg.reel ? ["reel.js"] : []), "main.js"];
+  check(JSON.stringify(scripts) === JSON.stringify(wantScripts), `${tag} scripts should be ${wantScripts.join(", ")} in this order (found ${scripts.join(", ")}). reel.js belongs to the page with an animated overview ("reel" in src/site.json) and to no other`);
+  const sheets = links.filter((a) => a.rel === "stylesheet").map((a) => (a.href || "").split("?")[0].split("/").pop()), wantSheets = ["styles.css", ...(pg.reel ? ["reel.css"] : [])];
+  check(JSON.stringify(sheets) === JSON.stringify(wantSheets), `${tag} stylesheets should be ${wantSheets.join(", ")} in this order (found ${sheets.join(", ")}). reel.css belongs to the page with an animated overview and to no other`);
   check(!/<form\b|<input\b|<textarea\b|<select\b/.test(body), `${tag} the page has no form: visitors write by WhatsApp or e-mail`);
 
   // WhatsApp and e-mail: one number, one address, a message that starts the conversation with the four lines to fill in
@@ -973,6 +1021,8 @@ function checkSubpage(pg, L) {
     check(/<figure class="stage"[^>]*aria-labelledby="stage-cap"[\s\S]*?<div class="stage__art" aria-hidden="true">[\s\S]*?<figcaption id="stage-cap">/.test(hero) && textOf((hero.match(/<figcaption[^>]*>([\s\S]*?)<\/figcaption>/) || [])[1] || "").length >= 20, `${tag} the drawing must be aria-hidden="true" and its caption must say the same in words`);
     const part = (id) => { const i = at(id), nx = order[order.indexOf(id) + 1]; return main.slice(i, nx ? at(nx) : main.length); };
     check(count(part("gains"), /<h3\b/g) === SERVICE.gains.length && count(part("contenu"), /<h3\b/g) === SERVICE.scope.length && count(part("comment"), /<li\b[^>]*class="how__step"/g) === SERVICE.steps.length, `${tag} the page should hold ${SERVICE.gains.length} gains, ${SERVICE.scope.length} things we set up and ${SERVICE.steps.length} project steps`);
+    if (!pg.reel) check(!ids.has("ecosysteme") && !/class="reel"/.test(main), `${tag} carries an animated overview (#ecosysteme) but "reel" is not set for this page in src/site.json`);
+    else checkReelMarkup(tag, pg, L, D, part("ecosysteme"), html);
     const x = part(pg.xid);
     check(/class="xpanel/.test(x) && count(x, /<li\b/g) === SERVICE.extra.length && /<h2\b/.test(x), `${tag} #${pg.xid} should be a panel with a title and ${SERVICE.extra.length} points`);
     const target = pg.xLink === "contact" ? "#contact" : null, xb = [...x.matchAll(/<a\b[^>]*class="btn[^"]*"[^>]*>/g)].map((m) => parseAttrs(m[0])).pop() || {};
@@ -1018,7 +1068,12 @@ function checkSubpage(pg, L) {
     check(usesCookie.length === 0, `${tag} the notice says there is no cookie, but ${usesCookie.join(", ")} writes document.cookie`);
     check(/\d{4}/.test(textOf((main.match(/class="phero__lead"[^>]*>([\s\S]*?)<\/p>/) || [])[1] || "")), `${tag} the notice should show the date of its last update`);
   }
-  pages.push({ code: `${L.code}/${pg.id}`.slice(0, 12), rel, htmlGz: gzKB(Buffer.from(html)), cssGz: gzKB(fs.readFileSync(path.join(SITE, "assets/css/styles.css"))), jsGz: gzKB(Buffer.concat(["boot", `dict-${L.code}`, "i18n", "ui", "theme", "main"].map((n) => fs.readFileSync(path.join(SITE, `assets/js/${n}.js`))))), scripts: scripts.length, title: title.length, desc: desc.length });
+  const loadedJs = scripts.map((f) => path.join(SITE, "assets/js", f)).filter((f) => fs.existsSync(f)), loadedCss = sheets.map((f) => path.join(SITE, "assets/css", f)).filter((f) => fs.existsSync(f));
+  const row = { code: `${L.code}/${pg.id}`.slice(0, 12), rel, htmlGz: gzKB(Buffer.from(html)), cssGz: gzKB(Buffer.concat(loadedCss.map((f) => fs.readFileSync(f)))), jsGz: gzKB(Buffer.concat(loadedJs.map((f) => fs.readFileSync(f)))), scripts: scripts.length, title: title.length, desc: desc.length };
+  check(row.htmlGz <= BUDGET.htmlKB, `${tag} HTML is ${kb(row.htmlGz)} gzipped (budget ${BUDGET.htmlKB} KB)`);
+  check(row.cssGz <= BUDGET.cssKB, `${tag} CSS is ${kb(row.cssGz)} gzipped (budget ${BUDGET.cssKB} KB)`);
+  check(row.jsGz <= BUDGET.jsKB, `${tag} JavaScript is ${kb(row.jsGz)} gzipped (budget ${BUDGET.jsKB} KB)`);
+  pages.push(row);
 }
 
 function checkPagesConfig() {
@@ -1031,6 +1086,10 @@ function checkPagesConfig() {
     const keys = [...["meta.title", "meta.desc", "eyebrow", "h1", "wa.text"], ...(pg.kind === "legal" ? [] : ["ld.desc"]), ...(pg.kind === "service" ? ["lead", "cta", "cta2", "stage.cap", "gain.title", "scope.title", "scope.lead", "steps.title", "x.eyebrow", "x.title", "x.p", "x.note", "x.cta", "faq.title"] : [])];
     const lack = keys.filter((k) => typeof DICT[L.code][`${pg.dict}.${k}`] !== "string" || !DICT[L.code][`${pg.dict}.${k}`].trim());
     check(lack.length === 0, `src/i18n/${L.code}.json: the ${pg.id} page lacks ${lack.map((k) => pg.dict + "." + k).join(", ")}`);
+    if (pg.reel) {
+      const lackReel = reelKeys(pg).filter((k) => typeof DICT[L.code][k] !== "string" || !DICT[L.code][k].trim());
+      check(lackReel.length === 0, `src/i18n/${L.code}.json: the animated overview of the ${pg.id} page lacks ${lackReel.join(", ")}`);
+    }
   }
 }
 
@@ -1607,6 +1666,106 @@ if (check(has("site.webmanifest"), "site.webmanifest is missing")) {
     check(/prefers-reduced-motion:\s*reduce/.test(js), "theme.js: must respect prefers-reduced-motion (switch at once, no wave)");
     check(/startViewTransition/.test(js) && /theme-fade/.test(js), "theme.js: needs the fallback for browsers without View Transitions (the .theme-fade class)");
     check(css.includes("::view-transition-new(root)") && css.includes(".theme-fade"), "styles.css: needs the ::view-transition rules and the .theme-fade fallback");
+  }
+}
+
+// ---------- the animated overview: assets/css/reel.css and assets/js/reel.js ----------
+// A page with "reel" in src/site.json loads these two files and no other page does (checked per page above). reel.css is the one stylesheet where the flat design rule
+// (no gradient, no glow, no shadow, colours from tokens) is lifted, because the panel is a small dark film. The exception is kept small: every selector starts with .reel,
+// so nothing outside the panel can change, and the file may not load anything. reel.js is held to the rules of the order story: it moves the page's words and writes none.
+{
+  const reelPages = cfg.pages.filter((p) => p.reel), hasCss = has("assets/css/reel.css"), hasJs = has("assets/js/reel.js");
+  const REEL_BUDGET = { cssKB: 8, jsKB: 9 };
+  check(reelPages.length > 0 ? hasCss && hasJs : !hasCss && !hasJs, `assets/css/reel.css and assets/js/reel.js belong to the pages that set "reel" in src/site.json (${reelPages.length} do): ${reelPages.length > 0 ? "a file is missing" : "delete the files, or give a page a reel"}`);
+  const styles = has("assets/css/styles.css") ? read("assets/css/styles.css") : "";
+  check(!/\.reel\b/.test(styles), "styles.css: holds a .reel rule. The animated overview has its own file, assets/css/reel.css; the flat rules checked in styles.css do not apply to it");
+
+  if (hasCss) {
+    const raw = read("assets/css/reel.css"), code = raw.replace(/\/\*[\s\S]*?\*\//g, "");
+    const stray = [];
+    for (const m of code.matchAll(/([^{}]+)\{[^{}]*\}/g)) {
+      for (const sel of m[1].split(",").map((x) => x.trim()).filter(Boolean)) {
+        if (/^(?:from|to|[\d.]+%)$/.test(sel) || /^\.reel(?:[\s.:\[>+~#_-]|$)/.test(sel)) continue;
+        stray.push(sel);
+      }
+    }
+    check(stray.length === 0, `reel.css: selector(s) outside the panel: ${stray.slice(0, 4).join(" | ")}. Every selector must start with .reel, which is what keeps its exception from the flat design rule from reaching the rest of the site`);
+    check([...code.matchAll(/@keyframes\s+([\w-]+)/g)].every((m) => m[1].startsWith("reel-")) && [...code.matchAll(/animation(?:-name)?\s*:\s*([\w-]+)/g)].every((m) => m[1] === "none" || m[1].startsWith("reel-")), "reel.css: animation names must start with reel-");
+    check(!/@import|@font-face/.test(code) && !/https?:|(?:^|[^:])\/\/[\w.-]+\.\w/.test(code) && [...code.matchAll(/url\(\s*["']?([^)"']*)/g)].every((m) => /^(?:data:|#)/.test(m[1])), "reel.css: loads nothing (no @import, no @font-face, no address, no url() but data: and #)");
+    check(!/!important|position\s*:\s*fixed/.test(code), "reel.css: no !important and no position: fixed (the panel scrolls with the page and the header is never touched)");
+    check(/@media\s*\(\s*prefers-reduced-motion\s*:\s*reduce\s*\)[^{]*\{[\s\S]*?animation\s*:\s*none/.test(code), "reel.css: the floor must stop for prefers-reduced-motion: reduce (animation: none)");
+    check(["is-live", "is-end", "is-paused", "is-portrait"].every((c) => code.includes(`.${c}`)), "reel.css: must style the states the script sets: .is-live, .is-end, .is-paused and .is-portrait");
+    check(/\.reel:lang\(ar\)\s*\{[^}]*--rl-track\s*:\s*0/.test(code), "reel.css: Arabic must have no letter-spacing (.reel:lang(ar) sets --rl-track to 0): spaced letters break Arabic joining");
+    check(gzKB(Buffer.from(raw)) <= REEL_BUDGET.cssKB, `reel.css is ${kb(gzKB(Buffer.from(raw)))} gzipped (budget ${REEL_BUDGET.cssKB} KB)`);
+  }
+
+  if (hasJs) {
+    const rjs = read("assets/js/reel.js"), rcode = rjs.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:"'\\])\/\/.*$/gm, "$1");
+    check(gzKB(Buffer.from(rjs)) <= REEL_BUDGET.jsKB, `reel.js is ${kb(gzKB(Buffer.from(rjs)))} gzipped (budget ${REEL_BUDGET.jsKB} KB)`);
+    check(/prefers-reduced-motion:\s*reduce/.test(rcode) && /matchMedia/.test(rcode), "reel.js: must look at prefers-reduced-motion: a visitor who asks for less motion gets the finished frame, still, and a Play button");
+    check(/requestAnimationFrame/.test(rcode) && /IntersectionObserver/.test(rcode), "reel.js: must draw with requestAnimationFrame and only while the panel is on screen (IntersectionObserver)");
+    check(!/\b(innerHTML|outerHTML|insertAdjacentHTML|insertAdjacentText|createTextNode)\b|document\.write|\beval\s*\(|new\s+Function/.test(rcode), "reel.js: writes markup or text of its own. The script only MOVES the words the page already holds (the list under the panel, the end card), which is how the three languages come along; words belong in src/i18n");
+    check(!/\.textContent\s*=\s*["'`]/.test(rcode), "reel.js: assigns a literal to textContent. Take the text from the page (the dictionaries write it), never from the script");
+    check(["is-live", "is-end", "is-paused", "is-portrait"].every((c) => rcode.includes(`"${c}"`)), "reel.js: must set the states reel.css styles (.is-live, .is-end, .is-paused, .is-portrait)");
+    check(/if\s*\(\s*GD\.reel\s*\)\s*GD\.reel\.init\(\)/.test(has("assets/js/main.js") ? read("assets/js/main.js") : ""), "assets/js/main.js: must start the overview (`if (GD.reel) GD.reel.init();`), after theme.js, so the toggle works even if the reel fails");
+
+    // the film, run here: it is a pure function of time, so its promises can be checked frame by frame
+    const load = (extra) => { const sb = { window: {}, document: { querySelectorAll: () => [] }, Math, Array, Object, Number, String, ...extra }; sb.window = sb; vm.runInNewContext(rjs, sb, { filename: "reel.js", timeout: 2000 }); return sb; };
+    let Rl = null, sbx = null;
+    try { sbx = load(); Rl = sbx.GD && sbx.GD.reel; } catch (e) { check(false, `assets/js/reel.js does not load: ${e.message}`); }
+    if (check(!!Rl && ["plan", "timeline", "project", "init"].every((f) => typeof Rl[f] === "function"), "assets/js/reel.js: GD.reel must offer plan, timeline, project and init (tools/check.mjs runs them)")) {
+      const near = (a, b, e = 1e-9) => Math.abs(a - b) < e;
+      const p9 = Rl.plan(9, [0, 1, 4, 6]);
+      check(near(p9.h0, 6.9) && near(p9.f0, 12.1) && near(p9.total, 14.6), `reel.js: plan(9 modules, 4 highlights) should give the highlights from 6.9 s, the finale from 12.1 s and 14.6 s in all (found ${p9.h0}, ${p9.f0}, ${p9.total})`);
+      let film = "";
+      for (const [n, hl] of [[9, [0, 1, 4, 6]], [6, [0, 2, 3]], [4, [1, 2]], [12, [0, 3, 6, 9, 11]]]) {
+        if (film) break;
+        const P = Rl.plan(n, hl), out = { nodes: [], logo: {} }, name = `${n} modules, ${hl.length} highlights`;
+        let prev = null, lastIdx = -1;
+        const peak = hl.map(() => 0);
+        for (let t = 0; t <= P.total + 1 && !film; t = Math.round((t + 0.05) * 100) / 100) {
+          const o = Rl.timeline(t, P, out);
+          const cur = { bg: o.bg, fin: o.fin, la: o.logo.alpha, al: o.nodes.map((x) => x.alpha), lk: o.nodes.map((x) => x.link) };
+          const nums = [o.bg, o.glow, o.shock, o.sweep, o.fin, o.zoom, o.logo.scale, o.logo.blur, o.logo.alpha, o.logo.yaw, ...o.nodes.flatMap((x) => [x.appear, x.alpha, x.link, x.ping, x.hl])];
+          if (o !== out || o.nodes.length !== n) { film = `${name}: timeline must fill and return the object it is given, with one entry per module`; break; }
+          if (nums.some((v) => !Number.isFinite(v))) { film = `${name}: a value is not a finite number at ${t} s`; break; }
+          if ([cur.bg, cur.fin, cur.la, ...cur.al, ...cur.lk].some((v) => v < -1e-9 || v > 1 + 1e-9)) { film = `${name}: background, finale, disc, module or line left 0..1 at ${t} s`; break; }
+          if (prev && (cur.bg < prev.bg - 1e-9 || cur.fin < prev.fin - 1e-9 || cur.la < prev.la - 1e-9 || cur.al.some((v, i) => v < prev.al[i] - 1e-9) || cur.lk.some((v, i) => v < prev.lk[i] - 1e-9))) { film = `${name}: something that has arrived goes away again at ${t} s`; break; }
+          if (cur.al.some((v, i) => i > 0 && v > cur.al[i - 1] + 1e-9)) { film = `${name}: a module lands before the one that comes first, at ${t} s`; break; }
+          const lit = o.nodes.map((x, i) => (x.hl > 1e-9 ? i : -1)).filter((i) => i >= 0);
+          if (lit.length > 1 || (lit.length === 1 && lit[0] !== o.hlNode) || o.nodes.some((x) => x.hl < 0 || x.hl > 1 + 1e-9)) { film = `${name}: more than one module is lit at ${t} s (or the lit one is not hlNode)`; break; }
+          if (o.hlIndex >= 0) { if (o.hlNode !== hl[o.hlIndex] || o.hlIndex < lastIdx) { film = `${name}: the highlights do not go in order at ${t} s`; break; } lastIdx = o.hlIndex; peak[o.hlIndex] = Math.max(peak[o.hlIndex], o.nodes[o.hlNode].hl); }
+          else if (o.hlNode !== -1) { film = `${name}: hlNode is set while no highlight is on, at ${t} s`; break; }
+          if (t < P.h0 - 1e-9 && o.hlIndex !== -1) { film = `${name}: a highlight starts before the last module has landed (${t} s < ${P.h0} s)`; break; }
+          if (t >= P.f0 + 1e-9 && o.hlIndex !== -1) { film = `${name}: a highlight runs into the finale at ${t} s`; break; }
+          if (t <= P.f0 && o.fin !== 0) { film = `${name}: the finale begins before ${P.f0} s`; break; }
+          if (t >= P.f0 + Rl.FDUR && !near(o.fin, 1)) { film = `${name}: the finale is not complete ${Rl.FDUR} s after it starts`; break; }
+          if (near(t, P.h0) && !o.nodes.every((x) => near(x.alpha, 1) && near(x.appear, 1))) { film = `${name}: not every module has landed when the highlights begin (${P.h0} s)`; break; }
+          prev = cur;
+        }
+        if (!film && peak.some((v) => v < 0.99)) film = `${name}: a highlight never reaches full strength`;
+        if (!film) {
+          const z = Rl.timeline(0, P, { nodes: [], logo: {} }), e = Rl.timeline(P.total, P, { nodes: [], logo: {} });
+          if (!(z.bg === 0 && z.nodes.every((x) => x.alpha === 0 && near(x.appear, 0)) && near(e.bg, 1) && near(e.fin, 1) && e.nodes.every((x) => near(x.appear, 1)))) film = `${name}: the film must start from nothing (t = 0) and end complete (t = total)`;
+        }
+        if (!film && !(P.n === n && near(P.f0, P.h0 + hl.length * Rl.HDUR) && near(P.total, P.f0 + Rl.FDUR + 0.9) && near(P.h0, Rl.N0 + (n - 1) * Rl.NDT + Rl.NDUR + 0.23))) film = `${name}: plan() does not follow its own rule (highlights ${Rl.HDUR} s each after the last module lands, the finale ${Rl.FDUR} s, then 0.9 s)`;
+      }
+      check(!film, `reel.js: timeline() ${film}`);
+
+      const a = Rl.project(10, 20, 0, 0, 0, 1000), b = Rl.project(10, 20, 100, 0, 0, 1000), c = Rl.project(10, 20, -100, 0, 0, 1000), r = Rl.project(100, 0, 0, 0, Math.PI / 2, 1000);
+      check(near(a.x, 10) && near(a.y, 20) && near(a.s, 1) && near(b.s, 1000 / 900) && c.s < 1 && near(b.x, 10 * 1000 / 900) && near(r.x, 0, 1e-9) && near(r.z, -100, 1e-9) && near(r.s, 1000 / 1100, 1e-9), "reel.js: project() must be a true perspective: a point on the focal plane keeps its place, nearer is larger, farther is smaller, and a quarter turn about the vertical axis sends x to depth");
+
+      // init: nothing to do on a page without a panel, and a browser without matchMedia or IntersectionObserver leaves the end card alone
+      let initOk = true;
+      try {
+        Rl.init();
+        const touched = [], box = new Proxy({}, { get: (t, k) => { touched.push(String(k)); return undefined; } });
+        const sb2 = load({ document: { querySelectorAll: () => [box] } });
+        sb2.GD.reel.init();
+        initOk = touched.length === 0;
+      } catch (e) { initOk = false; }
+      check(initOk, "reel.js: init() must do nothing on a page with no [data-reel] box, and must leave the panel as it is (the end card) in a browser without matchMedia, IntersectionObserver or requestAnimationFrame");
+    }
   }
 }
 
