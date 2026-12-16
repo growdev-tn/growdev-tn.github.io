@@ -183,6 +183,31 @@ for pre in / /ar/ /en/; do
   expect_og_of "$pre"
   for pf in $PAGE_FOLDERS; do expect_og_of "$pre$pf/"; done
 done
+echo "Visit statistics"
+# src/site.json "analytics.umami" decides: empty = switched off, filled = the self-hosted Umami script on a subdomain of this site (see docs/ANALYTICS.md).
+# Off: no page may carry the script and the legal page must not name Umami. On: every language of the home page carries the script with the address and the
+# website id from src/site.json, the legal page names Umami, and the script file itself answers 200 as JavaScript (a stopped server would silently record nothing).
+ASEC=$(tr -d '\r\n' <src/site.json 2>/dev/null | grep -o '"analytics"[^}]*}')
+ASRC=$(printf '%s' "$ASEC" | grep -o '"src" *: *"[^"]*"' | head -1 | sed 's/^[^:]*: *"\(.*\)"$/\1/')
+AID=$(printf '%s' "$ASEC" | grep -o '"websiteId" *: *"[^"]*"' | head -1 | sed 's/^[^:]*: *"\(.*\)"$/\1/')
+if [ -z "$ASEC" ]; then
+  fail '"analytics" could not be read from src/site.json (run the script from the repository)'
+elif [ -z "$ASRC" ]; then
+  for p in / /ar/ /en/; do expect_absent "$p" "data-website-id" "a visit-statistics script (they are switched off in src/site.json)"; done
+  expect_absent /legal/ "Umami" "Umami (the visit statistics are switched off in src/site.json)"
+else
+  for p in / /ar/ /en/; do
+    expect_text "$p" "src=\"$ASRC\""
+    expect_text "$p" "data-website-id=\"$AID\""
+  done
+  expect_text /legal/ "Umami"
+  sc=$(curl -sI --max-time 25 "$ASRC" 2>/dev/null | tr -d '\r' | awk 'NR==1{c=$2} tolower($1)=="content-type:"{t=tolower($2)} END{print c" "t}')
+  case "$sc" in
+    "200 "*javascript*|"200 "*ecmascript*) pass "the statistics script answers 200 as JavaScript ($ASRC)";;
+    " "|"") fail "the statistics server gave no answer ($ASRC): is it running, and does the DNS record and HTTPS certificate of its address exist?";;
+    *) fail "the statistics script should answer 200 as JavaScript (got: $sc) at $ASRC";;
+  esac
+fi
 echo "HTTPS, other addresses and 404"
 loc=$(curl -sI --max-time 25 "http://$D/" | tr -d '\r' | awk 'tolower($1)=="location:"{print $2}')
 case "$loc" in https://*) pass "http redirects to https";; *) fail "http does not redirect to https (GitHub Pages should force HTTPS: Settings, Pages, Enforce HTTPS)";; esac

@@ -16,17 +16,17 @@
 
 ## Pages
 
-- [GrowDev en français](https://growdev.tn/): GrowDev crée votre site vitrine ou votre boutique en ligne et met en place Odoo pour vos ventes, votre stock et vos factures, en Tunisie. Premier échange gratuit.
+- [GrowDev en français](https://growdev.tn/): GrowDev crée votre site vitrine ou boutique en ligne et met en place Odoo pour vos ventes, votre stock et vos factures, en Tunisie. Premier échange gratuit.
 - [GrowDev بالعربية](https://growdev.tn/ar/): تصمّم GrowDev موقعك التعريفي أو متجرك الإلكتروني وتركّب Odoo لمبيعاتك ومخزونك وفواتيرك في تونس. اللقاء الأول مجاني.
 - [GrowDev in English](https://growdev.tn/en/): GrowDev builds your showcase website or online shop and sets up Odoo for your sales, stock and invoices, in Tunisia. The first conversation is free.
 
 ## Services
 
 - [Odoo ERP](https://growdev.tn/en/odoo/): We set up Odoo to bring your sales, stock and invoices together in one place.
-- [ERP Odoo (Français)](https://growdev.tn/odoo/): GrowDev installe Odoo pour les commerces et distributeurs en Tunisie : ventes, achats, stock et factures au même endroit, avec formation. Premier échange gratuit.
+- [ERP Odoo (Français)](https://growdev.tn/odoo/): GrowDev installe Odoo pour commerces et distributeurs en Tunisie : ventes, achats, stock et factures au même endroit, avec formation. Premier échange gratuit.
 - [نظام Odoo (العربية)](https://growdev.tn/ar/odoo/): تركّب GrowDev نظام Odoo للمتاجر والموزعين في تونس: المبيعات والمشتريات والمخزون والفواتير في مكان واحد، مع التكوين. اللقاء الأول مجاني.
 - [Websites](https://growdev.tn/en/websites/): We build your showcase website or online shop, easy to use on a phone and in three languages.
-- [Sites web (Français)](https://growdev.tn/websites/): GrowDev crée votre site vitrine ou votre boutique en ligne en Tunisie : lisible sur téléphone, en arabe, français et anglais, avec WhatsApp. Premier échange gratuit.
+- [Sites web (Français)](https://growdev.tn/websites/): GrowDev crée votre site vitrine ou boutique en ligne en Tunisie : lisible sur téléphone, en arabe, français et anglais, avec WhatsApp. Premier échange gratuit.
 - [مواقع الويب (العربية)](https://growdev.tn/ar/websites/): تنشئ GrowDev موقعك التعريفي أو متجرك الإلكتروني في تونس: واضح على الهاتف، بالعربية والفرنسية والإنجليزية، مع واتساب. اللقاء الأول مجاني.
 
 ## Products

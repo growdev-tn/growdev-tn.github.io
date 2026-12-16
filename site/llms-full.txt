@@ -186,7 +186,7 @@ We train your team, set up safe copies of your data and security, then stay avai
 
 URL: https://growdev.tn/en/websites/
 
-GrowDev builds a showcase website or online shop in Tunisia: easy to read on a phone, in Arabic, French and English, with WhatsApp. The first conversation is free.
+GrowDev builds a showcase website or online shop in Tunisia: readable on a phone, in Arabic, French and English, with WhatsApp. The first conversation is free.
 
 GrowDev builds your showcase website or online shop: easy to read on a phone, in Arabic, French and English, with a WhatsApp button so your customers can write to you in one tap.
 
@@ -383,7 +383,7 @@ URL: https://growdev.tn/
 
 ## GrowDev | Sites web et ERP Odoo pour entreprises en Tunisie
 
-GrowDev crée votre site vitrine ou votre boutique en ligne et met en place Odoo pour vos ventes, votre stock et vos factures, en Tunisie. Premier échange gratuit.
+GrowDev crée votre site vitrine ou boutique en ligne et met en place Odoo pour vos ventes, votre stock et vos factures, en Tunisie. Premier échange gratuit.
 
 Vendez en ligne. Gérez tout au même endroit.
 
@@ -496,7 +496,7 @@ Ouvrez les Paramètres de Windows, puis Applications, et désinstallez Planifixa
 
 URL: https://growdev.tn/odoo/
 
-GrowDev installe Odoo pour les commerces et distributeurs en Tunisie : ventes, achats, stock et factures au même endroit, avec formation. Premier échange gratuit.
+GrowDev installe Odoo pour commerces et distributeurs en Tunisie : ventes, achats, stock et factures au même endroit, avec formation. Premier échange gratuit.
 
 Odoo est un logiciel de gestion (ERP) qui réunit vos ventes, vos achats, votre stock et vos factures. GrowDev l’installe pour votre activité, forme vos équipes et reste à vos côtés.
 
@@ -561,7 +561,7 @@ Nous formons vos équipes, mettons en place les sauvegardes et la sécurité, pu
 
 URL: https://growdev.tn/websites/
 
-GrowDev crée votre site vitrine ou votre boutique en ligne en Tunisie : lisible sur téléphone, en arabe, français et anglais, avec WhatsApp. Premier échange gratuit.
+GrowDev crée votre site vitrine ou boutique en ligne en Tunisie : lisible sur téléphone, en arabe, français et anglais, avec WhatsApp. Premier échange gratuit.
 
 GrowDev crée votre site vitrine ou votre boutique en ligne : lisible sur téléphone, en arabe, en français et en anglais, avec un bouton WhatsApp pour que vos clients vous écrivent en un geste.
 
@@ -790,7 +790,7 @@ URL: https://growdev.tn/ar/
 - واضح على الهاتف، بالعربية والفرنسية والإنجليزية
 - مرتبط بـ Odoo إن رغبت
 
-## Planifixator — Planifixator: مؤقّت العمل والاستراحة لنظام Windows 11 | GrowDev
+## Planifixator — Planifixator: مؤقّت العمل والاستراحة لـ Windows 11 | GrowDev
 
 URL: https://growdev.tn/ar/planifixator/
 

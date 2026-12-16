@@ -11,6 +11,7 @@ import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { FAQ_COUNT, SERVICES, PROMISES, STORY, PLAN, shownClients, PRODUCT, productPath, productUrl, pageUrl, AI_SEARCH, AI_TRAINING, pagesOf, subPath, subUrl, SERVICE, crumbKey } from "./seo.mjs";
 import { imageSize } from "./imgsize.mjs";
+import { analyticsProblems, analyticsOf, analyticsAttrs, analyticsTextProblems, applyAnalyticsTexts, EVENT_NAMES } from "./analytics.mjs";
 import heroText from "./hero-text.cjs";   // the words of a page's first screen: the same reader as tools/make-og.cjs, which writes them on the share image
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -24,9 +25,16 @@ const PAGES = pagesOf(cfg);   // the Odoo, Websites, Products, Contact and Legal
 const PRODUCTS = Array.isArray(cfg.products) ? cfg.products : [];   // the products with their own page (src/site.json); the build ignores anything that is not a list, so does the checker
 const CLIENTS = Array.isArray(cfg.clients) ? cfg.clients : [];   // the clients (src/site.json); only those with "confirmed": true are shown. The build ignores anything that is not a list, so does the checker
 const DICT = Object.fromEntries(cfg.langs.map((L) => [L.code, JSON.parse(fs.readFileSync(path.join(ROOT, "src/i18n", `${L.code}.json`), "utf8"))]));   // the three source dictionaries: the texts the pages are built from
+const ANALYTICS_TEXT_PROBLEMS = analyticsTextProblems(DICT);
+const ANALYTICS = analyticsOf(cfg);   // the self-hosted Umami of src/site.json "analytics", or null while the visit statistics are off
+applyAnalyticsTexts(ANALYTICS, DICT);   // the same wording the build used (the "<key>.on" texts when the statistics are on)
+const CSP_HOST = ANALYTICS ? " " + ANALYTICS.origin : "";
+const EXPECT_CSP = `default-src 'self'; script-src 'self'${CSP_HOST}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'${CSP_HOST}; base-uri 'self'; form-action 'self'; object-src 'none'`;   // the statistics host is the only addition, and only while the statistics are on
+// The statistics script is the one script that may come from another address (a subdomain of this site); every attribute must be exactly what tools/analytics.mjs writes.
+const isAnalyticsScript = (el, a) => el === "script" && !!ANALYTICS && JSON.stringify(Object.entries(a)) === JSON.stringify(Object.entries(analyticsAttrs(ANALYTICS)));
 
 // Budgets (gzip, per page). Generous on purpose: they exist to catch accidents, not to police every byte.
-const BUDGET = { htmlKB: 45, cssKB: 22, jsKB: 30, ogKB: 200, logoKB: 40, logoMinPx: 200, titleMax: 65, titleMin: 20, descMax: 165, descMin: 70 };
+const BUDGET = { htmlKB: 45, cssKB: 22, jsKB: 30, ogKB: 200, logoKB: 40, logoMinPx: 200, titleMax: 60, titleMin: 20, descMax: 160, descMin: 70 };
 
 const fails = [], warns = [];
 let passed = 0;
@@ -292,6 +300,7 @@ function checkPage(L) {
     if (r.skip) continue;
     if (!check(!r.bad, `${tag} unparsable reference "${ref}"`)) continue;
     if (r.external) {
+      if (isAnalyticsScript(el, a)) continue;   // checked in checkAnalytics()
       const resource = el !== "a" && !(el === "link" && a.rel === "preconnect");
       check(!resource, `${tag} <${el}> loads a resource from another host (${ref}); the CSP only allows this site`);
       continue;
@@ -464,6 +473,7 @@ function checkPage(L) {
   // CSP + no inline code
   const csp = (metas.find((a) => a["http-equiv"] === "Content-Security-Policy") || {}).content || "";
   check(/script-src 'self'/.test(csp) && !/unsafe-eval/.test(csp) && /object-src 'none'/.test(csp) && /base-uri 'self'/.test(csp), `${tag} Content-Security-Policy meta is missing or too loose`);
+  check(csp === EXPECT_CSP, `${tag} Content-Security-Policy should be exactly: ${EXPECT_CSP}`);
   const inline = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)].filter((m) => !/\ssrc=/.test(m[1]) && !/application\/ld\+json/.test(m[1]));
   check(inline.length === 0, `${tag} inline <script> found (blocked by the CSP)`);
   check(!/\son(click|load|error|mouse\w+|key\w+|focus|blur|change|submit)=/i.test(body), `${tag} inline event handler found (blocked by the CSP)`);
@@ -665,7 +675,7 @@ function checkProduct(P, L) {
     const r = resolveRef(rel, ref);
     if (r.skip) continue;
     if (!check(!r.bad, `${tag} unparsable reference "${ref}"`)) continue;
-    if (r.external) { check(el === "a" || (el === "link" && a.rel === "preconnect"), `${tag} <${el}> loads a resource from another host (${ref}); the CSP only allows this site`); continue; }
+    if (r.external) { if (isAnalyticsScript(el, a)) continue; check(el === "a" || (el === "link" && a.rel === "preconnect"), `${tag} <${el}> loads a resource from another host (${ref}); the CSP only allows this site`); continue; }
     if (!check(has(r.file), `${tag} <${el}> points to a missing file: ${ref}`)) continue;
     if (el === "link" || el === "script") checkVersion(tag, ref, r);
     if (r.hash && r.file.endsWith(".html")) check(pageIds(r.file).has(r.hash), `${tag} anchor #${r.hash} does not exist in ${r.file} (from ${ref})`);
@@ -753,6 +763,7 @@ function checkProduct(P, L) {
   // the page as a whole: CSP, no inline code, no leftover placeholder, fonts, dictionary, weight
   const csp = (metas.find((a) => a["http-equiv"] === "Content-Security-Policy") || {}).content || "";
   check(/script-src 'self'/.test(csp) && !/unsafe-eval/.test(csp) && /object-src 'none'/.test(csp) && /base-uri 'self'/.test(csp) && /default-src 'self'/.test(csp), `${tag} Content-Security-Policy meta is missing or too loose (the video is served from this site, so default-src 'self' covers it)`);
+  check(csp === EXPECT_CSP, `${tag} Content-Security-Policy should be exactly: ${EXPECT_CSP}`);
   check([...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)].filter((m) => !/\ssrc=/.test(m[1]) && !/application\/ld\+json/.test(m[1])).length === 0, `${tag} inline <script> found (blocked by the CSP)`);
   check(!/\son(click|load|error|mouse\w+|key\w+|focus|blur|change|submit)=/i.test(body), `${tag} inline event handler found (blocked by the CSP)`);
   check(!/\{\{|\}\}/.test(html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, "")), `${tag} unreplaced {{placeholder}} left in the page`);
@@ -849,6 +860,7 @@ function checkSubpage(pg, L) {
   check(metas.some((a) => a.charset) && (meta("viewport") || "").includes("width=device-width"), `${tag} charset and responsive viewport meta are required`);
   check(meta("robots") === undefined || !/noindex/i.test(meta("robots")), `${tag} page is set to noindex`);
   check(/default-src 'self'/.test(meta("Content-Security-Policy") || metas.map((a) => a.content).join(" ")), `${tag} the Content-Security-Policy meta tag is missing`);
+  check(((metas.find((a) => a["http-equiv"] === "Content-Security-Policy") || {}).content || "") === EXPECT_CSP, `${tag} Content-Security-Policy should be exactly: ${EXPECT_CSP}`);
   const title = textOf((head.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || ""), desc = meta("description") || "";
   check(title.length >= BUDGET.titleMin && title.length <= BUDGET.titleMax, `${tag} title is ${title.length} characters (want ${BUDGET.titleMin}-${BUDGET.titleMax}): "${title}"`);
   check(desc.length >= BUDGET.descMin && desc.length <= BUDGET.descMax, `${tag} description is ${desc.length} characters (want ${BUDGET.descMin}-${BUDGET.descMax})`);
@@ -930,7 +942,7 @@ function checkSubpage(pg, L) {
     const r = resolveRef(rel, ref);
     if (r.skip) continue;
     if (!check(!r.bad, `${tag} unparsable reference "${ref}"`)) continue;
-    if (r.external) { check(m[1] === "a", `${tag} <${m[1]}> loads a resource from another host (${ref}); the CSP only allows this site`); continue; }
+    if (r.external) { if (isAnalyticsScript(m[1], a)) continue; check(m[1] === "a", `${tag} <${m[1]}> loads a resource from another host (${ref}); the CSP only allows this site`); continue; }
     if (!check(has(r.file), `${tag} <${m[1]}> points to a missing file: ${ref}`)) continue;
     if (m[1] === "link" || m[1] === "script") checkVersion(tag, ref, r);
     if (r.hash && r.file.endsWith(".html")) check(pageIds(r.file).has(r.hash), `${tag} anchor #${r.hash} does not exist in ${r.file} (from ${ref})`);
@@ -940,7 +952,7 @@ function checkSubpage(pg, L) {
     check(textOf(m[3]) || a["aria-label"] || a.title || /<img[^>]*\salt="[^"]+"/.test(m[3]), `${tag} <${m[1]}> without an accessible name: ${m[0].slice(0, 90).replace(/\s+/g, " ")}`);
   }
   for (const m of body.matchAll(/<img\b[^>]*>/g)) { const a = parseAttrs(m[0]); check("alt" in a && a.width && a.height, `${tag} <img> needs alt, width and height: ${m[0].slice(0, 80)}`); }
-  const scripts = [...html.matchAll(/<script\b[^>]*\ssrc="([^"]+)"/g)].map((m) => m[1].split("?")[0].split("/").pop());
+  const scripts = [...html.matchAll(/<script\b[^>]*\ssrc="([^"]+)"/g)].filter((m) => !(ANALYTICS && m[1] === ANALYTICS.src)).map((m) => m[1].split("?")[0].split("/").pop());   // the statistics script is checked in checkAnalytics()
   const wantScripts = ["boot.js", `dict-${L.code}.js`, "i18n.js", "ui.js", "theme.js", ...(pg.reel ? ["reel.js"] : []), "main.js"];
   check(JSON.stringify(scripts) === JSON.stringify(wantScripts), `${tag} scripts should be ${wantScripts.join(", ")} in this order (found ${scripts.join(", ")}). reel.js belongs to the page with an animated overview ("reel" in src/site.json) and to no other`);
   const sheets = links.filter((a) => a.rel === "stylesheet").map((a) => (a.href || "").split("?")[0].split("/").pop()), wantSheets = ["styles.css", ...(pg.reel ? ["reel.css"] : [])];
@@ -1096,6 +1108,50 @@ function checkPagesConfig() {
   }
 }
 
+// ---------- visit statistics: either off, or exactly the one self-hosted Umami script of src/site.json (see tools/analytics.mjs) ----------
+function checkAnalytics() {
+  const problems = analyticsProblems(cfg);
+  check(problems.length === 0, `src/site.json "analytics": ${problems.join("; ")}`);
+  check(ANALYTICS_TEXT_PROBLEMS.length === 0, `src/i18n: ${ANALYTICS_TEXT_PROBLEMS.join("; ")}`);
+  const pagesFound = [];
+  (function walk(dir) {
+    for (const e of fs.readdirSync(path.join(SITE, dir), { withFileTypes: true })) {
+      const rel = dir ? `${dir}/${e.name}` : e.name;
+      if (e.isDirectory()) { if (!(dir === "" && e.name === "assets")) walk(rel); } else if (e.name.endsWith(".html")) pagesFound.push(rel);
+    }
+  })("");
+  const OFF_CLAIMS = /aucun outil de mesure d’audience|aucun traceur|no visitor statistics tool|no trackers|ولا أداة لقياس الزيارات|ولا أدوات تتبّع/i;
+  for (const f of pagesFound) {
+    const html = read(f), is404 = f === "404.html";
+    const tags = [...html.matchAll(/<script\b[^>]*>/g)].map((m) => parseAttrs(m[0])).filter((a) => "data-website-id" in a);
+    const want = ANALYTICS && !is404 ? 1 : 0;
+    check(tags.length === want, `${f}: ${ANALYTICS ? "expected the visit-statistics script once" : "the visit statistics are off (src/site.json \"analytics\" is empty), but a tracking script is in the page"} (found ${tags.length})`);
+    if (want && tags.length === 1) {
+      check(isAnalyticsScript("script", tags[0]), `${f}: the statistics script must have exactly the attributes tools/analytics.mjs writes (src, website id, data-domains, Do Not Track, no search or hash)`);
+      check(/data-website-id/.test((html.match(/<head>[\s\S]*?<\/head>/) || [""])[0]), `${f}: the statistics script belongs in <head>`);
+    }
+    const events = [...html.matchAll(/\sdata-umami-event(?:-[\w-]+)?="[^"]*"/g)].map((m) => m[0]);
+    if (!ANALYTICS) check(events.length === 0 && !/data-umami/.test(html), `${f}: click events (data-umami-…) are in the page while the visit statistics are off`);
+    else if (!is404) {
+      for (const m of html.matchAll(/<a\b[^>]*>/g)) {
+        const a = parseAttrs(m[0]);
+        const wa = /^https:\/\/wa\.me\//.test(a.href || ""), mail = a.id === "mail-cta";
+        if (wa) check(a["data-umami-event"] === "whatsapp-click" && ["final", "phone-bar", "footer", "contact-page"].includes(a["data-umami-event-place"]), `${f}: a WhatsApp link should report "whatsapp-click" with its place: ${m[0].slice(0, 90)}`);
+        if (mail) check(a["data-umami-event"] === "email-click" && a["data-umami-event-place"] === "final", `${f}: the e-mail button should report "email-click": ${m[0].slice(0, 90)}`);
+        if (a["data-umami-event"] !== undefined) check(EVENT_NAMES.includes(a["data-umami-event"]), `${f}: unknown click event "${a["data-umami-event"]}"`);
+      }
+    }
+  }
+  // the wording must follow the setting: a page never says "no statistics" while the script runs, nor names Umami while it is off
+  const texts = [...pagesFound.filter((f) => !f.startsWith("404")), "llms.txt", "llms-full.txt"].map((f) => [f, withoutCode(read(f))]);
+  for (const [f, t] of texts) {
+    if (ANALYTICS) check(!OFF_CLAIMS.test(t), `${f}: still says there is no statistics tool or tracker, but the visit statistics are on`);
+    else check(!/Umami/i.test(t), `${f}: names Umami, but the visit statistics are off`);
+  }
+  if (ANALYTICS) for (const f of pagesFound.filter((f) => /(^|\/)legal\/index\.html$/.test(f))) check(read(f).includes(`<code dir="ltr">${ANALYTICS.host}</code>`) && /Umami/.test(read(f)), `${f}: the legal notice must name Umami and ${ANALYTICS.host}`);
+}
+
+checkAnalytics();
 for (const L of cfg.langs) checkPage(L);
 for (const P of PRODUCTS) for (const L of cfg.langs) checkProduct(P, L);
 checkPagesConfig();

@@ -4,7 +4,7 @@ The site of **GrowDev** (Tunisia): **Odoo ERP** and **websites and online shops*
 
 Live address: **https://growdev.tn/** · French `/` · Arabic `/ar/` (right-to-left) · English `/en/`
 
-No framework, no runtime dependencies, no cookies, no third-party requests. A zero-dependency Node script turns a few templates and three dictionaries into **21 real HTML pages** (7 pages × 3 languages: the home page, Odoo, Websites, Products, Contact, Legal notice, Planifixator).
+No framework, no runtime dependencies, no cookies, no third-party requests (the optional visit counter is self-hosted on the site's own domain, off until configured: `docs/ANALYTICS.md`). A zero-dependency Node script turns a few templates and three dictionaries into **21 real HTML pages** (7 pages × 3 languages: the home page, Odoo, Websites, Products, Contact, Legal notice, Planifixator).
 
 **What a visitor sees.** The home page says in one screen what GrowDev sells and offers one button (WhatsApp or e-mail, never a form). Then two services, a short animated story that follows one order from the web shop to Odoo to the customer's phone ("Follow one order"), how a project goes, who is behind GrowDev, six questions, and the last call. The animation is an extra: the same four pictures are plain HTML on a phone, with "reduce motion", and without JavaScript. The Odoo page and the Websites page each have a second one, a 15-second film in a dark panel (`#ecosysteme`): nine modules (Odoo: customers, sales, shop, till, stock, purchasing, invoicing, team, reports; Websites: website, shop, languages, WhatsApp, payment, search, link with Odoo, speed, phone-ready) connect around one hub (the word "odoo" redrawn, or GrowDev's own mark) and four of them light up in turn; without JavaScript, or with "reduce motion", the panel shows its last card, with the same words. The look is flat and light (Manrope; IBM Plex Sans Arabic on the Arabic pages), with a dark theme behind the sun/moon button in the header, which switches with a wave that starts at the button. The visitor's two choices (theme, language) are kept on their device (`localStorage`: `gd-theme`, `gd-lang`; no cookie).
 
@@ -24,9 +24,9 @@ You need Node 18 or newer, or Docker. Nothing else to install.
 
 ```bash
 node tools/build.mjs          # src/ → site/   (fails if a translation is missing or inconsistent)
-node tools/check.mjs          # about 6,000 checks: SEO, links, accessibility basics, CSP, the design rules, size budgets (fails the deploy)
+node tools/check.mjs          # about 6,350 checks: SEO, links, accessibility basics, CSP, the design rules, size budgets (fails the deploy)
 npm run serve                 # preview at http://localhost:8080  (needs python3)
-bash tools/verify-launch.sh   # tests the LIVE site (about 250 checks); after every deploy the "Live check" workflow runs it for you
+bash tools/verify-launch.sh   # tests the LIVE site (about 250 checks, visit statistics included); after every deploy the "Live check" workflow runs it for you
 ```
 
 Without Node on your PC (Windows, PowerShell), run the same two commands in Docker, from the project folder:
@@ -50,6 +50,7 @@ docker run --rm -v "${PWD}:/app" -w /app node:22-alpine node tools/check.mjs
 | The overview films (Odoo and Websites pages; a third page is one more entry) | `"reels"` in `src/site.json` (the modules and where they sit), `"reel"` in the page's entry, the `odoo.reel.*`, `web.reel.*` and shared `reel.*` keys, the drawings in `src/partials/reel-icons.html`, the markup in `tools/build.mjs` (`reelSection`), the look in `site/assets/css/reel.css` and the movement in `site/assets/js/reel.js`. `docs/ARCHITECTURE.md` §6.10 |
 | The animated order story | `site/assets/js/story.js` and the block "Home: 3" of `styles.css`. The window size at which it starts (1024 × 600 px) is written in both and the checker compares them |
 | **Client logos** (shown under the first button only when the client has agreed) | `"clients"` in `src/site.json` and the file in `site/assets/img/clients/`. Today every client is `"confirmed": false`, so no logo is shown. `docs/LOGOS.md` |
+| **Visit statistics** (self-hosted Umami, off while empty) | `"analytics"` in `src/site.json`: `umami.src` and `umami.websiteId`, both or neither. `docs/ANALYTICS.md` says how to set up the server first |
 | WhatsApp number, founder, profiles, **site address (`url`)**, languages, the legal notice's registration details, whether AI training crawlers are allowed | `src/site.json` (an empty value leaves the item out) |
 | The contact **e-mail address** | `"email"` in `src/site.json` **and** the address written in `src/partials/final.html`, `src/partials/footer.html`, `src/contact.template.html` and `site/404.html`. The check names any file that still has the old one |
 | Which theme a first-time visitor sees (`"defaultTheme"`: `"light"` now, `"dark"` or `"system"`) and the browser-bar colours | `src/site.json`, then build |
@@ -79,7 +80,7 @@ Each image carries the address it was made for and a fingerprint of the first sc
 ```
 src/                  sources: templates (home, service, products, contact, legal, product), partials, translations, site facts (site.json)
 site/                 what gets published: generated pages and files, plus the hand-written css, js, fonts and pictures
-tools/                build.mjs · check.mjs · seo.mjs · imgsize.mjs · hero-text.cjs · make-og.cjs · og.html · verify-launch.sh
+tools/                build.mjs · check.mjs · seo.mjs · analytics.mjs · imgsize.mjs · hero-text.cjs · make-og.cjs · og.html · verify-launch.sh
 docs/                 documentation (see below)
 .github/workflows/    pages.yml (build → check → deploy to GitHub Pages) · live-check.yml (tests the live site after each deploy and every Monday)
 branding/             the original logo file
@@ -91,17 +92,20 @@ Push to `main`. GitHub Actions builds, runs the checks and deploys in about a mi
 
 ## Documentation
 
-Start with **HANDOVER**, then **ARCHITECTURE**. The documents marked *snapshot* describe the single-page site of November 2026 (hero chart, project builder, simulator, situation guide, technical profile, technology logos, clients carousel). The redesign of December 2026 removed those parts; each snapshot starts with a note saying what still applies.
+Start with **HANDOVER**, then **ARCHITECTURE**. An assistant also reads **`CLAUDE.md`** (the working rules). The documents marked *snapshot* describe the single-page site of November 2026 (hero chart, project builder, simulator, situation guide, technical profile, technology logos, clients carousel). The redesign of December 2026 removed those parts; each snapshot starts with a note saying what still applies.
 
 | File | What it is |
 |---|---|
+| [CLAUDE.md](CLAUDE.md) | The working rules for an AI assistant on this repository: commands, what never to do, SEO, statistics, Search Console and Sentry workflows, QA and deployment |
+| [docs/ANALYTICS.md](docs/ANALYTICS.md) | The visit statistics: privacy design, how to switch them on (server first), the two events, the monthly reading routine |
+| [docs/SEO-AUDIT.md](docs/SEO-AUDIT.md) | The SEO, GEO, AEO, analytics and production audit of 14 to 15 Dec 2026: findings by severity, what was fixed, what is left |
 | [docs/HANDOVER.md](docs/HANDOVER.md) | **Where the project stands**: what exists, what was decided, the open tasks, the questions for the owner, the rules and traps. Read first |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Principles, how the site is built, security, performance (measured), the design system, the checker, the roadmap |
 | [docs/LOGOS.md](docs/LOGOS.md) | Client logos: when one may be shown, how to add one, how it is drawn and checked |
 | [docs/PLANIFIXATOR.md](docs/PLANIFIXATOR.md) | The Planifixator pages: where the facts and the text live, the download address, how to add a second product, the open questions |
 | [docs/DEPLOY.md](docs/DEPLOY.md) | Publishing on `growdev.tn` (GitHub Pages, OVHcloud DNS and mail), commands, Search Console, AI-crawler policy, troubleshooting |
 | [docs/INFRA-AUDIT.md](docs/INFRA-AUDIT.md) | Infrastructure audit of 19 Nov 2026 (domain, DNS, mail, HTTPS, headers, performance): what was measured and what to re-run |
-| [docs/SEO-GEO-AEO.md](docs/SEO-GEO-AEO.md) | *Snapshot.* What is built in for search engines and AI assistants, the no-price principle, launch checklist, off-page signals |
+| [docs/SEO-GEO-AEO.md](docs/SEO-GEO-AEO.md) | *Snapshot, header refreshed 15 Dec.* What is built in for search engines and AI assistants, the no-price principle, launch checklist, off-page signals |
 | [docs/REAL-WORLD-TESTING.md](docs/REAL-WORLD-TESTING.md) | *Snapshot.* How to test the live site as visitors, search engines and AI assistants meet it: phones, screen readers, share previews, mail, Search Console, PageSpeed, AI prompts, five real people |
 | [docs/UX-AUDIT.md](docs/UX-AUDIT.md) | *Snapshot.* UX/UI audit of 15 Nov 2026 and its addenda (evidence: accessibility scan, contrast, layout, speed) |
 | [docs/MARKETING-PLAN.md](docs/MARKETING-PLAN.md) | *Snapshot.* One-page marketing plan after Allan Dib's book, with only true claims, and how to measure without trackers |

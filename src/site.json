@@ -12,6 +12,7 @@
   "repo": "https://github.com/growdev-tn/growdev-tn.github.io",
   "profiles": { "github": "https://github.com/aziz-art", "linkedin": "https://www.linkedin.com/in/chaibi-mohamed-aziz/" },
   "whatsapp": "21625135166",
+  "analytics": { "umami": { "src": "", "websiteId": "" } },
   "clients": [
     { "name": "Bonayaty", "logo": "bonayaty.webp", "confirmed": false },
     { "name": "Hijabella", "logo": "hijabella.webp", "confirmed": false },

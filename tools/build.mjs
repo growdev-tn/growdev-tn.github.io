@@ -17,6 +17,7 @@ import { execSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { jsonLd, productJsonLd, pageJsonLd, sitemap, robots, llms, llmsFull, pageUrl, productPath, productUrl, pagesOf, subPath, subUrl, crumbKey } from "./seo.mjs";
 import { imageSize } from "./imgsize.mjs";
+import { analyticsProblems, analyticsOf, analyticsHead, analyticsTextProblems, applyAnalyticsTexts, eventAttrs } from "./analytics.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -121,17 +122,26 @@ function lastmod() {
 const LASTMOD = lastmod();
 
 // ---------- dictionary checks ----------
-const baseKeys = Object.keys(D.fr);
+const allKeys = Object.keys(D.fr);   // includes the "<key>.on" wordings used when the visit statistics are on (see tools/analytics.mjs)
 const vars = (s) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(",");
 const tags = (s) => [...s.matchAll(/<\/?(\w+)/g)].map((m) => m[1]).join(",");
 for (const l of cfg.langs) {
-  for (const k of baseKeys) {
+  for (const k of allKeys) {
     if (!(k in D[l.code])) { fail(`${l.code}: missing key "${k}"`); continue; }
     if (vars(D.fr[k]) !== vars(D[l.code][k])) fail(`${l.code}: placeholders differ for "${k}"`);
     if (tags(D.fr[k]) !== tags(D[l.code][k])) fail(`${l.code}: HTML tags differ for "${k}"`);
   }
   for (const k of Object.keys(D[l.code])) if (!(k in D.fr)) fail(`${l.code}: unknown key "${k}"`);
 }
+
+// ---------- visit statistics (src/site.json "analytics"; off while it is empty) ----------
+// On: the footer and the legal notice use their "<key>.on" wording, the head gets the one script and the CSP its host, the buttons report their clicks. Off: nothing changes.
+for (const p of analyticsProblems(cfg)) fail(p);
+for (const p of analyticsTextProblems(D)) fail(p);
+const ANALYTICS = analyticsOf(cfg);
+applyAnalyticsTexts(ANALYTICS, D);
+const baseKeys = Object.keys(D.fr);
+const SHARED_VALS = { ...analyticsHead(ANALYTICS), evMail: eventAttrs(ANALYTICS, "email-click", "final"), evMailFoot: eventAttrs(ANALYTICS, "email-click", "footer") };   // placeholders every page can use
 
 // ---------- page generation ----------
 const rel = (from, to) => {
@@ -186,7 +196,8 @@ function translate(html, L, tr) {
 
 // The last steps for every page: fill the {{placeholders}}, version the stylesheets and scripts, check the result, write the file.
 function finish(html, L, vals, file) {
-  html = html.replace(/\{\{(\w+)\}\}/g, (m, k) => { if (!(k in vals)) { fail(`${L.code}: unknown placeholder ${m}`); return m; } return vals[k]; });
+  const all = { ...SHARED_VALS, ...vals };
+  html = html.replace(/\{\{(\w+)\}\}/g, (m, k) => { if (!(k in all)) { fail(`${L.code}: unknown placeholder ${m}`); return m; } return all[k]; });
   html = versionCodeRefs(html, L.code);
 
   // sanity checks on the final page
@@ -210,9 +221,9 @@ function whatsapp(tr, textKey) {
   const parts = { waButton: tr("contact.wa"), quickWa: tr("quick.wa"), footWa: tr("foot.wa") };
   if (!href) return { waButton: "", quickWa: "", footWa: "" };
   return {
-    waButton: `<a class="btn btn-primary btn-lg" href="${href}" rel="noopener">${chatIcon}<span>${esc(parts.waButton)}</span></a>`,
-    quickWa: `<a class="btn btn-ghost" href="${href}" rel="noopener">${chatIcon}<span>${esc(parts.quickWa)}</span></a>`,
-    footWa: `<li><a href="${href}" rel="noopener" dir="ltr">${esc(parts.footWa)}</a></li>`
+    waButton: `<a class="btn btn-primary btn-lg" href="${href}" rel="noopener"${eventAttrs(ANALYTICS, "whatsapp-click", "final")}>${chatIcon}<span>${esc(parts.waButton)}</span></a>`,
+    quickWa: `<a class="btn btn-ghost" href="${href}" rel="noopener"${eventAttrs(ANALYTICS, "whatsapp-click", "phone-bar")}>${chatIcon}<span>${esc(parts.quickWa)}</span></a>`,
+    footWa: `<li><a href="${href}" rel="noopener" dir="ltr"${eventAttrs(ANALYTICS, "whatsapp-click", "footer")}>${esc(parts.footWa)}</a></li>`
   };
 }
 
@@ -556,7 +567,7 @@ function renderPage(pg, L) {
   }).join("\n      ");
 
   // the contact page: the WhatsApp line of the list of ways to reach us (left out when no number is set)
-  const factWa = pg.kind === "contact" && cfg.whatsapp ? row(tr(dk("k2")), `<a href="${waHref(tr(dk("wa.text")))}" rel="noopener" dir="ltr">${waDisplay(cfg.whatsapp)}</a>`) : "";
+  const factWa = pg.kind === "contact" && cfg.whatsapp ? row(tr(dk("k2")), `<a href="${waHref(tr(dk("wa.text")))}" rel="noopener" dir="ltr"${eventAttrs(ANALYTICS, "whatsapp-click", "contact-page")}>${waDisplay(cfg.whatsapp)}</a>`) : "";
 
   // the legal page: who publishes the site; the lines the company has not filled in ("legal" in src/site.json) are left out
   let legalRows = "";

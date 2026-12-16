@@ -1,6 +1,6 @@
 # GrowDev site: architecture constitution
 
-Version: 1.2 | Date: 2026-12-12 | Author: Aziz Chaibi (with Claude). Replaces version 0.4 of 18 Nov 2026, which described the single-page site that the redesign of December 2026 replaced. Version 1.1 adds the animated overview of the Odoo page (§6.10); version 1.2 gives the Websites page the same film, with GrowDev's own mark in the centre.
+Version: 1.3 | Date: 2026-12-15 | Author: Aziz Chaibi (with Claude). Replaces version 0.4 of 18 Nov 2026, which described the single-page site that the redesign of December 2026 replaced. Version 1.1 adds the animated overview of the Odoo page (§6.10); version 1.2 gives the Websites page the same film, with GrowDev's own mark in the centre; version 1.3 adds the optional self-hosted visit statistics (§1, §3, `docs/ANALYTICS.md`) and the audit of 15 Dec (`docs/SEO-AUDIT.md`).
 
 Written with the *dev-architect* method: constitution first, then architecture, security, performance, the share images, the design system and the checker. The discovery questions are answered by the brief:
 
@@ -11,7 +11,7 @@ Written with the *dev-architect* method: constitution first, then architecture, 
 | Scale | Low traffic with spikes (a shared link on WhatsApp or LinkedIn) |
 | Team and budget | One developer; no hosting budget |
 | Deployment | GitHub Pages from GitHub Actions at `https://growdev.tn/` (domain, DNS zone and mailbox at OVHcloud; organization `growdev-tn`, repository `growdev-tn.github.io`) |
-| Compliance | The site collects no personal data (§3) |
+| Compliance | The site collects no personal data (§3); the one optional exception is the self-hosted visit counter, described in §3 and `docs/ANALYTICS.md` |
 
 ---
 
@@ -24,7 +24,7 @@ A fast, accessible site that tells an owner who does not work in IT, in one scre
 ### Core principles
 
 1. **Readable without JavaScript.** Every page is prerendered HTML. Scripts add behaviour, never content. The animated order story is a layer over four plain pictures that are already in the page, and the Odoo overview film is a layer over a finished card and a list of words that are already in the page.
-2. **No runtime dependencies, no third-party requests.** No framework, CDN, analytics or web-font service. (Privacy, speed, security, nothing to patch.)
+2. **No runtime dependencies, no third-party requests.** No framework, CDN, third-party analytics or web-font service. (Privacy, speed, security, nothing to patch.) **One optional exception, since 15 Dec 2026:** a visit counter that GrowDev hosts itself, on a subdomain of the site's own domain (`stats.growdev.tn`). It is not a third party: the visitor's browser talks to GrowDev's own server. It is off until `src/site.json` names its address, and the build refuses any address that is not a subdomain of the site's domain.
 3. **One source of truth.** `src/` generates everything. Generated files are output; nobody edits them by hand.
 4. **Three languages are equal.** Same keys, same structure; the build fails if a key, a placeholder or an HTML tag differs between languages. Arabic is right-to-left by design, not a mirror afterthought.
 5. **Say less.** One offer and one action per screen; short sections; plain words. The checker fails IT jargon where a visitor reads first.
@@ -40,10 +40,10 @@ A fast, accessible site that tells an owner who does not work in IT, in one scre
 | Hosting | GitHub Pages: static files only, no custom response headers, no server logic |
 | Address | `https://growdev.tn/`, set once as `url` in `src/site.json`, next to `email` and `legacyHosts` (the earlier hosts, forbidden anywhere in the built site). For a custom domain the build writes `site/CNAME` itself; GitHub ignores it for Actions deployments (the domain is set in Settings → Pages) and the checker keeps it equal to the host |
 | Price | None published (25 Nov 2026): it depends on the client and on the project. The site names currencies ("quote in DT, in € or $") but never an amount; the checker enforces it |
-| Data | No cookies, no personal data stored or sent, no form. Two `localStorage` keys only, each written when the visitor clicks the matching control: `gd-lang` (language link) and `gd-theme` (light/dark button). The checker fails the build if any other key, a cookie or a network call appears in the scripts, and compares the keys with what the legal page says |
+| Data | No cookies, no form. Two `localStorage` keys only, each written when the visitor clicks the matching control: `gd-lang` (language link) and `gd-theme` (light/dark button). The checker fails the build if any other key, a cookie or a network call appears in the scripts, and compares the keys with what the legal page says. With the optional visit statistics off, no personal data is stored or sent. With them on, Umami receives the page, referrer, browser, system, screen class, country and language of each visit (no cookie, nothing stored in the browser, Do Not Track respected, no search string or `#hash`) and the legal page says so |
 | Contact | WhatsApp and e-mail links only (subject and body prefilled at build time). No form endpoint |
 | Browsers | Current evergreen browsers (2022 onward). The FAQ's one-at-a-time behaviour (`<details name>`) needs Chrome 120, Safari 17.2 or Firefox 130; older browsers simply allow several answers open |
-| Must not | Load anything from another host; add a cookie banner; claim unverifiable facts |
+| Must not | Load anything from another host (the one exception: the site's own statistics subdomain, when switched on); add a cookie banner; claim unverifiable facts |
 
 ### Definition of done (every change)
 
@@ -71,7 +71,7 @@ A fast, accessible site that tells an owner who does not work in IT, in one scre
 | Images | PNG · WebP · SVG | **WebP and SVG for the page, JPEG for share images** | Smallest sizes; share images 70 to 102 KB each for reliable chat previews |
 | Small pictures (web shop, Odoo, stock, tracking, phone) | Image files · screenshots · HTML and CSS | **HTML and CSS drawn by the build (`mockShop`, `mockOdoo`, `mockStock`, `mockTrack`, `mockPhone`)** | They follow the language and the theme, weigh nothing, stay sharp at any size, and cannot show real data (grey bars stand for names and amounts) |
 | CI/CD | Manual upload · Actions | **GitHub Actions: build, check, deploy; a second workflow tests the live site** | A broken page never goes live, and a lapsed certificate or a changed record is noticed within a week |
-| Analytics | Google Analytics · privacy analytics · none | **None on the site**; Search Console and Bing for search data | Keeps the "no cookies, no trackers" promise; enquiries are counted from messages ("how did you hear about us?") |
+| Analytics | Google Analytics · a cloud privacy analytics (Umami Cloud, Plausible) · self-hosted Umami · none | **Self-hosted Umami, cookieless, on `stats.<domain>`, off until its server exists** (owner's decision of 14 Dec 2026; before that: none); Search Console and Bing for search data | Cloud services are third parties (a request to someone else's server, a privacy text to maintain); Google Analytics also sets cookies. A self-hosted counter on the site's own domain keeps "no cookie, no third-party request" true and answers the questions a small business needs (which page, which language, which button). Enquiries are still also counted from messages ("how did you hear about us?"). Sentry was rejected: the site has no backend and no network JavaScript (`docs/SEO-AUDIT.md` §5) |
 
 **Decision record: React and Tailwind.** For a public site that must rank in search and be quoted by AI assistants, client-rendered React would hide content behind JavaScript, add a runtime and a build chain, and gain nothing. What was kept from the *web-artifacts-builder* skill is its design discipline: no centred-everything layouts, no purple gradients, no uniform rounded cards, no default fonts.
 
@@ -86,7 +86,7 @@ A fast, accessible site that tells an owner who does not work in IT, in one scre
 ```
  src/*.template.html  (home, service, products, contact, legal, product)
  src/partials/*.html  (head, header, icons, footer, final, quick)  ─┐
- src/i18n/{fr,ar,en}.json  (502 keys each, identical)               ├─► tools/build.mjs ─┬─► site/index.html · ar/ · en/        home
+ src/i18n/{fr,ar,en}.json  (502 keys each, identical; 508 in the source files, see below)               ├─► tools/build.mjs ─┬─► site/index.html · ar/ · en/        home
  src/site.json  (address, e-mail, pages, products, clients, …)      │   (strict: fails   ├─► site/{odoo,websites,products,contact,legal}/ × 3 languages
  tools/seo.mjs  (JSON-LD, sitemap, robots, llms)                    ┘    on any gap)      ├─► site/planifixator/ × 3 languages (a product page)
                                                                                            ├─► site/assets/js/dict-{fr,ar,en}.js   the runtime strings
@@ -108,7 +108,7 @@ A fast, accessible site that tells an owner who does not work in IT, in one scre
 |---|---|---|
 | Templates | `src/index.template.html` (home), `service`, `products`, `contact`, `legal`, `product` | `data-i18n="key"` shells, `data-i18n-attr="attr:key"`, `{{placeholder}}` filled by `tools/build.mjs`, `<!--include:name-->` for partials. One template per page *kind* |
 | Partials | `src/partials/{head,header,icons,footer,final,quick}.html` | Shared by every page: the head, the header, the icon sprite, the footer, the last call, the phone bar. Written once. `src/partials/reel-icons.html` is the exception: the nine module glyphs and the hub mark of the overview film; the build copies into a page only the symbols its film uses |
-| Dictionaries | `src/i18n/{fr,ar,en}.json`, flat keys | Same keys in all three (502 each); same `{vars}` and tags. Families: `meta`, `ld`, `nav`, `quick`, `hero`, `mock`, `svc`, `story`, `how`, `trust`, `p1`–`p4`, `faq`, `contact`, `foot`, `theme`, `reel`, `odoo`, `web`, `products`, `cpage`, `legal`, `plx`, `prod`, `bc` |
+| Dictionaries | `src/i18n/{fr,ar,en}.json`, flat keys | Same keys in all three (508 in the source files, 502 in the built dictionaries: six `<key>.on` texts per language are the wording for "visit statistics on" and replace their base key when the setting is filled; they are removed from the built dictionaries either way); same `{vars}` and tags. Families: `meta`, `ld`, `nav`, `quick`, `hero`, `mock`, `svc`, `story`, `how`, `trust`, `p1`–`p4`, `faq`, `contact`, `foot`, `theme`, `reel`, `odoo`, `web`, `products`, `cpage`, `legal`, `plx`, `prod`, `bc` |
 | Site facts | `src/site.json` | `url`, `email`, `legacyHosts`, `allowAiTraining`, `defaultTheme`, `themeColor`, `name`, `founder`, `xDefault`, `sameAs`, `repo`, `profiles` (github, linkedin), `whatsapp`, `clients`, `pages`, `reels`, `legal`, `products`, `langs`, `preload`, `runtimeKeys`. Empty means "leave it out"; the build validates their shape and the checker verifies the pages |
 | Pages | `src/site.json` → `pages`: `{ id, folder, kind, dict, xid, xLink, stage, reel }` | `kind` picks the template (`service`, `products`, `contact`, `legal`); `dict` is the key family; for a service page `xid` names its extra block (`diagnostic`, `liaison-odoo`), `xLink` the page its button leads to, `stage` the small pictures in its first screen, and `reel` the overview film shown between `#gains` and `#contenu` (an id from `reels`). A new page of an existing kind is one entry plus its keys |
 | Overview films | `src/site.json` → `reels` | `{ hub, modules: [{ id, glyph, tone, a, r, z, s }], highlights }`: each module's glyph, colour tone and place in space (angle, radius, depth, size), and which four or so light up, in order. `hub` names the centre disc (`odoo`: the word, redrawn; `growdev`: GrowDev's own mark in teal); it is also written on the panel as `data-hub`, which `reel.css` reads for the disc's colours. The words are the page's `<dict>.reel.*` keys. §6.10 |
@@ -147,7 +147,7 @@ There are no accounts, no database, no uploads, no forms and no secrets, so the 
 | Authentication | None |
 | Personal data | None collected. The contact links open the visitor's own WhatsApp or mail app with a prefilled message; nothing passes through the site. Only `gd-lang` and `gd-theme` (the two choices the visitor made) are stored locally |
 | Transport | HTTPS by GitHub Pages, *Enforce HTTPS* on (verified 24 Nov) |
-| CSP | Set by `<meta>`: `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'`. No inline scripts, no `eval`. The checker enforces it |
+| CSP | Set by `<meta>`: `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'`. No inline scripts, no `eval`. **With the visit statistics on, exactly one origin is added to `script-src` and to `connect-src` (`https://stats.<domain>`) and nothing else changes.** The checker compares the whole policy, character by character, on every page, in both states |
 | Output handling | No script reads visitor input. Page HTML comes only from our own dictionaries at build time; the scripts write no text except the theme announcement (`textContent`) |
 | Supply chain | No runtime dependencies. The build tool has none. Playwright is used only on a developer machine for share images. Actions are pinned to major versions (`actions/checkout` v6 and the Pages actions) and updated by Dependabot |
 | DNS and domain | `growdev.tn` is registered at OVHcloud. The zone holds the website records (four `A` and four `AAAA` on the bare domain, `www` as a `CNAME` to `growdev-tn.github.io.`), the mail records of the MX Plan mailbox (`MX`, SPF, DMARC) and the proofs of ownership (`TXT`). Rules: no wildcard record; delete the old OVH hosting records so that no foreign address sits next to GitHub's; verify the domain in GitHub (organization Settings → Pages) so that nobody else can claim it; a `CAA` record, if any, must allow `letsencrypt.org`; mail records are never edited for a website change. The `.tn` registry does not offer DNSSEC (OVH panel). The mail of `werchti.tn` (Zimbra) is a different system and is unrelated to this site. Details and findings: `docs/INFRA-AUDIT.md` |
@@ -158,7 +158,7 @@ There are no accounts, no database, no uploads, no forms and no secrets, so the 
 
 **Improvement for later.** The inline `style="--d:N"` attributes (animation delays; 12 on the French home page, up to 17 on the Planifixator page) are why `style-src` still allows `'unsafe-inline'`. Moving them to classes would let the CSP drop it. Scripts are already strict, which is the part that matters most.
 
-**Privacy note.** With no cookies, analytics or forms, the site itself processes no personal data. If you add any of them, review Tunisian personal-data rules (organic law 2004-63) and the data-protection authority's requirements with a lawyer first. The legal page (`legal.*`) must keep saying what the scripts really store; the checker compares them.
+**Privacy note.** With no cookies, no statistics and no forms, the site itself processes no personal data. With the optional statistics on, the self-hosted Umami processes the visit data listed under "Data" in §1 (no cookie); `docs/ANALYTICS.md` §6 says what changes on the legal page, and the text must be read by a competent person. If you add anything else (a form, another counter, a cookie), review Tunisian personal-data rules (organic law 2004-63) and the data-protection authority's requirements with a lawyer first. The legal page (`legal.*`) must keep saying what the scripts really store; the checker compares them.
 
 ---
 
@@ -176,7 +176,7 @@ There are no accounts, no database, no uploads, no forms and no secrets, so the 
 | JavaScript, gzipped | ≤ 30 KB | checker fails | 5.0 KB (service, products, contact, legal pages), 7.0 KB (product pages), 8.8 to 8.9 KB (home, with the order story), 13.4 to 13.5 KB (Odoo and Websites, with the overview film: `reel.js` is 9.2 KB alone) |
 | Share images | ≤ 200 KB each | checker warns | 70 to 102 KB each, 15 files |
 | Client logos | ≤ 40 KB each | checker fails | 7.7 to 11.8 KB each; none is shown until its client agrees |
-| Third-party requests | 0 | any | 0 |
+| Third-party requests | 0 (the optional statistics subdomain is the site's own server) | any | 0 |
 
 **How the speed numbers were taken** (`speed.cjs`, kept in the session's scratch folder, not in the repo): headless Chromium against the built `site/` on a local server with gzip, median of three runs, LCP and CLS read from the browser's own entries. Two sets of runs on 7 Dec gave the ranges above; the spread between runs is 10 to 25 %. **A local server has no network distance: the numbers compare builds, they do not predict what a visitor in Sfax sees.** Re-measure with Lighthouse or PageSpeed Insights on the live address (`docs/HANDOVER.md`, open tasks).
 
@@ -307,7 +307,7 @@ The Websites page carries the same film with its own content (12 Dec 2026): Grow
 | Service (Odoo, Websites) | `service.template.html` | first screen with two small pictures · `#gains` · `#ecosysteme` (only on a page that has a `reel`: Odoo and Websites, §6.10) · `#contenu` · `#comment` · the extra block (`#diagnostic` on Odoo: the paid assessment, no price; `#liaison-odoo` on Websites: the link with Odoo as a service of its own) · `#faq` (five questions) · last call |
 | Products | `products.template.html` | `#catalogue` (a card per product) · `#sur-mesure` (a custom tool) |
 | Contact | `contact.template.html` | WhatsApp and e-mail first (no form) · `#infos` (what to say in the first message, the details) · `#suite` (what happens next) |
-| Legal | `legal.template.html` | `#mentions`: publisher, hosting (GitHub Pages and OVHcloud), data, cookies and local storage, intellectual property. A line appears only when its `legal` field in `src/site.json` is filled. **It is not legal advice; have it read** |
+| Legal | `legal.template.html` | `#mentions`: publisher, hosting (GitHub Pages and OVHcloud), data, cookies and local storage (its data and cookie texts, and the footer line, switch with the visit-statistics setting), intellectual property. A line appears only when its `legal` field in `src/site.json` is filled. **It is not legal advice; have it read** |
 | Product | `product.template.html` | first screen with the video · `#comment` · `#pourquoi` · `#fonctions` · `#pour-qui` · `#telecharger` · `#faq` · `#sur-mesure`. `docs/PLANIFIXATOR.md` |
 | 404 | `site/404.html` (hand-written) | trilingual message, buttons home and e-mail; `404.js` picks the language |
 
@@ -315,7 +315,7 @@ The Websites page carries the same film with its own content (12 Dec 2026): Grow
 
 ## 8. The checker (`tools/check.mjs`)
 
-Zero dependencies; reads `site/` and `src/`; prints a table of sizes per page, then the number of checks and every failure or warning; **exit code 1 on any failure, which stops the deploy**. 6,266 checks on 12 Dec 2026 (6,166 before the Websites film, 5,982 before the first one), one intended warning (Planifixator's download address is a placeholder). It runs in the same job as the build, before the upload.
+Zero dependencies; reads `site/` and `src/`; prints a table of sizes per page, then the number of checks and every failure or warning; **exit code 1 on any failure, which stops the deploy**. 6,356 checks on 15 Dec 2026 with the visit statistics off (6,571 in the test configuration with them on; 6,266 on 12 Dec, 6,166 before the Websites film, 5,982 before the first one). The 15 Dec rules (exact CSP, script attributes, click events, wording that follows the setting) were each broken on purpose and seen to fail: 25 cases, one intended warning (Planifixator's download address is a placeholder). It runs in the same job as the build, before the upload.
 
 | Section | What it enforces |
 |---|---|
@@ -338,7 +338,7 @@ Zero dependencies; reads `site/` and `src/`; prints a table of sizes per page, t
 
 **The Websites film's rules (12 Dec).** Seven breakages on copies of the built site, each caught, and an unchanged copy passing: no `data-hub` on the panel, the `growdev` colour rule removed from `reel.css`, an unknown hub, the Odoo hub on a film whose note names no owner, an Arabic module name removed, `!important` added to `reel.css`, an `input` in the panel.
 
-**The live check (`tools/verify-launch.sh`).** Since 12 Dec it also reads the pages that carry a `reel` in `src/site.json`: every language of such a page must hold the panel (`data-reel="<id>"`) and name the two film files, and the versions that every film page and home page name must be the ones in the checkout (247 checks against a local copy served as if it were live; 229 before). It was tried against a copy of the previous deploy (10 failures, each saying what is missing, and "the live site is not this checkout yet"), a page without its script, a page naming an old stylesheet, and a page without its panel. It compares the version a live page names, not the downloaded file, like the check it extends.
+**The live check (`tools/verify-launch.sh`).** Since 12 Dec it also reads the pages that carry a `reel` in `src/site.json`: every language of such a page must hold the panel (`data-reel="<id>"`) and name the two film files, and the versions that every film page and home page name must be the ones in the checkout (251 checks against a local copy served as if it were live, 255 with the visit statistics on; 247 before 15 Dec, 229 before 12 Dec; the 15 Dec block "Visit statistics" is described in `docs/ANALYTICS.md`). It was tried against a copy of the previous deploy (10 failures, each saying what is missing, and "the live site is not this checkout yet"), a page without its script, a page naming an old stylesheet, and a page without its panel. It compares the version a live page names, not the downloaded file, like the check it extends.
 
 **What it cannot see.** How the order story and the overview film feel (smoothness on a weak machine), contrast on photos, how the wave looks frame by frame, Safari and real phones, how a screen reader speaks the pages, whether the Arabic reads well to a native reader, whether the legal text is right, and **whether a client agrees to be shown**.
 

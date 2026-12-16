@@ -1,6 +1,8 @@
 # SEO · GEO · AEO — GrowDev
 
-> **Note of 7 Dec 2026.** Written on 25 Nov for the three-page site. The principles, the no-price rule, canonical and `hreflang`, the answer-first FAQ, `robots.txt`, `llms.txt`, the launch checklist (§3) and the off-page signals (§6) still apply and are still enforced by `tools/check.mjs`. What the redesign changed: there are now **21 pages** (Odoo, Websites, Products, Contact, Legal and Planifixator, each in three languages) with their own titles and descriptions (unique, 20 to 65 and 70 to 165 characters) and structured data by page type (Service with FAQPage, ItemList, ContactPage, SoftwareApplication); **15 share images**, one per page type and language, drawn from the built pages; `llms.txt` names only the clients who agreed to be shown; the technical profile for recruiters left the site (the founder's Person node stays); and the home page, services and FAQ were rewritten. Page counts, check counts and wording quoted below are those of 25 Nov.
+> **Note of 15 Dec 2026.** The audit of 14 to 15 Dec, with live measurements, is in **`docs/SEO-AUDIT.md`**; the visit counter (self-hosted Umami, off until its server exists) is in **`docs/ANALYTICS.md`**. Since this document was written: snippet limits are now **60 characters for a title and 160 for a description** (the checker enforces both), five snippets were shortened to fit, and §2b below records what the live results showed. Where the older note below says 65 and 165, read 60 and 160.
+>
+> **Note of 7 Dec 2026.** Written on 25 Nov for the three-page site. The principles, the no-price rule, canonical and `hreflang`, the answer-first FAQ, `robots.txt`, `llms.txt`, the launch checklist (§3) and the off-page signals (§6) still apply and are still enforced by `tools/check.mjs`. What the redesign changed: there are now **21 pages** (Odoo, Websites, Products, Contact, Legal and Planifixator, each in three languages) with their own titles and descriptions (unique, 20 to 60 and 70 to 160 characters since 15 Dec) and structured data by page type (Service with FAQPage, ItemList, ContactPage, SoftwareApplication); **15 share images**, one per page type and language, drawn from the built pages; `llms.txt` names only the clients who agreed to be shown; the technical profile for recruiters left the site (the founder's Person node stays); and the home page, services and FAQ were rewritten. Page counts, check counts and wording quoted below are those of 25 Nov.
 
 Tunisia first, then Africa, then the world. Three languages, one URL each: `/` (français), `/ar/` (العربية), `/en/` (English).
 
@@ -57,7 +59,7 @@ I could not run a keyword-volume tool from here, so these are working hypotheses
 Rules for editing the copy:
 
 - Write each language for its readers. Do not translate sentence by sentence.
-- Keep the title under 65 characters and the description between 70 and 165 (the checker enforces both).
+- Keep the title under 60 characters and the description between 70 and 160 (the checker enforces both; Google cuts longer ones).
 - Mention Tunisia in the title or description of every language.
 - **Do not claim "official Odoo partner" or "certified"** unless GrowDev is listed as such by Odoo. Nothing in the current copy says so.
 
@@ -74,10 +76,20 @@ Not measured: no volume or ranking is known. They tell the copy which words to u
 
 The plain-language headlines of the situation guide are deliberate: visitors search with their problem, not with a product name. The jargon guard in the checker keeps ERP, API and similar words out of the hero, the guide and the contact text; the product names stay in the service cards, the FAQ and the technical profile, where the keyword map above applies.
 
+## 2b. What the live results showed (14 to 15 Dec 2026)
+
+Measured with OpenSEO (Tunisia, French; one Arabic query). One day, one location: a snapshot, not a ranking history.
+
+- `growdev.tn` is **indexed**: first for "growdev.tn", seventh for "GrowDev". Google's copy of the home page still has the **pre-redesign title** ("Odoo, sites web et applications mobiles en Tunisie"): a re-crawl is needed (Search Console → URL inspection → *Request indexing*, then resubmit the sitemap).
+- The brand name is shared (an accounting firm, `growdev.net`, `growdev.com.br`…). One result, "GrowDev Solutions ¦ Tunis", has an Odoo and websites description and no domain shown: confirm it is GrowDev's own profile and keep the name, address and description identical everywhere (§6).
+- **Not in the first 10 to 15 results** for "intégrateur Odoo Tunisie", "ERP Odoo Tunisie", "Odoo ERP Tunisia", "création site web Tunisie" and the Arabic "نظام Odoo تونس". Official Odoo partners and agencies hold them. The site must not claim to be a partner; the honest way in is the specific one (retail and distribution businesses of 5 to 50 people, French and Arabic, a web shop connected to Odoo).
+- "Boutique en ligne Tunisie" is held by fashion shops (shoppers). The matching intent is "**créer** une boutique en ligne Tunisie".
+- Search Console and visit data do not exist yet, so everything in §2 stays a hypothesis until a month of real queries is in.
+
 ## 3. Launch checklist (in this order)
 
 1. **Deploy and check HTTPS** (see `docs/DEPLOY.md`). The *Live check* workflow does this after every deploy (and every Monday); `bash tools/verify-launch.sh` shows the details on your computer. Open `/`, `/ar/`, `/en/`, `/sitemap.xml`, `/robots.txt`, `/llms.txt` once yourself.
-2. **Google Search Console.** Add a *Domain* property for `growdev.tn` (the site has its own DNS zone since the move to `growdev.tn`) and verify it with the TXT record Google gives you, added in the OVH DNS zone. Then submit `https://growdev.tn/sitemap.xml` and use *URL inspection → Request indexing* for the three pages. Details are in `docs/DEPLOY.md`.
+2. **Google Search Console** (status on 15 Dec 2026: **not connected anywhere**; connect it to OpenSEO too, `CLAUDE.md`). Add a *Domain* property for `growdev.tn` (the site has its own DNS zone since the move to `growdev.tn`) and verify it with the TXT record Google gives you, added in the OVH DNS zone. Then submit `https://growdev.tn/sitemap.xml` and use *URL inspection → Request indexing* for the three pages. Details are in `docs/DEPLOY.md`.
 3. **Bing Webmaster Tools.** Import the site from Search Console, then submit the same sitemap. Bing's index also feeds Microsoft Copilot and some other assistants.
 4. **Validate the markup.** Run the three URLs through the Google Rich Results Test and validator.schema.org. Run PageSpeed Insights on mobile.
 5. **Google Business Profile.** Create a *Software company* profile (service-area business if there is no public address). Use the same name, email and website everywhere.
@@ -92,7 +104,7 @@ The plain-language headlines of the situation guide are deliberate: visitors sea
 - The sitemap `lastmod` comes from the last git commit that touched `src/` or `site/assets/`.
 - The six situation rows and their targets are listed in `SITUATIONS` in `tools/seo.mjs` (n and anchor); `llms.txt` and the checker read the same list. Changing the order or the target of a row means editing that list and the template together.
 - To add a FAQ item: add `faq.qN` and `faq.aN` to the three JSON files, add the `<details>` block to `src/index.template.html`, and raise `FAQ_COUNT` in `tools/seo.mjs`. The build and the checker tell you if something is missing. Write the answer so that its **first sentence answers the question on its own** ("Yes, we work with companies outside Tunisia." and not "Yes."): the checker requires at least five words.
-- Each month: look at Search Console (Performance → by country and by language), turn real queries into new FAQ entries, and refresh the facts block when something changes (services, languages, the pricing wording).
+- Each month: look at Search Console (Performance → by country and by language) **and at the visit statistics once they exist** (`docs/ANALYTICS.md` §7: pages, referrers, language, the WhatsApp and e-mail clicks), turn real queries into new FAQ entries, and refresh the facts block when something changes (services, languages, the pricing wording).
 - Next content step: one short case study per project in the three languages, once clients agree to be named. The Clients section (17 Nov 2026) shows names and logos only; a case study per client is the natural next step. Real case studies are the best source of citations for both search and AI answers.
 - To add a client: one line in `"clients"` in `src/site.json` and the logo in `site/assets/img/clients/` (see `docs/LOGOS.md`, and `ARCHITECTURE.md` §6.9 for the design rules). The build puts the name in `llms.txt` and `llms-full.txt` by itself.
 
@@ -121,17 +133,19 @@ The page is technically ready. What decides whether a new site is found and quot
 | 8 | **One case study per client**, in the three languages, once the client agrees to be named | The best source of citations for search and for AI answers; also the proof the marketing plan lacks | `docs/MARKETING-PLAN.md` |
 | 9 | **Real reviews**, only when real | Google reviews on the Business Profile | never written, bought or invented |
 
-Do not buy backlinks or join link-exchange groups. **Measuring:** Search Console and Bing show queries, pages and countries (look at them monthly); for AI assistants, ask the same five questions every quarter and write the answers down (the prompts and a log table are in `docs/REAL-WORLD-TESTING.md` §8). Most AI assistants that answer with live results rely on a search index, so being indexed and mentioned on other trusted pages is what lets them find GrowDev; the site's own `llms.txt` helps only the ones that read it.
+Do not buy backlinks or join link-exchange groups. **Measuring:** Search Console and Bing show queries, pages and countries (look at them monthly), and the self-hosted Umami (when its server exists) shows what visitors do after they arrive; for AI assistants, ask the same five questions every quarter and write the answers down (the prompts and a log table are in `docs/REAL-WORLD-TESTING.md` §8). Most AI assistants that answer with live results rely on a search index, so being indexed and mentioned on other trusted pages is what lets them find GrowDev; the site's own `llms.txt` helps only the ones that read it.
 
 ## 7. What the checker enforces (`npm run check`)
 
-Per page: `lang`/`dir`, title and description length and uniqueness, canonical, reciprocal `hreflang`, Open Graph and Twitter tags, 1200×630 share image, one `h1` and no skipped heading level, valid JSON-LD with no dangling `@id`, FAQ text identical on the page and in JSON-LD, working internal links and anchors, `alt` on images, labels on form fields, accessible names on links and buttons, CSP present, no inline scripts, no resource from another host, Arabic fonts only on the Arabic page, size budgets.
+Per page: `lang`/`dir`, title and description length and uniqueness, canonical, reciprocal `hreflang`, Open Graph and Twitter tags, 1200×630 share image, one `h1` and no skipped heading level, valid JSON-LD with no dangling `@id`, FAQ text identical on the page and in JSON-LD, working internal links and anchors, `alt` on images, labels on form fields, accessible names on links and buttons, CSP present, no inline scripts, no resource from another host (the one exception, when switched on: the site's own statistics subdomain), Arabic fonts only on the Arabic page, size budgets.
 
 Since 30 Nov also, per product and language: title and description rules, `hreflang` group, share image, the `SoftwareApplication` graph without `offers`, exactly one download link, the video rules (no `autoplay`, poster, Pause/Play), answer-first FAQ, and guards against price, licence, health, rating and count wording (`docs/PLANIFIXATOR.md` §7).
 
 Since 25 Nov also: **no price anywhere** (no amount of money in any page, attribute, meta tag, dictionary, `404.html`, `llms.txt`, `llms-full.txt` or JSON-LD; no `price*` key in the JSON-LD; none of the old simulator ids, styles, constants or dictionary keys); **every FAQ answer opens with a sentence of at least five words** that answers on its own; `llms.txt` and `llms-full.txt` write product names with their capitals, carry the pricing sentence, and write the founder's GitHub and LinkedIn addresses as plain text; `.github/workflows/live-check.yml` watches the deploy workflow by its exact name and runs `tools/verify-launch.sh`.
 
 Since 24 Nov also: the six situation rows lead to existing service anchors and have text in every language, the technical profile links to exactly the addresses set in `src/site.json` (`repo`, `profiles.github`, `profiles.linkedin`), the Person node follows `profiles`, `llms.txt` and `llms-full.txt` carry the situation guide and the developer profile in step with the page, the hero, the guide and the contact text contain no IT jargon, and both mail links in the contact section have a subject and a guided body.
+
+Since 15 Dec also: with the visit statistics on, **the whole CSP is compared character by character** on every page (the previous policy plus exactly the statistics origin, nothing more), the script tag has exactly the attributes `tools/analytics.mjs` writes, every WhatsApp and e-mail link carries its click event, and no sentence says "no tracker"; with them off, nothing of the statistics (script, event attribute, the word Umami) is anywhere, `llms` files included.
 
 Site-wide: sitemap and alternates, `robots.txt`, `llms.txt` links, `CNAME`, `.nojekyll`, `404.html`, web manifest, files referenced by the CSS.
 
