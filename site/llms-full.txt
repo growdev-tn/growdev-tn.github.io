@@ -366,7 +366,7 @@ Not sure where to start? A paid assessment is possible: we listen to your team, 
 
 Mohamed Aziz Chaibi, Founder of GrowDev, full stack developer specialised in Odoo.
 
-- A single point of contact: From the first conversation to launch, you talk to the person who does the work. Behind them, a team of five takes over when they are away.
+- One contact, a whole team: From the first conversation to launch, you talk to the person who does the work. Behind them, a team of five takes over when they are away.
 - A clear scope: Goals, schedule and deliverables are agreed before we start. No surprises.
 - A tool that lasts: Clean, documented, backed up: your tool stays easy to evolve.
 - Support after launch: Team training, fixes and improvements at the pace of your business.
@@ -769,7 +769,7 @@ Vous ne savez pas par où commencer ? Un diagnostic payant est possible : nous �
 
 Mohamed Aziz Chaibi, Fondateur de GrowDev, développeur full stack spécialisé Odoo.
 
-- Un seul interlocuteur: Du premier échange à la mise en ligne, vous parlez à la personne qui fait le travail. Derrière elle, une équipe de cinq personnes prend le relais en cas d’absence.
+- Un interlocuteur, toute une équipe: Du premier échange à la mise en ligne, vous parlez à la personne qui fait le travail. Derrière elle, une équipe de cinq personnes prend le relais en cas d’absence.
 - Un périmètre clair: Objectifs, planning et livrables sont validés avant de commencer. Pas de surprise.
 - Un outil qui dure: Propre, documenté, sauvegardé : votre outil reste simple à faire évoluer.
 - Un suivi après la mise en ligne: Formation de vos équipes, correctifs et évolutions au rythme de votre activité.
@@ -1172,7 +1172,7 @@ URL: https://growdev.tn/ar/legal/
 
 محمد عزيز الشايبي, مؤسس GrowDev، مطوّر Full stack متخصص في Odoo.
 
-- محاور واحد: من أول لقاء إلى الإطلاق، تتحدث مع الشخص الذي ينفّذ العمل. ووراءه فريق من خمسة أشخاص يتولّى المهمة عند غيابه.
+- محاور واحد وفريق كامل: من أول لقاء إلى الإطلاق، تتحدث مع الشخص الذي ينفّذ العمل. ووراءه فريق من خمسة أشخاص يتولّى المهمة عند غيابه.
 - نطاق واضح: تُعتمد الأهداف والجدول الزمني والمخرجات قبل البدء. دون مفاجآت.
 - أداة تدوم: نظيفة وموثّقة ومحفوظة بنسخ احتياطية: تبقى أداتك سهلة التطوير.
 - متابعة بعد الإطلاق: تكوين فرقك وإصلاحات وتحسينات بإيقاع نشاطك.

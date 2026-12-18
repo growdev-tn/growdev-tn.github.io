@@ -4,8 +4,8 @@
    of its own, so the three languages come along. The whole film is one pure function of time, timeline(t): any frame can be reproduced exactly, and pausing,
    replaying or reduced motion only change t. Depth is real perspective maths done here (not CSS 3D), so the SVG lines always meet the modules, and blur follows depth.
    It follows the SCROLL (owner's request, 18 Dec 2026): the panel is wrapped in a taller box (.reel-track) and stays pinned while the visitor scrolls
-   through it, and the scroll position is the time, so scrolling back rewinds it. No Play or Replay then; the bar shows how far the film is. Where the
-   panel is taller than the window, the film plays by itself as before. It stops drawing when it is off screen, and is a still frame for visitors who ask
+   through it, and the scroll position is the time, so scrolling back rewinds it. No Play or Replay then; the bar shows how far the film is. The pinned
+   panel is never taller than the window (reel.css); only on a window under about 500 px high does the film play by itself as before. It stops drawing when it is off screen, and is a still frame for visitors who ask
    for less motion (Play starts it).
    Nothing is stored, nothing is requested. The numbers of modules and highlights, and where each module sits, come from the markup (src/site.json "reels"). */
 (function () {
@@ -419,9 +419,10 @@
       return span > 0 ? clamp((parseFloat(root.style.top) - r.top) / span, 0, 1) * TOTAL : TOTAL;
     }
     function syncScroll() {
-      var vh = window.innerHeight, hh = head ? head.offsetHeight : 0, ph = root.offsetHeight, want = !calm && ph < vh - hh - 24;
+      var vh = window.innerHeight, hh = head ? head.offsetHeight : 0, want = !calm && vh - hh >= 420, ph;   // reel.css caps the pinned panel to the window, so it always fits
       if (want && !track) { track = document.createElement("div"); track.className = "reel-track"; root.parentNode.insertBefore(track, root); track.appendChild(root); }
       scrolled = want; root.classList.toggle("is-scroll", want);
+      ph = root.offsetHeight;
       if (track) track.style.height = want ? ph + vh * 2.2 + "px" : "";
       root.style.top = want ? Math.max(hh + 12, (vh + hh - ph) / 2) + "px" : "";
       if (want) { started = true; playing = true; }

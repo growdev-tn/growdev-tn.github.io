@@ -61,6 +61,7 @@ export function jsonLd(cfg, D, lang, ctx) {
       "@id": org,
       name: cfg.name,
       url: url + "/",
+      ...(Number.isInteger(cfg.team) && cfg.team > 0 ? { numberOfEmployees: { "@type": "QuantitativeValue", value: cfg.team } } : {}),   // the team size the owner gave (18 Dec 2026)
       logo: { "@type": "ImageObject", url: url + "/assets/img/icon-512.png", width: 512, height: 512 },
       image: ctx.ogImage,
       slogan: T("foot.tag"),
