@@ -6,7 +6,7 @@ The only logos on the site are those of **clients who agreed to be shown**. They
 
 **A logo goes live only when the client has said yes, in writing** (a message is enough; keep it). For work delivered through an employer, the employer must agree too. This is what `"confirmed"` records in `src/site.json`:
 
-- `"confirmed": false` (every client today): the logo is **not** in the page, **not** in `llms.txt`, **not** in `llms-full.txt`. The first screen shows the first promise in text instead ("Un seul interlocuteur…", `p1.t` and `p1.p`, class `.proof--promise`).
+- `"confirmed": false` (Bonayaty today): the logo is **not** in the page, **not** in `llms.txt`, **not** in `llms-full.txt`. The first screen shows the first promise in text instead ("Un seul interlocuteur…", `p1.t` and `p1.p`, class `.proof--promise`).
 - `"confirmed": true`: the logo appears, in the order of the list, and the name goes into `llms.txt` and `llms-full.txt`.
 
 The build and the checker cannot know whether a client agreed. They only make sure nothing is shown while the answer is `false`.
@@ -22,7 +22,7 @@ The build and the checker cannot know whether a client agreed. They only make su
 | The look | `.proof`, `.logos` and `.client` in `site/assets/css/styles.css` (block "Home: 1. first screen") |
 | The checks | `tools/check.mjs`: "clients (the logo wall)", the first-screen block of the per-page checks, and "client logos" in the theme section |
 
-Today's five (all `confirmed: false`): Bonayaty, Hijabella, Nutrichem, متجر المسلم (`"lang": "ar"`), Galerie des Décors (`"lang": "fr"`). The smallest file is 238 px on its long side and four of the five are under 400 px, so on a high-density phone they look a little soft: **ask each client for an SVG, or at least 400 px**, when you ask for the agreement.
+Today's six: Hijabella, Nutrichem, متجر المسلم (`"lang": "ar"`), Galerie des Décors (`"lang": "fr"`) and Aratex (added 18 Dec) are `confirmed: true` since the owner said on 18 Dec that all five agreed in writing; Bonayaty stays `confirmed: false`. The smallest file is 238 px on its long side and four of the five are under 400 px, so on a high-density phone they look a little soft: **ask each client for an SVG, or at least 400 px**, when you ask for the agreement.
 
 ## Showing a logo that is already in the list
 

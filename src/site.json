@@ -17,10 +17,11 @@
   "analytics": { "umami": { "src": "", "websiteId": "" } },
   "clients": [
     { "name": "Bonayaty", "logo": "bonayaty.webp", "confirmed": false },
-    { "name": "Hijabella", "logo": "hijabella.webp", "confirmed": false },
-    { "name": "Nutrichem", "logo": "nutrichem.webp", "confirmed": false },
-    { "name": "متجر المسلم", "logo": "matjar-al-muslim.webp", "lang": "ar", "confirmed": false },
-    { "name": "Galerie des Décors", "logo": "galerie-des-decors.webp", "lang": "fr", "confirmed": false }
+    { "name": "Hijabella", "logo": "hijabella.webp", "confirmed": true },
+    { "name": "Nutrichem", "logo": "nutrichem.webp", "confirmed": true },
+    { "name": "متجر المسلم", "logo": "matjar-al-muslim.webp", "lang": "ar", "confirmed": true },
+    { "name": "Galerie des Décors", "logo": "galerie-des-decors.webp", "lang": "fr", "confirmed": true },
+    { "name": "Aratex", "logo": "aratex.webp", "confirmed": true }
   ],
   "pages": [
     { "id": "odoo", "folder": "odoo", "kind": "service", "dict": "odoo", "xid": "diagnostic", "xLink": "contact", "stage": ["mockOdoo", "mockStock"], "reel": "odoo", "tunisia": true },

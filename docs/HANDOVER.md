@@ -123,3 +123,5 @@ The old single-page site (hero chart, project builder, simulator, situation guid
 - **The CSP is a `<meta>` tag** (GitHub Pages cannot set headers). A few inline `style="--d:N"` attributes (animation delays; 12 on the French home page) keep `style-src 'unsafe-inline'`; scripts are strict.
 - **`tools/verify-launch.sh`** reads `src/site.json` and `site/` (the pages with a film are the entries of `"pages"` that have a `"reel"`; the script counts the word `"folder"` for pages and `"slug"` for products, so keep both words out of every other part of `src/site.json`); `live-check.yml` finds the deploy workflow by its `name:` and the checker fails if the two names differ.
 - **Open the finished site on a real phone** after every layout change. A desktop browser has missed real defects before.
+
+**Step 14, 18 Dec: client logos.** The owner confirmed on 18 Dec that Galerie des Décors, Matjar el Moslem, Hijabella, Nutrichem and Aratex agreed in writing: `"confirmed": true` for those five in `src/site.json`, Aratex added with `site/assets/img/clients/aratex.webp` (480×333, made from the logo he sent). Bonayaty stays hidden. Keep the written agreements on file.
