@@ -67,7 +67,7 @@ export function jsonLd(cfg, D, lang, ctx) {
       slogan: T("foot.tag"),
       description: T("ld.desc"),
       email: cfg.email,
-      address: { "@type": "PostalAddress", addressCountry: "TN" },
+      address: { "@type": "PostalAddress", ...(cfg.city ? { addressLocality: cfg.city } : {}), addressCountry: "TN" },
       areaServed: AREA,
       knowsLanguage: cfg.langs.map((l) => l.code),
       knowsAbout: ["Odoo", "ERP", "Websites", "Online shops", "WordPress", "PrestaShop", "Python", "Django", "Business automation"],

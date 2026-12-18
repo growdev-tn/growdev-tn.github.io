@@ -12,7 +12,7 @@ GrowDev builds your showcase website or online shop and sets up Odoo for your sa
 
 Sell online. Run everything in one place.
 
-GrowDev builds your showcase website or online shop, and sets up Odoo for your sales, stock and invoices.
+For shops and distributors of 5 to 50 people: GrowDev builds your website or online shop and your mobile app, and sets up Odoo for your sales, stock and invoices.
 
 The first conversation is free
 
@@ -415,7 +415,7 @@ GrowDev crée votre site vitrine ou boutique en ligne et met en place Odoo pour 
 
 Vendez en ligne. Gérez tout au même endroit.
 
-GrowDev crée votre site vitrine ou votre boutique en ligne, et met en place Odoo pour vos ventes, votre stock et vos factures.
+Pour les commerces et distributeurs de 5 à 50 personnes : GrowDev crée votre site ou votre boutique en ligne, votre application mobile, et met en place Odoo pour vos ventes, votre stock et vos factures.
 
 Premier échange gratuit
 
@@ -818,7 +818,7 @@ URL: https://growdev.tn/ar/
 
 بِع عبر الإنترنت. وأدِر كل شيء من مكان واحد.
 
-تصمّم GrowDev موقعك التعريفي أو متجرك الإلكتروني، وتركّب Odoo لمبيعاتك ومخزونك وفواتيرك.
+للمحلات والموزّعين من 5 إلى 50 شخصًا: تصمّم GrowDev موقعك أو متجرك الإلكتروني وتطبيقك على الهاتف، وتركّب Odoo لمبيعاتك ومخزونك وفواتيرك.
 
 اللقاء الأول مجاني
 

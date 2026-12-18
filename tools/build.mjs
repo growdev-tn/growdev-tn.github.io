@@ -215,12 +215,13 @@ function finish(html, L, vals, file) {
 // The WhatsApp address with a ready first message (the page the visitor comes from is named in it). Empty when no number is set in src/site.json.
 const waHref = (text) => (cfg.whatsapp ? `https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(text)}` : "");
 const chatIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg>`;
-// The three links to WhatsApp of a page (final block, phone bar, footer); each is written only when a number is set.
+// The links to WhatsApp of a page (first screen of the home page, final block, phone bar, footer); each is written only when a number is set.
 function whatsapp(tr, textKey) {
   const text = tr(textKey), href = waHref(text);
   const parts = { waButton: tr("contact.wa"), quickWa: tr("quick.wa"), footWa: tr("foot.wa") };
-  if (!href) return { waButton: "", quickWa: "", footWa: "" };
+  if (!href) return { waButton: "", quickWa: "", footWa: "", heroWa: "" };
   return {
+    heroWa: `<a class="btn btn-ghost btn-lg" href="${href}" rel="noopener"${eventAttrs(ANALYTICS, "whatsapp-click", "hero")}>${chatIcon}<span>${esc(parts.quickWa)}</span></a>`,
     waButton: `<a class="btn btn-primary btn-lg" href="${href}" rel="noopener"${eventAttrs(ANALYTICS, "whatsapp-click", "final")}>${chatIcon}<span>${esc(parts.waButton)}</span></a>`,
     quickWa: `<a class="btn btn-ghost" href="${href}" rel="noopener"${eventAttrs(ANALYTICS, "whatsapp-click", "phone-bar")}>${chatIcon}<span>${esc(parts.quickWa)}</span></a>`,
     footWa: `<li><a href="${href}" rel="noopener" dir="ltr"${eventAttrs(ANALYTICS, "whatsapp-click", "footer")}>${esc(parts.footWa)}</a></li>`

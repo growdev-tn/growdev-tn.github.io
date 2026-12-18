@@ -6,7 +6,7 @@
 
 - Name: GrowDev (slogan: "Your growth, our code.")
 - Services: Websites (showcase sites and online shops) and Odoo ERP, with a link between the two
-- Based in: Tunisia · Africa · Worldwide
+- Based in: Ben Arous, Tunisia · Africa · Worldwide
 - Languages: Français · العربية · English
 - How it starts: A free first conversation, then a clear quote before work starts
 - Founder: Mohamed Aziz Chaibi, founder of GrowDev, full stack developer specialised in Odoo

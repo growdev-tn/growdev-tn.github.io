@@ -423,6 +423,7 @@
       if (want && !track) { track = document.createElement("div"); track.className = "reel-track"; root.parentNode.insertBefore(track, root); track.appendChild(root); }
       scrolled = want; root.classList.toggle("is-scroll", want);
       ph = root.offsetHeight;
+      layout(); frame(0);   // the size changes when the panel is capped to the window: measure again now, without waiting for the ResizeObserver
       if (track) track.style.height = want ? ph + vh * 2.2 + "px" : "";
       root.style.top = want ? Math.max(hh + 12, (vh + hh - ph) / 2) + "px" : "";
       if (want) { started = true; playing = true; }
