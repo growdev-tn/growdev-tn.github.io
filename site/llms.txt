@@ -28,6 +28,7 @@
 - [Websites](https://growdev.tn/en/websites/): We build your showcase website or online shop, easy to use on a phone and in three languages.
 - [Sites web (Français)](https://growdev.tn/websites/): GrowDev crée votre site vitrine ou boutique en ligne en Tunisie : lisible sur téléphone, en arabe, français et anglais, avec WhatsApp. Premier échange gratuit.
 - [مواقع الويب (العربية)](https://growdev.tn/ar/websites/): تنشئ GrowDev موقعك التعريفي أو متجرك الإلكتروني في تونس: واضح على الهاتف، بالعربية والفرنسية والإنجليزية، مع واتساب. اللقاء الأول مجاني.
+- [Mobile apps](https://growdev.tn/en/#mobile): We build your Android and iPhone app, clear and simple to use.
 
 ## Products
 
@@ -49,7 +50,7 @@
 
 ## FAQ
 
-- [How much does a project cost?](https://growdev.tn/en/#faq): The price depends on your project and its complexity: number of features, data to migrate, custom development and training.
+- [How much does a project cost?](https://growdev.tn/en/#faq): Our prices start at 1,000 DT excluding VAT for a showcase site, 2,500 DT for an online shop, 4,000 DT for a mobile app and 6,000 DT for an Odoo setup, Odoo licence not included.
 - [Is the first conversation really free?](https://growdev.tn/en/#faq): Yes, the first conversation is free.
 - [Is Odoo a good fit for a Tunisian small or medium business?](https://growdev.tn/en/#faq): Yes, as soon as your sales, stock or invoicing are spread across separate files and tools.
 - [Can my website connect to Odoo?](https://growdev.tn/en/#faq): Yes, we can connect your website or online shop to Odoo.

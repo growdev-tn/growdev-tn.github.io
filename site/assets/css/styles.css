@@ -87,7 +87,7 @@ b,strong{font-weight:600}
 @media (min-width:1024px){.h2{font-size:3rem;line-height:1}.section{padding:96px 0}}
 
 /* Reveal on scroll (only when JS is running): a block rises 32px and fades in once */
-.js [data-reveal]{opacity:0;transform:translateY(32px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--d,0)*80ms)}
+.js [data-reveal]{opacity:0;transform:translateY(12px);transition:opacity .45s var(--ease),transform .45s var(--ease);transition-delay:calc(var(--d,0)*60ms)}
 .js [data-reveal].is-in{opacity:1;transform:none}
 
 /* Header: a solid bar. The layer behind it is a pseudo-element so that the header itself never carries a blur, filter or transform,
@@ -243,12 +243,14 @@ html:not([lang="ar"]) .lang a[lang="ar"]{font-family:system-ui,"Segoe UI",Tahoma
 .svc__k{color:var(--grow-ink);font:600 .875rem/1.25rem var(--font-body)}
 .svc h3{font-size:1.25rem;line-height:1.75rem;letter-spacing:-.01em}
 .svc__p{color:var(--ink-2)}
+.svc__from{color:var(--ink);font-weight:600}
 .svc .btn{margin-top:auto}
 .checks{display:grid;gap:12px;color:var(--ink)}
 .checks li{position:relative;padding-inline-start:32px}
 .checks li::before{content:"";position:absolute;inset-inline-start:4px;top:4px;width:8px;height:14px;border-right:2px solid var(--grow-ink);border-bottom:2px solid var(--grow-ink);transform:rotate(45deg)}
 @media (min-width:640px){.svc{padding:32px}.svc h3{font-size:1.5rem;line-height:2rem}}
-@media (min-width:900px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:900px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.svc-grid>.svc:nth-child(odd):last-child{grid-column:1/-1}}
+@media (min-width:1140px){.svc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.svc-grid>.svc:nth-child(odd):last-child{grid-column:auto}}
 
 /* ---------- Home: 3. follow one order ----------
    The rules right below are the still version: four pictures stacked on a phone, in a grid on a tablet. A phone, reduced motion and a browser without

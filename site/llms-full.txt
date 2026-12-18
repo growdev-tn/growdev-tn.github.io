@@ -16,9 +16,9 @@ GrowDev builds your showcase website or online shop, and sets up Odoo for your s
 
 The first conversation is free
 
-## Two ways to move your business forward
+## Three ways to move your business forward
 
-A site to sell, an ERP to run the business. The two can be connected.
+A site to sell, a mobile app, an ERP to run the business. The site and Odoo can be connected.
 
 ### Odoo ERP
 
@@ -30,6 +30,8 @@ We set up Odoo to bring your sales, stock and invoices together in one place.
 - Rolled out step by step, with training
 - Interface in Arabic, French and English
 
+From 6,000 DT excluding VAT, Odoo licence not included
+
 ### Websites
 
 Customers cannot find you, or cannot order online?
@@ -39,6 +41,20 @@ We build your showcase website or online shop, easy to use on a phone and in thr
 - Showcase site or online shop
 - Easy to read on a phone, in Arabic, French and English
 - Connected to Odoo if you wish
+
+Showcase site from 1,000 DT, online shop from 2,500 DT, excluding VAT
+
+### Mobile apps
+
+Do your customers or your team need you on their phone?
+
+We build your Android and iPhone app, clear and simple to use.
+
+- Android and iPhone
+- Designed with you, screen by screen
+- In Arabic, French and English
+
+From 4,000 DT excluding VAT
 
 ## Planifixator — Planifixator: focus and break timer for Windows 11 | GrowDev
 
@@ -176,7 +192,7 @@ The assessment is paid; its cost is given after the first conversation. Before w
 
 #### How much does it cost to set up Odoo?
 
-The price depends on your business: number of features, data to migrate, custom development and training. That is why we do not publish a fixed rate. After a free first conversation, you receive a clear quote before any work starts.
+Setting up Odoo starts at 6,000 DT excluding VAT, Odoo licence not included. The final price depends on your business: number of features, data to migrate, custom development and training. After a free first conversation, you receive a clear quote before any work starts.
 
 #### Is Odoo a good fit for a small Tunisian business?
 
@@ -241,7 +257,7 @@ Don’t have Odoo yet? We can set it up for you too.
 
 #### How much does a website cost?
 
-The price depends on your project: type of site, number of pages, languages, sales features and content to prepare. That is why we do not publish a fixed rate. After a free first conversation, you receive a clear quote before any work starts.
+A showcase site starts at 1,000 DT and an online shop at 2,500 DT, excluding VAT. The final price depends on your project: type of site, number of pages, languages, sales features and content to prepare. After a free first conversation, you receive a clear quote before any work starts.
 
 #### Will my website be easy to read on a phone?
 
@@ -350,7 +366,7 @@ Not sure where to start? A paid assessment is possible: we listen to your team, 
 
 Mohamed Aziz Chaibi, Founder of GrowDev, full stack developer specialised in Odoo.
 
-- A single point of contact: From the first conversation to launch, you talk to the person who does the work.
+- A single point of contact: From the first conversation to launch, you talk to the person who does the work. Behind them, a team of five takes over when they are away.
 - A clear scope: Goals, schedule and deliverables are agreed before we start. No surprises.
 - A tool that lasts: Clean, documented, backed up: your tool stays easy to evolve.
 - Support after launch: Team training, fixes and improvements at the pace of your business.
@@ -359,7 +375,7 @@ Mohamed Aziz Chaibi, Founder of GrowDev, full stack developer specialised in Odo
 
 ### How much does a project cost?
 
-The price depends on your project and its complexity: number of features, data to migrate, custom development and training. That is why we do not publish a fixed rate. After a free first conversation, you receive a clear quote before any work starts.
+Our prices start at 1,000 DT excluding VAT for a showcase site, 2,500 DT for an online shop, 4,000 DT for a mobile app and 6,000 DT for an Odoo setup, Odoo licence not included. The final price depends on your project: number of features, data to migrate, custom development and training. After a free first conversation, you receive a clear quote before any work starts.
 
 ### Is the first conversation really free?
 
@@ -403,9 +419,9 @@ GrowDev crée votre site vitrine ou votre boutique en ligne, et met en place Odo
 
 Premier échange gratuit
 
-## Deux façons de faire avancer votre entreprise
+## Trois façons de faire avancer votre entreprise
 
-Un site pour vendre, un ERP pour gérer. Les deux peuvent être reliés.
+Un site pour vendre, une application mobile, un ERP pour gérer. Le site et Odoo peuvent être reliés.
 
 ### ERP Odoo
 
@@ -417,6 +433,8 @@ Nous installons Odoo pour réunir vos ventes, votre stock et vos factures au mê
 - Mise en route par étapes, avec formation
 - Interface en arabe, français et anglais
 
+À partir de 6 000 DT HT, licence Odoo non incluse
+
 ### Sites web
 
 Vos clients ne vous trouvent pas, ou ne peuvent pas commander en ligne ?
@@ -426,6 +444,20 @@ Nous créons votre site vitrine ou votre boutique en ligne, clair sur téléphon
 - Site vitrine ou boutique en ligne
 - Lisible sur téléphone, en arabe, français et anglais
 - Relié à Odoo si vous le souhaitez
+
+Site vitrine dès 1 000 DT HT, boutique en ligne dès 2 500 DT HT
+
+### Applications mobiles
+
+Vos clients ou vos équipes ont besoin de vous sur leur téléphone ?
+
+Nous créons votre application Android et iPhone, claire et simple à utiliser.
+
+- Android et iPhone
+- Conçue avec vous, écran par écran
+- En arabe, français et anglais
+
+À partir de 4 000 DT HT
 
 ## Planifixator — Planifixator : minuteur de pauses pour Windows 11 | GrowDev
 
@@ -563,7 +595,7 @@ Le diagnostic est payant ; son coût est annoncé après le premier échange. Av
 
 #### Combien coûte la mise en place d’Odoo ?
 
-Le prix dépend de votre activité : nombre de fonctions, données à reprendre, développements sur mesure et formation. Nous ne publions donc pas de tarif fixe. Après un premier échange gratuit, vous recevez un devis clair avant tout travail.
+La mise en place d’Odoo commence à 6 000 DT HT, licence Odoo non incluse. Le prix final dépend de votre activité : nombre de fonctions, données à reprendre, développements sur mesure et formation. Après un premier échange gratuit, vous recevez un devis clair avant tout travail.
 
 #### Odoo convient-il à une petite entreprise tunisienne ?
 
@@ -628,7 +660,7 @@ Vous n’avez pas encore Odoo ? Nous pouvons aussi l’installer pour vous.
 
 #### Combien coûte un site web ?
 
-Le prix dépend de votre projet : type de site, nombre de pages, langues, fonctions de vente et contenus à préparer. Nous ne publions donc pas de tarif fixe. Après un premier échange gratuit, vous recevez un devis clair avant tout travail.
+Un site vitrine commence à 1 000 DT HT et une boutique en ligne à 2 500 DT HT. Le prix final dépend de votre projet : type de site, nombre de pages, langues, fonctions de vente et contenus à préparer. Après un premier échange gratuit, vous recevez un devis clair avant tout travail.
 
 #### Mon site sera-t-il lisible sur téléphone ?
 
@@ -737,7 +769,7 @@ Vous ne savez pas par où commencer ? Un diagnostic payant est possible : nous �
 
 Mohamed Aziz Chaibi, Fondateur de GrowDev, développeur full stack spécialisé Odoo.
 
-- Un seul interlocuteur: Du premier échange à la mise en ligne, vous parlez à la personne qui fait le travail.
+- Un seul interlocuteur: Du premier échange à la mise en ligne, vous parlez à la personne qui fait le travail. Derrière elle, une équipe de cinq personnes prend le relais en cas d’absence.
 - Un périmètre clair: Objectifs, planning et livrables sont validés avant de commencer. Pas de surprise.
 - Un outil qui dure: Propre, documenté, sauvegardé : votre outil reste simple à faire évoluer.
 - Un suivi après la mise en ligne: Formation de vos équipes, correctifs et évolutions au rythme de votre activité.
@@ -746,7 +778,7 @@ Mohamed Aziz Chaibi, Fondateur de GrowDev, développeur full stack spécialisé 
 
 ### Combien coûte un projet ?
 
-Le prix dépend de votre projet et de sa complexité : nombre de fonctions, données à reprendre, développements sur mesure et formation. Nous ne publions donc pas de tarif fixe. Après un premier échange gratuit, vous recevez un devis clair avant tout travail.
+Nos prix commencent à 1 000 DT HT pour un site vitrine, 2 500 DT HT pour une boutique en ligne, 4 000 DT HT pour une application mobile et 6 000 DT HT pour la mise en place d’Odoo, licence non incluse. Le prix final dépend de votre projet : nombre de fonctions, données à reprendre, développements sur mesure et formation. Après un premier échange gratuit, vous recevez un devis clair avant tout travail.
 
 ### Le premier échange est vraiment gratuit ?
 
@@ -790,9 +822,9 @@ URL: https://growdev.tn/ar/
 
 اللقاء الأول مجاني
 
-## طريقتان لدفع نشاطك إلى الأمام
+## ثلاث طرق لدفع نشاطك إلى الأمام
 
-موقع للبيع ونظام لإدارة العمل. ويمكن الربط بينهما.
+موقع للبيع، وتطبيق للهاتف، ونظام لإدارة العمل. ويمكن ربط الموقع بـ Odoo.
 
 ### نظام Odoo
 
@@ -804,6 +836,8 @@ URL: https://growdev.tn/ar/
 - تشغيل على مراحل مع تكوين الفريق
 - واجهة بالعربية والفرنسية والإنجليزية
 
+ابتداءً من 6000 د.ت دون اعتبار الأداءات، دون رخصة Odoo
+
 ### مواقع الويب
 
 زبائنك لا يجدونك، أو لا يستطيعون الطلب عبر الإنترنت؟
@@ -813,6 +847,20 @@ URL: https://growdev.tn/ar/
 - موقع تعريفي أو متجر إلكتروني
 - واضح على الهاتف، بالعربية والفرنسية والإنجليزية
 - مرتبط بـ Odoo إن رغبت
+
+موقع تعريفي ابتداءً من 1000 د.ت، ومتجر إلكتروني ابتداءً من 2500 د.ت، دون اعتبار الأداءات
+
+### تطبيقات الهاتف
+
+هل يحتاجك حرفاؤك أو فريقك على هواتفهم؟
+
+نصمّم تطبيقك على Android وiPhone، واضحًا وسهل الاستعمال.
+
+- Android وiPhone
+- نصمّمه معك، شاشةً بشاشة
+- بالعربية والفرنسية والإنجليزية
+
+ابتداءً من 4000 د.ت دون اعتبار الأداءات
 
 ## Planifixator — Planifixator: مؤقّت العمل والاستراحة لـ Windows 11 | GrowDev
 
@@ -950,7 +998,7 @@ Odoo برنامج لإدارة العمل (ERP) يجمع مبيعاتك ومشت
 
 #### كم يكلّف تركيب Odoo؟
 
-يتوقف السعر على نشاطك: عدد الوظائف والبيانات المراد ترحيلها والتطويرات المخصصة والتكوين. لذلك لا ننشر تعريفة ثابتة. بعد لقاء أول مجاني تتلقى عرض سعر واضحًا قبل أي عمل.
+يبدأ تركيز Odoo من 6000 د.ت دون اعتبار الأداءات، دون احتساب رخصة Odoo. يتوقف السعر النهائي على نشاطك: عدد الوظائف والبيانات المراد ترحيلها والتطويرات المخصصة والتكوين. بعد لقاء أول مجاني تتلقى عرض سعر واضحًا قبل أي عمل.
 
 #### هل يناسب Odoo مؤسسة تونسية صغيرة؟
 
@@ -1015,7 +1063,7 @@ URL: https://growdev.tn/ar/websites/
 
 #### كم يكلّف موقع ويب؟
 
-يتوقف السعر على مشروعك: نوع الموقع وعدد الصفحات واللغات ووظائف البيع والمحتوى الواجب إعداده. لذلك لا ننشر تعريفة ثابتة. بعد لقاء أول مجاني تتلقى عرض سعر واضحًا قبل أي عمل.
+يبدأ الموقع التعريفي من 1000 د.ت والمتجر الإلكتروني من 2500 د.ت، دون اعتبار الأداءات. يتوقف السعر النهائي على مشروعك: نوع الموقع وعدد الصفحات واللغات ووظائف البيع والمحتوى الواجب إعداده. بعد لقاء أول مجاني تتلقى عرض سعر واضحًا قبل أي عمل.
 
 #### هل سيكون موقعي واضحًا على الهاتف؟
 
@@ -1124,7 +1172,7 @@ URL: https://growdev.tn/ar/legal/
 
 محمد عزيز الشايبي, مؤسس GrowDev، مطوّر Full stack متخصص في Odoo.
 
-- محاور واحد: من أول لقاء إلى الإطلاق، تتحدث مع الشخص الذي ينفّذ العمل.
+- محاور واحد: من أول لقاء إلى الإطلاق، تتحدث مع الشخص الذي ينفّذ العمل. ووراءه فريق من خمسة أشخاص يتولّى المهمة عند غيابه.
 - نطاق واضح: تُعتمد الأهداف والجدول الزمني والمخرجات قبل البدء. دون مفاجآت.
 - أداة تدوم: نظيفة وموثّقة ومحفوظة بنسخ احتياطية: تبقى أداتك سهلة التطوير.
 - متابعة بعد الإطلاق: تكوين فرقك وإصلاحات وتحسينات بإيقاع نشاطك.
@@ -1133,7 +1181,7 @@ URL: https://growdev.tn/ar/legal/
 
 ### كم يكلّف المشروع؟
 
-يتوقف السعر على مشروعك ودرجة تعقيده: عدد الوظائف وحجم البيانات المراد ترحيلها والتطويرات المخصصة والتكوين. لذلك لا ننشر تعريفة ثابتة. بعد لقاء أول مجاني، تتلقى عرض سعر واضحًا قبل أي عمل.
+تبدأ أسعارنا من 1000 د.ت دون اعتبار الأداءات للموقع التعريفي، ومن 2500 د.ت للمتجر الإلكتروني، ومن 4000 د.ت لتطبيق الهاتف، ومن 6000 د.ت لتركيز Odoo دون احتساب الرخصة. يتوقف السعر النهائي على مشروعك: عدد الوظائف وحجم البيانات المراد ترحيلها والتطويرات المخصصة والتكوين. بعد لقاء أول مجاني، تتلقى عرض سعر واضحًا قبل أي عمل.
 
 ### هل اللقاء الأول مجاني فعلًا؟
 

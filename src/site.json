@@ -60,6 +60,7 @@
     }
   },
   "legal": { "registration": "", "taxId": "", "address": "" },
+  "prices": { "approved": "2026-12-18", "currency": "DT", "tax": "HT", "from": { "site": 1000, "shop": 2500, "mobile": 4000, "odoo": 6000 } },
   "products": [
     {
       "id": "planifixator",

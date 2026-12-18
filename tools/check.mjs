@@ -59,12 +59,18 @@ const parseAttrs = (tag) => {
   return o;
 };
 const idsOf = (html) => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
-// Money. The price of a project depends on the client and on how complex the project is, so the site never states an amount: no hourly cost, no
-// "from 500 DT", no price in the structured data. An amount is a number written next to a currency (30 DT, 1 200 TND, €20, 20 $, 15 د.ت, 10 euros).
+// Money. Since 18 Dec 2026 the owner publishes starting prices ("à partir de", before tax), written once in src/site.json "prices". Every amount
+// on the site must be one of those approved figures: an invented amount, a typo or a forgotten old figure fails. Still no price in the structured data
+// (no "offers", no price* key), and none on the Planifixator pages. An amount is a number written next to a currency (30 DT, 1 200 TND, €20, 20 $, 15 د.ت, 10 euros).
 // A currency named without an amount stays fine ("quote in DT, € or $"). The unit must be a whole word, so "5 days" or "10 DAYS" is not "10 DA".
 const CURRENCY = "DT|TND|DH|MAD|DA|DZD|EGP|XOF|EUR|USD|F\\s?CFA|[Dd]inars?|[Dd]irhams?|[Ee]uros?|[Dd]ollars?|[Pp]ounds?|€|\\$|د\\.ت|د\\.م|د\\.ج|ج\\.م|دينار|دينارًا|دولار|يورو|درهم|جنيه";
 const AMOUNT = new RegExp(`(?<![\\p{L}\\p{N}])\\d[\\d\\s.,\\u00a0\\u202f]*\\s?(?:${CURRENCY})(?![\\p{L}\\p{N}])|[€$]\\s?\\d`, "u");
 const amountIn = (s) => (AMOUNT.exec(s) || [])[0];
+const PRICES = cfg.prices && cfg.prices.from && typeof cfg.prices.from === "object" ? cfg.prices.from : {};
+const APPROVED = new Set(Object.values(PRICES).map(String));
+const AMOUNTS = new RegExp(AMOUNT.source, "gu");
+const amountsIn = (s) => [...String(s).matchAll(AMOUNTS)].map((m) => m[0]);
+const strayAmount = (s) => amountsIn(s).find((a) => !APPROVED.has(a.replace(/\D/g, "")));   // the first amount that is not an approved price
 const JARGON = /(?<![\w-])(ERP|API|SaaS|CRM|back-?end|front-?end|framework|stack|workflow|DevOps|CI\/CD|cron)(?![\w-])/i;   // words that visitors who do not work in IT do not read: hero, #commande, #methode, contact and #tunisie
 const withoutCode = (html) => html.replace(/<(script|style|svg)\b[\s\S]*?<\/\1>/gi, " ");   // what a visitor reads and what attributes say; not scripts, styles or drawings
 const PRICE_KEYS = /^(?:price\w*|lowPrice|highPrice|minPrice|maxPrice)$/;   // schema.org keys that would put a price into the structured data (price, priceRange, priceCurrency, priceSpecification, ...)
@@ -260,20 +266,20 @@ function checkPage(L) {
       const lead = (v.a.match(/^.+?[.!?؟](\s|$)/) || [v.a])[0].trim();
       check(lead.split(/\s+/).length >= 5, `${tag} FAQ answer ${i + 1} should open with a sentence that answers on its own, not "${lead}": a snippet or an assistant may quote only that sentence`);
     });
-    // no price in the structured data: the price depends on the client and on the complexity of the project
+    // no price key in the structured data (no "offers"); the FAQ answers it repeats may name only the approved starting prices of src/site.json
     const priced = [], amounts = [];
     (function walk(v) {
       if (Array.isArray(v)) return v.forEach(walk);
       if (v && typeof v === "object") { for (const [k, x] of Object.entries(v)) { if (PRICE_KEYS.test(k)) priced.push(k); walk(x); } return; }
-      if (typeof v === "string" && amountIn(v)) amounts.push(amountIn(v));
+      if (typeof v === "string" && strayAmount(v)) amounts.push(strayAmount(v));
     })(graph);
-    check(priced.length === 0, `${tag} JSON-LD states a price (${[...new Set(priced)].join(", ")}): the price depends on the client and on the complexity of the project, so none is published`);
-    check(amounts.length === 0, `${tag} JSON-LD contains an amount of money ("${amounts[0]}")`);
+    check(priced.length === 0, `${tag} JSON-LD states a price (${[...new Set(priced)].join(", ")}): the starting prices are said in words (FAQ, service cards), never as "offers" or a price key`);
+    check(amounts.length === 0, `${tag} JSON-LD contains an amount that is not an approved price ("${amounts[0]}"): the approved figures are in src/site.json "prices"`);
   }
 
   // no price anywhere on the page: not in the text, not in an attribute, not in a meta tag
-  const money = amountIn(decode(withoutCode(html)));
-  check(!money, `${tag} the page states an amount ("${money}"): the price of a project depends on the client and on the complexity of the project, so no figure is published`);
+  const money = strayAmount(decode(withoutCode(html)));
+  check(!money, `${tag} the page states an amount that is not an approved price ("${money}"): only the starting prices of src/site.json "prices" may appear`);
   // answer-engine structure: the FAQ section (the questions are repeated in the structured data above)
   check(/<section[^>]*id="faq"/.test(body), `${tag} FAQ section #faq is missing`);
 
@@ -378,6 +384,7 @@ function checkPage(L) {
       if (check(cards.length === SERVICES.length, `${tag} #services has ${cards.length} card(s); SERVICES in tools/seo.mjs lists ${SERVICES.length}`)) SERVICES.forEach((S, i) => {
         check(parseAttrs(cards[i].match(/^<article\b[^>]*>/)[0]).id === S.anchor, `${tag} service ${i + 1} should carry id="${S.anchor}" (the menu, the structured data and the product pages link to it)`);
         check(count(cards[i], /<li\b/g) === 3 && /<h3\b/.test(cards[i]), `${tag} service ${i + 1} needs a question as its title (<h3>) and exactly three key points`);
+        check(count(cards[i], /<p class="svc__from"/g) === 1 && /<p class="svc__from"[^>]*>[^<]*\d[^<]*<\/p>\s*<a\b[^>]*class="btn/.test(cards[i]), `${tag} service ${i + 1} should say where its price starts (<p class="svc__from">, ${S.key}.from) right before its button`);
         const spg = PAGES.find((p) => p.id === S.id), sbtn = [...cards[i].matchAll(/<a\b[^>]*class="btn[^"]*"[^>]*>/g)].map((m) => parseAttrs(m[0])).pop() || {};
         check(spg ? resolveRef(rel, sbtn.href || "").file === subPath(cfg, spg, L.code).slice(1) + "index.html" : sbtn.href === "#contact", `${tag} service ${i + 1} must end with a button to its page (${spg ? spg.folder + "/" : "#contact"})`);
       });
@@ -975,8 +982,8 @@ function checkSubpage(pg, L) {
   } else check(waLinks.length === 0, `${tag} no WhatsApp link without a number in src/site.json`);
 
   // nothing invented, no money, the founder's full name
-  const seenText = textOf(withoutCode(body)), money = amountIn(decode(withoutCode(html)));
-  check(!money, `${tag} the page states an amount ("${money}"): the price depends on the client and on the complexity of the project`);
+  const seenText = textOf(withoutCode(body)), money = strayAmount(decode(withoutCode(html)));
+  check(!money, `${tag} the page states an amount that is not an approved price ("${money}"): only the starting prices of src/site.json "prices" may appear`);
   const invented = INVENTED.exec(seenText);
   check(!invented, `${tag} the page contains "${invented && invented[0]}": no rating, no count of users or downloads, no testimonial`);
   const FULL = L.code === "ar" ? D["trust.name"] : cfg.founder, lone = L.code === "ar" ? /عزيز/ : /\bAziz\b/;
@@ -1005,9 +1012,9 @@ function checkSubpage(pg, L) {
     (function walk(v) {
       if (Array.isArray(v)) return v.forEach(walk);
       if (v && typeof v === "object") { for (const [k, x] of Object.entries(v)) { if (PRICE_KEYS.test(k)) priced.push(k); walk(x); } return; }
-      if (typeof v === "string" && amountIn(v)) amounts.push(amountIn(v));
+      if (typeof v === "string" && strayAmount(v)) amounts.push(strayAmount(v));
     })(graph);
-    check(priced.length === 0 && amounts.length === 0, `${tag} JSON-LD states a price or an amount (${[...new Set(priced)].join(", ") || amounts[0]})`);
+    check(priced.length === 0 && amounts.length === 0, `${tag} JSON-LD states a price key or an amount that is not an approved price (${[...new Set(priced)].join(", ") || amounts[0]})`);
     check(!graph.some((n) => types(n).some((t) => ["Review", "AggregateRating", "Offer", "AggregateOffer"].includes(t))), `${tag} JSON-LD must not contain a Review, a rating or an Offer`);
 
     if (pg.kind === "service") {
@@ -1264,8 +1271,8 @@ if (check(has("llms.txt") && has("llms-full.txt"), "llms.txt and llms-full.txt a
     const lower = [...new Set(text.replace(/https?:\/\/\S+/g, " ").match(/\b(?:odoo|wordpress|prestashop|flutter|django|python)\b/g) || [])];
     check(lower.length === 0, `${name} writes a product name in lower case (${lower.join(", ")}); fix it where the line is built (tools/seo.mjs) or in the dictionary`);
   }
-  // the price principle is a fact an assistant can quote: FAQ 1 says why no fixed rate is published, and llms.txt repeats its first sentence
-  if (DICT.en) { const first = (DICT.en["faq.a1"].match(/^.+?[.!?](\s|$)/) || [DICT.en["faq.a1"]])[0].trim(); check(l.includes(first) && full.includes(first), "llms.txt and llms-full.txt should carry the first sentence of FAQ 1 (the price depends on the client and on the complexity of the project)"); }
+  // the price is a fact an assistant can quote: FAQ 1 opens with the starting prices, and llms.txt repeats that first sentence
+  if (DICT.en) { const first = (DICT.en["faq.a1"].match(/^.+?[.!?](\s|$)/) || [DICT.en["faq.a1"]])[0].trim(); check(l.includes(first) && full.includes(first), "llms.txt and llms-full.txt should carry the first sentence of FAQ 1 (the starting prices)"); }
   // the founder's profiles are written as plain text (never as a markdown link to another host)
   for (const k of ["github", "linkedin"]) if (PROFILES[k]) check(l.includes(`: ${PROFILES[k]}\n`) && !l.includes(`](${PROFILES[k]}`), `llms.txt should write the founder's ${k} address as plain text (${PROFILES[k]})`);
 }
@@ -1339,19 +1346,35 @@ if (check(has("site.webmanifest"), "site.webmanifest is missing")) {
   }
 }
 
-// ---------- no price on the site ----------
-// The price of a project depends on the client and on how complex the project is, so the site states no amount (not even for the paid assessment).
-// The page-level rules (text, attributes, meta tags, JSON-LD) are in checkPage; these cover what a page is built from: the three source dictionaries,
-// the 404 page and the files written for AI assistants.
+// ---------- prices: only the approved starting prices ----------
+// Decision of 18 Dec 2026 (the owner, reversing the "no price" rule of 25 Nov): the site shows where each offer starts, before tax, in DT.
+// The figures live once in src/site.json "prices"; the dictionaries write them out in each language. The page-level rules (text, attributes,
+// meta tags, JSON-LD) are in checkPage and checkSubpage; these cover the configuration, the three source dictionaries, the 404 page and the files
+// written for AI assistants. A price changes in src/site.json and in the dictionaries together, or the check fails.
 {
+  const P = cfg.prices || {}, F = P.from || {}, WANT = ["site", "shop", "mobile", "odoo"];
+  check(P.currency === "DT" && P.tax === "HT" && /^\d{4}-\d{2}-\d{2}$/.test(P.approved || ""), `src/site.json: "prices" needs "currency": "DT", "tax": "HT" and the date the owner approved the figures ("approved": "YYYY-MM-DD")`);
+  check(JSON.stringify(Object.keys(F).sort()) === JSON.stringify([...WANT].sort()) && WANT.every((k) => Number.isInteger(F[k]) && F[k] > 0), `src/site.json: "prices.from" must give a whole positive number for ${WANT.join(", ")}`);
+  // which figures each text must carry
+  const NEEDS = { "svc.odoo.from": ["odoo"], "svc.web.from": ["site", "shop"], "svc.mob.from": ["mobile"], "faq.a1": WANT, "odoo.a1": ["odoo"], "web.a1": ["site", "shop"] };
   const text = (f) => (has(f) ? read(f) : "");
   for (const L of cfg.langs) {
-    const hit = Object.entries(DICT[L.code]).find(([, v]) => typeof v === "string" && amountIn(v));
-    check(!hit, `src/i18n/${L.code}.json: "${hit && hit[0]}" states an amount ("${hit && amountIn(hit[1])}"): the price depends on the client and on the complexity of the project`);
+    const D = DICT[L.code];
+    const hit = Object.entries(D).find(([, v]) => typeof v === "string" && strayAmount(v));
+    check(!hit, `src/i18n/${L.code}.json: "${hit && hit[0]}" states an amount that is not an approved price ("${hit && strayAmount(hit[1])}")`);
+    for (const [k, ids] of Object.entries(NEEDS)) {
+      const said = new Set(amountsIn(D[k] || "").map((a) => a.replace(/\D/g, "")));
+      const missing = ids.filter((id) => !said.has(String(F[id])));
+      check(missing.length === 0, `src/i18n/${L.code}.json: "${k}" should state the starting price of ${missing.join(", ")} (${missing.map((id) => F[id]).join(", ")} DT, src/site.json "prices")`);
+    }
+    // the prices are before tax, and the Odoo one leaves out the licence: each language says so where it gives the Odoo figure
+    const HT = { fr: /\bHT\b/, en: /excluding VAT/, ar: /دون اعتبار الأداءات/ }[L.code], LIC = { fr: /licence/, en: /licence/, ar: /رخصة/ }[L.code];
+    if (HT) for (const k of Object.keys(NEEDS)) check(HT.test(D[k] || ""), `src/i18n/${L.code}.json: "${k}" gives a price without saying it is before tax`);
+    if (LIC) for (const k of ["svc.odoo.from", "faq.a1", "odoo.a1"]) check(LIC.test(D[k] || ""), `src/i18n/${L.code}.json: "${k}" gives the Odoo price without saying the Odoo licence is not included`);
   }
   for (const f of ["404.html", "llms.txt", "llms-full.txt", "site.webmanifest"].filter(has)) {
-    const found = amountIn(decode(f.endsWith(".html") ? withoutCode(read(f)) : read(f)));
-    check(!found, `${f} states an amount ("${found}"): the price depends on the client and on the complexity of the project, so no figure is published`);
+    const found = strayAmount(decode(f.endsWith(".html") ? withoutCode(read(f)) : read(f)));
+    check(!found, `${f} states an amount that is not an approved price ("${found}")`);
   }
 }
 

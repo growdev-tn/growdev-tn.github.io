@@ -59,7 +59,7 @@ docker run --rm -v "${PWD}:/app" -w /app node:22-alpine node tools/check.mjs
 | The light/dark button and its wave | `site/assets/js/theme.js` (unchanged on purpose since the redesign: the owner asked for the button and the wave to stay as they were) |
 | **Share images** (WhatsApp, LinkedIn, X) | They are drawn by `tools/og.html` from the words and pictures of the built pages. After you change a first screen, or `url`: `node tools/build.mjs`, then `npm run og`, then `node tools/build.mjs` again. See below |
 
-There is **no price list anywhere, on purpose**: the price depends on the client and on the project, and the checker fails the build if an amount of money appears.
+The site shows **starting prices only** (since 18 Dec 2026, before tax, in DT, from `src/site.json` `prices`); the checker fails any other amount of money.
 
 ### Share images
 

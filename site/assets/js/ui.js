@@ -41,13 +41,13 @@
     window.addEventListener("resize", function () { if (window.innerWidth > MENU_BREAKPOINT) set(false); });
   }
 
-  /* ---------- reveal on scroll: each block rises once, when it enters the screen ---------- */
+  /* ---------- reveal on scroll: each block rises once, just before it enters the screen (a short, small rise, so a quick scroll never shows faded boxes) ---------- */
   function reveal() {
     var els = $$("[data-reveal]");
     if (!("IntersectionObserver" in window) || GD.reduceMotion) { els.forEach(function (e) { e.classList.add("is-in"); }); return; }
     var io = new IntersectionObserver(function (en) {
       en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("is-in"); io.unobserve(x.target); } });
-    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    }, { threshold: 0, rootMargin: "0px 0px 15% 0px" });
     els.forEach(function (e) { io.observe(e); });
   }
 

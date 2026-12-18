@@ -30,7 +30,7 @@
   </div>
 </section>
 
-<!-- 2. Two services: each one starts from a problem the visitor recognises -->
+<!-- 2. Three services: each one starts from a problem the visitor recognises, and says where its price starts (src/site.json "prices") -->
 <section class="section" id="services" aria-labelledby="svc-title">
   <div class="wrap">
     <div class="sec-head" data-reveal>
@@ -47,6 +47,7 @@
           <li data-i18n="svc.odoo.c2"></li>
           <li data-i18n="svc.odoo.c3"></li>
         </ul>
+        <p class="svc__from" data-i18n="svc.odoo.from"></p>
         <a class="btn btn-ghost" href="{{odooHref}}"><span data-i18n="svc.odoo.cta"></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
       <article class="svc" id="web" data-reveal style="--d:1">
@@ -58,7 +59,20 @@
           <li data-i18n="svc.web.c2"></li>
           <li data-i18n="svc.web.c3"></li>
         </ul>
+        <p class="svc__from" data-i18n="svc.web.from"></p>
         <a class="btn btn-ghost" href="{{webHref}}"><span data-i18n="svc.web.cta"></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="svc" id="mobile" data-reveal style="--d:2">
+        <p class="svc__k" data-i18n="svc.mob.t"></p>
+        <h3 data-i18n="svc.mob.q"></h3>
+        <p class="svc__p" data-i18n="svc.mob.p"></p>
+        <ul class="checks">
+          <li data-i18n="svc.mob.c1"></li>
+          <li data-i18n="svc.mob.c2"></li>
+          <li data-i18n="svc.mob.c3"></li>
+        </ul>
+        <p class="svc__from" data-i18n="svc.mob.from"></p>
+        <a class="btn btn-ghost" href="#contact"><span data-i18n="svc.mob.cta"></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
     </div>
   </div>

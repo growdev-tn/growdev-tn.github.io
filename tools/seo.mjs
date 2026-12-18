@@ -3,7 +3,8 @@
 
 export const SERVICES = [
   { id: "odoo", key: "svc.odoo", anchor: "odoo" },
-  { id: "web", key: "svc.web", anchor: "web" }
+  { id: "web", key: "svc.web", anchor: "web" },
+  { id: "mobile", key: "svc.mob", anchor: "mobile" }
 ];
 export const FAQ_COUNT = 6;
 // The four promises of the "Why choose GrowDev" block (dictionary keys p<n>.t / p<n>.p) and the four pictures of "Follow one order" (story.<n>.t / .p)
@@ -357,6 +358,7 @@ export function llmsFull(cfg, D) {
       const bullets = Object.keys(T).filter((k) => k.startsWith(s.key + ".c") && k !== s.key + ".cta").sort();
       bullets.forEach((k) => out.push(`- ${T[k]}`));
       if (bullets.length) out.push("");
+      if (T[s.key + ".from"]) out.push(T[s.key + ".from"], "");
     }
     for (const P of cfg.products || []) {
       const k = (s) => strip(T[`${P.dict}.${s}`]);
