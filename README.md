@@ -99,6 +99,7 @@ Start with **HANDOVER**, then **ARCHITECTURE**. An assistant also reads **`CLAUD
 | [CLAUDE.md](CLAUDE.md) | The working rules for an AI assistant on this repository: commands, what never to do, SEO, statistics, Search Console and Sentry workflows, QA and deployment |
 | [docs/ANALYTICS.md](docs/ANALYTICS.md) | The visit statistics: privacy design, how to switch them on (server first), the two events, the monthly reading routine |
 | [docs/SEO-AUDIT.md](docs/SEO-AUDIT.md) | The SEO, GEO, AEO, analytics and production audit of 14 to 15 Dec 2026: findings by severity, what was fixed, what is left |
+| [docs/FEEDBACK-2026-12-18.md](docs/FEEDBACK-2026-12-18.md) | A prospect’s six remarks of 18 Dec 2026: what was built (Tunisian tax rules on the Odoo page, LinkedIn link), what was not and why (cases, continuity, price, mobile), the facts the owner must supply, templates and drafts |
 | [docs/HANDOVER.md](docs/HANDOVER.md) | **Where the project stands**: what exists, what was decided, the open tasks, the questions for the owner, the rules and traps. Read first |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Principles, how the site is built, security, performance (measured), the design system, the checker, the roadmap |
 | [docs/LOGOS.md](docs/LOGOS.md) | Client logos: when one may be shown, how to add one, how it is drawn and checked |

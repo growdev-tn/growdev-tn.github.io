@@ -5,7 +5,7 @@
   "defaultTheme": "light",
   "themeColor": { "dark": "#181818", "light": "#fafaf7" },
   "name": "GrowDev",
-  "email": "contact@growdev.tn",
+  "email": "admin@growdev.tn",
   "founder": "Mohamed Aziz Chaibi",
   "xDefault": "en",
   "sameAs": ["https://github.com/growdev-tn"],
@@ -21,7 +21,7 @@
     { "name": "Galerie des Décors", "logo": "galerie-des-decors.webp", "lang": "fr", "confirmed": false }
   ],
   "pages": [
-    { "id": "odoo", "folder": "odoo", "kind": "service", "dict": "odoo", "xid": "diagnostic", "xLink": "contact", "stage": ["mockOdoo", "mockStock"], "reel": "odoo" },
+    { "id": "odoo", "folder": "odoo", "kind": "service", "dict": "odoo", "xid": "diagnostic", "xLink": "contact", "stage": ["mockOdoo", "mockStock"], "reel": "odoo", "tunisia": true },
     { "id": "web", "folder": "websites", "kind": "service", "dict": "web", "xid": "liaison-odoo", "xLink": "odoo", "stage": ["mockShop", "mockPhone"], "reel": "web" },
     { "id": "products", "folder": "products", "kind": "products", "dict": "products" },
     { "id": "contact", "folder": "contact", "kind": "contact", "dict": "cpage" },

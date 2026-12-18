@@ -12,7 +12,7 @@
 - Founder: Mohamed Aziz Chaibi, founder of GrowDev, full stack developer specialised in Odoo
 - Founder's GitHub: https://github.com/aziz-art
 - Founder's LinkedIn: https://www.linkedin.com/in/chaibi-mohamed-aziz/
-- Contact: contact@growdev.tn
+- Contact: admin@growdev.tn
 
 ## Pages
 

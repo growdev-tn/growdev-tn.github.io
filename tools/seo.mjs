@@ -40,6 +40,8 @@ export const subPath = (cfg, pg, lang) => cfg.langs.find((l) => l.code === lang)
 export const subUrl = (cfg, pg, lang) => cfg.url + subPath(cfg, pg, lang);
 // The blocks a service page writes (dictionary keys <dict>.g<n>, c<n>, s<n>, x.c<n>, q<n> and a<n>)
 export const SERVICE = { gains: [1, 2, 3, 4], scope: [1, 2, 3, 4, 5, 6], steps: [1, 2, 3, 4], extra: [1, 2, 3], faq: 5 };
+// The Tunisian rules a service page may carry ("tunisia": true in src/site.json, the Odoo page): section #tunisie, keys <dict>.tn.title, tn.lead, tn.r<n>.t, tn.r<n>.p and tn.note
+export const TUNISIA = { rows: [1, 2, 3, 4, 5] };
 // The name of a page in the breadcrumb and in the lists: the word the menu already uses
 const CRUMB = { odoo: "nav.odoo", web: "nav.web", products: "nav.products", contact: "nav.contact", legal: "legal.crumb" };
 export const crumbKey = (pg) => CRUMB[pg.id] || `${pg.dict}.crumb`;
@@ -318,6 +320,7 @@ function pageSection(out, cfg, T, L, pg) {
     for (const n of SERVICE.gains) out.push(`- ${k(`g${n}.t`)}: ${k(`g${n}.p`)}`);
     out.push("", `### ${k("scope.title")}`, "", k("scope.lead"), "");
     for (const n of SERVICE.scope) out.push(`- ${k(`c${n}.t`)}: ${k(`c${n}.p`)}`);
+    if (pg.tunisia) { out.push("", `### ${k("tn.title")}`, "", k("tn.lead"), ""); for (const n of TUNISIA.rows) out.push(`- ${k(`tn.r${n}.t`)}: ${k(`tn.r${n}.p`)}`); out.push("", k("tn.note")); }
     out.push("", `### ${k("steps.title")}`, "");
     for (const n of SERVICE.steps) out.push(`${n}. ${k(`s${n}.t`)}: ${k(`s${n}.p`)}`);
     out.push("", `### ${k("x.title")}`, "", k("x.p"), "");

@@ -9,7 +9,7 @@ import zlib from "node:zlib";
 import crypto from "node:crypto";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
-import { FAQ_COUNT, SERVICES, PROMISES, STORY, PLAN, shownClients, PRODUCT, productPath, productUrl, pageUrl, AI_SEARCH, AI_TRAINING, pagesOf, subPath, subUrl, SERVICE, crumbKey } from "./seo.mjs";
+import { FAQ_COUNT, SERVICES, PROMISES, STORY, PLAN, shownClients, PRODUCT, productPath, productUrl, pageUrl, AI_SEARCH, AI_TRAINING, pagesOf, subPath, subUrl, SERVICE, TUNISIA, crumbKey } from "./seo.mjs";
 import { imageSize } from "./imgsize.mjs";
 import { analyticsProblems, analyticsOf, analyticsAttrs, analyticsTextProblems, applyAnalyticsTexts, EVENT_NAMES } from "./analytics.mjs";
 import heroText from "./hero-text.cjs";   // the words of a page's first screen: the same reader as tools/make-og.cjs, which writes them on the share image
@@ -65,6 +65,7 @@ const idsOf = (html) => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) =>
 const CURRENCY = "DT|TND|DH|MAD|DA|DZD|EGP|XOF|EUR|USD|F\\s?CFA|[Dd]inars?|[Dd]irhams?|[Ee]uros?|[Dd]ollars?|[Pp]ounds?|€|\\$|د\\.ت|د\\.م|د\\.ج|ج\\.م|دينار|دينارًا|دولار|يورو|درهم|جنيه";
 const AMOUNT = new RegExp(`(?<![\\p{L}\\p{N}])\\d[\\d\\s.,\\u00a0\\u202f]*\\s?(?:${CURRENCY})(?![\\p{L}\\p{N}])|[€$]\\s?\\d`, "u");
 const amountIn = (s) => (AMOUNT.exec(s) || [])[0];
+const JARGON = /(?<![\w-])(ERP|API|SaaS|CRM|back-?end|front-?end|framework|stack|workflow|DevOps|CI\/CD|cron)(?![\w-])/i;   // words that visitors who do not work in IT do not read: hero, #commande, #methode, contact and #tunisie
 const withoutCode = (html) => html.replace(/<(script|style|svg)\b[\s\S]*?<\/\1>/gi, " ");   // what a visitor reads and what attributes say; not scripts, styles or drawings
 const PRICE_KEYS = /^(?:price\w*|lowPrice|highPrice|minPrice|maxPrice)$/;   // schema.org keys that would put a price into the structured data (price, priceRange, priceCurrency, priceSpecification, ...)
 const idCache = new Map();
@@ -404,6 +405,8 @@ function checkPage(L) {
       const ir = resolveRef(rel, img.src || ""), real = ir.file && has(ir.file) ? imageSize(path.join(SITE, ir.file)) : null;
       check(!!real && +img.width === real.w && +img.height === real.h && (img.alt || "").length >= 10 && ir.file === "assets/img/founder.webp", `${tag} #about needs the founder's photo (assets/img/founder.webp) with its true width and height and an alt text`);
       check(textOf((about.html.match(/<figcaption>\s*<b\b[^>]*>([\s\S]*?)<\/b>/) || [])[1] || "") === FULL_NAME, `${tag} the name under the photo should be "${FULL_NAME}"`);
+      const aboutLi = [...(about.html.match(/<figcaption>[\s\S]*?<\/figcaption>/) || [""])[0].matchAll(/<a\b[^>]*>/g)].map((m) => parseAttrs(m[0]));
+      check(PROFILES.linkedin ? aboutLi.length === 1 && aboutLi[0].href === PROFILES.linkedin && /\bme\b/.test(aboutLi[0].rel || "") && /\bnoopener\b/.test(aboutLi[0].rel || "") : aboutLi.length === 0, `${tag} #about shows the founder's LinkedIn link under his name only when "profiles.linkedin" is set (rel="me noopener")`);
       check(count(about.html, /<article class="pr"/g) === PROMISES.length, `${tag} #about should hold ${PROMISES.length} promises`);
     }
 
@@ -439,9 +442,10 @@ function checkPage(L) {
     for (const a of ["about", "faq"]) check(new RegExp(`\\shref="#${a}"`).test(foot), `${tag} the footer should link to #${a}`);
     const ghLinks = [...foot.matchAll(/<a\b[^>]*\shref="(https:\/\/github\.com[^"]*)"/g)].map((m) => m[1]);
     check(PROFILES.github ? ghLinks.length === 1 && ghLinks[0] === PROFILES.github : ghLinks.length === 0, `${tag} the footer shows the GitHub link only when "profiles.github" is set in src/site.json`);
+    const liLinks = [...foot.matchAll(/<a\b[^>]*\shref="(https:\/\/(?:www\.)?linkedin\.com[^"]*)"/g)].map((m) => m[1]);
+    check(PROFILES.linkedin ? liLinks.length === 1 && liLinks[0] === PROFILES.linkedin : liLinks.length === 0, `${tag} the footer shows the LinkedIn link only when "profiles.linkedin" is set in src/site.json`);
 
     // plain words where visitors who do not work in IT read first; nothing invented; the full name everywhere
-    const JARGON = /(?<![\w-])(ERP|API|SaaS|CRM|back-?end|front-?end|framework|stack|workflow|DevOps|CI\/CD|cron)(?![\w-])/i;
     const plain = {
       "the hero lead": (hero.match(/class="hero__lead"[^>]*>([\s\S]*?)<\/p>/) || [])[1] || "",
       "#commande": story ? story.html : "",
@@ -792,7 +796,7 @@ const PAGE_IDS = ["odoo", "web", "products", "contact", "legal"];
 const pgOf = (id) => PAGES.find((p) => p && p.id === id);
 const subRel = (pg, code) => subPath(cfg, pg, code).slice(1) + "index.html";
 const homeRel = (L) => (L.path === "/" ? "index.html" : L.path.slice(1) + "index.html");
-const SECTIONS = { service: (pg) => ["gains", ...(pg.reel ? ["ecosysteme"] : []), "contenu", "comment", pg.xid, "faq", "contact"], products: () => ["catalogue", "sur-mesure", "contact"], contact: () => ["contact", "infos", "suite"], legal: () => ["mentions"] };
+const SECTIONS = { service: (pg) => ["gains", ...(pg.reel ? ["ecosysteme"] : []), "contenu", ...(pg.tunisia ? ["tunisie"] : []), "comment", pg.xid, "faq", "contact"], products: () => ["catalogue", "sur-mesure", "contact"], contact: () => ["contact", "infos", "suite"], legal: () => ["mentions"] };
 
 // ---------- the animated overview ("reel") of a page: the words it needs, and the markup the build writes ----------
 // "reels" in src/site.json holds the data (modules, where each sits, which are highlighted); the words are in the dictionaries under "<dict>.reel." and "reel.".
@@ -927,6 +931,8 @@ function checkSubpage(pg, L) {
   check(svcPages.every((p) => to(footLinks, subRel(p, L.code))) && to(footLinks, homeRel(L), "about") && to(footLinks, homeRel(L), "faq") && to(footLinks, subRel(pgOf("contact"), L.code)) && to(footLinks, subRel(pgOf("legal"), L.code)), `${tag} the footer should link to the Odoo, Websites, Products, Contact and Legal pages and to #about and #faq of the home page`);
   const ghLinks = footLinks.filter((a) => /^https:\/\/github\.com/.test(a.href || "")).map((a) => a.href);
   check(PROFILES.github ? ghLinks.length === 1 && ghLinks[0] === PROFILES.github : ghLinks.length === 0, `${tag} the footer shows the GitHub link only when "profiles.github" is set`);
+  const liLinks = footLinks.filter((a) => /^https:\/\/(www\.)?linkedin\.com/.test(a.href || "")).map((a) => a.href);
+  check(PROFILES.linkedin ? liLinks.length === 1 && liLinks[0] === PROFILES.linkedin : liLinks.length === 0, `${tag} the footer shows the LinkedIn link only when "profiles.linkedin" is set`);
   if (check(!!quick, `${tag} the phone bar is missing`)) {
     check(/\bbtn-primary\b/.test(quick) && (cfg.whatsapp ? /\shref="https:\/\/wa\.me\//.test(quick) : true), `${tag} the phone bar holds the quote button and, when a number is set, the WhatsApp button`);
     check(body.indexOf("</footer>") < body.indexOf('class="quick"'), `${tag} the phone bar should come after the footer`);
@@ -1036,6 +1042,19 @@ function checkSubpage(pg, L) {
     check(/<figure class="stage"[^>]*aria-labelledby="stage-cap"[\s\S]*?<div class="stage__art" aria-hidden="true">[\s\S]*?<figcaption id="stage-cap">/.test(hero) && textOf((hero.match(/<figcaption[^>]*>([\s\S]*?)<\/figcaption>/) || [])[1] || "").length >= 20, `${tag} the drawing must be aria-hidden="true" and its caption must say the same in words`);
     const part = (id) => { const i = at(id), nx = order[order.indexOf(id) + 1]; return main.slice(i, nx ? at(nx) : main.length); };
     check(count(part("gains"), /<h3\b/g) === SERVICE.gains.length && count(part("contenu"), /<h3\b/g) === SERVICE.scope.length && count(part("comment"), /<li\b[^>]*class="how__step"/g) === SERVICE.steps.length, `${tag} the page should hold ${SERVICE.gains.length} gains, ${SERVICE.scope.length} things we set up and ${SERVICE.steps.length} project steps`);
+    if (!pg.tunisia) check(!ids.has("tunisie"), `${tag} carries the Tunisian-rules block (#tunisie) but "tunisia" is not set for this page in src/site.json`);
+    else {
+      // the Tunisian-rules block: a title, a short lead, TUNISIA.rows rows (name + one sentence) and a note; plain words, no amount
+      const tn = part("tunisie"), rows = [...tn.matchAll(/<div>\s*<dt>([\s\S]*?)<\/dt>\s*<dd>([\s\S]*?)<\/dd>\s*<\/div>/g)].map((m) => [textOf(m[1]), textOf(m[2])]);
+      const want = TUNISIA.rows.map((n) => [D[`${pg.dict}.tn.r${n}.t`], D[`${pg.dict}.tn.r${n}.p`]]);
+      check(/<h2\b[^>]*\sid="tn-title"[^>]*>/.test(tn) && textOf((tn.match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/) || [])[1] || "") === D[`${pg.dict}.tn.title`], `${tag} #tunisie needs an h2 (id="tn-title") that says ${pg.dict}.tn.title`);
+      check(JSON.stringify(rows) === JSON.stringify(want), `${tag} #tunisie should list the ${TUNISIA.rows.length} rules (${pg.dict}.tn.r1..r${TUNISIA.rows.length}), each as a name and one sentence, in this order`);
+      check(tn.includes(D[`${pg.dict}.tn.lead`].replace(/&/g, "&amp;")) || textOf(tn).includes(D[`${pg.dict}.tn.lead`]), `${tag} #tunisie should open with ${pg.dict}.tn.lead`);
+      check(textOf(tn).includes(D[`${pg.dict}.tn.note`]), `${tag} #tunisie should end with the note ${pg.dict}.tn.note (the rules change: we confirm them with your accountant)`);
+      check(!amountIn(textOf(tn)) && !/(official|certified|officiel|certifi|رسمي|معتمد)/i.test(textOf(tn)), `${tag} #tunisie must not state an amount, nor claim to be official or certified`);
+      const jt = JARGON.exec(textOf(tn));
+      check(!jt, `${tag} #tunisie uses the jargon word "${jt && jt[1]}": a manager reads it first. Say what it does instead`);
+    }
     if (!pg.reel) check(!ids.has("ecosysteme") && !/class="reel"/.test(main), `${tag} carries an animated overview (#ecosysteme) but "reel" is not set for this page in src/site.json`);
     else checkReelMarkup(tag, pg, L, D, part("ecosysteme"), html);
     const x = part(pg.xid);

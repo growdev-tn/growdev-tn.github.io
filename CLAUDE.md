@@ -36,7 +36,7 @@ No framework, no runtime dependency. A zero-dependency Node build turns template
 
 ```
 src/site.json                 the single configuration (address, e-mail, pages, products, reels, clients, profiles, analytics…)
-src/i18n/{fr,ar,en}.json      all texts, flat keys, IDENTICAL keys in the three (source 508, built 502: see "visit statistics")
+src/i18n/{fr,ar,en}.json      all texts, flat keys, IDENTICAL keys in the three (source 521, built 515: see "visit statistics")
 src/*.template.html           one template per page kind (home, service, products, contact, legal, product)
 src/partials/*.html           head, header, footer, final call, reel icons…
 tools/build.mjs               the build · tools/check.mjs the checker · tools/seo.mjs JSON-LD, sitemap, robots, llms files

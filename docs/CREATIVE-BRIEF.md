@@ -192,7 +192,7 @@
 
 **Assets provided:** logo (emblem and wordmark) supplied by the owner; fonts self-hosted (SIL Open Font License).
 
-**Contact:** Aziz Chaibi, `contact@growdev.tn`.
+**Contact:** Aziz Chaibi, `admin@growdev.tn`.
 
 **Open questions for the owner**
 

@@ -1,12 +1,12 @@
 # Deploy GrowDev to GitHub Pages: `https://growdev.tn/`
 
-The site is a static build published by GitHub Actions on GitHub Pages, on the custom domain **`growdev.tn`**. The domain is registered at OVHcloud, its DNS zone is managed there, and the company mailbox `contact@growdev.tn` is an OVH **MX Plan** mailbox. The code lives in the GitHub organization `growdev-tn`.
+The site is a static build published by GitHub Actions on GitHub Pages, on the custom domain **`growdev.tn`**. The domain is registered at OVHcloud, its DNS zone is managed there, and the company mailbox `admin@growdev.tn` is an OVH **Zimbra** mailbox (the Starter account included with the MX Plan service; moved from Roundcube on 18 Dec 2026). The code lives in the GitHub organization `growdev-tn`.
 
 | Item | Value |
 |---|---|
 | Public address | `https://growdev.tn/` (French `/`, Arabic `/ar/`, English `/en/`) |
 | Earlier addresses | `https://growdev-tn.github.io/` (GitHub redirects it to the domain) and `growdev.werchti.tn` (dropped on 7 Nov 2026). Both are listed in `"legacyHosts"` in `src/site.json`, so the checker fails if either is written anywhere in the built site |
-| Domain, DNS and mail | OVHcloud: domain `growdev.tn`, standard OVH DNS servers, mailbox `contact@growdev.tn` (MX Plan) |
+| Domain, DNS and mail | OVHcloud: domain `growdev.tn`, standard OVH DNS servers, mailbox `admin@growdev.tn` (Zimbra Starter) |
 | GitHub organization | `growdev-tn` (owner: `aziz-art`) |
 | Repository | `growdev-tn/growdev-tn.github.io` (must be **public** on a free plan; keep this name, it is also the target of the `www` CNAME) |
 | Git remote (SSH) | `git@github.com:growdev-tn/growdev-tn.github.io.git` |
@@ -16,7 +16,7 @@ The site is a static build published by GitHub Actions on GitHub Pages, on the c
 
 The organization is named `growdev-tn` because `growdev` was already taken on GitHub. A repository named `<organization>.github.io` is published at the **root** of a host, which the site needs: `robots.txt`, `sitemap.xml`, `llms.txt` and `404.html` only work at the root.
 
-The contact address is `contact@growdev.tn`. To change it, edit `"email"` in `src/site.json` and the address written in `src/partials/final.html`, `src/partials/footer.html`, `src/contact.template.html` and `site/404.html` (once per language); the checker names whichever one you forgot. If `"url"` changes, make the share images again (README, "Share images": `node tools/build.mjs`, `npm run og`, `node tools/build.mjs`; needs Playwright): they print the host and are tagged with it.
+The contact address is `admin@growdev.tn`. To change it, edit `"email"` in `src/site.json` and the address written in `src/partials/final.html`, `src/partials/footer.html`, `src/contact.template.html` and `site/404.html` (once per language); the checker names whichever one you forgot. If `"url"` changes, make the share images again (README, "Share images": `node tools/build.mjs`, `npm run og`, `node tools/build.mjs`; needs Playwright): they print the host and are tagged with it.
 
 ## Everyday workflow (Windows, PowerShell, Docker, SSH)
 
@@ -88,12 +88,14 @@ Three things live under the domain. They use **different DNS records**, so chang
 | What | DNS records | Managed by |
 |---|---|---|
 | The website | `A` and `AAAA` on the bare domain, `CNAME` on `www` | GitHub Pages |
-| The mailbox `contact@growdev.tn` | `MX`, plus `TXT` for SPF and DMARC (and DKIM records if OVH adds them) | OVH MX Plan |
+| The mailbox `admin@growdev.tn` | `MX`, plus `TXT` for SPF and DMARC (and DKIM records if OVH adds them) | OVH Zimbra (MX Plan service) |
 | Proofs of ownership | `TXT`: GitHub's `_github-pages-challenge-growdev-tn`, Google's | GitHub, Google |
 
 **The order matters.** Do steps 1 to 4, then push (step 5). The only contact channel of the site is e-mail, so the mailbox must work before its address is published. And the new pages must go out when the domain already answers; otherwise the canonical links, the sitemap and the share images would point at a domain that does not serve the site yet. You can apply the update on your PC and run the build and the checks at any time: only `git push` has to wait.
 
-### 1. Create the mailbox `contact@growdev.tn`
+### 1. Create the mailbox `admin@growdev.tn`
+
+> **Done on 18 Dec 2026, in Zimbra.** `growdev.tn` was added to the existing Zimbra service of the MX Plan (organisation `growdev`, Starter account 15 GB, free), with the **custom DNS configuration** and every record box (SRV, MX, SPF, DKIM) left unticked, so the DNS zone below did not change. The first account is `admin@growdev.tn` (a Roundcube address cannot be renamed, so a new account was made). A two-way test with Gmail worked. The old Roundcube `contact@growdev.tn` mailbox is **not** deleted yet: reset it only after the site that shows `admin@growdev.tn` is live and the cached copies of the old pages have expired. **Never delete or reset OVH's free hosting**: it carries the MX Plan. The steps below describe the first, Roundcube way and stay as the record of how the mailbox was first made.
 
 1. OVH Control Panel → **Web Cloud → MX Plan** → select `growdev.tn`. (The domain page also shows **Emails: Your business emails included** under *Linked services*; its **⋮** menu leads there. If OVH asks you to activate the e-mail option first, do it: it is included.)
 2. Create the address `contact`. The steps depend on the webmail technology of the MX Plan:
@@ -117,7 +119,7 @@ OVH Control Panel → **Web Cloud → Domain names → `growdev.tn` → DNS zone
 
 The zone also holds a `TXT` record on the bare domain with the value `1|www.growdev.tn`: it is OVH's marker for the hosting's `www` entry, not mail. Leave it.
 
-Test deliverability once the mailbox works: send a message **from** `contact@growdev.tn` to a Gmail address, open it, **⋮ → Show original**. SPF should say `PASS` (DMARC too; DKIM only if activated).
+Test deliverability once the mailbox works: send a message **from** `admin@growdev.tn` to a Gmail address, open it, **⋮ → Show original**. SPF should say `PASS` (DMARC too; DKIM only if activated).
 
 ### 3. Point the website at GitHub (OVH DNS zone)
 
@@ -184,7 +186,7 @@ git push
 ### 6. After the deploy
 
 1. Actions tab: the workflow *Build, check and deploy* is green, then the *Live check* that follows it is green too (or run `bash tools/verify-launch.sh` yourself: every line `ok`).
-2. Open `/`, `/ar/` and `/en/`, click every contact link (a mail to `contact@growdev.tn` opens) and send yourself a brief from the *build your system* section.
+2. Open `/`, `/ar/` and `/en/`, click every contact link (a mail to `admin@growdev.tn` opens) and send yourself a brief from the *build your system* section.
 3. Paste `https://growdev.tn/` into WhatsApp and LinkedIn: the share image now prints `growdev.tn`. A platform that cached the old address may keep showing the old preview for a while; its link-preview debugger refreshes it.
 4. Search Console and Bing (section above).
 
@@ -237,8 +239,8 @@ If you moved an existing repository with **Settings → General → Danger Zone 
 | CHECK says "og-xx.jpg was not made for growdev.tn" | `"url"` changed but the share images were not regenerated. Run `npm run og` (needs Playwright), then rebuild |
 | CHECK says "CNAME should contain exactly …" or "CNAME must not exist on a github.io address" | `site/CNAME` is out of date. Run the build: it writes the file for a custom domain and removes it for a `github.io` address. Commit the result |
 | `git push` says "Permission denied (publickey)" | The SSH key is not added to your GitHub account, or `ssh -T git@github.com` does not greet `aziz-art`. Fix the key first |
-| Mail to `contact@growdev.tn` bounces or never arrives | The website does not carry mail. In the OVH DNS zone check the three `MX` records and the single SPF `TXT` (step 2). Check that the mailbox exists and is not full (its size was chosen when it was created) |
-| Your replies from `contact@growdev.tn` land in the recipient's spam | Check SPF is a single record, activate DKIM if the panel offers it, add the DMARC record (step 2), then test with Gmail's **Show original** |
+| Mail to `admin@growdev.tn` bounces or never arrives | The website does not carry mail. In the OVH DNS zone check the three `MX` records and the single SPF `TXT` (step 2). Check that the mailbox exists and is not full (its size was chosen when it was created) |
+| Your replies from `admin@growdev.tn` land in the recipient's spam | Check SPF is a single record, activate DKIM if the panel offers it, add the DMARC record (step 2), then test with Gmail's **Show original** |
 | E-mail at `@werchti.tn` stops working | It has nothing to do with this site. Check the mail records of the `werchti.tn` DNS zone; never edit them for a website change |
 
 ## Roll back

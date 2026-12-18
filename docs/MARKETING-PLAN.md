@@ -154,8 +154,8 @@ The three levers, applied:
 
 *Today.* Never asked. Ask at the moment of peak satisfaction (right after a successful go-live), not at signing. Make it easy: a message the client can forward as it stands.
 
-*Draft ask (FR):* « Ravi que le lancement se soit bien passé. Si vous connaissez une entreprise qui perd du temps comme vous en perdiez, pourriez-vous nous présenter ? Il suffit de transférer ce message : "Je travaille avec GrowDev, ils expliquent sans jargon et donnent un devis clair avant de commencer. Contact : contact@growdev.tn". »
-*English:* "Glad the launch went well. If you know a business that loses time the way you used to, could you introduce us? Just forward this: 'I work with GrowDev. They explain things without jargon and give a clear quote before starting. contact@growdev.tn'."
+*Draft ask (FR):* « Ravi que le lancement se soit bien passé. Si vous connaissez une entreprise qui perd du temps comme vous en perdiez, pourriez-vous nous présenter ? Il suffit de transférer ce message : "Je travaille avec GrowDev, ils expliquent sans jargon et donnent un devis clair avant de commencer. Contact : admin@growdev.tn". »
+*English:* "Glad the launch went well. If you know a business that loses time the way you used to, could you introduce us? Just forward this: 'I work with GrowDev. They explain things without jargon and give a clear quote before starting. admin@growdev.tn'."
 
 *Incentive (decision 6):* a thank-you gift, a credit on the next phase, or none. A sincere thank-you and a return introduction are enough for many B2B relationships. An Arabic version needs a native read before use.
 

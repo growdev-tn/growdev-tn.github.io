@@ -15,7 +15,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { execSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { jsonLd, productJsonLd, pageJsonLd, sitemap, robots, llms, llmsFull, pageUrl, productPath, productUrl, pagesOf, subPath, subUrl, crumbKey } from "./seo.mjs";
+import { jsonLd, productJsonLd, pageJsonLd, sitemap, robots, llms, llmsFull, pageUrl, productPath, productUrl, pagesOf, subPath, subUrl, crumbKey, TUNISIA } from "./seo.mjs";
 import { imageSize } from "./imgsize.mjs";
 import { analyticsProblems, analyticsOf, analyticsHead, analyticsTextProblems, applyAnalyticsTexts, eventAttrs } from "./analytics.mjs";
 
@@ -282,6 +282,8 @@ function render(L) {
     mailBody: encodeURIComponent(tr("contact.mailbody")),
     ...whatsapp(tr, "contact.wa.text"),
     footGithub: PROFILES.github ? `<li><a href="${esc(PROFILES.github)}" rel="me noopener" dir="ltr">GitHub</a></li>` : "",
+    footLinkedin: PROFILES.linkedin ? `<li><a href="${esc(PROFILES.linkedin)}" rel="me noopener" dir="ltr">LinkedIn</a></li>` : "",
+    aboutLinkedin: PROFILES.linkedin ? `<a class="textlink" href="${esc(PROFILES.linkedin)}" rel="me noopener" dir="ltr">LinkedIn</a>` : "",
     jsonld: JSON.stringify(jsonLd(cfg, D, L.code, { ogImage, lastmod: LASTMOD })).replace(/</g, "\\u003c")
   };
   const file = path.join(OUT, L.path === "/" ? "index.html" : L.path.slice(1), L.path === "/" ? "" : "index.html");
@@ -351,11 +353,40 @@ function checkPagesConfig() {
       if (!Array.isArray(pg.stage) || pg.stage.length !== 2 || pg.stage.some((m) => !MOCK_NAMES.includes(m))) fail(`${where}: "stage" must name two of ${MOCK_NAMES.join(", ")}`);
       if (pg.xLink !== "contact" && !PAGES.some((p) => p && p.id === pg.xLink)) fail(`${where}: "xLink" must be "contact" or the id of another page`);
     }
+    if (pg.tunisia !== undefined) {
+      if (pg.tunisia !== true || pg.kind !== "service") fail(`${where}: "tunisia" can only be true, and only on a service page (it adds the section #tunisie)`);
+      else for (const x of ["title", "lead", "note", ...TUNISIA.rows.flatMap((n) => [`r${n}.t`, `r${n}.p`])]) if (!(`${pg.dict}.tn.${x}` in D.fr)) fail(`${where}: src/i18n/fr.json has no "${pg.dict}.tn.${x}" (the section #tunisie needs it)`);
+    }
   });
   const LG = cfg.legal;
   if (LG !== undefined && (typeof LG !== "object" || Object.values(LG).some((v) => typeof v !== "string"))) fail(`src/site.json: "legal" must be an object of texts ("registration", "taxId", "address"); an empty text is left out of the page`);
 }
 checkPagesConfig();
+
+// ---------- the Tunisian rules of a service page ----------
+// A page with "tunisia": true in src/site.json (the Odoo page) carries a section #tunisie between "What we set up" and "How a project goes": the rules a manager asks about first
+// (VAT, stamp duty, withholding tax, retention money, e-invoicing) as a list of rows, with a note that the rules change. The words live in the dictionaries under "<page dict>.tn.".
+// It reuses the "facts" list of the legal page and the muted small text of ".phero__free": no new style. No amount, no claim of certification or of a partnership.
+function tunisiaSection(pg, tr) {
+  const t = (x) => esc(tr(`${pg.dict}.tn.${x}`));
+  const rows = TUNISIA.rows.map((n) => `<div><dt>${t(`r${n}.t`)}</dt><dd>${t(`r${n}.p`)}</dd></div>`).join("\n        ");
+  return `<section class="section" id="tunisie" aria-labelledby="tn-title">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <h2 class="h2" id="tn-title">${t("title")}</h2>
+      <p class="lead">${t("lead")}</p>
+    </div>
+    <div class="facts" data-reveal>
+      <dl>
+        ${rows}
+      </dl>
+    </div>
+    <p class="phero__free" data-reveal>${t("note")}</p>
+  </div>
+</section>
+
+`;
+}
 
 // ---------- the animated overview ("reel") of a page ----------
 // A page with "reel": "<id>" in src/site.json (the Odoo and Websites pages) carries a section #ecosysteme between "What you gain" and "What we set up": a dark cinematic panel in which
@@ -513,6 +544,7 @@ function renderProduct(P, L) {
     ...whatsapp(tr, `${P.dict}.wa.text`),
     langLinks: cfg.langs.map((o) => `<a href="${o.code === L.code ? "#top" : relPath(pp(L), pp(o))}" hreflang="${o.code}" lang="${o.code}" data-lang="${o.code}" title="${o.name}"${o.code === L.code ? ' aria-current="page"' : ""}>${o.label}</a>`).join(""),
     footGithub: PROFILES.github ? `<li><a href="${esc(PROFILES.github)}" rel="me noopener" dir="ltr">GitHub</a></li>` : "",
+    footLinkedin: PROFILES.linkedin ? `<li><a href="${esc(PROFILES.linkedin)}" rel="me noopener" dir="ltr">LinkedIn</a></li>` : "",
     headExtra: "",
     productName: esc(P.name), nameLang: L.code === "ar" ? ' lang="en"' : "", version: esc(P.version), os: esc(P.os), downloadUrl: esc(P.download.url),
     pmedia: pmedia(P, L, tr, base), screens, tray, presets,
@@ -596,9 +628,11 @@ function renderPage(pg, L) {
     mailSubject: encodeURIComponent(tr("contact.mailsubject")),
     mailBody: encodeURIComponent(tr("contact.mailbody")),
     footGithub: PROFILES.github ? `<li><a href="${esc(PROFILES.github)}" rel="me noopener" dir="ltr">GitHub</a></li>` : "",
+    footLinkedin: PROFILES.linkedin ? `<li><a href="${esc(PROFILES.linkedin)}" rel="me noopener" dir="ltr">LinkedIn</a></li>` : "",
     stageA, stageB, xHref: xTo, productCards, factWa, legalRows,
     headExtra: reel ? `\n<link rel="stylesheet" href="${base}assets/css/reel.css">` : "",
     reelSection: reel ? reelSection(pg, reel, L, tr, base) : "",
+    tunisiaSection: pg.tunisia ? tunisiaSection(pg, tr) : "",
     reelScript: reel ? `<script src="${base}assets/js/reel.js"></script>\n` : "",
     jsonld: JSON.stringify(pageJsonLd(cfg, D, L.code, pg, { ogImage, lastmod: LASTMOD, tr })).replace(/</g, "\\u003c")
   };

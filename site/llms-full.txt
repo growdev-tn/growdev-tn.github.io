@@ -1,6 +1,6 @@
 # GrowDev — full text
 
-Source: https://growdev.tn/ · Contact: contact@growdev.tn
+Source: https://growdev.tn/ · Contact: admin@growdev.tn
 
 # GrowDev in English (en)
 
@@ -143,6 +143,18 @@ We start with the essentials, then add the rest step by step, as you need it.
 - Shop till: A till linked to the stock and sales at your point of sale.
 - Link with your website: Orders from your online shop arrive directly in Odoo.
 
+### Odoo set up for Tunisian rules
+
+A manager’s first questions are usually about tax. We set Odoo up for the rules that apply to your business in Tunisia, from the start.
+
+- VAT: Collected and deductible, set to your activity and carried into your invoices and accounting entries (TVA).
+- Stamp duty: Timbre fiscal, added automatically to the invoices that carry it.
+- Withholding tax: Retenue à la source, calculated on the payments concerned and tracked in your accounts.
+- Retention money: Retenue de garantie, tracked by due date, with an alert when it falls due.
+- E-invoicing: We check with you and your accountant whether El Fatoora applies to your business, then set Odoo up accordingly.
+
+Tax rules change: we confirm them with your accountant before go-live.
+
 ### How an Odoo project works
 
 1. We analyse your business: How you sell, buy and store today, and what makes you lose time.
@@ -281,7 +293,7 @@ The first conversation is free. You get a clear quote before any work starts.
 2. We talk: On WhatsApp or by email, whichever you prefer.
 3. You receive a clear quote: If you decide to go ahead, it is written down and agreed before any work starts.
 
-contact@growdev.tn · WhatsApp +21625135166
+admin@growdev.tn · WhatsApp +21625135166
 
 ## Legal notice and privacy | GrowDev
 
@@ -375,7 +387,7 @@ The first conversation is free. You get a clear quote before any work starts.
 
 Tell us three things: your business, what you need and by when.
 
-contact@growdev.tn · WhatsApp +21625135166
+admin@growdev.tn · WhatsApp +21625135166
 
 # GrowDev en français (fr)
 
@@ -518,6 +530,18 @@ Nous commençons par l’essentiel, puis nous ajoutons le reste par étapes, sel
 - Caisse de magasin: Une caisse reliée au stock et aux ventes de votre point de vente.
 - Liaison avec votre site: Les commandes de votre boutique en ligne arrivent directement dans Odoo.
 
+### Odoo réglé sur les règles tunisiennes
+
+Les premières questions d’un gérant sont fiscales. Nous réglons Odoo sur les règles qui s’appliquent à votre activité en Tunisie, dès la mise en place.
+
+- TVA: Collectée et déductible, réglée selon votre activité et reprise dans vos factures et vos écritures.
+- Timbre fiscal: Ajouté automatiquement aux factures concernées.
+- Retenue à la source: Calculée sur les paiements concernés et suivie dans vos comptes.
+- Retenue de garantie: Suivie par échéance, avec une alerte lorsqu’elle est échue.
+- Facturation électronique: Nous vérifions avec vous et votre comptable si El Fatoora s’applique à votre activité, puis nous préparons Odoo en conséquence.
+
+Les règles fiscales évoluent : nous les confirmons avec votre comptable avant la mise en route.
+
 ### Comment se passe un projet Odoo
 
 1. Nous analysons votre activité: Comment vous vendez, achetez et stockez aujourd’hui, et ce qui vous fait perdre du temps.
@@ -656,7 +680,7 @@ Premier échange gratuit. Vous recevez un devis clair avant tout travail.
 2. Nous en parlons: Par WhatsApp ou par e-mail, comme vous préférez.
 3. Vous recevez un devis clair: Si vous décidez d’avancer, il est écrit et validé avant tout travail.
 
-contact@growdev.tn · WhatsApp +21625135166
+admin@growdev.tn · WhatsApp +21625135166
 
 ## Mentions légales et confidentialité | GrowDev
 
@@ -750,7 +774,7 @@ Premier échange gratuit. Vous recevez un devis clair avant tout travail.
 
 Indiquez trois choses : votre activité, ce dont vous avez besoin et pour quand.
 
-contact@growdev.tn · WhatsApp +21625135166
+admin@growdev.tn · WhatsApp +21625135166
 
 # GrowDev بالعربية (ar)
 
@@ -893,6 +917,18 @@ Odoo برنامج لإدارة العمل (ERP) يجمع مبيعاتك ومشت
 - صندوق المتجر: صندوق مرتبط بمخزون نقطة البيع ومبيعاتها.
 - الربط بموقعك: طلبات متجرك الإلكتروني تصل مباشرة إلى Odoo.
 
+### Odoo مضبوط على القواعد الجبائية التونسية
+
+أول أسئلة صاحب المؤسسة غالبًا جبائية. نضبط Odoo على القواعد المنطبقة على نشاطك في تونس منذ البداية.
+
+- الأداء على القيمة المضافة: المحصَّل والقابل للخصم، مضبوط حسب نشاطك ومُدرج في فواتيرك وقيودك المحاسبية (TVA).
+- الطابع الجبائي: يُضاف تلقائيًا إلى الفواتير المعنية (Timbre fiscal).
+- الاقتطاع من المورد: يُحتسب على المدفوعات المعنية ويُتابَع في حساباتك (Retenue à la source).
+- اقتطاع الضمان: يُتابَع حسب تاريخ الاستحقاق، مع تنبيه عند حلول أجله (Retenue de garantie).
+- الفوترة الإلكترونية: نتحقق معك ومع محاسبك هل تنطبق منظومة El Fatoora على نشاطك، ثم نهيّئ Odoo وفق ذلك.
+
+القواعد الجبائية تتغيّر: نؤكدها مع محاسبك قبل الانطلاق.
+
 ### كيف يسير مشروع Odoo
 
 1. نحلّل نشاطك: كيف تبيع وتشتري وتخزّن اليوم، وما الذي يضيّع وقتك.
@@ -1031,7 +1067,7 @@ URL: https://growdev.tn/ar/contact/
 2. نتحدث معك: عبر واتساب أو البريد الإلكتروني، كما تفضّل.
 3. تتلقى عرض سعر واضحًا: إن قررت المتابعة، يُكتب ويُعتمد قبل أي عمل.
 
-contact@growdev.tn · WhatsApp +21625135166
+admin@growdev.tn · WhatsApp +21625135166
 
 ## الإشعار القانوني والخصوصية | GrowDev
 
@@ -1125,4 +1161,4 @@ URL: https://growdev.tn/ar/legal/
 
 أخبرنا بثلاثة أمور: نشاطك، وما تحتاج إليه، ومتى تريده.
 
-contact@growdev.tn · WhatsApp +21625135166
+admin@growdev.tn · WhatsApp +21625135166
