@@ -1776,7 +1776,7 @@ if (check(has("site.webmanifest"), "site.webmanifest is missing")) {
 // so nothing outside the panel can change, and the file may not load anything. reel.js is held to the rules of the order story: it moves the page's words and writes none.
 {
   const reelPages = cfg.pages.filter((p) => p.reel), hasCss = has("assets/css/reel.css"), hasJs = has("assets/js/reel.js");
-  const REEL_BUDGET = { cssKB: 8, jsKB: 9 };
+  const REEL_BUDGET = { cssKB: 8, jsKB: 10 };   // js raised from 9 on 18 Dec 2026: the film follows the scroll
   check(reelPages.length > 0 ? hasCss && hasJs : !hasCss && !hasJs, `assets/css/reel.css and assets/js/reel.js belong to the pages that set "reel" in src/site.json (${reelPages.length} do): ${reelPages.length > 0 ? "a file is missing" : "delete the files, or give a page a reel"}`);
   const styles = has("assets/css/styles.css") ? read("assets/css/styles.css") : "";
   check(!/\.reel\b/.test(styles), "styles.css: holds a .reel rule. The animated overview has its own file, assets/css/reel.css; the flat rules checked in styles.css do not apply to it");

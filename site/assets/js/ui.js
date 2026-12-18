@@ -1,4 +1,4 @@
-/* GrowDev — page behaviour: header, menu, reveal on scroll, language links */
+/* GrowDev — page behaviour: header, menu, reveal on scroll, 3D depth on the home page, language links */
 (function () {
   "use strict";
   var GD = window.GD = window.GD || {};
@@ -51,6 +51,35 @@
     els.forEach(function (e) { io.observe(e); });
   }
 
+  /* ---------- 3D depth (home page): the first picture turns in perspective as the page scrolls and follows the pointer; the service cards
+     lean towards the pointer. Only CSS variables are set here (styles.css does the 3D); nothing moves for "reduce motion" or on a touch screen. ---------- */
+  function depth() {
+    if (GD.reduceMotion || !window.matchMedia || !window.matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+    var art = $(".hero .stage__art"), px = 0, py = 0, ticking = false;
+    function set(el, k, v) { el.style.setProperty(k, v.toFixed(3)); }
+    function draw() {
+      ticking = false;
+      if (!art) return;
+      var r = art.getBoundingClientRect(), vh = window.innerHeight || 1;
+      set(art, "--sy", Math.max(0, Math.min(1, 1 - (r.top + r.height / 2) / vh)) * 2 - 1);   // -1 low on the screen, 0 in the middle, 1 high
+      set(art, "--px", px); set(art, "--py", py);
+    }
+    function ask() { if (!ticking) { ticking = true; requestAnimationFrame(draw); } }
+    if (art) {
+      art.classList.add("is-3d");
+      window.addEventListener("scroll", ask, { passive: true });
+      window.addEventListener("resize", ask);
+      art.parentNode.addEventListener("pointermove", function (e) { var r = art.getBoundingClientRect(); px = (e.clientX - r.left) / r.width - 0.5; py = (e.clientY - r.top) / r.height - 0.5; ask(); });
+      art.parentNode.addEventListener("pointerleave", function () { px = 0; py = 0; ask(); });
+      draw();
+    }
+    $$(".svc").forEach(function (c) {
+      c.classList.add("is-3d");
+      c.addEventListener("pointermove", function (e) { var r = c.getBoundingClientRect(); set(c, "--px", (e.clientX - r.left) / r.width - 0.5); set(c, "--py", (e.clientY - r.top) / r.height - 0.5); });
+      c.addEventListener("pointerleave", function () { set(c, "--px", 0); set(c, "--py", 0); });
+    });
+  }
+
   /* ---------- language links: remember a deliberate choice (see boot.js) ---------- */
   function lang() {
     $$(".lang a[data-lang]").forEach(function (a) {
@@ -62,7 +91,7 @@
 
   GD.ui = {
     init: function () {
-      header(); menu(); lang(); reveal();
+      header(); menu(); lang(); reveal(); depth();
       var y = $("#year"); if (y) y.textContent = new Date().getFullYear();
     }
   };

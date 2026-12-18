@@ -3,7 +3,10 @@
    (the four captions as a list under the panel, the module names in the end card); this script only MOVES that text into the animation and writes no words
    of its own, so the three languages come along. The whole film is one pure function of time, timeline(t): any frame can be reproduced exactly, and pausing,
    replaying or reduced motion only change t. Depth is real perspective maths done here (not CSS 3D), so the SVG lines always meet the modules, and blur follows depth.
-   It starts when the panel is first on screen, stops drawing when it is off screen, and is a still frame for visitors who ask for less motion (Play starts it).
+   It follows the SCROLL (owner's request, 18 Dec 2026): the panel is wrapped in a taller box (.reel-track) and stays pinned while the visitor scrolls
+   through it, and the scroll position is the time, so scrolling back rewinds it. No Play or Replay then; the bar shows how far the film is. Where the
+   panel is taller than the window, the film plays by itself as before. It stops drawing when it is off screen, and is a still frame for visitors who ask
+   for less motion (Play starts it).
    Nothing is stored, nothing is requested. The numbers of modules and highlights, and where each module sits, come from the markup (src/site.json "reels"). */
 (function () {
   "use strict";
@@ -129,7 +132,7 @@
     });
 
     /* ---------- state ---------- */
-    var calm = false, visible = false, started = false;
+    var calm = false, visible = false, started = false, track = null, scrolled = false, head = document.querySelector(".site-header");
     var time = 0, playing = true, last = 0, raf = 0, awake = 0;
     var W = 0, H = 0, portrait = false, rtl = false, hd = 0, nd = 0, Rx = 0, Ry = 0, F = 1000;
     var mainC = { x: 0, y: 0, s: 1 }, finC = { x: 0, y: 0, s: 1 };
@@ -357,7 +360,8 @@
       if (!visible) return;                                   // off screen: no drawing at all
       var dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now;
       var hold = !started && !calm;                           // the film waits at its first frame until the panel has been on screen
-      if (playing && !hold) time += dt;
+      if (scrolled) time += (target() - time) * Math.min(1, dt * 7);   // eased towards the scroll position, so a jump of the wheel stays smooth
+      else if (playing && !hold) time += dt;
       frame(dt);
       if (hold) return;
       if (calm && playing && time > TOTAL + 0.2) { playing = false; time = TOTAL; frame(0); setLabel(); return; }   // reduced motion: play once, then stand still
@@ -409,12 +413,30 @@
       el.addEventListener("pointerleave", function () { setUser(-1); });
     });
 
+    // scroll mode: where the time comes from the scroll
+    function target() {
+      var r = track.getBoundingClientRect(), span = r.height - root.offsetHeight;
+      return span > 0 ? clamp((parseFloat(root.style.top) - r.top) / span, 0, 1) * TOTAL : TOTAL;
+    }
+    function syncScroll() {
+      var vh = window.innerHeight, hh = head ? head.offsetHeight : 0, ph = root.offsetHeight, want = !calm && ph < vh - hh - 24;
+      if (want && !track) { track = document.createElement("div"); track.className = "reel-track"; root.parentNode.insertBefore(track, root); track.appendChild(root); }
+      scrolled = want; root.classList.toggle("is-scroll", want);
+      if (track) track.style.height = want ? ph + vh * 2.2 + "px" : "";
+      root.style.top = want ? Math.max(hh + 12, (vh + hh - ph) / 2) + "px" : "";
+      if (want) { started = true; playing = true; }
+      kick();
+    }
+    window.addEventListener("resize", syncScroll);
+    window.addEventListener("scroll", function () { if (scrolled) kick(); }, { passive: true });
+
     var mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     function syncCalm() {
       calm = !!mq.matches;
       layout();
       if (calm) { time = TOTAL; playing = false; capIdx = -2; setLabel(); frame(0); }   // the finished frame, standing still
       else { time = 0; playing = true; capIdx = -2; setLabel(); frame(0); if (started) kick(); }
+      syncScroll();
     }
     listen(mq, syncCalm);
 

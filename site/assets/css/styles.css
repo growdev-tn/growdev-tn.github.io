@@ -199,6 +199,17 @@ html:not([lang="ar"]) .lang a[lang="ar"]{font-family:system-ui,"Segoe UI",Tahoma
 .stage figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:16px;color:var(--ink-2);font-size:.875rem;line-height:1.25rem}
 .tag{padding:2px 8px;border-radius:999px;background:var(--tint);color:var(--grow-ink);font:600 .75rem/1rem var(--font-body)}
 @media (min-width:1024px){.stage__art{padding:32px;gap:16px}}
+/* 3D depth (ui.js sets --sy from the scroll, --px/--py from the pointer; only with a mouse and without "reduce motion"): the picture turns in
+   perspective and its two windows float at different depths; the service cards lean towards the pointer. Flat still: no shadow, no gradient. */
+.stage{perspective:1400px}
+.stage__art.is-3d{transform-style:preserve-3d;transform:rotateX(calc(8deg - var(--sy,0) * 8deg + var(--py,0) * -6deg)) rotateY(calc(-10deg + var(--sy,0) * 6deg + var(--px,0) * 10deg));transition:transform .5s var(--ease)}
+.stage__art.is-3d .mock--shop{transform:translateZ(48px)}
+.stage__art.is-3d .stage__link{transform:translateZ(24px)}
+.stage__art.is-3d .mock--odoo{transform:translateZ(8px)}
+.svc-grid{perspective:1600px}
+.js .svc.is-3d,.js .svc.is-3d[data-reveal].is-in{transform:rotateX(calc(var(--py,0) * -6deg)) rotateY(calc(var(--px,0) * 6deg));transition:transform .5s var(--ease),opacity .45s var(--ease),border-color .3s var(--ease)}
+.svc.is-3d:hover{border-color:var(--grow-ink)}
+.svc.is-3d:hover .svc__from{color:var(--grow-ink)}
 
 /* the small pictures: drawn in HTML and CSS, hold no real data (grey bars stand for names and amounts) */
 .mock{border:1px solid var(--line-2);border-radius:12px;background:var(--panel);overflow:hidden;text-align:start}

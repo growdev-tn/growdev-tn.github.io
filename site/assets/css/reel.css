@@ -122,6 +122,9 @@
 .reel__i-play{display:none}
 .reel.is-paused .reel__i-pause{display:none}
 .reel.is-paused .reel__i-play{display:block}
+/* scroll mode (reel.js): the panel stays pinned inside .reel-track while the visitor scrolls; the scroll drives the film, so no Play or Replay */
+.reel.is-scroll{position:sticky}
+.reel.is-scroll .reel__btn{display:none}
 .reel__bar{position:relative;flex:1;height:2px;border-radius:2px;background:rgba(255,255,255,.2)}
 .reel__bar i{position:absolute;inset-block:0;inset-inline-start:0;width:calc(var(--p,0) * 100%);border-radius:inherit;background:var(--rl-em)}
 
