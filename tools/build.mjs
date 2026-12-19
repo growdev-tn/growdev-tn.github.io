@@ -15,7 +15,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { execSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { jsonLd, productJsonLd, pageJsonLd, sitemap, robots, llms, llmsFull, pageUrl, productPath, productUrl, pagesOf, subPath, subUrl, crumbKey, TUNISIA } from "./seo.mjs";
+import { jsonLd, productJsonLd, pageJsonLd, sitemap, robots, llms, llmsFull, pageUrl, productPath, productUrl, pagesOf, subPath, subUrl, crumbKey, TUNISIA, SERVICES } from "./seo.mjs";
 import { imageSize } from "./imgsize.mjs";
 import { analyticsProblems, analyticsOf, analyticsHead, analyticsTextProblems, applyAnalyticsTexts, eventAttrs } from "./analytics.mjs";
 
@@ -726,6 +726,8 @@ if (HOST.endsWith(".github.io")) fs.rmSync(path.join(OUT, "CNAME"), { force: tru
 else put("CNAME", HOST);
 
 // keys that no template uses and that the runtime does not load are dead weight
+// (the one-line description of each service is no longer on the home cards since 19 Dec, but the JSON-LD Service and llms.txt still read it)
+for (const S of SERVICES) used.add(S.key + ".p");
 const { prefixes, exact } = cfg.runtimeKeys;
 const dead = baseKeys.filter((k) => !used.has(k) && !exact.includes(k) && !prefixes.some((p) => k.startsWith(p)) && !k.startsWith("ld.") && !k.startsWith("meta."));
 if (dead.length) console.warn("warning: unused keys:", dead.join(", "));

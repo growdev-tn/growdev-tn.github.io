@@ -12,13 +12,13 @@ GrowDev builds your showcase website or online shop and sets up Odoo for your sa
 
 Sell online. Run everything in one place.
 
-For shops and distributors of 5 to 50 people: GrowDev builds your website or online shop and your mobile app, and sets up Odoo for your sales, stock and invoices.
+For shops and distributors of 5 to 50 people: website, online shop, mobile app and Odoo for your sales, stock and invoices.
 
 The first conversation is free
 
 ## Three ways to move your business forward
 
-A site to sell, a mobile app, an ERP to run the business. The site and Odoo can be connected.
+Pick what you need. The site and Odoo can be connected.
 
 ### Odoo ERP
 
@@ -139,54 +139,54 @@ URL: https://growdev.tn/en/odoo/
 
 GrowDev sets up Odoo for shops and distributors in Tunisia: sales, purchases, stock and invoices in one place, with training. The first conversation is free.
 
-Odoo is business management software (ERP) that brings together your sales, purchases, stock and invoices. GrowDev sets it up for your business, trains your team and stays by your side.
+Odoo Community brings together your sales, purchases, stock and accounting. GrowDev sets it up, trains your team and stays by your side.
 
 ### What you gain
 
 - No more retyping: An order entered once feeds the stock and the invoice.
-- Reliable stock: You know what is left, what is arriving and what to reorder.
-- Invoices without copy errors: Quote, order, delivery, invoice: each document picks up from the previous one.
-- An up-to-date overview: Sales, purchases and payments are followed in one place, without waiting for the end of the month.
+- Reliable stock: What is left, what is arriving, what to reorder.
+- Invoices without copy errors: Each document picks up from the previous one, from quote to invoice.
+- An up-to-date overview: Sales, purchases and payments followed in one place.
 
 ### What we set up
 
-We start with the essentials, then add the rest step by step, as you need it.
+The essentials first, the rest step by step.
 
 - Sales and quotes: Customers, quotes, orders and payment tracking.
 - Stock and warehouses: Stock in and out, inventory counts and reorder levels.
 - Purchasing and suppliers: Price requests, supplier orders and goods received.
-- Invoicing: Invoices, taxes, several currencies and payment tracking.
+- Invoicing and accounting: Invoices, taxes, currencies, payments and Tunisian accounting.
 - Shop till: A till linked to the stock and sales at your point of sale.
 - Link with your website: Orders from your online shop arrive directly in Odoo.
 
 ### Odoo set up for Tunisian rules
 
-A manager’s first questions are usually about tax. We set Odoo up for the rules that apply to your business in Tunisia, from the start.
+We set Odoo up for Tunisian tax rules from the start.
 
-- VAT: Collected and deductible, set to your activity and carried into your invoices and accounting entries (TVA).
+- VAT: Collected and deductible, carried into your invoices and accounting entries (TVA).
 - Stamp duty: Timbre fiscal, added automatically to the invoices that carry it.
 - Withholding tax: Retenue à la source, calculated on the payments concerned and tracked in your accounts.
-- Retention money: Retenue de garantie, tracked by due date, with an alert when it falls due.
-- E-invoicing: We check with you and your accountant whether El Fatoora applies to your business, then set Odoo up accordingly.
+- Retention money: Retenue de garantie, tracked by due date, with an alert.
+- E-invoicing: We check with your accountant whether El Fatoora applies, then set Odoo up.
 
-Tax rules change: we confirm them with your accountant before go-live.
+Rules confirmed with your accountant before go-live.
 
 ### How an Odoo project works
 
-1. We analyse your business: How you sell, buy and store today, and what makes you lose time.
-2. We configure Odoo: We install it and adjust it to the way you work, starting with the essentials.
-3. We bring over your data: Your products, customers, suppliers and starting stock are imported from your files.
-4. We train your team: Everyone learns to use the tool, then we stay available for fixes and improvements.
+1. We analyse your business: How you work today and what makes you lose time.
+2. We configure Odoo: Set to the way you work, starting with the essentials.
+3. We bring over your data: Products, customers, suppliers and starting stock imported from your files.
+4. We train your team: Everyone learns the tool, then we stay on hand for fixes and improvements.
 
 ### Not sure what to automate? Start with an assessment.
 
-We spend time with the people who do the work, spot the repetitive tasks and tell you which ones Odoo, or an artificial intelligence tool, can do for you.
+We watch how your team works and spot the tasks Odoo, or an artificial intelligence tool, can do for you.
 
-- A written report: what takes you the most time and what can be automated
+- A written report: what takes time and what can be automated
 - A quick demonstration on one of your tasks
 - A plan in steps, and monthly follow-up if you wish
 
-The assessment is paid; its cost is given after the first conversation. Before we look at any document, we sign a written confidentiality agreement, and your data is sent to an artificial intelligence tool only with your written consent.
+Paid assessment, cost given after the first conversation. Confidentiality agreement signed before any document; no data sent to an artificial intelligence tool without your written consent.
 
 ### Frequently asked questions about Odoo
 
@@ -216,36 +216,36 @@ URL: https://growdev.tn/en/websites/
 
 GrowDev builds a showcase website or online shop in Tunisia: readable on a phone, in Arabic, French and English, with WhatsApp. The first conversation is free.
 
-GrowDev builds your showcase website or online shop: easy to read on a phone, in Arabic, French and English, with a WhatsApp button so your customers can write to you in one tap.
+Your showcase site or online shop: clear on a phone, in Arabic, French and English, with a WhatsApp button.
 
 ### What you gain
 
-- A professional image: Your customers see who you are, what you sell and how to reach you.
-- Orders at any hour: With an online shop, your customers order when they want, even at night and on weekends.
-- Fewer repetitive messages: Your products, your opening hours and your usual answers are on the site: you only reply to what matters.
-- Designed for the phone: The site is designed first for the phone screen, then adapted to the computer.
+- A professional image: Who you are, what you sell, how to reach you.
+- Orders at any hour: Customers order when they want, even at night.
+- Fewer repetitive messages: Products, hours and usual answers are on the site.
+- Designed for the phone: Designed first for the phone screen.
 
 ### What we build
 
 We choose with you what suits your business.
 
 - Showcase site: A few clear pages: your services, your products and your contact details.
-- Online shop: Catalogue, cart and orders, with cash on delivery or online payment depending on your needs.
+- Online shop: Catalogue, cart and orders, cash on delivery or online payment.
 - Three languages: Arabic (right to left), French and English, with the same care.
 - WhatsApp in one tap: A button to write to you: your visitors contact you without leaving the site.
-- Ready for Google: Titles, descriptions and speed are looked after so that search engines understand your site.
-- The right tool: WordPress, PrestaShop or custom-built: we choose with you according to your need.
+- Ready for Google: Titles, descriptions and speed looked after for search engines.
+- The right tool: WordPress, PrestaShop or custom-built, as you need.
 
 ### How a website project works
 
-1. We listen: Your business, your customers and what the site must do for you.
-2. We propose a mock-up: You see the pages and their content before we build.
-3. We build: Pages, photos and texts, in the chosen languages, tested on a phone.
-4. We put it online: You learn to edit your content, then we follow up: fixes and improvements.
+1. We listen: Your business, your customers, what the site must do.
+2. We propose a mock-up: You see the pages before we build.
+3. We build: Pages, photos and texts, tested on a phone.
+4. We put it online: You learn to edit your content, then we follow up.
 
 ### Your website connected to Odoo
 
-An order placed on your website arrives directly in Odoo, and the rest happens without retyping. It is a separate service, itemised in your quote.
+An order placed on your site arrives directly in Odoo, with no retyping. A separate service, itemised in your quote.
 
 - Orders arrive directly in your sales
 - Stock and invoice follow in Odoo
@@ -356,20 +356,18 @@ An illustrated example, with no real data.
 
 ## How we work
 
-1. A first conversation: You tell us about your business and what takes your time. It is free.
-2. A clear quote: Goals, steps and deliverables are written down and agreed before work starts.
-3. Set up and training: We build in steps, train your team, then stay by your side.
+1. A first conversation: You tell us about your business. It is free.
+2. A clear quote: Goals, steps and deliverables agreed before we start.
+3. Set up and training: We build in steps, train your team and stay by your side.
 
-Not sure where to start? A paid assessment is possible: we listen to your team, spot the tasks worth automating and hand you a report. Its cost is given after the first conversation, under a written confidentiality agreement.
+Not sure where to start? A paid assessment of your business is possible.
 
 ## Why choose GrowDev
 
 Mohamed Aziz Chaibi, Founder of GrowDev, full stack developer specialised in Odoo.
 
-- One contact, a whole team: From the first conversation to launch, you talk to the person who does the work. Behind them, a team of five takes over when they are away.
-- A clear scope: Goals, schedule and deliverables are agreed before we start. No surprises.
+- One contact, a whole team: You talk to the person who does the work. A team of five takes over when they are away.
 - A tool that lasts: Clean, documented, backed up: your tool stays easy to evolve.
-- Support after launch: Team training, fixes and improvements at the pace of your business.
 
 ## Trusted by
 
@@ -423,13 +421,13 @@ GrowDev crée votre site vitrine ou boutique en ligne et met en place Odoo pour 
 
 Vendez en ligne. Gérez tout au même endroit.
 
-Pour les commerces et distributeurs de 5 à 50 personnes : GrowDev crée votre site ou votre boutique en ligne, votre application mobile, et met en place Odoo pour vos ventes, votre stock et vos factures.
+Pour les commerces et distributeurs de 5 à 50 personnes : site web, boutique en ligne, application mobile et Odoo pour vos ventes, votre stock et vos factures.
 
 Premier échange gratuit
 
 ## Trois façons de faire avancer votre entreprise
 
-Un site pour vendre, une application mobile, un ERP pour gérer. Le site et Odoo peuvent être reliés.
+Choisissez ce qu’il vous faut. Le site et Odoo peuvent être reliés.
 
 ### ERP Odoo
 
@@ -550,54 +548,54 @@ URL: https://growdev.tn/odoo/
 
 GrowDev installe Odoo pour commerces et distributeurs en Tunisie : ventes, achats, stock et factures au même endroit, avec formation. Premier échange gratuit.
 
-Odoo est un logiciel de gestion (ERP) qui réunit vos ventes, vos achats, votre stock et vos factures. GrowDev l’installe pour votre activité, forme vos équipes et reste à vos côtés.
+Odoo Community réunit vos ventes, vos achats, votre stock et votre comptabilité. GrowDev l’installe, forme vos équipes et reste à vos côtés.
 
 ### Ce que vous gagnez
 
 - Plus de ressaisie: Une commande saisie une seule fois alimente le stock et la facture.
-- Un stock fiable: Vous savez ce qu’il reste, ce qui arrive et ce qu’il faut recommander.
-- Des factures sans erreur de copie: Devis, commande, livraison, facture : chaque document reprend le précédent.
-- Une vue d’ensemble à jour: Ventes, achats et paiements sont suivis au même endroit, sans attendre la fin du mois.
+- Un stock fiable: Ce qu’il reste, ce qui arrive, ce qu’il faut recommander.
+- Des factures sans erreur de copie: Chaque document reprend le précédent, du devis à la facture.
+- Une vue d’ensemble à jour: Ventes, achats et paiements suivis au même endroit.
 
 ### Ce que nous mettons en place
 
-Nous commençons par l’essentiel, puis nous ajoutons le reste par étapes, selon vos besoins.
+L’essentiel d’abord, le reste par étapes.
 
 - Ventes et devis: Clients, devis, commandes et suivi des paiements.
 - Stock et entrepôts: Entrées, sorties, inventaires et seuils de réapprovisionnement.
 - Achats et fournisseurs: Demandes de prix, commandes fournisseurs et réceptions.
-- Facturation: Factures, taxes, plusieurs devises et suivi des paiements.
+- Facturation et comptabilité: Factures, taxes, devises, paiements et comptabilité tunisienne.
 - Caisse de magasin: Une caisse reliée au stock et aux ventes de votre point de vente.
 - Liaison avec votre site: Les commandes de votre boutique en ligne arrivent directement dans Odoo.
 
 ### Odoo réglé sur les règles tunisiennes
 
-Les premières questions d’un gérant sont fiscales. Nous réglons Odoo sur les règles qui s’appliquent à votre activité en Tunisie, dès la mise en place.
+Nous réglons Odoo sur les règles fiscales tunisiennes dès la mise en place.
 
-- TVA: Collectée et déductible, réglée selon votre activité et reprise dans vos factures et vos écritures.
+- TVA: Collectée et déductible, reprise dans vos factures et vos écritures.
 - Timbre fiscal: Ajouté automatiquement aux factures concernées.
 - Retenue à la source: Calculée sur les paiements concernés et suivie dans vos comptes.
-- Retenue de garantie: Suivie par échéance, avec une alerte lorsqu’elle est échue.
-- Facturation électronique: Nous vérifions avec vous et votre comptable si El Fatoora s’applique à votre activité, puis nous préparons Odoo en conséquence.
+- Retenue de garantie: Suivie par échéance, avec une alerte.
+- Facturation électronique: Nous vérifions avec votre comptable si El Fatoora s’applique, puis nous préparons Odoo.
 
-Les règles fiscales évoluent : nous les confirmons avec votre comptable avant la mise en route.
+Règles confirmées avec votre comptable avant la mise en route.
 
 ### Comment se passe un projet Odoo
 
-1. Nous analysons votre activité: Comment vous vendez, achetez et stockez aujourd’hui, et ce qui vous fait perdre du temps.
-2. Nous configurons Odoo: Nous l’installons et le réglons sur votre façon de travailler, en commençant par l’essentiel.
-3. Nous reprenons vos données: Vos produits, clients, fournisseurs et stocks de départ sont importés depuis vos fichiers.
-4. Nous formons vos équipes: Chacun apprend à utiliser l’outil, puis nous restons disponibles pour les corrections et les évolutions.
+1. Nous analysons votre activité: Comment vous travaillez aujourd’hui et ce qui vous fait perdre du temps.
+2. Nous configurons Odoo: Réglé sur votre façon de travailler, en commençant par l’essentiel.
+3. Nous reprenons vos données: Produits, clients, fournisseurs et stocks importés depuis vos fichiers.
+4. Nous formons vos équipes: Chacun apprend l’outil, puis nous restons là pour les corrections et les évolutions.
 
 ### Pas sûr de ce qu’il faut automatiser ? Commencez par un diagnostic.
 
-Nous passons du temps avec les personnes qui font le travail, repérons les tâches répétitives et vous disons lesquelles Odoo, ou un outil d’intelligence artificielle, peut faire à votre place.
+Nous observons le travail de vos équipes et repérons les tâches qu’Odoo, ou un outil d’intelligence artificielle, peut faire à votre place.
 
-- Un rapport écrit : ce qui vous prend le plus de temps et ce qui peut être automatisé
+- Un rapport écrit : ce qui prend du temps et ce qui peut être automatisé
 - Une démonstration rapide sur l’une de vos tâches
 - Un plan par étapes, et un suivi mensuel si vous le souhaitez
 
-Le diagnostic est payant ; son coût est annoncé après le premier échange. Avant de regarder le moindre document, nous signons un accord de confidentialité écrit, et vos données ne sont envoyées à un outil d’intelligence artificielle qu’avec votre accord écrit.
+Diagnostic payant, coût annoncé après le premier échange. Accord de confidentialité signé avant tout document ; aucune donnée envoyée à un outil d’intelligence artificielle sans votre accord écrit.
 
 ### Questions fréquentes sur Odoo
 
@@ -627,36 +625,36 @@ URL: https://growdev.tn/websites/
 
 GrowDev crée votre site vitrine ou boutique en ligne en Tunisie : lisible sur téléphone, en arabe, français et anglais, avec WhatsApp. Premier échange gratuit.
 
-GrowDev crée votre site vitrine ou votre boutique en ligne : lisible sur téléphone, en arabe, en français et en anglais, avec un bouton WhatsApp pour que vos clients vous écrivent en un geste.
+Votre site vitrine ou votre boutique en ligne : clair sur téléphone, en arabe, français et anglais, avec un bouton WhatsApp.
 
 ### Ce que vous gagnez
 
-- Une image sérieuse: Vos clients voient qui vous êtes, ce que vous vendez et comment vous joindre.
-- Des commandes à toute heure: Avec une boutique en ligne, vos clients commandent quand ils veulent, même la nuit et le week-end.
-- Moins de messages répétitifs: Vos produits, vos horaires et vos réponses courantes sont sur le site : vous répondez à l’essentiel.
-- Pensé pour le téléphone: Le site est conçu d’abord pour l’écran du téléphone, puis adapté à l’ordinateur.
+- Une image sérieuse: Qui vous êtes, ce que vous vendez, comment vous joindre.
+- Des commandes à toute heure: Vos clients commandent quand ils veulent, même la nuit.
+- Moins de messages répétitifs: Produits, horaires et réponses courantes sont sur le site.
+- Pensé pour le téléphone: Conçu d’abord pour l’écran du téléphone.
 
 ### Ce que nous créons
 
 Nous choisissons avec vous ce qui convient à votre activité.
 
 - Site vitrine: Quelques pages claires : vos services, vos produits et vos coordonnées.
-- Boutique en ligne: Catalogue, panier et commandes, avec paiement à la livraison ou en ligne selon vos besoins.
+- Boutique en ligne: Catalogue, panier et commandes, paiement à la livraison ou en ligne.
 - Trois langues: Arabe (de droite à gauche), français et anglais, avec le même soin.
 - WhatsApp en un geste: Un bouton pour vous écrire : vos visiteurs vous contactent sans quitter le site.
-- Préparé pour Google: Titres, descriptions et rapidité sont soignés pour que les moteurs de recherche comprennent votre site.
-- L’outil qui convient: WordPress, PrestaShop ou sur mesure : nous choisissons avec vous selon votre besoin.
+- Préparé pour Google: Titres, descriptions et rapidité soignés pour les moteurs de recherche.
+- L’outil qui convient: WordPress, PrestaShop ou sur mesure, selon votre besoin.
 
 ### Comment se passe un projet de site
 
-1. Nous écoutons: Votre activité, vos clients et ce que le site doit faire pour vous.
-2. Nous proposons une maquette: Vous voyez les pages et leur contenu avant la construction.
-3. Nous construisons: Pages, photos et textes, dans les langues choisies, testés sur téléphone.
-4. Nous mettons en ligne: Vous apprenez à modifier votre contenu, puis nous assurons le suivi : corrections et évolutions.
+1. Nous écoutons: Votre activité, vos clients, ce que le site doit faire.
+2. Nous proposons une maquette: Vous voyez les pages avant la construction.
+3. Nous construisons: Pages, photos et textes, testés sur téléphone.
+4. Nous mettons en ligne: Vous apprenez à modifier votre contenu, puis nous assurons le suivi.
 
 ### Votre site relié à Odoo
 
-Une commande passée sur votre site arrive directement dans Odoo, et la suite se fait sans ressaisie. C’est un service à part, détaillé dans votre devis.
+Une commande passée sur votre site arrive directement dans Odoo, sans ressaisie. Service à part, détaillé dans votre devis.
 
 - Les commandes arrivent directement dans vos ventes
 - Le stock et la facture suivent dans Odoo
@@ -767,20 +765,18 @@ Un exemple illustré, sans données réelles.
 
 ## Comment nous travaillons
 
-1. Un premier échange: Vous nous racontez votre activité et ce qui vous prend du temps. C’est gratuit.
-2. Un devis clair: Objectifs, étapes et livrables sont écrits et validés avant le début du travail.
-3. Mise en place et formation: Nous construisons par étapes, formons vos équipes, puis restons à vos côtés.
+1. Un premier échange: Vous nous parlez de votre activité. C’est gratuit.
+2. Un devis clair: Objectifs, étapes et livrables validés avant de commencer.
+3. Mise en place et formation: Nous construisons par étapes, formons vos équipes et restons à vos côtés.
 
-Vous ne savez pas par où commencer ? Un diagnostic payant est possible : nous écoutons vos équipes, repérons les tâches à automatiser et vous remettons un rapport. Son coût est annoncé après le premier échange, avec un accord de confidentialité écrit.
+Vous ne savez pas par où commencer ? Un diagnostic payant de votre activité est possible.
 
 ## Pourquoi choisir GrowDev
 
 Mohamed Aziz Chaibi, Fondateur de GrowDev, développeur full stack spécialisé Odoo.
 
-- Un interlocuteur, toute une équipe: Du premier échange à la mise en ligne, vous parlez à la personne qui fait le travail. Derrière elle, une équipe de cinq personnes prend le relais en cas d’absence.
-- Un périmètre clair: Objectifs, planning et livrables sont validés avant de commencer. Pas de surprise.
+- Un interlocuteur, toute une équipe: Vous parlez à la personne qui fait le travail. Une équipe de cinq prend le relais en cas d’absence.
 - Un outil qui dure: Propre, documenté, sauvegardé : votre outil reste simple à faire évoluer.
-- Un suivi après la mise en ligne: Formation de vos équipes, correctifs et évolutions au rythme de votre activité.
 
 ## Ils nous font confiance
 
@@ -834,13 +830,13 @@ URL: https://growdev.tn/ar/
 
 بِع عبر الإنترنت. وأدِر كل شيء من مكان واحد.
 
-للمحلات والموزّعين من 5 إلى 50 شخصًا: تصمّم GrowDev موقعك أو متجرك الإلكتروني وتطبيقك على الهاتف، وتركّب Odoo لمبيعاتك ومخزونك وفواتيرك.
+للمحلات والموزّعين من 5 إلى 50 شخصًا: موقع ومتجر إلكتروني وتطبيق للهاتف وOdoo لمبيعاتك ومخزونك وفواتيرك.
 
 اللقاء الأول مجاني
 
 ## ثلاث طرق لدفع نشاطك إلى الأمام
 
-موقع للبيع، وتطبيق للهاتف، ونظام لإدارة العمل. ويمكن ربط الموقع بـ Odoo.
+اختر ما تحتاجه. ويمكن ربط الموقع بـ Odoo.
 
 ### نظام Odoo
 
@@ -961,54 +957,54 @@ URL: https://growdev.tn/ar/odoo/
 
 تركّب GrowDev نظام Odoo للمتاجر والموزعين في تونس: المبيعات والمشتريات والمخزون والفواتير في مكان واحد، مع التكوين. اللقاء الأول مجاني.
 
-Odoo برنامج لإدارة العمل (ERP) يجمع مبيعاتك ومشترياتك ومخزونك وفواتيرك. تركّبه GrowDev لنشاطك، وتكوّن فريقك، وتبقى إلى جانبك.
+يجمع Odoo Community مبيعاتك ومشترياتك ومخزونك ومحاسبتك. تركّبه GrowDev، وتكوّن فريقك، وتبقى إلى جانبك.
 
 ### ما تكسبه
 
 - لا إعادة كتابة: طلبية تُدخَل مرة واحدة تغذّي المخزون والفاتورة.
-- مخزون موثوق: تعرف ما تبقّى وما سيصل وما يجب إعادة طلبه.
-- فواتير بلا أخطاء نسخ: عرض السعر ثم الطلبية ثم التسليم ثم الفاتورة: كل وثيقة تأخذ من التي قبلها.
-- رؤية شاملة محدّثة: تُتابَع المبيعات والمشتريات والمدفوعات في مكان واحد، دون انتظار نهاية الشهر.
+- مخزون موثوق: ما تبقّى، وما سيصل، وما يجب إعادة طلبه.
+- فواتير بلا أخطاء نسخ: كل وثيقة تأخذ من التي قبلها، من عرض السعر إلى الفاتورة.
+- رؤية شاملة محدّثة: المبيعات والمشتريات والمدفوعات في مكان واحد.
 
 ### ما نركّبه لك
 
-نبدأ بالأساس، ثم نضيف الباقي على مراحل حسب حاجتك.
+الأساس أولًا، ثم الباقي على مراحل.
 
 - المبيعات وعروض الأسعار: العملاء وعروض الأسعار والطلبيات ومتابعة المدفوعات.
 - المخزون والمستودعات: الدخول والخروج والجرد وحدود إعادة التموين.
 - المشتريات والموردون: طلبات الأسعار وطلبيات الموردين والاستلام.
-- الفوترة: الفواتير والضرائب وعدة عملات ومتابعة المدفوعات.
+- الفوترة والمحاسبة: الفواتير والضرائب والعملات والمدفوعات والمحاسبة التونسية.
 - صندوق المتجر: صندوق مرتبط بمخزون نقطة البيع ومبيعاتها.
 - الربط بموقعك: طلبات متجرك الإلكتروني تصل مباشرة إلى Odoo.
 
 ### Odoo مضبوط على القواعد الجبائية التونسية
 
-أول أسئلة صاحب المؤسسة غالبًا جبائية. نضبط Odoo على القواعد المنطبقة على نشاطك في تونس منذ البداية.
+نضبط Odoo على القواعد الجبائية التونسية منذ البداية.
 
-- الأداء على القيمة المضافة: المحصَّل والقابل للخصم، مضبوط حسب نشاطك ومُدرج في فواتيرك وقيودك المحاسبية (TVA).
+- الأداء على القيمة المضافة: المحصَّل والقابل للخصم، مُدرج في فواتيرك وقيودك المحاسبية (TVA).
 - الطابع الجبائي: يُضاف تلقائيًا إلى الفواتير المعنية (Timbre fiscal).
 - الاقتطاع من المورد: يُحتسب على المدفوعات المعنية ويُتابَع في حساباتك (Retenue à la source).
-- اقتطاع الضمان: يُتابَع حسب تاريخ الاستحقاق، مع تنبيه عند حلول أجله (Retenue de garantie).
-- الفوترة الإلكترونية: نتحقق معك ومع محاسبك هل تنطبق منظومة El Fatoora على نشاطك، ثم نهيّئ Odoo وفق ذلك.
+- اقتطاع الضمان: يُتابَع حسب تاريخ الاستحقاق، مع تنبيه (Retenue de garantie).
+- الفوترة الإلكترونية: نتحقق مع محاسبك هل تنطبق منظومة El Fatoora، ثم نهيّئ Odoo.
 
-القواعد الجبائية تتغيّر: نؤكدها مع محاسبك قبل الانطلاق.
+قواعد نؤكدها مع محاسبك قبل الانطلاق.
 
 ### كيف يسير مشروع Odoo
 
-1. نحلّل نشاطك: كيف تبيع وتشتري وتخزّن اليوم، وما الذي يضيّع وقتك.
-2. نضبط Odoo: نركّبه ونضبطه على طريقة عملك، بدءًا بالأساس.
-3. نرحّل بياناتك: تُستورد منتجاتك وعملاؤك وموردوك ومخزونك الابتدائي من ملفاتك.
-4. نكوّن فريقك: يتعلّم كل واحد استعمال الأداة، ثم نبقى متاحين للتصحيحات والتطويرات.
+1. نحلّل نشاطك: كيف تعمل اليوم وما الذي يضيّع وقتك.
+2. نضبط Odoo: نضبطه على طريقة عملك، بدءًا بالأساس.
+3. نرحّل بياناتك: منتجات وعملاء وموردون ومخزون ابتدائي من ملفاتك.
+4. نكوّن فريقك: يتعلّم كل واحد الأداة، ثم نبقى للتصحيحات والتطويرات.
 
 ### لا تعرف ما الذي يجب أتمتته؟ ابدأ بتشخيص.
 
-نقضي وقتًا مع من ينجزون العمل، ونحدّد المهام المتكررة، ونقول لك أيّها يستطيع Odoo أو أداة ذكاء اصطناعي القيام به نيابةً عنك.
+نلاحظ عمل فريقك ونحدّد المهام التي يستطيع Odoo أو أداة ذكاء اصطناعي القيام بها نيابةً عنك.
 
-- تقرير مكتوب: ما يستغرق أكثر وقتك وما يمكن أتمتته
+- تقرير مكتوب: ما يستغرق الوقت وما يمكن أتمتته
 - عرض سريع على إحدى مهامك
 - خطة على مراحل، ومتابعة شهرية إن رغبت
 
-التشخيص مدفوع، وتُعلَن كلفته بعد اللقاء الأول. قبل الاطلاع على أي وثيقة نوقّع اتفاق سرّية مكتوبًا، ولا تُرسَل بياناتك إلى أداة ذكاء اصطناعي إلا بموافقتك الكتابية.
+تشخيص مدفوع، تُعلَن كلفته بعد اللقاء الأول. اتفاق سرّية موقّع قبل أي وثيقة، ولا تُرسَل بياناتك إلى أداة ذكاء اصطناعي إلا بموافقتك الكتابية.
 
 ### أسئلة شائعة حول Odoo
 
@@ -1038,36 +1034,36 @@ URL: https://growdev.tn/ar/websites/
 
 تنشئ GrowDev موقعك التعريفي أو متجرك الإلكتروني في تونس: واضح على الهاتف، بالعربية والفرنسية والإنجليزية، مع واتساب. اللقاء الأول مجاني.
 
-تنشئ GrowDev موقعك التعريفي أو متجرك الإلكتروني: واضحًا على الهاتف، بالعربية والفرنسية والإنجليزية، مع زر واتساب ليراسلك زبائنك بنقرة.
+موقعك التعريفي أو متجرك الإلكتروني: واضح على الهاتف، بالعربية والفرنسية والإنجليزية، مع زر واتساب.
 
 ### ما تكسبه
 
-- صورة جادة: يرى زبائنك من أنت وماذا تبيع وكيف يتصلون بك.
-- طلبات في كل وقت: مع متجر إلكتروني يطلب زبائنك متى شاؤوا، حتى ليلًا وفي عطلة نهاية الأسبوع.
-- رسائل متكررة أقل: منتجاتك ومواعيدك وأجوبتك المعتادة على الموقع، فتجيب عن الأهم فقط.
-- مصمّم للهاتف: يُصمَّم الموقع أولًا لشاشة الهاتف ثم يُكيَّف مع الحاسوب.
+- صورة جادة: من أنت، وماذا تبيع، وكيف يتصلون بك.
+- طلبات في كل وقت: يطلب زبائنك متى شاؤوا، حتى ليلًا.
+- رسائل متكررة أقل: منتجاتك ومواعيدك وأجوبتك المعتادة على الموقع.
+- مصمّم للهاتف: مصمَّم أولًا لشاشة الهاتف.
 
 ### ما ننشئه لك
 
 نختار معك ما يناسب نشاطك.
 
 - موقع تعريفي: صفحات قليلة واضحة: خدماتك ومنتجاتك وبيانات الاتصال بك.
-- متجر إلكتروني: كتالوج وسلة وطلبات، مع الدفع عند الاستلام أو عبر الإنترنت حسب حاجتك.
+- متجر إلكتروني: كتالوج وسلة وطلبات، مع الدفع عند الاستلام أو عبر الإنترنت.
 - ثلاث لغات: العربية (من اليمين إلى اليسار) والفرنسية والإنجليزية، بالعناية نفسها.
 - واتساب بنقرة: زر للمراسلة: يتواصل زوارك معك دون مغادرة الموقع.
-- مهيّأ لـ Google: العناوين والأوصاف والسرعة معتنى بها لتفهم محركات البحث موقعك.
-- الأداة المناسبة: WordPress أو PrestaShop أو برمجة مخصصة: نختار معك حسب حاجتك.
+- مهيّأ لـ Google: عناوين وأوصاف وسرعة معتنى بها لمحركات البحث.
+- الأداة المناسبة: WordPress أو PrestaShop أو برمجة مخصصة، حسب حاجتك.
 
 ### كيف يسير مشروع موقع
 
-1. نصغي إليك: نشاطك وزبائنك وما يجب أن يفعله الموقع لك.
-2. نقترح نموذجًا: ترى الصفحات ومحتواها قبل البناء.
-3. نبني: صفحات وصور ونصوص باللغات المختارة، مع اختبارها على الهاتف.
-4. ننشر الموقع: تتعلّم تعديل محتواك، ثم نتابع معك: تصحيحات وتطويرات.
+1. نصغي إليك: نشاطك وزبائنك وما يجب أن يفعله الموقع.
+2. نقترح نموذجًا: ترى الصفحات قبل البناء.
+3. نبني: صفحات وصور ونصوص مختبَرة على الهاتف.
+4. ننشر الموقع: تتعلّم تعديل محتواك، ثم نتابع معك.
 
 ### موقعك مرتبطًا بـ Odoo
 
-طلب يُقدَّم على موقعك يصل مباشرة إلى Odoo، ويستمر الباقي دون إعادة كتابة. وهي خدمة مستقلة، تُفصَّل في عرض السعر.
+طلب يُقدَّم على موقعك يصل مباشرة إلى Odoo، دون إعادة كتابة. خدمة مستقلة تُفصَّل في عرض السعر.
 
 - تصل الطلبات مباشرة إلى مبيعاتك
 - يتبعها المخزون والفاتورة في Odoo
@@ -1178,20 +1174,18 @@ URL: https://growdev.tn/ar/legal/
 
 ## كيف نعمل
 
-1. لقاء أول: تحدّثنا عن نشاطك وعمّا يستهلك وقتك. وهو مجاني.
-2. عرض سعر واضح: تُكتب الأهداف والمراحل والمخرجات وتُعتمد قبل بدء العمل.
-3. التركيب والتكوين: نبني على مراحل، ونكوّن فريقك، ثم نبقى إلى جانبك.
+1. لقاء أول: تحدّثنا عن نشاطك. وهو مجاني.
+2. عرض سعر واضح: أهداف ومراحل ومخرجات تُعتمد قبل البدء.
+3. التركيب والتكوين: نبني على مراحل، ونكوّن فريقك، ونبقى إلى جانبك.
 
-لا تعرف من أين تبدأ؟ يمكن إجراء تشخيص مدفوع: نستمع إلى فريقك، ونحدّد المهام التي تستحق الأتمتة، ونسلّمك تقريرًا. تُحدَّد كلفته بعد اللقاء الأول، بموجب اتفاق سرّية مكتوب.
+لا تعرف من أين تبدأ؟ يمكن إجراء تشخيص مدفوع لنشاطك قبل أي مشروع.
 
 ## لماذا تختار GrowDev
 
 محمد عزيز الشايبي, مؤسس GrowDev، مطوّر Full stack متخصص في Odoo.
 
-- محاور واحد وفريق كامل: من أول لقاء إلى الإطلاق، تتحدث مع الشخص الذي ينفّذ العمل. ووراءه فريق من خمسة أشخاص يتولّى المهمة عند غيابه.
-- نطاق واضح: تُعتمد الأهداف والجدول الزمني والمخرجات قبل البدء. دون مفاجآت.
+- محاور واحد وفريق كامل: تتحدث مع الشخص الذي ينفّذ العمل، ويتولّى فريق من خمسة أشخاص المهمة عند غيابه.
 - أداة تدوم: نظيفة وموثّقة ومحفوظة بنسخ احتياطية: تبقى أداتك سهلة التطوير.
-- متابعة بعد الإطلاق: تكوين فرقك وإصلاحات وتحسينات بإيقاع نشاطك.
 
 ## يثق بنا
 

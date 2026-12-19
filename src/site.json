@@ -21,7 +21,8 @@
     { "name": "Nutrichem", "logo": "nutrichem.webp", "confirmed": true },
     { "name": "متجر المسلم", "logo": "matjar-al-muslim.webp", "lang": "ar", "confirmed": true },
     { "name": "Galerie des Décors", "logo": "galerie-des-decors.webp", "lang": "fr", "confirmed": true },
-    { "name": "Aratex", "logo": "aratex.webp", "confirmed": true }
+    { "name": "Aratex", "logo": "aratex.webp", "confirmed": true },
+    { "name": "MCS", "logo": "mcs.webp", "confirmed": false }
   ],
   "cases": [
     { "id": "gdd", "client": "Galerie des Décors", "at": "Tech Compétences", "points": 5, "confirmed": true },

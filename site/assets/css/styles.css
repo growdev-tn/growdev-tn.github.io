@@ -364,12 +364,12 @@ html:not([lang="ar"]) .lang a[lang="ar"]{font-family:system-ui,"Segoe UI",Tahoma
 .trust__who figcaption b{font-size:1.25rem;line-height:1.75rem}
 .trust__who figcaption span{color:var(--ink-2);font-size:.875rem;line-height:1.25rem}
 .trust__who figcaption .trust__team{justify-self:start;margin-block:4px;padding:2px 10px;border-radius:999px;background:var(--panel-2);color:var(--grow-ink);font-weight:600}
-.trust__list{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.trust__list{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:16px}
 .pr{display:grid;align-content:start;gap:8px;padding:24px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--panel)}
 .pr h3{font-size:1.125rem;line-height:1.75rem}
 .pr p{color:var(--ink-2)}
 @media (min-width:640px){.trust__list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:900px){.trust{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px}.trust__who{align-content:start}}
+@media (min-width:900px){.trust{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px}.trust__who{align-content:start}.trust__list{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- Home and product pages: questions ---------- */
 .faq{display:grid;grid-template-columns:minmax(0,1fr)}
