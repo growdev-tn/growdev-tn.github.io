@@ -63,7 +63,7 @@
 - [Is Odoo a good fit for a Tunisian small or medium business?](https://growdev.tn/en/#faq): Yes, as soon as your sales, stock or invoicing are spread across separate files and tools.
 - [Can my website connect to Odoo?](https://growdev.tn/en/#faq): Yes, we can connect your website or online shop to Odoo.
 - [What if I know nothing about IT?](https://growdev.tn/en/#faq): You can trust us with your project without knowing anything about IT.
-- [And after launch?](https://growdev.tn/en/#faq): We train your team, set up backups and security, then keep following up: fixes, updates and new features, at the pace of your business.
+- [And after launch?](https://growdev.tn/en/#faq): Support is free for 12 months after launch: fixes and help.
 
 ## Optional
 

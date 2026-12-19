@@ -176,7 +176,7 @@ Rules confirmed with your accountant before go-live.
 1. We analyse your business: How you work today and what makes you lose time.
 2. We configure Odoo: Set to the way you work, starting with the essentials.
 3. We bring over your data: Products, customers, suppliers and starting stock imported from your files.
-4. We train your team: Everyone learns the tool, then we stay on hand for fixes and improvements.
+4. We train your team: Everyone learns the tool, then you get 12 months of free support.
 
 ### Not sure what to automate? Start with an assessment.
 
@@ -208,7 +208,7 @@ Yes, we import your products, customers, suppliers and stock levels from your fi
 
 #### What happens after launch?
 
-We train your team, set up safe copies of your data and security, then stay available for fixes and new features, at the pace of your business.
+We train your team, then support is free for 12 months: fixes and help. Backups and security are guaranteed.
 
 ## Websites and online shops in Tunisia | GrowDev
 
@@ -241,7 +241,7 @@ We choose with you what suits your business.
 1. We listen: Your business, your customers, what the site must do.
 2. We propose a mock-up: You see the pages before we build.
 3. We build: Pages, photos and texts, tested on a phone.
-4. We put it online: You learn to edit your content, then we follow up.
+4. We put it online: You learn to edit your content, then you get 12 months of free support.
 
 ### Your website connected to Odoo
 
@@ -367,6 +367,7 @@ Not sure where to start? A paid assessment of your business is possible.
 Mohamed Aziz Chaibi, Founder of GrowDev, full stack developer specialised in Odoo.
 
 - One contact, a whole team: You talk to the person who does the work. A team of five takes over when they are away.
+- 12 months of free support: Fixes and help free of charge for 12 months after launch. Backups and security guaranteed.
 - A tool that lasts: Clean, documented, backed up: your tool stays easy to evolve.
 
 ## Trusted by
@@ -401,7 +402,7 @@ You can trust us with your project without knowing anything about IT. Simply des
 
 ### And after launch?
 
-We train your team, set up backups and security, then keep following up: fixes, updates and new features, at the pace of your business. You keep the same point of contact from start to finish.
+Support is free for 12 months after launch: fixes and help. We train your team, and backups and security are guaranteed. You keep the same point of contact from start to finish.
 
 ## Let’s talk about your business.
 
@@ -585,7 +586,7 @@ Règles confirmées avec votre comptable avant la mise en route.
 1. Nous analysons votre activité: Comment vous travaillez aujourd’hui et ce qui vous fait perdre du temps.
 2. Nous configurons Odoo: Réglé sur votre façon de travailler, en commençant par l’essentiel.
 3. Nous reprenons vos données: Produits, clients, fournisseurs et stocks importés depuis vos fichiers.
-4. Nous formons vos équipes: Chacun apprend l’outil, puis nous restons là pour les corrections et les évolutions.
+4. Nous formons vos équipes: Chacun apprend l’outil, puis vous avez 12 mois de support offerts.
 
 ### Pas sûr de ce qu’il faut automatiser ? Commencez par un diagnostic.
 
@@ -617,7 +618,7 @@ Oui, nous importons vos produits, clients, fournisseurs et niveaux de stock depu
 
 #### Que se passe-t-il après la mise en route ?
 
-Nous formons vos équipes, mettons en place les sauvegardes et la sécurité, puis restons disponibles pour les corrections et les nouvelles fonctions, au rythme de votre activité.
+Nous formons vos équipes, puis le support est offert pendant 12 mois : corrections et assistance. Les sauvegardes et la sécurité sont garanties.
 
 ## Sites web et boutiques en ligne en Tunisie | GrowDev
 
@@ -650,7 +651,7 @@ Nous choisissons avec vous ce qui convient à votre activité.
 1. Nous écoutons: Votre activité, vos clients, ce que le site doit faire.
 2. Nous proposons une maquette: Vous voyez les pages avant la construction.
 3. Nous construisons: Pages, photos et textes, testés sur téléphone.
-4. Nous mettons en ligne: Vous apprenez à modifier votre contenu, puis nous assurons le suivi.
+4. Nous mettons en ligne: Vous apprenez à modifier votre contenu, puis vous avez 12 mois de support offerts.
 
 ### Votre site relié à Odoo
 
@@ -776,6 +777,7 @@ Vous ne savez pas par où commencer ? Un diagnostic payant de votre activité es
 Mohamed Aziz Chaibi, Fondateur de GrowDev, développeur full stack spécialisé Odoo.
 
 - Un interlocuteur, toute une équipe: Vous parlez à la personne qui fait le travail. Une équipe de cinq prend le relais en cas d’absence.
+- 12 mois de support offerts: Corrections et assistance gratuites pendant 12 mois après la mise en ligne. Sauvegardes et sécurité garanties.
 - Un outil qui dure: Propre, documenté, sauvegardé : votre outil reste simple à faire évoluer.
 
 ## Ils nous font confiance
@@ -810,7 +812,7 @@ Vous pouvez nous confier votre projet sans rien connaître à l’informatique. 
 
 ### Et après la mise en ligne ?
 
-Nous formons vos équipes, mettons en place les sauvegardes et la sécurité, puis assurons le suivi : corrections, mises à jour et nouvelles fonctionnalités, au rythme de votre activité. Vous gardez le même interlocuteur du début à la fin.
+Le support est offert pendant 12 mois après la mise en ligne : corrections et assistance. Nous formons vos équipes, et les sauvegardes et la sécurité sont garanties. Vous gardez le même interlocuteur du début à la fin.
 
 ## Parlons de votre activité.
 
@@ -994,7 +996,7 @@ URL: https://growdev.tn/ar/odoo/
 1. نحلّل نشاطك: كيف تعمل اليوم وما الذي يضيّع وقتك.
 2. نضبط Odoo: نضبطه على طريقة عملك، بدءًا بالأساس.
 3. نرحّل بياناتك: منتجات وعملاء وموردون ومخزون ابتدائي من ملفاتك.
-4. نكوّن فريقك: يتعلّم كل واحد الأداة، ثم نبقى للتصحيحات والتطويرات.
+4. نكوّن فريقك: يتعلّم كل واحد الأداة، ثم تستفيد من دعم مجاني لمدة 12 شهرًا.
 
 ### لا تعرف ما الذي يجب أتمتته؟ ابدأ بتشخيص.
 
@@ -1026,7 +1028,7 @@ URL: https://growdev.tn/ar/odoo/
 
 #### ماذا يحدث بعد التشغيل؟
 
-نكوّن فريقك، ونضبط النسخ الاحتياطية والحماية، ثم نبقى متاحين للتصحيحات والوظائف الجديدة بإيقاع نشاطك.
+نكوّن فريقك، ثم يكون الدعم مجانيًا لمدة 12 شهرًا: إصلاحات ومساعدة. النسخ الاحتياطي والأمان مضمونان.
 
 ## مواقع ومتاجر إلكترونية في تونس | GrowDev
 
@@ -1059,7 +1061,7 @@ URL: https://growdev.tn/ar/websites/
 1. نصغي إليك: نشاطك وزبائنك وما يجب أن يفعله الموقع.
 2. نقترح نموذجًا: ترى الصفحات قبل البناء.
 3. نبني: صفحات وصور ونصوص مختبَرة على الهاتف.
-4. ننشر الموقع: تتعلّم تعديل محتواك، ثم نتابع معك.
+4. ننشر الموقع: تتعلّم تعديل محتواك، ثم تستفيد من دعم مجاني لمدة 12 شهرًا.
 
 ### موقعك مرتبطًا بـ Odoo
 
@@ -1185,6 +1187,7 @@ URL: https://growdev.tn/ar/legal/
 محمد عزيز الشايبي, مؤسس GrowDev، مطوّر Full stack متخصص في Odoo.
 
 - محاور واحد وفريق كامل: تتحدث مع الشخص الذي ينفّذ العمل، ويتولّى فريق من خمسة أشخاص المهمة عند غيابه.
+- دعم مجاني لمدة 12 شهرًا: إصلاحات ومساعدة مجانية لمدة 12 شهرًا بعد الإطلاق. النسخ الاحتياطي والأمان مضمونان.
 - أداة تدوم: نظيفة وموثّقة ومحفوظة بنسخ احتياطية: تبقى أداتك سهلة التطوير.
 
 ## يثق بنا
@@ -1219,7 +1222,7 @@ URL: https://growdev.tn/ar/legal/
 
 ### وماذا بعد الإطلاق؟
 
-نكوّن فريقك، ونعدّ النسخ الاحتياطي والأمان، ثم نواصل المتابعة: إصلاحات وتحديثات وميزات جديدة بإيقاع نشاطك. يبقى محاورك هو نفسه من البداية إلى النهاية.
+الدعم مجاني لمدة 12 شهرًا بعد الإطلاق: إصلاحات ومساعدة. نكوّن فريقك، والنسخ الاحتياطي والأمان مضمونان. يبقى محاورك هو نفسه من البداية إلى النهاية.
 
 ## لنتحدث عن نشاطك.
 

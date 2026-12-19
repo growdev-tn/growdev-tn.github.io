@@ -8,7 +8,7 @@ export const SERVICES = [
 ];
 export const FAQ_COUNT = 6;
 // The four promises of the "Why choose GrowDev" block (dictionary keys p<n>.t / p<n>.p) and the four pictures of "Follow one order" (story.<n>.t / .p)
-export const PROMISES = [1, 3];   // 2 (clear scope) and 4 (follow-up) repeated the method steps: removed 19 Dec 2026 (owner: less text)
+export const PROMISES = [1, 4, 3];   // 2 (clear scope) repeated the method; 4 is now the 12 months of free support, backups and security guaranteed (owner, 19 Dec 2026)
 export const STORY = [1, 2, 3, 4];
 export const PLAN = [1, 2, 3];
 const KNOWS = ["Odoo", "Python", "Django", "PostgreSQL", "Docker", "Nginx", "Linux", "Git", "JavaScript", "WordPress", "PrestaShop"];

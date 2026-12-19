@@ -436,7 +436,7 @@ function checkPage(L) {
       check(textOf((about.html.match(/<figcaption>\s*<b\b[^>]*>([\s\S]*?)<\/b>/) || [])[1] || "") === FULL_NAME, `${tag} the name under the photo should be "${FULL_NAME}"`);
       const aboutLi = [...(about.html.match(/<figcaption>[\s\S]*?<\/figcaption>/) || [""])[0].matchAll(/<a\b[^>]*>/g)].map((m) => parseAttrs(m[0]));
       check(PROFILES.linkedin ? aboutLi.length === 1 && aboutLi[0].href === PROFILES.linkedin && /\bme\b/.test(aboutLi[0].rel || "") && /\bnoopener\b/.test(aboutLi[0].rel || "") : aboutLi.length === 0, `${tag} #about shows the founder's LinkedIn link under his name only when "profiles.linkedin" is set (rel="me noopener")`);
-      check(count(about.html, /<article class="pr"/g) === PROMISES.length, `${tag} #about should hold ${PROMISES.length} promises`);
+      check(count(about.html, /<article class="pr[" ]/g) === PROMISES.length, `${tag} #about should hold ${PROMISES.length} promises`);
     }
 
     // 7. the last call: WhatsApp first, then e-mail, no form
