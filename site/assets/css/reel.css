@@ -1,18 +1,20 @@
 /* GrowDev — the animated overview ("reel", #ecosysteme on the Odoo and Websites pages). Loaded only by a page that carries a reel; driven by assets/js/reel.js.
-   This file is the ONE place where the flat design rule of styles.css (no gradient, no glow, no shadow, colours only from tokens) is lifted: the panel is a
-   small dark film, lit like one, and it stays dark in both themes. tools/check.mjs keeps the exception contained: every selector here starts with .reel, so
-   nothing outside the panel can change, and this file may not load anything from another host. The words around the panel (title, list, note) use the tokens.
-   Layers, back to front: glow, floor, dust (canvas), lines (SVG), central disc, modules, vignette, captions, end card, controls.
-   Without JavaScript the panel is the dark box with the end card in it (the scene and the controls are hidden): that is also what an old browser sees. */
+   This file is the ONE place where the flat design rule of styles.css (no gradient, no glow, no shadow) is lifted, for the soft light of the scene.
+   Since 19 Dec 2026 (owner's request) the film is part of the page, not a video in a box: no dark frame, no border, the page's own background in both themes,
+   colours from the site's tokens (they follow the light and dark themes), the edges of the scene fade into the page, and no progress bar while the scroll
+   drives it. tools/check.mjs keeps the exception contained: every selector here starts with .reel, and this file may not load anything from another host.
+   Layers, back to front: glow, floor, dust (canvas), lines (SVG), central disc, modules, captions, end card, controls (only when the film plays by itself).
+   Without JavaScript the panel shows the end card on the page background (the scene and the controls are hidden): that is also what an old browser sees. */
 
 .reel{
   --bg-a:1;--hd:240px;--nd:110px;
-  --rl-night:#050d1c;--rl-ink:#f4f8fb;--rl-ink-2:rgba(244,248,251,.78);--rl-ink-3:rgba(244,248,251,.58);--rl-line:rgba(255,255,255,.16);
-  --rl-em:#34e0aa;--rl-cy:#6fe6f2;--rl-go:#f2c768;
+  --rl-ink:var(--ink);--rl-ink-2:var(--ink-2);--rl-ink-3:var(--muted);--rl-line:var(--line-2);
+  --rl-em:var(--grow);--rl-cy:var(--sky);--rl-go:#c8901a;--rl-go:color-mix(in srgb,#e3a83a 72%,var(--ink));
+  --rl-drop:rgba(16,24,40,.22);
   --rl-hub-1:#e27ec3;--rl-hub-2:#c653a6;--rl-hub-3:#bd469a;--rl-hub-4:#93317b;--rl-hub-5:#6f2160;--rl-hub-rgb:189,70,154;--rl-hub-deep:63,10,52;--rl-hub-lit:255,210,244;--rl-hub-shade:70,10,58;
   --rl-track:.16em;--rl-case:uppercase;--rl-tight:-.03em;
   position:relative;isolation:isolate;overflow:hidden;height:clamp(540px,100vw,680px);
-  border:1px solid var(--line);border-radius:var(--r-card);background:var(--rl-night);color:var(--rl-ink);
+  background:transparent;color:var(--rl-ink);
   user-select:none;-webkit-user-select:none;touch-action:pan-y
 }
 /* The centre disc's colours belong to the film (data-hub): the base values above are the Odoo disc's, GrowDev's own disc is teal */
@@ -22,67 +24,69 @@
 @media (min-width:869px){.reel{height:auto;min-height:480px;aspect-ratio:16/9}}
 .reel :focus-visible{outline:2px solid var(--rl-cy);outline-offset:3px}
 .reel__sprite{position:absolute;width:0;height:0;overflow:hidden}
-.reel__tone-emerald{--tone:#34e0aa}
-.reel__tone-cyan{--tone:#6fe6f2}
-.reel__tone-gold{--tone:#f2c768}
+.reel__tone-emerald{--tone:var(--rl-em)}
+.reel__tone-cyan{--tone:var(--rl-cy)}
+.reel__tone-gold{--tone:var(--rl-go)}
 
 /* ---------- the scene: hidden until the script takes over (.is-live) ---------- */
 .reel__scene,.reel__bg,.reel__shade{position:absolute;inset:0}
 .reel__bg>*{position:absolute;inset:0}
+/* the scene has no frame: its light fades out before the edges, so it melts into the page */
+.reel__bg{-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%)}
 .reel__scene{z-index:2}
 .reel__glow{opacity:var(--bg-a);background:
-  radial-gradient(60% 55% at 80% 14%,rgba(18,188,208,.24),transparent 66%),
-  radial-gradient(56% 52% at 12% 90%,rgba(12,138,101,.30),transparent 62%),
-  radial-gradient(52% 52% at 50% 48%,rgba(22,62,138,.58),transparent 72%)}
+  radial-gradient(60% 55% at 80% 14%,rgba(var(--s-rgb),.10),transparent 66%),
+  radial-gradient(56% 52% at 12% 90%,rgba(var(--g-rgb),.13),transparent 62%),
+  radial-gradient(52% 52% at 50% 48%,rgba(var(--g-rgb),.10),transparent 72%)}
 .reel__floor,.reel__dust,.reel__links,.reel__hub,.reel__nodes,.reel__tip,.reel__cap,.reel__ui,.reel__shade{display:none}
-.reel.is-live .reel__floor,.reel.is-live .reel__dust,.reel.is-live .reel__links,.reel.is-live .reel__hub,.reel.is-live .reel__nodes,.reel.is-live .reel__tip,.reel.is-live .reel__cap,.reel.is-live .reel__shade{display:block}
+.reel.is-live .reel__floor,.reel.is-live .reel__dust,.reel.is-live .reel__links,.reel.is-live .reel__hub,.reel.is-live .reel__nodes,.reel.is-live .reel__tip,.reel.is-live .reel__cap{display:block}
 .reel.is-live .reel__ui{display:flex}
 
 /* A floor of fine lines that slides toward the viewer: one transform on the compositor, looping every 60px */
 .reel__floor{left:-45%;right:-45%;top:auto;height:60%;perspective:560px;perspective-origin:50% 0;overflow:hidden;opacity:calc(var(--bg-a) * .75);
   -webkit-mask-image:linear-gradient(to top,#000 0,rgba(0,0,0,.55) 40%,transparent 92%);mask-image:linear-gradient(to top,#000 0,rgba(0,0,0,.55) 40%,transparent 92%)}
 .reel__floor::before{content:"";position:absolute;left:0;right:0;top:-120px;bottom:0;transform-origin:50% 100%;transform:rotateX(68deg);
-  background:linear-gradient(rgba(111,230,242,.5) 1px,transparent 1px) 0 0/100% 60px,linear-gradient(90deg,rgba(111,230,242,.5) 1px,transparent 1px) 0 0/90px 100%;
+  background:linear-gradient(rgba(var(--g-rgb),.3) 1px,transparent 1px) 0 0/100% 60px,linear-gradient(90deg,rgba(var(--g-rgb),.3) 1px,transparent 1px) 0 0/90px 100%;
   animation:reel-floor 3.6s linear infinite}
 @keyframes reel-floor{from{transform:rotateX(68deg) translateY(0)}to{transform:rotateX(68deg) translateY(60px)}}
 .reel.is-paused .reel__floor::before{animation-play-state:paused}
 .reel__dust{width:100%;height:100%}
 
-/* A vignette: static, so it costs nothing per frame */
-.reel__shade{z-index:4;pointer-events:none;background:radial-gradient(120% 100% at 50% 46%,transparent 54%,rgba(2,6,14,.7) 100%);opacity:calc(.35 + .65 * var(--bg-a))}
+/* The old vignette of the dark film: the film is on the page now, so it stays hidden (the markup keeps the empty layer) */
+.reel__shade{z-index:4;pointer-events:none}
 
 .reel__links{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .reel__link{fill:none;stroke-linecap:round}
-.reel__link--base{stroke:rgba(255,255,255,.1);stroke-width:1.2}
+.reel__link--base{stroke:var(--line-2);stroke-width:1.2}
 .reel__link--lit{stroke:var(--tone);stroke-width:2.2;opacity:.9}
 .reel__pulse{fill:var(--tone);stroke:var(--tone);stroke-opacity:.28;stroke-width:9px}
-.reel__shock{fill:none;stroke:#fff}
+.reel__shock{fill:none;stroke:var(--rl-em)}
 .reel__ping{stroke:var(--tone)}
 
 /* The central disc: shaded with CSS, the word on top */
 .reel__hub{position:absolute;left:0;top:0;width:var(--hd);height:var(--hd);opacity:0;will-change:transform,opacity,filter;z-index:3}
 .reel__hub-glow{position:absolute;inset:-72%;border-radius:50%;background:radial-gradient(circle,rgba(var(--rl-hub-rgb),.40) 0,rgba(var(--rl-hub-rgb),.13) 38%,transparent 66%);opacity:var(--glow,0);will-change:opacity}
 .reel__hub-body{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 30% 22%,var(--rl-hub-1) 0,var(--rl-hub-2) 26%,var(--rl-hub-3) 46%,var(--rl-hub-4) 80%,var(--rl-hub-5) 100%);
-  box-shadow:inset 0 2px 0 rgba(255,255,255,.38),inset -2.4vmin -3.4vmin 7vmin rgba(var(--rl-hub-deep),.55),inset 1.8vmin 2.4vmin 5vmin rgba(var(--rl-hub-lit),.26),0 5vmin 12vmin -2vmin rgba(0,0,0,.65)}
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.38),inset -2.4vmin -3.4vmin 7vmin rgba(var(--rl-hub-deep),.55),inset 1.8vmin 2.4vmin 5vmin rgba(var(--rl-hub-lit),.26),0 5vmin 12vmin -2vmin var(--rl-drop)}
 .reel__hub-mark{position:absolute;inset:0;width:100%;height:100%;color:#fff;filter:drop-shadow(0 3px 4px rgba(var(--rl-hub-shade),.38))}
 .reel__hub-sweep{position:absolute;top:-20%;bottom:-20%;left:-30%;width:60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55) 50%,transparent);transform:translateX(var(--sw,-200%)) skewX(-12deg);opacity:var(--swo,0);will-change:transform,opacity}
 
-/* The modules: dark glass discs with a luminous drawing; the script places and scales them */
+/* The modules: light discs on the page's surface with a coloured drawing; the script places and scales them */
 .reel__nodes{position:absolute;inset:0}
 .reel__node{position:absolute;left:0;top:0;width:var(--nd);height:var(--nd);opacity:0;will-change:transform,opacity,filter;pointer-events:none}
 .reel.is-end .reel__node{pointer-events:auto}
-.reel__halo{position:absolute;inset:-64%;border-radius:50%;background:radial-gradient(circle,var(--tone) 0,transparent 62%);opacity:calc(var(--hl,0) * .55);pointer-events:none;will-change:opacity}
+.reel__halo{position:absolute;inset:-64%;border-radius:50%;background:radial-gradient(circle,var(--tone) 0,transparent 62%);opacity:calc(var(--hl,0) * .3);pointer-events:none;will-change:opacity}
 .reel__disc{position:relative;display:grid;place-items:center;width:100%;height:100%;border-radius:50%;
-  background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.26),rgba(255,255,255,.04) 40%,rgba(7,26,58,0) 62%),linear-gradient(158deg,#14346d 0,#0a1f45 60%,#07142e 100%);
-  border:1px solid rgba(255,255,255,.2);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1.2vmin 2.4vmin rgba(0,0,0,.4),0 2.2vmin 4.4vmin rgba(0,0,0,.5)}
-.reel__disc svg{width:56%;height:56%;--g1:#34e0aa;--g2:#6fe6f2;--g3:#f2c768;--gd:#e9f7ff}
-.reel__label{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%) scale(var(--is,1));transform-origin:50% 0;font:800 11.5px/1 var(--font-body);letter-spacing:var(--rl-track);text-transform:var(--rl-case);color:var(--rl-ink);white-space:nowrap;opacity:var(--lb,0);text-shadow:0 1px 8px rgba(0,0,0,.7);will-change:opacity,transform}
+  background:radial-gradient(circle at 30% 22%,rgba(var(--g-rgb),.08),transparent 62%),var(--panel);
+  border:1px solid var(--line-2);
+  box-shadow:0 1.6vmin 3.6vmin -1vmin var(--rl-drop)}
+.reel__disc svg{width:56%;height:56%;--g1:var(--rl-em);--g2:var(--rl-cy);--g3:var(--rl-go);--gd:var(--panel)}
+.reel__label{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%) scale(var(--is,1));transform-origin:50% 0;font:800 11.5px/1 var(--font-body);letter-spacing:var(--rl-track);text-transform:var(--rl-case);color:var(--rl-ink);white-space:nowrap;opacity:var(--lb,0);will-change:opacity,transform}
 
 /* The small chip that follows the lit module */
-.reel__tip{position:absolute;left:0;top:0;z-index:5;align-items:center;gap:9px;padding:9px 16px 9px 12px;border-radius:999px;background:rgba(8,26,56,.74);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:700 13px/1 var(--font-body);white-space:nowrap;opacity:0;will-change:transform,opacity;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.reel__tip{position:absolute;left:0;top:0;z-index:5;align-items:center;gap:9px;padding:9px 16px 9px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--ink);font:700 13px/1 var(--font-body);white-space:nowrap;opacity:0;will-change:transform,opacity;box-shadow:0 12px 30px -12px var(--rl-drop)}
 .reel.is-live .reel__tip{display:flex}
-.reel__tip i{width:8px;height:8px;border-radius:50%;background:var(--tone,var(--rl-em));box-shadow:0 0 0 4px rgba(255,255,255,.08)}
+.reel__tip i{width:8px;height:8px;border-radius:50%;background:var(--tone,var(--rl-em));box-shadow:0 0 0 4px var(--tint)}
 
 /* Chapter captions: the same words as the list under the panel */
 .reel__cap{position:absolute;z-index:6;inset-inline-start:clamp(20px,4.5vw,56px);bottom:78px;max-width:min(360px,72%);opacity:0;pointer-events:none;will-change:transform,opacity}
@@ -109,23 +113,23 @@
 @media (max-width:400px){.reel__cta .btn{padding-inline:16px;font-size:1rem;line-height:1.5rem}}
 .reel__legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
 .reel__legend li{border:1px solid var(--rl-line);border-radius:999px;transition:background-color .3s var(--ease),border-color .3s var(--ease)}
-.reel__legend li:hover,.reel__legend li:focus-within{border-color:var(--rl-cy);background:rgba(111,230,242,.1)}
+.reel__legend li:hover,.reel__legend li:focus-within{border-color:var(--rl-em);background:var(--tint)}
 .reel__legend span{display:inline-flex;align-items:center;min-height:34px;padding:0 14px;font:700 12.5px/1 var(--font-body);color:var(--rl-ink-2);transition:color .3s var(--ease)}
 .reel__legend li:hover span,.reel__legend li:focus-within span{color:var(--rl-ink)}
 .reel__legend button{display:block;border-radius:inherit;color:inherit;font:inherit;cursor:pointer}
 
-/* ---------- the controls: play / pause, replay, a thin line that shows how far the film has gone ---------- */
+/* ---------- the controls, only when the film plays by itself (a short window, or reduced motion): play / pause, replay, a thin line that shows how far it has gone ---------- */
 .reel__ui{position:absolute;z-index:20;inset-inline:clamp(14px,2.4vw,28px);bottom:14px;align-items:center;gap:12px}
-.reel__btn{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--rl-line);background:rgba(5,13,28,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--rl-ink);cursor:pointer;transition:border-color .3s var(--ease),background-color .3s var(--ease)}
-.reel__btn:hover{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.1)}
+.reel__btn{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--rl-line);background:var(--panel);color:var(--rl-ink);cursor:pointer;transition:border-color .3s var(--ease),background-color .3s var(--ease)}
+.reel__btn:hover{border-color:var(--rl-em);background:var(--tint)}
 .reel__btn svg{width:18px;height:18px}
 .reel__i-play{display:none}
 .reel.is-paused .reel__i-pause{display:none}
 .reel.is-paused .reel__i-play{display:block}
-/* scroll mode (reel.js): the panel stays pinned inside .reel-track while the visitor scrolls; the scroll drives the film, so no Play or Replay */
+/* scroll mode (reel.js): the panel stays pinned inside .reel-track while the visitor scrolls; the scroll drives the film, so no controls and no progress bar */
 .reel.is-scroll{position:sticky;min-height:396px;max-height:calc(100vh - var(--header-h,72px) - 24px)}
-.reel.is-scroll .reel__btn{display:none}
-.reel__bar{position:relative;flex:1;height:2px;border-radius:2px;background:rgba(255,255,255,.2)}
+.reel.is-scroll .reel__ui{display:none}
+.reel__bar{position:relative;flex:1;height:2px;border-radius:2px;background:var(--line-2)}
 .reel__bar i{position:absolute;inset-block:0;inset-inline-start:0;width:calc(var(--p,0) * 100%);border-radius:inherit;background:var(--rl-em)}
 
 /* ---------- a window narrower than the film's wide layout (the script adds .is-portrait): the modules ride high and the end card sits under them ---------- */

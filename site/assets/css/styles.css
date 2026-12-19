@@ -259,6 +259,9 @@ html:not([lang="ar"]) .lang a[lang="ar"]{font-family:system-ui,"Segoe UI",Tahoma
 .checks{display:grid;gap:12px;color:var(--ink)}
 .checks li{position:relative;padding-inline-start:32px}
 .checks li::before{content:"";position:absolute;inset-inline-start:4px;top:4px;width:8px;height:14px;border-right:2px solid var(--grow-ink);border-bottom:2px solid var(--grow-ink);transform:rotate(45deg)}
+/* a key point the owner wants seen first (the Odoo card: stock and Tunisian accounting) */
+.checks li.is-key{padding-block:8px;padding-inline:40px 12px;border-radius:8px;background:var(--tint);font-weight:600}
+.checks li.is-key::before{inset-inline-start:14px;top:12px}
 @media (min-width:640px){.svc{padding:32px}.svc h3{font-size:1.5rem;line-height:2rem}}
 @media (min-width:900px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.svc-grid>.svc:nth-child(odd):last-child{grid-column:1/-1}}
 @media (min-width:1140px){.svc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.svc-grid>.svc:nth-child(odd):last-child{grid-column:auto}}

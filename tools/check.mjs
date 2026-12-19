@@ -1367,10 +1367,10 @@ if (check(has("site.webmanifest"), "site.webmanifest is missing")) {
       const missing = ids.filter((id) => !said.has(String(F[id])));
       check(missing.length === 0, `src/i18n/${L.code}.json: "${k}" should state the starting price of ${missing.join(", ")} (${missing.map((id) => F[id]).join(", ")} DT, src/site.json "prices")`);
     }
-    // the prices are before tax, and the Odoo one leaves out the licence: each language says so where it gives the Odoo figure
-    const HT = { fr: /\bHT\b/, en: /excluding VAT/, ar: /دون اعتبار الأداءات/ }[L.code], LIC = { fr: /licence/, en: /licence/, ar: /رخصة/ }[L.code];
+    // the prices are before tax, and the Odoo one is for Odoo Community (owner, 19 Dec: no licence to pay, so no "licence not included" line): each language names it where it gives the Odoo figure
+    const HT = { fr: /\bHT\b/, en: /excluding VAT/, ar: /دون اعتبار الأداءات/ }[L.code], NOLIC = /licence (?:Odoo )?non incluse|licence not included|دون احتساب (?:ال)?رخصة/;
     if (HT) for (const k of Object.keys(NEEDS)) check(HT.test(D[k] || ""), `src/i18n/${L.code}.json: "${k}" gives a price without saying it is before tax`);
-    if (LIC) for (const k of ["svc.odoo.from", "faq.a1", "odoo.a1"]) check(LIC.test(D[k] || ""), `src/i18n/${L.code}.json: "${k}" gives the Odoo price without saying the Odoo licence is not included`);
+    for (const k of ["svc.odoo.from", "faq.a1", "odoo.a1"]) check(/Odoo Community/.test(D[k] || "") && !NOLIC.test(D[k] || ""), `src/i18n/${L.code}.json: "${k}" gives the Odoo price: it must name Odoo Community and carry no "licence not included" line`);
   }
   for (const f of ["404.html", "llms.txt", "llms-full.txt", "site.webmanifest"].filter(has)) {
     const found = strayAmount(decode(f.endsWith(".html") ? withoutCode(read(f)) : read(f)));
@@ -1772,7 +1772,7 @@ if (check(has("site.webmanifest"), "site.webmanifest is missing")) {
 
 // ---------- the animated overview: assets/css/reel.css and assets/js/reel.js ----------
 // A page with "reel" in src/site.json loads these two files and no other page does (checked per page above). reel.css is the one stylesheet where the flat design rule
-// (no gradient, no glow, no shadow, colours from tokens) is lifted, because the panel is a small dark film. The exception is kept small: every selector starts with .reel,
+// (no gradient, no glow, no shadow, colours from tokens) is lifted for the soft light of the scene (since 19 Dec the film sits on the page background, colours from the tokens). The exception is kept small: every selector starts with .reel,
 // so nothing outside the panel can change, and the file may not load anything. reel.js is held to the rules of the order story: it moves the page's words and writes none.
 {
   const reelPages = cfg.pages.filter((p) => p.reel), hasCss = has("assets/css/reel.css"), hasJs = has("assets/js/reel.js");

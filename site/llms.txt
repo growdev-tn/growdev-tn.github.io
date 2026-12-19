@@ -22,7 +22,7 @@
 
 ## Services
 
-- [Odoo ERP](https://growdev.tn/en/odoo/): We set up Odoo to bring your sales, stock and invoices together in one place.
+- [Odoo ERP](https://growdev.tn/en/odoo/): We set up Odoo Community to run your stock and your Tunisian accounting, with your sales and invoices in one place.
 - [ERP Odoo (Français)](https://growdev.tn/odoo/): GrowDev installe Odoo pour commerces et distributeurs en Tunisie : ventes, achats, stock et factures au même endroit, avec formation. Premier échange gratuit.
 - [نظام Odoo (العربية)](https://growdev.tn/ar/odoo/): تركّب GrowDev نظام Odoo للمتاجر والموزعين في تونس: المبيعات والمشتريات والمخزون والفواتير في مكان واحد، مع التكوين. اللقاء الأول مجاني.
 - [Websites](https://growdev.tn/en/websites/): We build your showcase website or online shop, easy to use on a phone and in three languages.
@@ -48,9 +48,17 @@
 - [Mentions légales (Français)](https://growdev.tn/legal/): Éditeur, hébergement, données personnelles et cookies du site GrowDev, société basée en Tunisie. Aucun cookie, aucun traceur.
 - [الإشعار القانوني (العربية)](https://growdev.tn/ar/legal/): الناشر والاستضافة والبيانات الشخصية وملفات تعريف الارتباط لموقع GrowDev، شركة مقرها تونس. لا ملفات تعريف ارتباط ولا أدوات تتبّع.
 
+## Clients
+
+- Hijabella
+- Nutrichem
+- متجر المسلم
+- Galerie des Décors
+- Aratex
+
 ## FAQ
 
-- [How much does a project cost?](https://growdev.tn/en/#faq): Our prices start at 1,000 DT excluding VAT for a showcase site, 2,500 DT for an online shop, 4,000 DT for a mobile app and 6,000 DT for an Odoo setup, Odoo licence not included.
+- [How much does a project cost?](https://growdev.tn/en/#faq): Our prices start at 1,000 DT excluding VAT for a showcase site, 2,500 DT for an online shop, 4,000 DT for a mobile app and 6,000 DT for an Odoo Community setup, with no licence fee.
 - [Is the first conversation really free?](https://growdev.tn/en/#faq): Yes, the first conversation is free.
 - [Is Odoo a good fit for a Tunisian small or medium business?](https://growdev.tn/en/#faq): Yes, as soon as your sales, stock or invoicing are spread across separate files and tools.
 - [Can my website connect to Odoo?](https://growdev.tn/en/#faq): Yes, we can connect your website or online shop to Odoo.

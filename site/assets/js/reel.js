@@ -4,7 +4,7 @@
    of its own, so the three languages come along. The whole film is one pure function of time, timeline(t): any frame can be reproduced exactly, and pausing,
    replaying or reduced motion only change t. Depth is real perspective maths done here (not CSS 3D), so the SVG lines always meet the modules, and blur follows depth.
    It follows the SCROLL (owner's request, 18 Dec 2026): the panel is wrapped in a taller box (.reel-track) and stays pinned while the visitor scrolls
-   through it, and the scroll position is the time, so scrolling back rewinds it. No Play or Replay then; the bar shows how far the film is. The pinned
+   through it, and the scroll position is the time, so scrolling back rewinds it. No controls and no progress bar then (owner, 19 Dec: the film is part of the page, on its background, not a video in a box). The pinned
    panel is never taller than the window (reel.css); only on a window under about 500 px high does the film play by itself as before. It stops drawing when it is off screen, and is a still frame for visitors who ask
    for less motion (Play starts it).
    Nothing is stored, nothing is requested. The numbers of modules and highlights, and where each module sits, come from the markup (src/site.json "reels"). */
@@ -212,7 +212,10 @@
     }
     function drawDust(dt, bg) {
       dctx.clearRect(0, 0, W, H);
-      dctx.globalCompositeOperation = "lighter";
+      // on the dark theme the dust adds light; on the light page it is a faint coloured haze (adding light to a light page shows nothing)
+      var light = document.documentElement.getAttribute("data-theme") === "light";
+      dctx.globalCompositeOperation = light ? "source-over" : "lighter";
+      if (light) bg *= 0.55;
       for (var i = 0; i < parts.length; i++) {
         var p = parts[i];
         if (!calm) { p.y -= p.v * dt * (0.4 + p.z); if (p.y < -0.05) p.y = 1.05; }

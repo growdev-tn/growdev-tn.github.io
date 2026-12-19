@@ -24,13 +24,13 @@ A site to sell, a mobile app, an ERP to run the business. The site and Odoo can 
 
 Do you retype orders by hand?
 
-We set up Odoo to bring your sales, stock and invoices together in one place.
+We set up Odoo Community to run your stock and your Tunisian accounting, with your sales and invoices in one place.
 
-- Sales, stock and invoices linked
-- Rolled out step by step, with training
-- Interface in Arabic, French and English
+- Stock management: receipts, deliveries and inventory
+- Tunisian accounting, sales and invoices linked
+- Training and interface in Arabic, French and English
 
-From 6,000 DT excluding VAT, Odoo licence not included
+From 6,000 DT excluding VAT, with Odoo Community
 
 ### Websites
 
@@ -192,7 +192,7 @@ The assessment is paid; its cost is given after the first conversation. Before w
 
 #### How much does it cost to set up Odoo?
 
-Setting up Odoo starts at 6,000 DT excluding VAT, Odoo licence not included. The final price depends on your business: number of features, data to migrate, custom development and training. After a free first conversation, you receive a clear quote before any work starts.
+Setting up Odoo Community starts at 6,000 DT excluding VAT, with no licence fee. The final price depends on your business: number of features, data to migrate, custom development and training. After a free first conversation, you receive a clear quote before any work starts.
 
 #### Is Odoo a good fit for a small Tunisian business?
 
@@ -371,11 +371,19 @@ Mohamed Aziz Chaibi, Founder of GrowDev, full stack developer specialised in Odo
 - A tool that lasts: Clean, documented, backed up: your tool stays easy to evolve.
 - Support after launch: Team training, fixes and improvements at the pace of your business.
 
+## Trusted by
+
+- Hijabella
+- Nutrichem
+- متجر المسلم
+- Galerie des Décors
+- Aratex
+
 ## Frequently asked questions
 
 ### How much does a project cost?
 
-Our prices start at 1,000 DT excluding VAT for a showcase site, 2,500 DT for an online shop, 4,000 DT for a mobile app and 6,000 DT for an Odoo setup, Odoo licence not included. The final price depends on your project: number of features, data to migrate, custom development and training. After a free first conversation, you receive a clear quote before any work starts.
+Our prices start at 1,000 DT excluding VAT for a showcase site, 2,500 DT for an online shop, 4,000 DT for a mobile app and 6,000 DT for an Odoo Community setup, with no licence fee. The final price depends on your project: number of features, data to migrate, custom development and training. After a free first conversation, you receive a clear quote before any work starts.
 
 ### Is the first conversation really free?
 
@@ -427,13 +435,13 @@ Un site pour vendre, une application mobile, un ERP pour gérer. Le site et Odoo
 
 Vous ressaisissez vos commandes à la main ?
 
-Nous installons Odoo pour réunir vos ventes, votre stock et vos factures au même endroit.
+Nous installons Odoo Community pour gérer votre stock et votre comptabilité tunisienne, avec vos ventes et vos factures au même endroit.
 
-- Ventes, stock et factures reliés
-- Mise en route par étapes, avec formation
-- Interface en arabe, français et anglais
+- Gestion de stock : entrées, sorties et inventaire
+- Comptabilité tunisienne, ventes et factures reliées
+- Formation et interface en arabe, français et anglais
 
-À partir de 6 000 DT HT, licence Odoo non incluse
+À partir de 6 000 DT HT, avec Odoo Community
 
 ### Sites web
 
@@ -595,7 +603,7 @@ Le diagnostic est payant ; son coût est annoncé après le premier échange. Av
 
 #### Combien coûte la mise en place d’Odoo ?
 
-La mise en place d’Odoo commence à 6 000 DT HT, licence Odoo non incluse. Le prix final dépend de votre activité : nombre de fonctions, données à reprendre, développements sur mesure et formation. Après un premier échange gratuit, vous recevez un devis clair avant tout travail.
+La mise en place d’Odoo Community commence à 6 000 DT HT, sans licence à payer. Le prix final dépend de votre activité : nombre de fonctions, données à reprendre, développements sur mesure et formation. Après un premier échange gratuit, vous recevez un devis clair avant tout travail.
 
 #### Odoo convient-il à une petite entreprise tunisienne ?
 
@@ -774,11 +782,19 @@ Mohamed Aziz Chaibi, Fondateur de GrowDev, développeur full stack spécialisé 
 - Un outil qui dure: Propre, documenté, sauvegardé : votre outil reste simple à faire évoluer.
 - Un suivi après la mise en ligne: Formation de vos équipes, correctifs et évolutions au rythme de votre activité.
 
+## Ils nous font confiance
+
+- Hijabella
+- Nutrichem
+- متجر المسلم
+- Galerie des Décors
+- Aratex
+
 ## Questions fréquentes
 
 ### Combien coûte un projet ?
 
-Nos prix commencent à 1 000 DT HT pour un site vitrine, 2 500 DT HT pour une boutique en ligne, 4 000 DT HT pour une application mobile et 6 000 DT HT pour la mise en place d’Odoo, licence non incluse. Le prix final dépend de votre projet : nombre de fonctions, données à reprendre, développements sur mesure et formation. Après un premier échange gratuit, vous recevez un devis clair avant tout travail.
+Nos prix commencent à 1 000 DT HT pour un site vitrine, 2 500 DT HT pour une boutique en ligne, 4 000 DT HT pour une application mobile et 6 000 DT HT pour la mise en place d’Odoo Community, sans licence à payer. Le prix final dépend de votre projet : nombre de fonctions, données à reprendre, développements sur mesure et formation. Après un premier échange gratuit, vous recevez un devis clair avant tout travail.
 
 ### Le premier échange est vraiment gratuit ?
 
@@ -830,13 +846,13 @@ URL: https://growdev.tn/ar/
 
 هل تعيد كتابة الطلبيات يدويًا؟
 
-نركّب Odoo ليجمع مبيعاتك ومخزونك وفواتيرك في مكان واحد.
+نركّب Odoo Community لإدارة مخزونك ومحاسبتك التونسية، مع مبيعاتك وفواتيرك في مكان واحد.
 
-- المبيعات والمخزون والفواتير مترابطة
-- تشغيل على مراحل مع تكوين الفريق
-- واجهة بالعربية والفرنسية والإنجليزية
+- إدارة المخزون: الدخول والخروج والجرد
+- محاسبة تونسية، والمبيعات والفواتير مترابطة
+- تكوين وواجهة بالعربية والفرنسية والإنجليزية
 
-ابتداءً من 6000 د.ت دون اعتبار الأداءات، دون رخصة Odoo
+ابتداءً من 6000 د.ت دون اعتبار الأداءات، مع Odoo Community
 
 ### مواقع الويب
 
@@ -998,7 +1014,7 @@ Odoo برنامج لإدارة العمل (ERP) يجمع مبيعاتك ومشت
 
 #### كم يكلّف تركيب Odoo؟
 
-يبدأ تركيز Odoo من 6000 د.ت دون اعتبار الأداءات، دون احتساب رخصة Odoo. يتوقف السعر النهائي على نشاطك: عدد الوظائف والبيانات المراد ترحيلها والتطويرات المخصصة والتكوين. بعد لقاء أول مجاني تتلقى عرض سعر واضحًا قبل أي عمل.
+يبدأ تركيز Odoo Community من 6000 د.ت دون اعتبار الأداءات، دون رخصة مدفوعة. يتوقف السعر النهائي على نشاطك: عدد الوظائف والبيانات المراد ترحيلها والتطويرات المخصصة والتكوين. بعد لقاء أول مجاني تتلقى عرض سعر واضحًا قبل أي عمل.
 
 #### هل يناسب Odoo مؤسسة تونسية صغيرة؟
 
@@ -1177,11 +1193,19 @@ URL: https://growdev.tn/ar/legal/
 - أداة تدوم: نظيفة وموثّقة ومحفوظة بنسخ احتياطية: تبقى أداتك سهلة التطوير.
 - متابعة بعد الإطلاق: تكوين فرقك وإصلاحات وتحسينات بإيقاع نشاطك.
 
+## يثق بنا
+
+- Hijabella
+- Nutrichem
+- متجر المسلم
+- Galerie des Décors
+- Aratex
+
 ## الأسئلة الشائعة
 
 ### كم يكلّف المشروع؟
 
-تبدأ أسعارنا من 1000 د.ت دون اعتبار الأداءات للموقع التعريفي، ومن 2500 د.ت للمتجر الإلكتروني، ومن 4000 د.ت لتطبيق الهاتف، ومن 6000 د.ت لتركيز Odoo دون احتساب الرخصة. يتوقف السعر النهائي على مشروعك: عدد الوظائف وحجم البيانات المراد ترحيلها والتطويرات المخصصة والتكوين. بعد لقاء أول مجاني، تتلقى عرض سعر واضحًا قبل أي عمل.
+تبدأ أسعارنا من 1000 د.ت دون اعتبار الأداءات للموقع التعريفي، ومن 2500 د.ت للمتجر الإلكتروني، ومن 4000 د.ت لتطبيق الهاتف، ومن 6000 د.ت لتركيز Odoo Community دون رخصة مدفوعة. يتوقف السعر النهائي على مشروعك: عدد الوظائف وحجم البيانات المراد ترحيلها والتطويرات المخصصة والتكوين. بعد لقاء أول مجاني، تتلقى عرض سعر واضحًا قبل أي عمل.
 
 ### هل اللقاء الأول مجاني فعلًا؟
 
