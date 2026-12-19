@@ -102,6 +102,49 @@ const clientDims = CLIENTS.map((c, i) => {
   return dim;
 });
 
+// Cases ("Réalisations", home page, right after the services): one entry per project in src/site.json ("cases"), owner's facts of 19 Dec 2026.
+// A case is shown only when "confirmed": true AND its client is a confirmed client (written yes, see "clients"); its logo comes from there.
+// "at" names the company the work was done for (the integrator, e.g. Tech Compétences) when it was not GrowDev's own contract: the role line must say so.
+// "points" is how many key points it has (cases.<id>.c1 to cN in the dictionaries). The words are under cases.<id>.t, .c<n> and .role. No figure, ever.
+const CASES = Array.isArray(cfg.cases) ? cfg.cases : [];
+CASES.forEach((k, i) => {
+  const where = `src/site.json cases[${i}]${k && k.id ? ` ("${k.id}")` : ""}`;
+  if (!k || !/^[a-z][a-z0-9]*$/.test(k.id || "")) fail(`${where}: "id" must be a short lowercase word`);
+  else if (CASES.findIndex((o) => o && o.id === k.id) !== i) fail(`${where}: the id is used twice`);
+  const c = CLIENTS.find((x) => x && x.name === k.client);
+  if (!c) fail(`${where}: "client" must be the exact name of an entry of "clients"`);
+  if (typeof k.confirmed !== "boolean") fail(`${where}: "confirmed" must be true or false`);
+  else if (k.confirmed && !(c && c.confirmed === true)) fail(`${where}: a case is shown only for a client who agreed in writing ("confirmed": true in "clients")`);
+  if (!Number.isInteger(k.points) || k.points < 1 || k.points > 6) fail(`${where}: "points" must be a whole number from 1 to 6`);
+  if (k.at !== undefined && (typeof k.at !== "string" || !k.at.trim())) fail(`${where}: "at" must be the name of the company the work was done for, or left out`);
+});
+function casesBlock(tr, L, base) {
+  const shown = CASES.filter((k) => k && k.confirmed === true);
+  if (!shown.length) return "";
+  const t = (key) => `<span data-i18n="${key}">${esc(tr(key))}</span>`;
+  return `<section class="section" id="realisations" aria-labelledby="cases-title">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <h2 class="h2" id="cases-title" data-i18n="cases.title">${esc(tr("cases.title"))}</h2>
+      <p class="lead" data-i18n="cases.lead">${esc(tr("cases.lead"))}</p>
+    </div>
+    <div class="case-grid">
+${shown.map((k) => {
+    const ci = CLIENTS.findIndex((x) => x && x.name === k.client), c = CLIENTS[ci], d = clientDims[ci];
+    const lang = c.lang && c.lang !== L.code ? ` lang="${c.lang}"` : "";
+    const pts = Array.from({ length: k.points }, (_, n) => `<li data-i18n="cases.${k.id}.c${n + 1}">${esc(tr(`cases.${k.id}.c${n + 1}`))}</li>`).join("");
+    return `      <article class="case" id="case-${k.id}" data-reveal>
+        <div class="case__top"><span class="client case__logo"><img src="${base}assets/img/clients/${esc(c.logo)}?v=${assetVersion("assets/img/clients/" + c.logo, L.code)}" width="${d.w}" height="${d.h}" alt="" loading="lazy" decoding="async"></span><p class="case__client"${lang}>${esc(c.name)}</p></div>
+        <h3 data-i18n="cases.${k.id}.t">${esc(tr(`cases.${k.id}.t`))}</h3>
+        <ul class="checks">${pts}</ul>
+        <p class="case__role">${t(`cases.${k.id}.role`)}</p>
+      </article>`;
+  }).join("\n")}
+    </div>
+  </div>
+</section>`;
+}
+
 // Optional links and contact switches (all in src/site.json). Nothing is shown for a setting that is empty or missing.
 const HTTPS = /^https:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)+(?:\/[^\s"'<>]*)?$/i;
 const PROFILES = cfg.profiles && typeof cfg.profiles === "object" ? cfg.profiles : {};
@@ -278,7 +321,7 @@ function render(L) {
     ...navVals(L, L.path, "home"), contactHref: "#contact",
     langLinks: cfg.langs.map((o) => `<a href="${o.code === L.code ? "#top" : rel(L, o)}" hreflang="${o.code}" lang="${o.code}" data-lang="${o.code}" title="${o.name}"${o.code === L.code ? ' aria-current="page"' : ""}>${o.label}</a>`).join(""),
     headExtra: "",
-    heroProof, ...mocks(tr),
+    heroProof, cases: casesBlock(tr, L, base), ...mocks(tr),
     mailSubject: encodeURIComponent(tr("contact.mailsubject")),
     mailBody: encodeURIComponent(tr("contact.mailbody")),
     ...whatsapp(tr, "contact.wa.text"),

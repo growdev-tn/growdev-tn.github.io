@@ -23,6 +23,11 @@
     { "name": "Galerie des Décors", "logo": "galerie-des-decors.webp", "lang": "fr", "confirmed": true },
     { "name": "Aratex", "logo": "aratex.webp", "confirmed": true }
   ],
+  "cases": [
+    { "id": "gdd", "client": "Galerie des Décors", "at": "Tech Compétences", "points": 5, "confirmed": true },
+    { "id": "matjar", "client": "متجر المسلم", "at": "Tech Compétences", "points": 2, "confirmed": true },
+    { "id": "nutrichem", "client": "Nutrichem", "points": 2, "confirmed": true }
+  ],
   "pages": [
     { "id": "odoo", "folder": "odoo", "kind": "service", "dict": "odoo", "xid": "diagnostic", "xLink": "contact", "stage": ["mockOdoo", "mockStock"], "reel": "odoo", "tunisia": true },
     { "id": "web", "folder": "websites", "kind": "service", "dict": "web", "xid": "liaison-odoo", "xLink": "odoo", "stage": ["mockShop", "mockPhone"], "reel": "web" },

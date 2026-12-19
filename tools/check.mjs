@@ -389,6 +389,28 @@ function checkPage(L) {
         check(spg ? resolveRef(rel, sbtn.href || "").file === subPath(cfg, spg, L.code).slice(1) + "index.html" : sbtn.href === "#contact", `${tag} service ${i + 1} must end with a button to its page (${spg ? spg.folder + "/" : "#contact"})`);
       });
     }
+    // 2b. Réalisations (src/site.json "cases", owner's facts of 19 Dec 2026): only confirmed cases of clients who agreed in writing, each saying who did the work
+    {
+      const CASES = Array.isArray(cfg.cases) ? cfg.cases : [], shownCases = CASES.filter((k) => k && k.confirmed === true);
+      const cs = section("realisations");
+      check(shownCases.length ? !!cs : !cs, `${tag} #realisations should be on the page exactly when src/site.json "cases" has a confirmed case (${shownCases.length} confirmed)`);
+      if (cs) {
+        ownHeading(cs, "realisations");
+        check(at("realisations") > at("services") && at("realisations") < at("commande"), `${tag} #realisations sits right after #services and before #commande`);
+        const arts = [...cs.html.matchAll(/<article class="case" id="case-(\w+)"[^>]*>([\s\S]*?)<\/article>/g)];
+        check(JSON.stringify(arts.map((m) => m[1])) === JSON.stringify(shownCases.map((k) => k.id)), `${tag} #realisations should show the confirmed cases in the order of src/site.json (${shownCases.map((k) => k.id).join(", ")})`);
+        for (const k of shownCases) {
+          const m = arts.find((x) => x[1] === k.id); if (!m) continue;
+          const html = m[2], cl = (cfg.clients || []).find((c) => c.name === k.client), role = textOf((html.match(/<p class="case__role">([\s\S]*?)<\/p>/) || [])[1] || "");
+          check(!!cl && cl.confirmed === true && html.includes(`assets/img/clients/${cl.logo}?v=`) && textOf((html.match(/<p class="case__client"[^>]*>([\s\S]*?)<\/p>/) || [])[1] || "") === k.client, `${tag} case ${k.id}: the client must be a confirmed client ("clients"), shown with its logo and its name`);
+          check(count(html, /<li\b/g) === k.points && textOf((html.match(/<h3\b[^>]*>([\s\S]*?)<\/h3>/) || [])[1] || "") === D[`cases.${k.id}.t`], `${tag} case ${k.id}: a title (cases.${k.id}.t) and ${k.points} key points`);
+          check(role === D[`cases.${k.id}.role`] && (k.at ? role.includes(k.at) : role.includes("GrowDev")), `${tag} case ${k.id}: the role line must say who did the work: ${k.at ? `name ${k.at}, the company it was done for` : "a GrowDev project"}`);
+        }
+      }
+      const figure = Object.entries(D).find(([key, v]) => key.startsWith("cases.") && /[0-9\u0660-\u0669]/.test(v));
+      check(!figure, `src/i18n/${L.code}.json: "${figure && figure[0]}" holds a figure. A case states no number (result, turnover, size) unless the client has agreed to it in writing; ask the owner, then change this rule`);
+    }
+
     const story = section("commande");
     if (story) {
       const frames = story.html.split(/(?=<li\b[^>]*class="frame")/).slice(1);   // not a lazy match up to </li>: picture 4 holds a list of its own

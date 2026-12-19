@@ -262,6 +262,16 @@ html:not([lang="ar"]) .lang a[lang="ar"]{font-family:system-ui,"Segoe UI",Tahoma
 /* a key point the owner wants seen first (the Odoo card: stock and Tunisian accounting) */
 .checks li.is-key{padding-block:8px;padding-inline:40px 12px;border-radius:8px;background:var(--tint);font-weight:600}
 .checks li.is-key::before{inset-inline-start:14px;top:12px}
+/* Réalisations (src/site.json "cases"): one card per project, the client's logo and name, what was set up, and who did it */
+.case-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.case{display:flex;flex-direction:column;gap:16px;padding:24px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--panel)}
+.case__top{display:flex;align-items:center;gap:12px}
+.case__logo{flex:none;width:96px}
+.case__client{font-weight:600;color:var(--ink)}
+.case h3{font-size:1.25rem;line-height:1.75rem;letter-spacing:-.01em}
+.case__role{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.875rem;line-height:1.25rem}
+@media (min-width:900px){.case-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.case-grid>:last-child:nth-child(odd){grid-column:1/-1}}
+@media (min-width:1140px){.case-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.case-grid>:last-child:nth-child(odd){grid-column:auto}}
 @media (min-width:640px){.svc{padding:32px}.svc h3{font-size:1.5rem;line-height:2rem}}
 @media (min-width:900px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.svc-grid>.svc:nth-child(odd):last-child{grid-column:1/-1}}
 @media (min-width:1140px){.svc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.svc-grid>.svc:nth-child(odd):last-child{grid-column:auto}}
