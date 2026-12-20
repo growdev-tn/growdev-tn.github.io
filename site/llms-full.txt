@@ -56,6 +56,14 @@ We build your Android and iPhone app, clear and simple to use.
 
 From 4,000 DT excluding VAT
 
+### Monthly Odoo support
+
+Once Odoo is set up, choose the follow-up that suits you.
+
+- Bronze pack (300 DT per month, excluding VAT): Help and answers to your questions; Odoo configuration; Remote support only
+- Silver pack (500 DT per month, excluding VAT): Everything in the Bronze pack; Module installation and customisation; KPI setup; Remote support
+- Gold pack (800 DT per month, excluding VAT): Everything in the Silver pack; 1 on-site visit per week; Regular follow-up and guidance
+
 ## Planifixator — Planifixator: focus and break timer for Windows 11 | GrowDev
 
 URL: https://growdev.tn/en/planifixator/
@@ -275,6 +283,71 @@ Yes, if the chosen tool allows it, such as WordPress: we train you to change you
 
 Yes, we can connect your website or online shop to Odoo: orders then arrive directly in your sales, with no retyping. It is a separate service, itemised in your quote.
 
+## Mobile apps for Android and iPhone in Tunisia | GrowDev
+
+URL: https://growdev.tn/en/mobile/
+
+GrowDev builds your mobile app in Tunisia: Flutter for Android and iPhone, or native Android in Kotlin. In Arabic, French and English.
+
+One Flutter app for Android and iPhone, or a native Android app in Kotlin and Jetpack Compose. In Arabic, French and English.
+
+### What you gain
+
+- Your customers carry you in their pocket: They order, book or write to you from their phone.
+- Your team in the field: Visits, deliveries or stock: everything is entered on the phone.
+- Even without a network: If your project needs it, the essentials keep working offline.
+- One app, two systems: With Flutter, the same app runs on Android and iPhone.
+
+### What we build
+
+We choose with you the technology that suits your project.
+
+- Flutter: Android and iPhone: One app for both systems, built once.
+- Native Android in Kotlin: With Jetpack Compose, for a smooth, modern Android app.
+- Java, for existing apps: We take over and improve an Android app already written in Java.
+- Map, GPS and offline: Location, routes and screens that work without a network, as you need.
+- Messages and bookings: Real-time chat, bookings and notifications for your customers.
+- Connected to your data: Linked to your website, your database or Odoo, in Arabic, French and English.
+
+### How an app project works
+
+1. We listen: Your users, what they need to do and on which phones.
+2. We draw the screens: You approve each screen before development.
+3. We build and test: Version after version, on real phones.
+4. We publish: We guide you through Google Play and the App Store, then you get 12 months of free support.
+
+### EcoTrack, a GPS app for hiking
+
+A Flutter app for hikers and rural tourism: routes, map and guides, connected to a Node.js server and to WordPress.
+
+- Recommended routes, interactive map and location
+- Offline mode for areas without a network
+- Real-time messages with guides and tour booking
+
+End-of-studies project (bachelor’s degree in information technology, ISET Siliana, 2024-2025), built as a pair during an internship at Outlying. Demonstration version.
+
+### Frequently asked questions about mobile apps
+
+#### How much does a mobile app cost?
+
+A mobile app starts at 4,000 DT excluding VAT. The final price depends on your project: number of screens, features (map, payment, messages), languages and connection to your data. After a free first conversation, you receive a clear quote before any work starts.
+
+#### Flutter or native Android: which to choose?
+
+Flutter, if you want Android and iPhone with a single app. Kotlin and Jetpack Compose, if your app targets Android only or relies heavily on the phone’s features. We advise you once we understand your needs.
+
+#### Do you publish the app on Google Play and the App Store?
+
+Yes, we prepare the release and guide you until the app is live on both stores. Google’s and Apple’s developer account fees are separate.
+
+#### Can the app work without the internet?
+
+Yes, if your project needs it: the essential screens and useful data stay available offline, then update when the network is back. EcoTrack works this way.
+
+#### Can the app connect to Odoo or my website?
+
+Yes, we can connect the app to Odoo, your website or your database: orders, customers and stock stay up to date everywhere. The details are in your quote.
+
 ## GrowDev products: simple software made in Tunisia
 
 URL: https://growdev.tn/en/products/
@@ -465,6 +538,14 @@ Nous créons votre application Android et iPhone, claire et simple à utiliser.
 - En arabe, français et anglais
 
 À partir de 4 000 DT HT
+
+### Accompagnement Odoo au mois
+
+Après la mise en place d’Odoo, choisissez le suivi qui vous convient.
+
+- Pack Bronze (300 DT HT par mois): Assistance et réponses aux questions; Configuration Odoo; Support uniquement à distance
+- Pack Silver (500 DT HT par mois): Tout le Pack Bronze; Installation et personnalisation des modules; Configuration des KPI; Support à distance
+- Pack Gold (800 DT HT par mois): Tout le Pack Silver; 1 visite sur site par semaine; Suivi et accompagnement régulier
 
 ## Planifixator — Planifixator : minuteur de pauses pour Windows 11 | GrowDev
 
@@ -685,6 +766,71 @@ Oui, si l’outil choisi le permet, comme WordPress : nous vous formons pour cha
 
 Oui, nous pouvons relier votre site ou votre boutique à Odoo : les commandes arrivent alors directement dans vos ventes, sans ressaisie. C’est un service à part, détaillé dans votre devis.
 
+## Applications mobiles Android et iPhone en Tunisie | GrowDev
+
+URL: https://growdev.tn/mobile/
+
+GrowDev crée votre application mobile en Tunisie : Flutter pour Android et iPhone, ou Android natif en Kotlin. En arabe, français et anglais.
+
+Une seule application Flutter pour Android et iPhone, ou une application Android native en Kotlin et Jetpack Compose. En arabe, français et anglais.
+
+### Ce que vous gagnez
+
+- Vos clients vous ont en poche: Ils commandent, réservent ou vous écrivent depuis leur téléphone.
+- Vos équipes sur le terrain: Visites, livraisons ou stock : tout se saisit sur le téléphone.
+- Même sans réseau: Si votre projet le demande, l’essentiel reste utilisable hors connexion.
+- Une application, deux systèmes: Avec Flutter, la même application tourne sur Android et iPhone.
+
+### Ce que nous créons
+
+Nous choisissons avec vous la technologie qui convient à votre projet.
+
+- Flutter : Android et iPhone: Une seule application pour les deux systèmes, développée une fois.
+- Android natif en Kotlin: Avec Jetpack Compose, pour une application Android fluide et moderne.
+- Java, pour l’existant: Nous reprenons et faisons évoluer une application Android déjà écrite en Java.
+- Carte, GPS et hors ligne: Géolocalisation, itinéraires et écrans utilisables sans réseau, selon votre besoin.
+- Messages et réservations: Discussion en temps réel, réservations et notifications pour vos clients.
+- Reliée à vos données: Connectée à votre site, à votre base de données ou à Odoo, en arabe, français et anglais.
+
+### Comment se passe un projet d’application
+
+1. Nous écoutons: Vos utilisateurs, ce qu’ils doivent faire et sur quels téléphones.
+2. Nous dessinons les écrans: Vous validez chaque écran avant le développement.
+3. Nous développons et testons: Version après version, sur de vrais téléphones.
+4. Nous publions: Nous vous accompagnons sur Google Play et l’App Store, puis vous avez 12 mois de support offerts.
+
+### EcoTrack, une application GPS pour la randonnée
+
+Une application Flutter pour les randonneurs et le tourisme rural : itinéraires, carte et guides, reliée à un serveur Node.js et à WordPress.
+
+- Itinéraires recommandés, carte interactive et géolocalisation
+- Mode hors ligne pour les zones sans réseau
+- Messages en temps réel avec les guides et réservation des sorties
+
+Projet de fin d’études (licence en technologies de l’information, ISET Siliana, 2024-2025), réalisé en binôme lors d’un stage chez Outlying. Version de démonstration.
+
+### Questions fréquentes sur les applications mobiles
+
+#### Combien coûte une application mobile ?
+
+Une application mobile commence à 4 000 DT HT. Le prix final dépend de votre projet : nombre d’écrans, fonctions (carte, paiement, messages), langues et liaison à vos données. Après un premier échange gratuit, vous recevez un devis clair avant tout travail.
+
+#### Flutter ou Android natif : que choisir ?
+
+Flutter, si vous voulez Android et iPhone avec une seule application. Kotlin et Jetpack Compose, si votre application vise seulement Android ou utilise beaucoup les fonctions du téléphone. Nous vous conseillons après avoir compris votre besoin.
+
+#### Publiez-vous l’application sur Google Play et l’App Store ?
+
+Oui, nous préparons la publication et vous accompagnons jusqu’à la mise en ligne sur les deux boutiques. Les frais des comptes développeur de Google et d’Apple sont à part.
+
+#### L’application peut-elle fonctionner sans internet ?
+
+Oui, si votre projet le demande : les écrans essentiels et les données utiles restent disponibles hors connexion, puis se mettent à jour au retour du réseau. C’est le cas d’EcoTrack.
+
+#### L’application peut-elle se connecter à Odoo ou à mon site ?
+
+Oui, nous pouvons relier l’application à Odoo, à votre site ou à votre base de données : commandes, clients et stock restent à jour partout. Le détail figure dans votre devis.
+
 ## Produits GrowDev : des logiciels simples, créés en Tunisie
 
 URL: https://growdev.tn/products/
@@ -875,6 +1021,14 @@ URL: https://growdev.tn/ar/
 - بالعربية والفرنسية والإنجليزية
 
 ابتداءً من 4000 د.ت دون اعتبار الأداءات
+
+### مرافقة Odoo شهرية
+
+بعد تركيز Odoo، اختر المتابعة التي تناسبك.
+
+- الباقة البرونزية (300 د.ت شهريًا، دون اعتبار الأداءات): المساعدة والإجابة عن الأسئلة; إعداد Odoo; دعم عن بُعد فقط
+- الباقة الفضية (500 د.ت شهريًا، دون اعتبار الأداءات): كل ما في الباقة البرونزية; تركيب الوحدات وتخصيصها; إعداد مؤشرات الأداء (KPI); دعم عن بُعد
+- الباقة الذهبية (800 د.ت شهريًا، دون اعتبار الأداءات): كل ما في الباقة الفضية; زيارة واحدة في مقرّك كل أسبوع; متابعة ومرافقة منتظمة
 
 ## Planifixator — Planifixator: مؤقّت العمل والاستراحة لـ Windows 11 | GrowDev
 
@@ -1094,6 +1248,71 @@ URL: https://growdev.tn/ar/websites/
 #### هل يمكن ربط موقعي بـ Odoo؟
 
 نعم، نستطيع ربط موقعك أو متجرك بـ Odoo: فتصل الطلبات مباشرة إلى مبيعاتك دون إعادة كتابة. وهي خدمة مستقلة، تُفصَّل في عرض السعر.
+
+## تطبيقات الهاتف لأندرويد وآيفون في تونس | GrowDev
+
+URL: https://growdev.tn/ar/mobile/
+
+تنشئ GrowDev تطبيق هاتفك في تونس: Flutter لأندرويد وآيفون، أو تطبيق أندرويد أصلي بلغة Kotlin. بالعربية والفرنسية والإنجليزية.
+
+تطبيق Flutter واحد لأندرويد وآيفون، أو تطبيق أندرويد أصلي بـ Kotlin وJetpack Compose. بالعربية والفرنسية والإنجليزية.
+
+### ما تكسبه
+
+- زبائنك يحملونك في جيوبهم: يطلبون ويحجزون ويراسلونك من هواتفهم.
+- فريقك في الميدان: الزيارات والتوصيل والمخزون: كل شيء يُسجَّل على الهاتف.
+- حتى دون شبكة: إن احتاج مشروعك ذلك، يبقى الأساسي متاحًا دون اتصال.
+- تطبيق واحد لنظامين: مع Flutter، يعمل التطبيق نفسه على أندرويد وآيفون.
+
+### ما ننشئه لك
+
+نختار معك التقنية التي تناسب مشروعك.
+
+- Flutter: أندرويد وآيفون: تطبيق واحد للنظامين، يُطوَّر مرة واحدة.
+- أندرويد أصلي بـ Kotlin: مع Jetpack Compose، لتطبيق أندرويد سلس وحديث.
+- Java للتطبيقات القائمة: نتسلّم تطبيق أندرويد مكتوبًا بـ Java ونطوّره.
+- خريطة وGPS ودون اتصال: تحديد الموقع والمسارات وشاشات تعمل دون شبكة، حسب حاجتك.
+- رسائل وحجوزات: محادثة فورية وحجوزات وإشعارات لزبائنك.
+- مرتبط ببياناتك: متصل بموقعك أو بقاعدة بياناتك أو بـ Odoo، بالعربية والفرنسية والإنجليزية.
+
+### كيف يسير مشروع تطبيق
+
+1. نصغي إليك: مستخدموك، وما يجب أن يفعلوه، وعلى أي هواتف.
+2. نرسم الشاشات: توافق على كل شاشة قبل التطوير.
+3. نطوّر ونختبر: نسخة بعد نسخة، على هواتف حقيقية.
+4. ننشر التطبيق: نرافقك في Google Play وApp Store، ثم تستفيد من دعم مجاني لمدة 12 شهرًا.
+
+### EcoTrack، تطبيق GPS للتجوال
+
+تطبيق Flutter لهواة المشي والسياحة الريفية: مسارات وخريطة ومرشدون، مرتبط بخادم Node.js وبـ WordPress.
+
+- مسارات مقترحة وخريطة تفاعلية وتحديد الموقع
+- وضع دون اتصال للمناطق التي لا شبكة فيها
+- رسائل فورية مع المرشدين وحجز الجولات
+
+مشروع ختم الدروس (إجازة في تكنولوجيات المعلومات، المعهد العالي للدراسات التكنولوجية بسليانة، 2024-2025)، أُنجز ثنائيًا خلال تربص في Outlying. نسخة تجريبية.
+
+### أسئلة شائعة حول تطبيقات الهاتف
+
+#### كم يكلّف تطبيق الهاتف؟
+
+يبدأ تطبيق الهاتف من 4000 د.ت دون اعتبار الأداءات. يتوقف السعر النهائي على مشروعك: عدد الشاشات والوظائف (الخريطة والدفع والرسائل) واللغات والربط ببياناتك. بعد لقاء أول مجاني تتلقى عرض سعر واضحًا قبل أي عمل.
+
+#### Flutter أم أندرويد أصلي: ماذا أختار؟
+
+Flutter إن أردت أندرويد وآيفون بتطبيق واحد، وKotlin مع Jetpack Compose إن كان تطبيقك لأندرويد فقط أو يعتمد كثيرًا على وظائف الهاتف. ننصحك بعد أن نفهم حاجتك.
+
+#### هل تنشرون التطبيق على Google Play وApp Store؟
+
+نعم، نُعِدّ النشر ونرافقك حتى يصبح التطبيق متاحًا على المتجرين. ورسوم حسابات المطوّر لدى Google وApple منفصلة.
+
+#### هل يعمل التطبيق دون إنترنت؟
+
+نعم، إن احتاج مشروعك ذلك: تبقى الشاشات الأساسية والبيانات المفيدة متاحة دون اتصال، ثم تُحدَّث عند عودة الشبكة. وهكذا يعمل EcoTrack.
+
+#### هل يمكن ربط التطبيق بـ Odoo أو بموقعي؟
+
+نعم، نستطيع ربط التطبيق بـ Odoo أو بموقعك أو بقاعدة بياناتك: تبقى الطلبات والزبائن والمخزون محدَّثة في كل مكان. وتُفصَّل في عرض السعر.
 
 ## منتجات GrowDev: برامج بسيطة صُنعت في تونس
 

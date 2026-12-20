@@ -30,8 +30,9 @@
     { "id": "nutrichem", "client": "Nutrichem", "points": 2, "confirmed": true }
   ],
   "pages": [
-    { "id": "odoo", "folder": "odoo", "kind": "service", "dict": "odoo", "xid": "diagnostic", "xLink": "contact", "stage": ["mockOdoo", "mockStock"], "reel": "odoo", "tunisia": true },
-    { "id": "web", "folder": "websites", "kind": "service", "dict": "web", "xid": "liaison-odoo", "xLink": "odoo", "stage": ["mockShop", "mockPhone"], "reel": "web" },
+    { "id": "odoo", "folder": "odoo", "kind": "service", "dict": "odoo", "xid": "diagnostic", "xLink": "contact", "reel": "odoo", "tunisia": true },
+    { "id": "web", "folder": "websites", "kind": "service", "dict": "web", "xid": "liaison-odoo", "xLink": "odoo", "reel": "web" },
+    { "id": "mobile", "folder": "mobile", "kind": "service", "dict": "mob", "xid": "ecotrack", "xLink": "contact", "reel": "mobile" },
     { "id": "products", "folder": "products", "kind": "products", "dict": "products" },
     { "id": "contact", "folder": "contact", "kind": "contact", "dict": "cpage" },
     { "id": "legal", "folder": "legal", "kind": "legal", "dict": "legal" }
@@ -66,10 +67,25 @@
         { "id": "phone",  "glyph": "phone",   "tone": "gold",    "a": 230, "r": 0.98, "z": 160,  "s": 1.08 }
       ],
       "highlights": ["site", "shop", "pay", "link"]
+    },
+    "mobile": {
+      "hub": "growdev",
+      "modules": [
+        { "id": "flutter", "glyph": "devices",  "tone": "emerald", "a": -90, "r": 1.00, "z": 40,   "s": 1.00 },
+        { "id": "kotlin",  "glyph": "code",     "tone": "emerald", "a": -50, "r": 1.02, "z": -170, "s": 0.92 },
+        { "id": "compose", "glyph": "layers",   "tone": "emerald", "a": 70,  "r": 1.00, "z": 140,  "s": 1.10 },
+        { "id": "java",    "glyph": "braces",   "tone": "emerald", "a": 30,  "r": 1.04, "z": -90,  "s": 0.95 },
+        { "id": "android", "glyph": "phone",    "tone": "emerald", "a": -10, "r": 0.98, "z": 120,  "s": 1.10 },
+        { "id": "map",     "glyph": "pin",      "tone": "cyan",    "a": 110, "r": 1.02, "z": -200, "s": 0.90 },
+        { "id": "offline", "glyph": "offline",  "tone": "cyan",    "a": 150, "r": 1.00, "z": 90,   "s": 1.05 },
+        { "id": "chat",    "glyph": "chat",     "tone": "gold",    "a": 190, "r": 1.03, "z": -120, "s": 0.94 },
+        { "id": "booking", "glyph": "calendar", "tone": "gold",    "a": 230, "r": 0.98, "z": 160,  "s": 1.08 }
+      ],
+      "highlights": ["flutter", "kotlin", "map", "chat"]
     }
   },
   "legal": { "registration": "", "taxId": "", "address": "" },
-  "prices": { "approved": "2026-12-18", "currency": "DT", "tax": "HT", "from": { "site": 1000, "shop": 2500, "mobile": 4000, "odoo": 6000 } },
+  "prices": { "approved": "2026-12-18", "currency": "DT", "tax": "HT", "from": { "site": 1000, "shop": 2500, "mobile": 4000, "odoo": 6000 }, "plans": { "bronze": 300, "silver": 500, "gold": 800 }, "plansPer": "month", "plansApproved": "2026-12-20" },
   "products": [
     {
       "id": "planifixator",

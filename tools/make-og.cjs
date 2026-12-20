@@ -87,7 +87,9 @@ function readArt() {
       if (!kind) continue;
       const d = await read(L, pg.folder);
       const extra = kind === "poster" ? { poster: "file://" + path.join(OUT, cfg.products[0].id, cfg.products[0].media.poster) } : {};
-      if (kind === "stage" && !d.stage) throw new Error(`${pg.id}: the first screen of ${L.code}/${pg.folder} has no drawing (figure.stage)`);
+      if (kind === "stage" && !d.stage) {   // a page with a film has no drawing in its first screen (since 20 Dec): its image borrows the home page's drawing
+        const home = await read(L, ""); d.stage = home.stage; d.sprite = home.sprite;
+      }
       await shoot({ lang: L.code, path: L.path + pg.folder, kind, ...d, ...extra }, `og-${pg.id}-${L.code}.jpg`);
     }
     // each product: its own page, like the others (the heading, the paragraph and the facts under the buttons), and its poster

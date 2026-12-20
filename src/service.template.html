@@ -5,9 +5,9 @@
 
 <main id="main">
 
-<!-- A service page (Odoo, Websites): the offer, what you gain, what we set up, how a project goes, the extra offer, the questions, the last call -->
+<!-- A service page (Odoo, Websites, Mobile): the offer, the scrolling film (the page's picture since 20 Dec: no second drawing in the first screen), what you gain, what we set up, how a project goes, the extra offer, the questions, the last call -->
 <section class="phero" aria-labelledby="page-title">
-  <div class="wrap phero__grid">
+  <div class="wrap phero__grid{{pheroSolo}}">
     <div class="phero__copy">
       <nav class="crumbs" aria-label="Fil d’Ariane" data-i18n-attr="aria-label:bc.label">
         <ol>
@@ -24,20 +24,10 @@
       </div>
       <p class="phero__free" data-i18n="hero.free"></p>
     </div>
-    <div class="phero__media">
-      <figure class="stage" aria-labelledby="stage-cap">
-        <div class="stage__art" aria-hidden="true">
-          {{stageA}}
-          <span class="stage__link"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span>
-          {{stageB}}
-        </div>
-        <figcaption id="stage-cap"><span data-i18n="%%dict%%.stage.cap"></span></figcaption>
-      </figure>
-    </div>
-  </div>
+{{pheroMedia}}  </div>
 </section>
 
-<section class="section" id="gains" aria-labelledby="gain-title">
+{{reelSection}}<section class="section" id="gains" aria-labelledby="gain-title">
   <div class="wrap">
     <div class="sec-head" data-reveal>
       <h2 class="h2" id="gain-title" data-i18n="%%dict%%.gain.title"></h2>
@@ -51,7 +41,7 @@
   </div>
 </section>
 
-{{reelSection}}<section class="section" id="contenu" aria-labelledby="scope-title">
+<section class="section" id="contenu" aria-labelledby="scope-title">
   <div class="wrap">
     <div class="sec-head" data-reveal>
       <h2 class="h2" id="scope-title" data-i18n="%%dict%%.scope.title"></h2>

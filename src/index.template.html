@@ -70,8 +70,45 @@
           <li data-i18n="svc.mob.c3"></li>
         </ul>
         <p class="svc__from" data-i18n="svc.mob.from"></p>
-        <a class="btn btn-ghost" href="#contact"><span data-i18n="svc.mob.cta"></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="{{mobHref}}"><span data-i18n="svc.mob.cta"></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
+    </div>
+    <!-- Monthly Odoo support plans (owner, 20 Dec 2026: Bronze, Silver, Gold, his own bullet points; prices HT per month in src/site.json "prices.plans") -->
+    <div class="plans" id="accompagnement" data-reveal>
+      <div class="plans__head">
+        <h3 class="plans__title" data-i18n="plans.title"></h3>
+        <p data-i18n="plans.lead"></p>
+      </div>
+      <div class="plan-grid">
+        <article class="plan plan--bronze" id="plan-bronze">
+          <h4 class="plan__name"><span class="plan__medal" aria-hidden="true"></span><span data-i18n="plan.bronze.t"></span></h4>
+          <p class="plan__price"><b data-i18n="plan.bronze.price"></b> <span data-i18n="plans.per"></span></p>
+          <ul class="checks">
+            <li data-i18n="plan.bronze.c1"></li>
+            <li data-i18n="plan.bronze.c2"></li>
+            <li data-i18n="plan.bronze.c3"></li>
+          </ul>
+        </article>
+        <article class="plan plan--silver" id="plan-silver">
+          <h4 class="plan__name"><span class="plan__medal" aria-hidden="true"></span><span data-i18n="plan.silver.t"></span></h4>
+          <p class="plan__price"><b data-i18n="plan.silver.price"></b> <span data-i18n="plans.per"></span></p>
+          <ul class="checks">
+            <li data-i18n="plan.silver.c1"></li>
+            <li data-i18n="plan.silver.c2"></li>
+            <li data-i18n="plan.silver.c3"></li>
+            <li data-i18n="plan.silver.c4"></li>
+          </ul>
+        </article>
+        <article class="plan plan--gold" id="plan-gold">
+          <h4 class="plan__name"><span class="plan__medal" aria-hidden="true"></span><span data-i18n="plan.gold.t"></span></h4>
+          <p class="plan__price"><b data-i18n="plan.gold.price"></b> <span data-i18n="plans.per"></span></p>
+          <ul class="checks">
+            <li data-i18n="plan.gold.c1"></li>
+            <li data-i18n="plan.gold.c2"></li>
+            <li data-i18n="plan.gold.c3"></li>
+          </ul>
+        </article>
+      </div>
     </div>
   </div>
 </section>

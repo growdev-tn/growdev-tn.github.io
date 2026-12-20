@@ -210,6 +210,7 @@ function navVals(L, from, current, parent) {
   return {
     odooHref: to("odoo"), odooAttr: attr("odoo"),
     webHref: to("web"), webAttr: attr("web"),
+    mobHref: to("mobile"), mobAttr: attr("mobile"),
     productsHref: to("products"), productsAttr: attr("products"),
     contactPageHref: to("contact"), contactHref: to("contact"), legalHref: to("legal")
   };
@@ -380,7 +381,7 @@ checkProductConfig();
 
 function checkPagesConfig() {
   const ids = new Set(), folders = new Set([...PRODUCTS.map((P) => P.slug), ...cfg.langs.map((l) => l.path.replace(/\//g, "")).filter(Boolean), "assets"]);
-  for (const id of ["odoo", "web", "products", "contact", "legal"]) if (!PAGES.some((p) => p && p.id === id)) fail(`src/site.json "pages" must list the page "${id}": the menu, the footer and the home page link to it`);
+  for (const id of ["odoo", "web", "mobile", "products", "contact", "legal"]) if (!PAGES.some((p) => p && p.id === id)) fail(`src/site.json "pages" must list the page "${id}": the menu, the footer and the home page link to it`);
   PAGES.forEach((pg, i) => {
     const where = `src/site.json pages[${i}]${pg && pg.id ? ` ("${pg.id}")` : ""}`;
     if (!pg || !/^[a-z][a-z0-9-]*$/.test(pg.id || "")) return fail(`${where}: "id" must be lowercase letters, digits and hyphens`);
@@ -394,7 +395,9 @@ function checkPagesConfig() {
     else if (!(`${pg.dict}.meta.title` in D.fr)) fail(`${where}: src/i18n/fr.json has no "${pg.dict}.meta.title"`);
     if (pg.kind === "service") {
       if (!/^[a-z][a-z0-9-]*$/.test(pg.xid || "")) fail(`${where}: a service page needs "xid", the anchor of its extra offer`);
-      if (!Array.isArray(pg.stage) || pg.stage.length !== 2 || pg.stage.some((m) => !MOCK_NAMES.includes(m))) fail(`${where}: "stage" must name two of ${MOCK_NAMES.join(", ")}`);
+      // the drawing of the first screen: only for a service page without a film (since 20 Dec the film, right under the first screen, is the page's picture)
+      if (!pg.reel && (!Array.isArray(pg.stage) || pg.stage.length !== 2 || pg.stage.some((m) => !MOCK_NAMES.includes(m)))) fail(`${where}: "stage" must name two of ${MOCK_NAMES.join(", ")} (a service page without a "reel" shows this drawing in its first screen)`);
+      if (pg.reel && pg.stage !== undefined) fail(`${where}: a page with a "reel" has no "stage" drawing (the film is its picture): remove "stage"`);
       if (pg.xLink !== "contact" && !PAGES.some((p) => p && p.id === pg.xLink)) fail(`${where}: "xLink" must be "contact" or the id of another page`);
     }
     if (pg.tunisia !== undefined) {
@@ -485,9 +488,9 @@ function reelSection(pg, R, L, tr, base) {
   const legend = mods.map((m) => `<li data-hl="${m.id}"><span>${t(rk(`m.${m.id}`))}</span></li>`).join("\n          ");
   const facts = R.highlights.map((id) => `<li data-for="${id}" data-tip="${t(rk(`h.${id}.tip`))}"><b>${t(rk(`m.${id}`))}</b><span>${t(rk(`h.${id}.t`))}</span></li>`).join("\n      ");
   const arrow = `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>`;
-  return `<section class="section" id="${REEL_ANCHOR}" aria-labelledby="reel-title">
+  return `<section class="section section--reel" id="${REEL_ANCHOR}" aria-labelledby="reel-title">
   <div class="wrap">
-    <div class="sec-head" data-reveal>
+    <div class="sec-head sr-only">
       <h2 class="h2" id="reel-title">${t(rk("title"))}</h2>
       <p class="lead">${t(rk("lead"))}</p>
     </div>
@@ -624,6 +627,17 @@ function renderPage(pg, L) {
   // service pages: the two drawings, and where the button of the extra offer leads
   const M = mocks(tr);
   const [stageA, stageB] = (pg.stage || ["mockShop", "mockOdoo"]).map((n) => M[n]);
+  const pheroMedia = pg.kind !== "service" || reel ? "" : `    <div class="phero__media">
+      <figure class="stage" aria-labelledby="stage-cap">
+        <div class="stage__art" aria-hidden="true">
+          ${stageA}
+          <span class="stage__link"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span>
+          ${stageB}
+        </div>
+        <figcaption id="stage-cap"><span>${esc(tr(`${pg.dict}.stage.cap`))}</span></figcaption>
+      </figure>
+    </div>
+`;
   const xTo = pg.xLink && pg.xLink !== "contact" && pageOf(pg.xLink) ? relPath(here, subPath(cfg, pageOf(pg.xLink), L.code)) : "#contact";
 
   // the products page: one card per product
@@ -673,7 +687,7 @@ function renderPage(pg, L) {
     mailBody: encodeURIComponent(tr("contact.mailbody")),
     footGithub: PROFILES.github ? `<li><a href="${esc(PROFILES.github)}" rel="me noopener" dir="ltr">GitHub</a></li>` : "",
     footLinkedin: PROFILES.linkedin ? `<li><a href="${esc(PROFILES.linkedin)}" rel="me noopener" dir="ltr">LinkedIn</a></li>` : "",
-    stageA, stageB, xHref: xTo, productCards, factWa, legalRows,
+    stageA, stageB, pheroMedia, pheroSolo: pg.kind === "service" && reel ? " phero__grid--solo" : "", xHref: xTo, productCards, factWa, legalRows,
     headExtra: reel ? `\n<link rel="stylesheet" href="${base}assets/css/reel.css">` : "",
     reelSection: reel ? reelSection(pg, reel, L, tr, base) : "",
     tunisiaSection: pg.tunisia ? tunisiaSection(pg, tr) : "",
@@ -729,7 +743,7 @@ else put("CNAME", HOST);
 // (the one-line description of each service is no longer on the home cards since 19 Dec, but the JSON-LD Service and llms.txt still read it)
 for (const S of SERVICES) used.add(S.key + ".p");
 const { prefixes, exact } = cfg.runtimeKeys;
-const dead = baseKeys.filter((k) => !used.has(k) && !exact.includes(k) && !prefixes.some((p) => k.startsWith(p)) && !k.startsWith("ld.") && !k.startsWith("meta."));
+const dead = baseKeys.filter((k) => !used.has(k) && !exact.includes(k) && !prefixes.some((p) => k.startsWith(p)) && !k.startsWith("ld.") && !k.startsWith("meta.") && !/\.meta\.og\.alt$/.test(k));   // <dict>.meta.og.alt is read once npm run og has made the page's own share image
 if (dead.length) console.warn("warning: unused keys:", dead.join(", "));
 
 console.log(written.map((f) => "  " + f).join("\n"));

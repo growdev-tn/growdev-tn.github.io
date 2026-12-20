@@ -67,7 +67,8 @@ const CURRENCY = "DT|TND|DH|MAD|DA|DZD|EGP|XOF|EUR|USD|F\\s?CFA|[Dd]inars?|[Dd]i
 const AMOUNT = new RegExp(`(?<![\\p{L}\\p{N}])\\d[\\d\\s.,\\u00a0\\u202f]*\\s?(?:${CURRENCY})(?![\\p{L}\\p{N}])|[€$]\\s?\\d`, "u");
 const amountIn = (s) => (AMOUNT.exec(s) || [])[0];
 const PRICES = cfg.prices && cfg.prices.from && typeof cfg.prices.from === "object" ? cfg.prices.from : {};
-const APPROVED = new Set(Object.values(PRICES).map(String));
+const PLANS = cfg.prices && cfg.prices.plans && typeof cfg.prices.plans === "object" ? cfg.prices.plans : {};   // the monthly Odoo support plans (owner, 20 Dec 2026), also HT
+const APPROVED = new Set([...Object.values(PRICES), ...Object.values(PLANS)].map(String));
 const AMOUNTS = new RegExp(AMOUNT.source, "gu");
 const amountsIn = (s) => [...String(s).matchAll(AMOUNTS)].map((m) => m[0]);
 const strayAmount = (s) => amountsIn(s).find((a) => !APPROVED.has(a.replace(/\D/g, "")));   // the first amount that is not an approved price
@@ -389,6 +390,18 @@ function checkPage(L) {
         check(spg ? resolveRef(rel, sbtn.href || "").file === subPath(cfg, spg, L.code).slice(1) + "index.html" : sbtn.href === "#contact", `${tag} service ${i + 1} must end with a button to its page (${spg ? spg.folder + "/" : "#contact"})`);
       });
     }
+    // 2a. the monthly Odoo support plans (owner, 20 Dec 2026), under the three service cards: Bronze, Silver, Gold, each with its price (HT, per month) and his own points
+    if (svc && Object.keys(PLANS).length) {
+      const pl = (svc.html.match(/<div class="plans" id="accompagnement"[\s\S]*$/) || [""])[0];
+      const arts = [...pl.matchAll(/<article class="plan plan--(\w+)" id="plan-(\w+)">([\s\S]*?)<\/article>/g)];
+      check(!!pl && svc.html.indexOf('class="plans"') > svc.html.lastIndexOf('class="svc"') && /<h3\b[^>]*>/.test(pl) && textOf((pl.match(/<h3\b[^>]*>([\s\S]*?)<\/h3>/) || [])[1] || "") === D["plans.title"], `${tag} #services should end with the monthly plans (<div class="plans" id="accompagnement">), titled with an h3 saying plans.title`);
+      if (check(JSON.stringify(arts.map((m) => m[1])) === JSON.stringify(Object.keys(PLANS)) && arts.every((m) => m[1] === m[2]), `${tag} the plans should be ${Object.keys(PLANS).join(", ")}, in this order, as <article class="plan plan--<id>" id="plan-<id>">`)) for (const [, id, , inner] of arts) {
+        const pts = [...inner.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map((m) => textOf(m[1])), want = Object.keys(D).filter((k) => new RegExp(`^plan\\.${id}\\.c\\d+$`).test(k)).sort().map((k) => D[k]);
+        check(/<h4\b/.test(inner) && textOf((inner.match(/<h4\b[^>]*>([\s\S]*?)<\/h4>/) || [])[1] || "") === D[`plan.${id}.t`], `${tag} the ${id} plan needs its name as an h4 (plan.${id}.t)`);
+        check(textOf((inner.match(/<p class="plan__price">([\s\S]*?)<\/p>/) || [])[1] || "") === flat(`${D[`plan.${id}.price`]} ${D["plans.per"]}`), `${tag} the ${id} plan should show its price, plan.${id}.price + plans.per`);
+        check(want.length >= 2 && JSON.stringify(pts) === JSON.stringify(want), `${tag} the ${id} plan should list its points plan.${id}.c1..c${want.length}, in order`);
+      }
+    } else check(!svc || !/class="plans"/.test(svc.html), `${tag} #services shows plans, but src/site.json has no "prices.plans"`);
     // 2b. Réalisations (src/site.json "cases", owner's facts of 19 Dec 2026): only confirmed cases of clients who agreed in writing, each saying who did the work
     {
       const CASES = Array.isArray(cfg.cases) ? cfg.cases : [], shownCases = CASES.filter((k) => k && k.confirmed === true);
@@ -464,8 +477,8 @@ function checkPage(L) {
     // the header menu and the footer
     const nav = (body.match(/<nav\b[^>]*id="menu"[\s\S]*?<\/nav>/) || [""])[0], foot = (body.match(/<footer\b[\s\S]*?<\/footer>/) || [""])[0];
     const navLinks = [...nav.matchAll(/<a\b[^>]*>/g)].map((m) => parseAttrs(m[0]));
-    check(navLinks.length === 6 && ["odoo", "web"].every((id) => { const p = PAGES.find((x) => x.id === id); return p && navLinks.some((a) => a.href && resolveRef(rel, a.href).file === subPath(cfg, p, L.code).slice(1) + "index.html"); }) && ["#mobile", "#services", "#about"].every((h) => navLinks.some((a) => a.href === h)) && navLinks.some((a) => /\bnav__cta\b/.test(a.class || "") && a.href === "#contact"), `${tag} the header menu should lead to the Odoo and Websites pages, to #mobile and #services of the home page, #about, and end with the quote button (to #contact)`);
-    for (const id of ["odoo", "web", "products", "contact", "legal"]) { const p = PAGES.find((x) => x.id === id); check(!!p && [...foot.matchAll(/<a\b[^>]*>/g)].some((m) => { const h = parseAttrs(m[0]).href; return h && resolveRef(rel, h).file === subPath(cfg, p, L.code).slice(1) + "index.html"; }), `${tag} the footer should link to the ${id} page`); }
+    check(navLinks.length === 6 && ["odoo", "web", "mobile"].every((id) => { const p = PAGES.find((x) => x.id === id); return p && navLinks.some((a) => a.href && resolveRef(rel, a.href).file === subPath(cfg, p, L.code).slice(1) + "index.html"); }) && ["#services", "#about"].every((h) => navLinks.some((a) => a.href === h)) && navLinks.some((a) => /\bnav__cta\b/.test(a.class || "") && a.href === "#contact"), `${tag} the header menu should lead to the Odoo, Websites and Mobile pages, to #services (prices) and #about, and end with the quote button (to #contact)`);
+    for (const id of ["odoo", "web", "mobile", "products", "contact", "legal"]) { const p = PAGES.find((x) => x.id === id); check(!!p && [...foot.matchAll(/<a\b[^>]*>/g)].some((m) => { const h = parseAttrs(m[0]).href; return h && resolveRef(rel, h).file === subPath(cfg, p, L.code).slice(1) + "index.html"; }), `${tag} the footer should link to the ${id} page`); }
     const hdrCta = [...body.slice(0, body.indexOf("</header>")).matchAll(/<a\b[^>]*>/g)].map((m) => parseAttrs(m[0])).filter((a) => /\bbtn-primary\b/.test(a.class || ""));
     check(hdrCta.length === 1 && hdrCta[0].href === "#contact", `${tag} the header holds one quote button, and it leads to #contact`);
     for (const a of ["about", "faq"]) check(new RegExp(`\\shref="#${a}"`).test(foot), `${tag} the footer should link to #${a}`);
@@ -727,7 +740,7 @@ function checkProduct(P, L) {
     check(!!p && hrefs.some((h) => h.href && resolveRef(rel, h.href).file === subPath(cfg, p, L.code).slice(1) + "index.html"), `${tag} the page should link to the ${id} page (the "custom tool" panel leads to the contact, websites and Odoo pages)`);
   }
   const pnav = (body.match(/<nav\b[^>]*id="menu"[\s\S]*?<\/nav>/) || [""])[0], pnavLinks = [...pnav.matchAll(/<a\b[^>]*>/g)].map((m) => parseAttrs(m[0])), cpg = PAGES.find((x) => x.id === "contact");
-  check(pnavLinks.length === 6 && ["odoo", "web"].every((id) => { const p = PAGES.find((x) => x.id === id); return p && pnavLinks.some((a) => a.href && resolveRef(rel, a.href).file === subPath(cfg, p, L.code).slice(1) + "index.html"); }) && ["mobile", "services"].every((h) => pnavLinks.some((a) => a.href && (() => { const r = resolveRef(rel, a.href); return r.file === (L.path === "/" ? "" : L.path.slice(1)) + "index.html" && r.hash === h; })())) && pnavLinks.some((a) => /\bnav__cta\b/.test(a.class || "") && !!cpg && resolveRef(rel, a.href || "").file === subPath(cfg, cpg, L.code).slice(1) + "index.html"), `${tag} the header menu should lead to the Odoo and Websites pages, to #mobile and #services of the home page and end with the quote button (to the contact page: a product page has no contact block of its own)`);
+  check(pnavLinks.length === 6 && ["odoo", "web", "mobile"].every((id) => { const p = PAGES.find((x) => x.id === id); return p && pnavLinks.some((a) => a.href && resolveRef(rel, a.href).file === subPath(cfg, p, L.code).slice(1) + "index.html"); }) && ["services"].every((h) => pnavLinks.some((a) => a.href && (() => { const r = resolveRef(rel, a.href); return r.file === (L.path === "/" ? "" : L.path.slice(1)) + "index.html" && r.hash === h; })())) && pnavLinks.some((a) => /\bnav__cta\b/.test(a.class || "") && !!cpg && resolveRef(rel, a.href || "").file === subPath(cfg, cpg, L.code).slice(1) + "index.html"), `${tag} the header menu should lead to the Odoo, Websites and Mobile pages, to #services of the home page and end with the quote button (to the contact page: a product page has no contact block of its own)`);
   for (const a of hrefs) if (a.href && a.href.startsWith("#") && a.href.length > 1) check(ids.has(a.href.slice(1)), `${tag} in-page link ${a.href} has no target`);
   const sw = [...body.matchAll(/<a\b[^>]*data-lang="(\w+)"[^>]*>/g)].map((m) => parseAttrs(m[0]));
   check(sw.length === cfg.langs.length && sw.filter((a) => a["aria-current"] === "page").map((a) => a["data-lang"]).join() === L.code && sw.every((a) => a.hreflang === a["data-lang"] && a.lang === a["data-lang"]), `${tag} the language switcher needs ${cfg.langs.length} links with matching lang and hreflang, ${L.code} marked as the current page`);
@@ -821,11 +834,11 @@ function checkProduct(P, L) {
 // These rules keep what every page promises: a title, a description and the three languages that say the same, one h1, working links, no amount of money,
 // nothing invented, a way to write to us, and (per kind) the blocks and structured data the page is made of.
 const subSeen = { title: new Map(), desc: new Map() };
-const PAGE_IDS = ["odoo", "web", "products", "contact", "legal"];
+const PAGE_IDS = ["odoo", "web", "mobile", "products", "contact", "legal"];
 const pgOf = (id) => PAGES.find((p) => p && p.id === id);
 const subRel = (pg, code) => subPath(cfg, pg, code).slice(1) + "index.html";
 const homeRel = (L) => (L.path === "/" ? "index.html" : L.path.slice(1) + "index.html");
-const SECTIONS = { service: (pg) => ["gains", ...(pg.reel ? ["ecosysteme"] : []), "contenu", ...(pg.tunisia ? ["tunisie"] : []), "comment", pg.xid, "faq", "contact"], products: () => ["catalogue", "sur-mesure", "contact"], contact: () => ["contact", "infos", "suite"], legal: () => ["mentions"] };
+const SECTIONS = { service: (pg) => [...(pg.reel ? ["ecosysteme"] : []), "gains", "contenu", ...(pg.tunisia ? ["tunisie"] : []), "comment", pg.xid, "faq", "contact"], products: () => ["catalogue", "sur-mesure", "contact"], contact: () => ["contact", "infos", "suite"], legal: () => ["mentions"] };
 
 // ---------- the animated overview ("reel") of a page: the words it needs, and the markup the build writes ----------
 // "reels" in src/site.json holds the data (modules, where each sits, which are highlighted); the words are in the dictionaries under "<dict>.reel." and "reel.".
@@ -950,14 +963,14 @@ function checkSubpage(pg, L) {
   const nav = (body.match(/<nav\b[^>]*id="menu"[\s\S]*?<\/nav>/) || [""])[0], foot = (body.match(/<footer\b[\s\S]*?<\/footer>/) || [""])[0], quick = (body.match(/<div class="quick"[\s\S]*?<\/div>\s*<\/div>/) || [""])[0];
   const navLinks = [...nav.matchAll(/<a\b[^>]*>/g)].map((m) => parseAttrs(m[0])), footLinks = [...foot.matchAll(/<a\b[^>]*>/g)].map((m) => parseAttrs(m[0]));
   const to = (list, target, hash) => list.some((a) => a.href && (() => { const r = resolveRef(rel, a.href); return r.file === target && (hash === undefined || r.hash === hash); })());
-  const svcPages = ["odoo", "web"].map(pgOf);   // since 18 Dec 2026 the menu reads: Odoo, Websites, Mobile and Prices (on the home page), About, quote; Products moved to the footer
+  const svcPages = ["odoo", "web", "mobile"].map(pgOf);   // the menu reads: Odoo, Websites, Mobile (a page of its own since 20 Dec 2026), Prices (#services of the home page), About, quote; Products is in the footer
   const hasContactBlock = ids.has("contact");
-  check(navLinks.length === 6 && svcPages.every((p) => to(navLinks, subRel(p, L.code))) && ["mobile", "services", "about"].every((h) => to(navLinks, homeRel(L), h)) && navLinks.some((a) => /\bnav__cta\b/.test(a.class || "") && (hasContactBlock ? a.href === "#contact" : resolveRef(rel, a.href || "").file === subRel(pgOf("contact"), L.code))), `${tag} the header menu should lead to the Odoo and Websites pages, to #mobile and #services of the home page, to #about of the home page, and end with the quote button`);
+  check(navLinks.length === 6 && svcPages.every((p) => to(navLinks, subRel(p, L.code))) && ["services", "about"].every((h) => to(navLinks, homeRel(L), h)) && navLinks.some((a) => /\bnav__cta\b/.test(a.class || "") && (hasContactBlock ? a.href === "#contact" : resolveRef(rel, a.href || "").file === subRel(pgOf("contact"), L.code))), `${tag} the header menu should lead to the Odoo, Websites and Mobile pages, to #services and #about of the home page, and end with the quote button`);
   const own = navLinks.filter((a) => a["aria-current"] === "page").map((a) => resolveRef(rel, a.href || "").file);
   check(pg.kind !== "service" ? own.length === 0 : own.length === 1 && own[0] === rel, `${tag} the menu should mark its own page with aria-current="page" (found ${own.join(", ") || "none"})`);
   const hdrCta = [...body.slice(0, body.indexOf("</header>")).matchAll(/<a\b[^>]*>/g)].map((m) => parseAttrs(m[0])).filter((a) => /\bbtn-primary\b/.test(a.class || ""));
   check(hdrCta.length === 1 && (hasContactBlock ? hdrCta[0].href === "#contact" : resolveRef(rel, hdrCta[0].href || "").file === subRel(pgOf("contact"), L.code)), `${tag} the header holds one quote button, leading to the contact block of the page (or to the contact page)`);
-  check(svcPages.every((p) => to(footLinks, subRel(p, L.code))) && to(footLinks, homeRel(L), "about") && to(footLinks, homeRel(L), "faq") && to(footLinks, subRel(pgOf("contact"), L.code)) && to(footLinks, subRel(pgOf("legal"), L.code)), `${tag} the footer should link to the Odoo, Websites, Products, Contact and Legal pages and to #about and #faq of the home page`);
+  check(svcPages.every((p) => to(footLinks, subRel(p, L.code))) && to(footLinks, homeRel(L), "about") && to(footLinks, homeRel(L), "faq") && to(footLinks, subRel(pgOf("contact"), L.code)) && to(footLinks, subRel(pgOf("legal"), L.code)), `${tag} the footer should link to the Odoo, Websites, Mobile, Products, Contact and Legal pages and to #about and #faq of the home page`);
   const ghLinks = footLinks.filter((a) => /^https:\/\/github\.com/.test(a.href || "")).map((a) => a.href);
   check(PROFILES.github ? ghLinks.length === 1 && ghLinks[0] === PROFILES.github : ghLinks.length === 0, `${tag} the footer shows the GitHub link only when "profiles.github" is set`);
   const liLinks = footLinks.filter((a) => /^https:\/\/(www\.)?linkedin\.com/.test(a.href || "")).map((a) => a.href);
@@ -1068,7 +1081,9 @@ function checkSubpage(pg, L) {
     const hero = main.slice(0, at(order[0]));
     check(/<a\b[^>]*class="btn btn-primary[^"]*"[^>]*\shref="#contact"/.test(hero) && /<a\b[^>]*class="btn btn-ghost[^"]*"[^>]*\shref="#comment"/.test(hero), `${tag} the first screen needs the main button (to #contact) and a second one (to #comment)`);
     check(textOf((hero.match(/class="phero__free"[^>]*>([\s\S]*?)<\/p>/) || [])[1] || "") === D["hero.free"], `${tag} the first screen should say "${D["hero.free"]}" under the buttons (the first conversation is free, nothing else is)`);
-    check(/<figure class="stage"[^>]*aria-labelledby="stage-cap"[\s\S]*?<div class="stage__art" aria-hidden="true">[\s\S]*?<figcaption id="stage-cap">/.test(hero) && textOf((hero.match(/<figcaption[^>]*>([\s\S]*?)<\/figcaption>/) || [])[1] || "").length >= 20, `${tag} the drawing must be aria-hidden="true" and its caption must say the same in words`);
+    // the first screen: the drawing only on a page without a film; with a film it is text only, and the film comes right after it (owner, 20 Dec: no duplicate)
+    if (pg.reel) check(!/<figure class="stage"/.test(hero) && /<section class="section section--reel" id="ecosysteme"/.test(main.slice(at(order[0]) - 120, at(order[0]) + 20)), `${tag} a page with a film has no drawing in its first screen, and the film (#ecosysteme) comes right after it`);
+    else check(/<figure class="stage"[^>]*aria-labelledby="stage-cap"[\s\S]*?<div class="stage__art" aria-hidden="true">[\s\S]*?<figcaption id="stage-cap">/.test(hero) && textOf((hero.match(/<figcaption[^>]*>([\s\S]*?)<\/figcaption>/) || [])[1] || "").length >= 20, `${tag} the drawing must be aria-hidden="true" and its caption must say the same in words`);
     const part = (id) => { const i = at(id), nx = order[order.indexOf(id) + 1]; return main.slice(i, nx ? at(nx) : main.length); };
     check(count(part("gains"), /<h3\b/g) === SERVICE.gains.length && count(part("contenu"), /<h3\b/g) === SERVICE.scope.length && count(part("comment"), /<li\b[^>]*class="how__step"/g) === SERVICE.steps.length, `${tag} the page should hold ${SERVICE.gains.length} gains, ${SERVICE.scope.length} things we set up and ${SERVICE.steps.length} project steps`);
     if (!pg.tunisia) check(!ids.has("tunisie"), `${tag} carries the Tunisian-rules block (#tunisie) but "tunisia" is not set for this page in src/site.json`);
@@ -1146,7 +1161,7 @@ function checkPagesConfig() {
   const folders = [...PAGES.map((p) => p.folder), ...PRODUCTS.map((P) => (productPath(cfg, P, "fr") || "").replace(/\//g, ""))];
   check(new Set(folders).size === folders.length, `two pages share a folder (${folders.join(", ")})`);
   for (const L of cfg.langs) for (const pg of PAGES) {
-    const keys = [...["meta.title", "meta.desc", "eyebrow", "h1", "wa.text"], ...(pg.kind === "legal" ? [] : ["ld.desc"]), ...(pg.kind === "service" ? ["lead", "cta", "cta2", "stage.cap", "gain.title", "scope.title", "scope.lead", "steps.title", "x.eyebrow", "x.title", "x.p", "x.note", "x.cta", "faq.title"] : [])];
+    const keys = [...["meta.title", "meta.desc", "eyebrow", "h1", "wa.text"], ...(pg.kind === "legal" ? [] : ["ld.desc"]), ...(pg.kind === "service" ? ["lead", "cta", "cta2", ...(pg.reel ? [] : ["stage.cap"]), "gain.title", "scope.title", "scope.lead", "steps.title", "x.eyebrow", "x.title", "x.p", "x.note", "x.cta", "faq.title"] : [])];
     const lack = keys.filter((k) => typeof DICT[L.code][`${pg.dict}.${k}`] !== "string" || !DICT[L.code][`${pg.dict}.${k}`].trim());
     check(lack.length === 0, `src/i18n/${L.code}.json: the ${pg.id} page lacks ${lack.map((k) => pg.dict + "." + k).join(", ")}`);
     if (pg.reel) {
@@ -1377,8 +1392,16 @@ if (check(has("site.webmanifest"), "site.webmanifest is missing")) {
   const P = cfg.prices || {}, F = P.from || {}, WANT = ["site", "shop", "mobile", "odoo"];
   check(P.currency === "DT" && P.tax === "HT" && /^\d{4}-\d{2}-\d{2}$/.test(P.approved || ""), `src/site.json: "prices" needs "currency": "DT", "tax": "HT" and the date the owner approved the figures ("approved": "YYYY-MM-DD")`);
   check(JSON.stringify(Object.keys(F).sort()) === JSON.stringify([...WANT].sort()) && WANT.every((k) => Number.isInteger(F[k]) && F[k] > 0), `src/site.json: "prices.from" must give a whole positive number for ${WANT.join(", ")}`);
+  // the monthly Odoo support plans (owner, 20 Dec 2026): whole amounts, HT, per month, the date he gave them
+  const PL = P.plans || {};
+  check(JSON.stringify(Object.keys(PL)) === JSON.stringify(["bronze", "silver", "gold"]) && Object.values(PL).every((v) => Number.isInteger(v) && v > 0) && P.plansPer === "month" && /^\d{4}-\d{2}-\d{2}$/.test(P.plansApproved || ""), `src/site.json: "prices.plans" must give bronze, silver and gold as whole numbers, with "plansPer": "month" and "plansApproved": "YYYY-MM-DD"`);
+  for (const L of cfg.langs) {
+    const D = DICT[L.code], HT = { fr: /\bHT\b/, en: /excluding VAT/, ar: /دون اعتبار الأداءات/ }[L.code], MONTH = { fr: /\bmois\b/, en: /\bmonth\b/, ar: /شهر/ }[L.code];
+    for (const id of Object.keys(PL)) { const said = amountsIn(D[`plan.${id}.price`] || "").map((a) => a.replace(/\D/g, "")); check(said.length === 1 && said[0] === String(PL[id]), `src/i18n/${L.code}.json: "plan.${id}.price" should state ${PL[id]} DT (src/site.json "prices.plans")`); }
+    if (HT && MONTH) check(HT.test(D["plans.per"] || "") && MONTH.test(D["plans.per"] || ""), `src/i18n/${L.code}.json: "plans.per" should say the plan prices are per month and before tax`);
+  }
   // which figures each text must carry
-  const NEEDS = { "svc.odoo.from": ["odoo"], "svc.web.from": ["site", "shop"], "svc.mob.from": ["mobile"], "faq.a1": WANT, "odoo.a1": ["odoo"], "web.a1": ["site", "shop"] };
+  const NEEDS = { "svc.odoo.from": ["odoo"], "svc.web.from": ["site", "shop"], "svc.mob.from": ["mobile"], "faq.a1": WANT, "odoo.a1": ["odoo"], "web.a1": ["site", "shop"], "mob.a1": ["mobile"] };
   const text = (f) => (has(f) ? read(f) : "");
   for (const L of cfg.langs) {
     const D = DICT[L.code];

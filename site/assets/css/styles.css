@@ -21,6 +21,7 @@
   --grow:#6fd0a6;--grow-ink:#6fd0a6;--sky:#00bafc;
   --btn:#1e7f5f;--btn-hover:#17694e;--on-btn:#ffffff;--tint:#1b2d25;
   --logo-plate:#fff;--pop-shadow:none;
+  --bronze:#c98a5a;--silver:#b9c2cb;--gold:#e2b93b;
   --font-display:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
   --header-h:72px;--wrap:1200px;--gut:16px;
@@ -37,6 +38,7 @@
   --grow:#0f6b4f;--grow-ink:#0f6b4f;--sky:#0086c3;
   --btn:#0f6b4f;--btn-hover:#0b5640;--on-btn:#ffffff;--tint:#e8f3ee;
   --logo-plate:#fff;--pop-shadow:0 14px 34px -14px rgba(16,24,40,.4);
+  --bronze:#a8683a;--silver:#8e99a4;--gold:#c99a12;
   color-scheme:light;
 }
 @media (min-width:640px){:root{--gut:24px}}
@@ -275,6 +277,19 @@ html:not([lang="ar"]) .lang a[lang="ar"]{font-family:system-ui,"Segoe UI",Tahoma
 @media (min-width:640px){.svc{padding:32px}.svc h3{font-size:1.5rem;line-height:2rem}}
 @media (min-width:900px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.svc-grid>.svc:nth-child(odd):last-child{grid-column:1/-1}}
 @media (min-width:1140px){.svc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.svc-grid>.svc:nth-child(odd):last-child{grid-column:auto}}
+/* the monthly Odoo support plans under the three services (20 Dec 2026): a medal colour per plan, the price, the owner's points */
+.plans{margin-top:48px}
+.plans__head{max-width:640px;margin-bottom:24px}
+.plans__title{font-size:1.5rem;line-height:2rem;letter-spacing:-.01em}
+.plans__head p{margin-top:8px;color:var(--ink-2)}
+.plan-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.plan{display:flex;flex-direction:column;gap:16px;padding:24px;border:1px solid var(--line);border-top:4px solid var(--medal);border-radius:var(--r-card);background:var(--panel)}
+.plan--bronze{--medal:var(--bronze)}.plan--silver{--medal:var(--silver)}.plan--gold{--medal:var(--gold)}
+.plan__name{display:flex;align-items:center;gap:12px;font-size:1.25rem;line-height:1.75rem}
+.plan__medal{flex:none;width:24px;height:24px;border-radius:50%;background:var(--medal);box-shadow:inset 0 0 0 4px rgba(var(--bg-rgb),.28)}
+.plan__price{color:var(--ink-2)}
+.plan__price b{margin-inline-end:4px;color:var(--ink);font-size:1.75rem;line-height:2.25rem;font-weight:700}
+@media (min-width:900px){.plan-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* ---------- Home: 3. follow one order ----------
    The rules right below are the still version: four pictures stacked on a phone, in a grid on a tablet. A phone, reduced motion and a browser without
@@ -427,6 +442,10 @@ html:not([lang="ar"]) .lang a[lang="ar"]{font-family:system-ui,"Segoe UI",Tahoma
 .crumbs [aria-current]{color:var(--ink)}
 @media (min-width:640px){.phero h1{font-size:3rem;line-height:1}}
 @media (min-width:900px){.phero__grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px}.phero{padding:calc(var(--header-h) + 48px) 0 64px}}
+/* a service page with a film: the first screen is text only and the film follows right under it */
+.phero__grid--solo .phero__copy{max-width:760px}
+@media (min-width:900px){.phero__grid.phero__grid--solo{grid-template-columns:minmax(0,1fr)}}
+.section--reel{padding-top:0}
 
 /* product page: the four steps, the reasons, the features, the audiences, the routines table, the download block */
 .how{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}

@@ -11,7 +11,7 @@ export const FAQ_COUNT = 6;
 export const PROMISES = [1, 4, 3];   // 2 (clear scope) repeated the method; 4 is now the 12 months of free support, backups and security guaranteed (owner, 19 Dec 2026)
 export const STORY = [1, 2, 3, 4];
 export const PLAN = [1, 2, 3];
-const KNOWS = ["Odoo", "Python", "Django", "PostgreSQL", "Docker", "Nginx", "Linux", "Git", "JavaScript", "WordPress", "PrestaShop"];
+const KNOWS = ["Odoo", "Python", "Django", "PostgreSQL", "Docker", "Nginx", "Linux", "Git", "JavaScript", "WordPress", "PrestaShop", "Flutter", "Kotlin", "Jetpack Compose", "Java", "Android"];
 
 const AREA = [
   { "@type": "Country", name: "Tunisia" },
@@ -44,7 +44,7 @@ export const SERVICE = { gains: [1, 2, 3, 4], scope: [1, 2, 3, 4, 5, 6], steps: 
 // The Tunisian rules a service page may carry ("tunisia": true in src/site.json, the Odoo page): section #tunisie, keys <dict>.tn.title, tn.lead, tn.r<n>.t, tn.r<n>.p and tn.note
 export const TUNISIA = { rows: [1, 2, 3, 4, 5] };
 // The name of a page in the breadcrumb and in the lists: the word the menu already uses
-const CRUMB = { odoo: "nav.odoo", web: "nav.web", products: "nav.products", contact: "nav.contact", legal: "legal.crumb" };
+const CRUMB = { odoo: "nav.odoo", web: "nav.web", mobile: "nav.mobile", products: "nav.products", contact: "nav.contact", legal: "legal.crumb" };
 export const crumbKey = (pg) => CRUMB[pg.id] || `${pg.dict}.crumb`;
 
 /** The founder's own public profiles (src/site.json "profiles"); empty entries are left out. */
@@ -70,7 +70,7 @@ export function jsonLd(cfg, D, lang, ctx) {
       address: { "@type": "PostalAddress", ...(cfg.city ? { addressLocality: cfg.city } : {}), addressCountry: "TN" },
       areaServed: AREA,
       knowsLanguage: cfg.langs.map((l) => l.code),
-      knowsAbout: ["Odoo", "ERP", "Websites", "Online shops", "WordPress", "PrestaShop", "Python", "Django", "Business automation"],
+      knowsAbout: ["Odoo", "ERP", "Websites", "Online shops", "Mobile apps", "WordPress", "PrestaShop", "Flutter", "Kotlin", "Python", "Django", "Business automation"],
       founder: { "@id": founder },
       contactPoint: {
         "@type": "ContactPoint", contactType: "sales", email: cfg.email,
@@ -210,7 +210,7 @@ export function pageJsonLd(cfg, D, lang, pg, ctx) {
     }
   ];
   if (isService) {
-    graph.push({ "@type": "Service", "@id": service, name: tr(`svc.${pg.id}.t`), description: tr(k("ld.desc")), provider: { "@id": org }, areaServed: AREA, url: page });
+    graph.push({ "@type": "Service", "@id": service, name: tr(`${(SERVICES.find((s) => s.id === pg.id) || { key: `svc.${pg.id}` }).key}.t`), description: tr(k("ld.desc")), provider: { "@id": org }, areaServed: AREA, url: page });
     graph.push({
       "@type": "FAQPage", "@id": page + "#faq", url: page + "#faq", inLanguage: lang, isPartOf: { "@id": webpage },
       mainEntity: Array.from({ length: SERVICE.faq }, (_, i) => ({ "@type": "Question", name: tr(k(`q${i + 1}`)), acceptedAnswer: { "@type": "Answer", text: tr(k(`a${i + 1}`)) } }))
@@ -281,6 +281,7 @@ export function llms(cfg, D) {
     `- Based in: ${E["foot.where"]}`,
     `- Languages: ${E["foot.langs"]}`,
     `- How it starts: ${E["ld.fact.talk"]}`,
+    ...(cfg.prices && cfg.prices.plans ? [`- ${E["plans.title"]}: ${Object.keys(cfg.prices.plans).map((id) => `${E[`plan.${id}.t`]} ${E[`plan.${id}.price`]}`).join(", ")}, ${E["plans.per"]}`] : []),
     `- Founder: ${cfg.founder}, ${lcFirst(E["ld.founder.job"])}`,
     ...["github", "linkedin"].filter((k) => cfg.profiles && cfg.profiles[k]).map((k) => `- Founder's ${k === "github" ? "GitHub" : "LinkedIn"}: ${cfg.profiles[k]}`),
     `- Contact: ${cfg.email}`, "",
@@ -360,6 +361,15 @@ export function llmsFull(cfg, D) {
       bullets.forEach((k) => out.push(`- ${T[k]}`));
       if (bullets.length) out.push("");
       if (T[s.key + ".from"]) out.push(T[s.key + ".from"], "");
+    }
+    // the monthly Odoo support plans under the three services (src/site.json "prices.plans", owner's own bullet points)
+    if (cfg.prices && cfg.prices.plans) {
+      out.push(`### ${T["plans.title"]}`, "", T["plans.lead"], "");
+      for (const id of Object.keys(cfg.prices.plans)) {
+        const items = Object.keys(T).filter((x) => new RegExp(`^plan\\.${id}\\.c\\d+$`).test(x)).sort().map((x) => T[x]);
+        out.push(`- ${T[`plan.${id}.t`]} (${T[`plan.${id}.price`]} ${T["plans.per"]}): ${items.join("; ")}`);
+      }
+      out.push("");
     }
     for (const P of cfg.products || []) {
       const k = (s) => strip(T[`${P.dict}.${s}`]);
