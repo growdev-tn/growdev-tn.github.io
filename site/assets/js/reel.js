@@ -15,6 +15,7 @@
   /* ---------- the timeline (pure) ---------- */
   var N0 = 3.0, NDT = 0.34, NDUR = 0.95;   // modules appear one after another from 3 s, 0.34 s apart, each taking 0.95 s
   var HDUR = 1.3, FDUR = 1.6;              // each highlight lasts 1.3 s; the finale 1.6 s
+  var SCROLL_SCREENS = 5;                  // scroll mode: the whole film takes five window heights of scrolling (owner, 20 Dec 2026: slower, to see it well; it was 2.2)
 
   function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
   function seg(t, a, b) { return clamp((t - a) / (b - a), 0, 1); }
@@ -363,7 +364,7 @@
       if (!visible) return;                                   // off screen: no drawing at all
       var dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now;
       var hold = !started && !calm;                           // the film waits at its first frame until the panel has been on screen
-      if (scrolled) time += (target() - time) * Math.min(1, dt * 7);   // eased towards the scroll position, so a jump of the wheel stays smooth
+      if (scrolled) time += (target() - time) * Math.min(1, dt * 4);   // eased towards the scroll position, so a jump of the wheel stays smooth
       else if (playing && !hold) time += dt;
       frame(dt);
       if (hold) return;
@@ -427,7 +428,7 @@
       scrolled = want; root.classList.toggle("is-scroll", want);
       ph = root.offsetHeight;
       layout(); frame(0);   // the size changes when the panel is capped to the window: measure again now, without waiting for the ResizeObserver
-      if (track) track.style.height = want ? ph + vh * 2.2 + "px" : "";
+      if (track) track.style.height = want ? ph + vh * SCROLL_SCREENS + "px" : "";
       root.style.top = want ? Math.max(hh + 12, (vh + hh - ph) / 2) + "px" : "";
       if (want) { started = true; playing = true; }
       kick();

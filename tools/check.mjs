@@ -392,16 +392,21 @@ function checkPage(L) {
     }
     // 2a. the monthly Odoo support plans (owner, 20 Dec 2026), under the three service cards: Bronze, Silver, Gold, each with its price (HT, per month) and his own points
     if (svc && Object.keys(PLANS).length) {
-      const pl = (svc.html.match(/<div class="plans" id="accompagnement"[\s\S]*$/) || [""])[0];
-      const arts = [...pl.matchAll(/<article class="plan plan--(\w+)" id="plan-(\w+)">([\s\S]*?)<\/article>/g)];
-      check(!!pl && svc.html.indexOf('class="plans"') > svc.html.lastIndexOf('class="svc"') && /<h3\b[^>]*>/.test(pl) && textOf((pl.match(/<h3\b[^>]*>([\s\S]*?)<\/h3>/) || [])[1] || "") === D["plans.title"], `${tag} #services should end with the monthly plans (<div class="plans" id="accompagnement">), titled with an h3 saying plans.title`);
-      if (check(JSON.stringify(arts.map((m) => m[1])) === JSON.stringify(Object.keys(PLANS)) && arts.every((m) => m[1] === m[2]), `${tag} the plans should be ${Object.keys(PLANS).join(", ")}, in this order, as <article class="plan plan--<id>" id="plan-<id>">`)) for (const [, id, , inner] of arts) {
+      const pl = (svc.html.match(/<div class="tiers" id="accompagnement"[\s\S]*$/) || [""])[0];
+      const arts = [...pl.matchAll(/<article class="tier tier--(\w+)" id="plan-(\w+)">([\s\S]*?)<\/article>/g)];
+      check(!!pl && svc.html.indexOf('class="tiers"') > svc.html.lastIndexOf('class="svc"') && /<h3\b[^>]*>/.test(pl) && textOf((pl.match(/<h3\b[^>]*>([\s\S]*?)<\/h3>/) || [])[1] || "") === D["plans.title"], `${tag} #services should end with the monthly plans (<div class="tiers" id="accompagnement">), titled with an h3 saying plans.title`);
+      if (check(JSON.stringify(arts.map((m) => m[1])) === JSON.stringify(Object.keys(PLANS)) && arts.every((m) => m[1] === m[2]), `${tag} the plans should be ${Object.keys(PLANS).join(", ")}, in this order, as <article class="tier tier--<id>" id="plan-<id>">`)) for (const [, id, , inner] of arts) {
         const pts = [...inner.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map((m) => textOf(m[1])), want = Object.keys(D).filter((k) => new RegExp(`^plan\\.${id}\\.c\\d+$`).test(k)).sort().map((k) => D[k]);
         check(/<h4\b/.test(inner) && textOf((inner.match(/<h4\b[^>]*>([\s\S]*?)<\/h4>/) || [])[1] || "") === D[`plan.${id}.t`], `${tag} the ${id} plan needs its name as an h4 (plan.${id}.t)`);
-        check(textOf((inner.match(/<p class="plan__price">([\s\S]*?)<\/p>/) || [])[1] || "") === flat(`${D[`plan.${id}.price`]} ${D["plans.per"]}`), `${tag} the ${id} plan should show its price, plan.${id}.price + plans.per`);
+        check(textOf((inner.match(/<p class="tier__price">([\s\S]*?)<\/p>/) || [])[1] || "") === flat(`${D[`plan.${id}.price`]} ${D["plans.per"]}`), `${tag} the ${id} plan should show its price, plan.${id}.price + plans.per`);
         check(want.length >= 2 && JSON.stringify(pts) === JSON.stringify(want), `${tag} the ${id} plan should list its points plan.${id}.c1..c${want.length}, in order`);
       }
-    } else check(!svc || !/class="plans"/.test(svc.html), `${tag} #services shows plans, but src/site.json has no "prices.plans"`);
+      // the cards' own classes belong to them alone: on 20 Dec they were called "plan", which is also the three steps of #methode, and took its three-column grid
+      const own = new Set([...pl.matchAll(/\sclass="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/)).filter((c) => /^tiers?\b/.test(c)));
+      const outside = body.replace(pl, "");
+      const clash = [...own].filter((c) => [...outside.matchAll(/\sclass="([^"]*)"/g)].some((m) => m[1].split(/\s+/).includes(c)));
+      check(clash.length === 0, `${tag} the class(es) ${clash.join(", ")} of the monthly plans are also used elsewhere on the page: give the plans names of their own`);
+    } else check(!svc || !/class="tiers"/.test(svc.html), `${tag} #services shows plans, but src/site.json has no "prices.plans"`);
     // 2b. Réalisations (src/site.json "cases", owner's facts of 19 Dec 2026): only confirmed cases of clients who agreed in writing, each saying who did the work
     {
       const CASES = Array.isArray(cfg.cases) ? cfg.cases : [], shownCases = CASES.filter((k) => k && k.confirmed === true);
@@ -1854,6 +1859,7 @@ if (check(has("site.webmanifest"), "site.webmanifest is missing")) {
     check(/requestAnimationFrame/.test(rcode) && /IntersectionObserver/.test(rcode), "reel.js: must draw with requestAnimationFrame and only while the panel is on screen (IntersectionObserver)");
     check(!/\b(innerHTML|outerHTML|insertAdjacentHTML|insertAdjacentText|createTextNode)\b|document\.write|\beval\s*\(|new\s+Function/.test(rcode), "reel.js: writes markup or text of its own. The script only MOVES the words the page already holds (the list under the panel, the end card), which is how the three languages come along; words belong in src/i18n");
     check(!/\.textContent\s*=\s*["'`]/.test(rcode), "reel.js: assigns a literal to textContent. Take the text from the page (the dictionaries write it), never from the script");
+    { const sc = Number((rcode.match(/\bSCROLL_SCREENS\s*=\s*([\d.]+)/) || [])[1]); check(sc >= 4 && /vh \* SCROLL_SCREENS/.test(rcode), `reel.js: in scroll mode the film should take at least four window heights of scrolling (SCROLL_SCREENS, found ${sc || "none"}): the owner asked for a slower film on 20 Dec 2026`); }
     check(["is-live", "is-end", "is-paused", "is-portrait"].every((c) => rcode.includes(`"${c}"`)), "reel.js: must set the states reel.css styles (.is-live, .is-end, .is-paused, .is-portrait)");
     check(/if\s*\(\s*GD\.reel\s*\)\s*GD\.reel\.init\(\)/.test(has("assets/js/main.js") ? read("assets/js/main.js") : ""), "assets/js/main.js: must start the overview (`if (GD.reel) GD.reel.init();`), after theme.js, so the toggle works even if the reel fails");
 
