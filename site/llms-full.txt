@@ -348,6 +348,83 @@ Yes, if your project needs it: the essential screens and useful data stay availa
 
 Yes, we can connect the app to Odoo, your website or your database: orders, customers and stock stay up to date everywhere. The details are in your quote.
 
+## E-invoicing in Tunisia (El Fatoora) | GrowDev
+
+URL: https://growdev.tn/en/facture-electronique/
+
+Service providers: El Fatoora e-invoicing has been mandatory in Tunisia since 2026. GrowDev checks whether it applies to you and gets you ready.
+
+Since 1 January 2026, service providers must invoice electronically. GrowDev checks whether this applies to you, prepares your enrolment and puts your invoicing in order.
+
+### Why get ready now
+
+- It is already mandatory: For services since 1 January 2026: only the fines wait until 2028.
+- A fine per paper invoice: From 2028: 100 to 500 DT per invoice, up to 50,000 DT.
+- Invoices anyone can check: Each invoice gets a unique reference and a stamp with a QR code.
+- No break in invoicing: You keep invoicing during the setup: we test before switching over.
+
+### What we take care of
+
+From the enrolment request to the first accepted invoice.
+
+- Check the obligation: With your accountant: your activity, your clients and the dates that apply to you.
+- Enrolment in El Fatoora: We help you fill in the request with Tunisie TradeNet and follow it up.
+- Signature certificate: We guide you through getting the electronic signature certificate from ANCE (TunTrust).
+- Odoo in order: Clients, taxes and mandatory details checked in Odoo before the move to the TEIF format.
+- Test invoices: Test invoices checked with you before the first real one.
+- Training for your team: Create, sign, send and find an invoice, and what to do if it is rejected.
+
+### What the law says
+
+The rules in short, to confirm with your accountant.
+
+- Who must comply: Since 1 January 2026, service providers, liberal professions included. Already before: large companies invoicing the State or public bodies, medicines and petroleum products.
+- El Fatoora: The Tunisie TradeNet (TTN) platform receives each invoice, checks it, gives it a unique reference and adds a stamp with a QR code.
+- TEIF format: The invoice is a structured file in the TEIF format. A PDF sent by e-mail does not count as an e-invoice.
+- Electronic signature: The company signs its invoices with a certificate issued by ANCE (TunTrust).
+- Penalties: The 2027 finance law postpones the fines to 1 January 2028. The obligation itself already applies.
+
+Rules checked on 23 December 2026. They change: we confirm them with your accountant.
+
+### How getting compliant goes
+
+1. We take stock: Your activity, your invoices per month and your current software.
+2. We prepare the access: El Fatoora enrolment and the signature certificate, with you.
+3. We set up your invoicing: In Odoo, or on the El Fatoora portal if you send few invoices.
+4. We test, then you go live: Test invoices, then your first real invoice sent with us.
+
+### The El Fatoora web portal may be enough.
+
+Since September 2026, Tunisie TradeNet has offered a portal to create, sign and send invoices without any software. We help you choose between this portal and Odoo.
+
+- A comparison of the portal and Odoo for your number of invoices
+- Help with enrolment and the first invoice
+- A move to Odoo later, if your business grows
+
+The El Fatoora portal is a Tunisie TradeNet service, not a GrowDev one.
+
+### E-invoicing questions
+
+#### How much does getting compliant cost?
+
+The price depends on your situation: number of invoices, current software, Odoo or the El Fatoora portal. After a free first conversation, you get a clear quote before any work. El Fatoora and signature certificate fees are paid separately, to Tunisie TradeNet and ANCE.
+
+#### Does my business have to comply?
+
+Yes if you invoice services, even as a secondary activity, and liberal professions do too. Services tied to a sale, such as transport or installation, are not covered unless they are a declared activity. We check it with your accountant.
+
+#### What fines apply from 2028?
+
+From 1 January 2028, each paper invoice issued instead of an e-invoice can bring a fine of 100 to 500 DT, up to 50,000 DT in total. The 2027 finance law postponed these fines, not the obligation.
+
+#### Do I need new software?
+
+Not necessarily, because with few invoices the El Fatoora web portal may be enough. If you use Odoo, or want sales, stock and invoices in one place, we set Odoo up for e-invoicing.
+
+#### What is the TEIF format?
+
+TEIF is the file format El Fatoora expects for a Tunisian e-invoice. The company signs the invoice, then Tunisie TradeNet registers it and adds its reference and stamp.
+
 ## GrowDev products: simple software made in Tunisia
 
 URL: https://growdev.tn/en/products/
@@ -831,6 +908,83 @@ Oui, si votre projet le demande : les écrans essentiels et les données utiles 
 
 Oui, nous pouvons relier l’application à Odoo, à votre site ou à votre base de données : commandes, clients et stock restent à jour partout. Le détail figure dans votre devis.
 
+## Facture électronique en Tunisie (El Fatoora) | GrowDev
+
+URL: https://growdev.tn/facture-electronique/
+
+Prestataires de services : la facture électronique El Fatoora est obligatoire en Tunisie depuis 2026. GrowDev vérifie votre cas et prépare votre passage.
+
+Depuis le 1er janvier 2026, les prestataires de services doivent facturer par voie électronique. GrowDev vérifie si vous êtes concerné, prépare votre adhésion et met votre facturation en règle.
+
+### Pourquoi s’y mettre maintenant
+
+- C’est déjà obligatoire: Pour les services depuis le 1er janvier 2026 : seules les amendes attendent 2028.
+- Une amende par facture papier: À partir de 2028 : 100 à 500 DT par facture, jusqu’à 50 000 DT.
+- Des factures vérifiables: Chaque facture reçoit une référence unique et un cachet avec code QR.
+- Un passage sans coupure: Vous continuez à facturer pendant la mise en place : nous testons avant de basculer.
+
+### Ce que nous prenons en charge
+
+De la demande d’adhésion à la première facture acceptée.
+
+- Vérifier l’obligation: Avec votre comptable : votre activité, vos clients et les dates qui vous concernent.
+- Adhésion à El Fatoora: Nous vous aidons à remplir la demande auprès de Tunisie TradeNet et suivons son avancement.
+- Certificat de signature: Nous vous guidons pour obtenir le certificat de signature électronique de l’ANCE (TunTrust).
+- Odoo mis en règle: Clients, taxes et mentions obligatoires vérifiés dans Odoo avant le passage au format TEIF.
+- Factures d’essai: Des factures de test contrôlées avec vous avant la première vraie facture.
+- Formation de vos équipes: Créer, signer, envoyer et retrouver une facture, et que faire si elle est refusée.
+
+### Ce que dit la loi
+
+Les règles en bref, à confirmer avec votre comptable.
+
+- Qui est concerné: Depuis le 1er janvier 2026, les prestataires de services, professions libérales comprises. Déjà avant : les grandes entreprises qui facturent l’État ou les établissements publics, les médicaments et les produits pétroliers.
+- El Fatoora: La plateforme de Tunisie TradeNet (TTN) reçoit chaque facture, la contrôle, lui donne une référence unique et y ajoute un cachet avec code QR.
+- Format TEIF: La facture est un fichier structuré au format TEIF. Un PDF envoyé par e-mail ne compte pas comme facture électronique.
+- Signature électronique: L’entreprise signe ses factures avec un certificat délivré par l’ANCE (TunTrust).
+- Sanctions: La loi de finances 2027 reporte les amendes au 1er janvier 2028. L’obligation, elle, s’applique déjà.
+
+Règles vérifiées le 23 décembre 2026. Elles évoluent : nous les confirmons avec votre comptable.
+
+### Comment se passe la mise en conformité
+
+1. Nous faisons le point: Votre activité, le nombre de factures par mois et votre logiciel actuel.
+2. Nous préparons les accès: Adhésion à El Fatoora et certificat de signature, avec vous.
+3. Nous réglons votre facturation: Dans Odoo, ou sur le portail El Fatoora si vous facturez peu.
+4. Nous testons, puis vous lancez: Factures d’essai, puis votre première vraie facture envoyée avec nous.
+
+### Le portail web d’El Fatoora peut suffire.
+
+Depuis septembre 2026, Tunisie TradeNet propose un portail pour créer, signer et envoyer ses factures sans logiciel. Nous vous aidons à choisir entre ce portail et Odoo.
+
+- Une comparaison du portail et d’Odoo selon votre nombre de factures
+- Un accompagnement pour l’adhésion et la première facture
+- Un passage à Odoo plus tard, si votre activité grandit
+
+Le portail El Fatoora est un service de Tunisie TradeNet, pas de GrowDev.
+
+### Questions fréquentes sur la facture électronique
+
+#### Combien coûte la mise en conformité ?
+
+Le prix dépend de votre situation : nombre de factures, logiciel actuel, Odoo ou portail El Fatoora. Après un premier échange gratuit, vous recevez un devis clair avant tout travail. Les frais d’El Fatoora et du certificat de signature se paient à part, à Tunisie TradeNet et à l’ANCE.
+
+#### Mon entreprise est-elle concernée ?
+
+Oui, si vous facturez des services, même en activité secondaire, et c’est aussi le cas des professions libérales. Les services liés à une vente, comme le transport ou l’installation, ne sont pas visés, sauf s’ils forment une activité déclarée. Nous le vérifions avec votre comptable.
+
+#### Quelles amendes à partir de 2028 ?
+
+À partir du 1er janvier 2028, chaque facture papier émise à la place d’une facture électronique peut coûter de 100 à 500 DT d’amende, dans la limite de 50 000 DT. La loi de finances 2027 a reporté ces amendes, pas l’obligation.
+
+#### Faut-il changer de logiciel ?
+
+Pas forcément, car avec peu de factures le portail web d’El Fatoora peut suffire. Si vous utilisez Odoo, ou si vous voulez réunir ventes, stock et factures, nous préparons Odoo pour la facture électronique.
+
+#### Qu’est-ce que le format TEIF ?
+
+TEIF est le format de fichier attendu par El Fatoora pour une facture électronique tunisienne. L’entreprise signe la facture, puis Tunisie TradeNet l’enregistre et y ajoute sa référence et son cachet.
+
 ## Produits GrowDev : des logiciels simples, créés en Tunisie
 
 URL: https://growdev.tn/products/
@@ -1166,7 +1320,7 @@ URL: https://growdev.tn/ar/odoo/
 
 #### كم يكلّف تركيب Odoo؟
 
-يبدأ تركيز Odoo Community من 6000 د.ت دون اعتبار الأداءات، دون رخصة مدفوعة. يتوقف السعر النهائي على نشاطك: عدد الوظائف والبيانات المراد ترحيلها والتطويرات المخصصة والتكوين. بعد لقاء أول مجاني تتلقى عرض سعر واضحًا قبل أي عمل.
+يبدأ تركيب Odoo Community من 6000 د.ت دون اعتبار الأداءات، دون رخصة مدفوعة. يتوقف السعر النهائي على نشاطك: عدد الوظائف والبيانات المراد ترحيلها والتطويرات المخصصة والتكوين. بعد لقاء أول مجاني تتلقى عرض سعر واضحًا قبل أي عمل.
 
 #### هل يناسب Odoo مؤسسة تونسية صغيرة؟
 
@@ -1313,6 +1467,83 @@ Flutter إن أردت أندرويد وآيفون بتطبيق واحد، وKotl
 #### هل يمكن ربط التطبيق بـ Odoo أو بموقعي؟
 
 نعم، نستطيع ربط التطبيق بـ Odoo أو بموقعك أو بقاعدة بياناتك: تبقى الطلبات والزبائن والمخزون محدَّثة في كل مكان. وتُفصَّل في عرض السعر.
+
+## الفاتورة الإلكترونية في تونس (El Fatoora) | GrowDev
+
+URL: https://growdev.tn/ar/facture-electronique/
+
+مسدو الخدمات: الفاتورة الإلكترونية عبر El Fatoora إلزامية في تونس منذ 2026. تتحقق GrowDev من وضعيتك وتهيّئ انتقالك إليها.
+
+منذ 1 جانفي 2026، يجب على مسدي الخدمات إصدار فواتيرهم إلكترونيًا. تتحقق GrowDev هل أنت معنيّ، وتحضّر انخراطك، وتضع فوترتك في الإطار القانوني.
+
+### لماذا تستعد الآن
+
+- إلزامية من الآن: للخدمات منذ 1 جانفي 2026، والخطايا وحدها مؤجلة إلى 2028.
+- خطية عن كل فاتورة ورقية: ابتداءً من 2028: من 100 إلى 500 د.ت عن كل فاتورة، في حدود 50000 د.ت.
+- فواتير يمكن التحقق منها: تحصل كل فاتورة على مرجع وحيد وختم برمز QR.
+- انتقال بلا انقطاع: تواصل الفوترة أثناء التهيئة: نجرّب قبل التحويل.
+
+### ما نتكفّل به
+
+من مطلب الانخراط إلى أول فاتورة مقبولة.
+
+- التحقق من الإلزام: مع محاسبك: نشاطك وحرفاؤك والآجال التي تخصّك.
+- الانخراط في El Fatoora: نساعدك على تعمير المطلب لدى Tunisie TradeNet ونتابع تقدّمه.
+- شهادة الإمضاء: نرشدك للحصول على شهادة الإمضاء الإلكتروني من الوكالة الوطنية للمصادقة الإلكترونية (TunTrust).
+- Odoo مطابق للقواعد: نراجع في Odoo بيانات الحرفاء والأداءات والبيانات الإجبارية قبل الانتقال إلى صيغة TEIF.
+- فواتير تجريبية: فواتير اختبار نراجعها معك قبل أول فاتورة حقيقية.
+- تكوين فريقك: إنشاء فاتورة وإمضاؤها وإرسالها وإيجادها، وما العمل إذا رُفضت.
+
+### ماذا يقول القانون
+
+القواعد باختصار، يجب تأكيدها مع محاسبك.
+
+- من المعنيّ: منذ 1 جانفي 2026، مسدو الخدمات بما في ذلك المهن الحرة. ومن قبل: المؤسسات الكبرى التي تفوتر للدولة أو للمؤسسات العمومية، والأدوية والمواد البترولية.
+- El Fatoora: تستقبل منصة Tunisie TradeNet (TTN) كل فاتورة، وتراقبها، وتمنحها مرجعًا وحيدًا، وتضيف إليها ختمًا برمز QR.
+- صيغة TEIF: الفاتورة ملف منظَّم بصيغة TEIF. ملف PDF يُرسَل بالبريد الإلكتروني لا يُعدّ فاتورة إلكترونية.
+- الإمضاء الإلكتروني: تمضي المؤسسة فواتيرها بشهادة تسلّمها الوكالة الوطنية للمصادقة الإلكترونية (TunTrust).
+- العقوبات: يؤجّل قانون المالية لسنة 2027 الخطايا إلى 1 جانفي 2028. أما الإلزام فهو سارٍ من الآن.
+
+قواعد تمّ التحقق منها في 23 ديسمبر 2026. وهي تتغيّر: نؤكدها مع محاسبك.
+
+### كيف تسير المطابقة
+
+1. نقيّم وضعيتك: نشاطك، وعدد فواتيرك في الشهر، وبرنامجك الحالي.
+2. نحضّر النفاذ: الانخراط في El Fatoora وشهادة الإمضاء، معك.
+3. نضبط فوترتك: في Odoo، أو على بوابة El Fatoora إن كانت فواتيرك قليلة.
+4. نجرّب ثم تنطلق: فواتير تجريبية، ثم أول فاتورة حقيقية ترسلها معنا.
+
+### قد تكفيك بوابة El Fatoora على الويب.
+
+منذ سبتمبر 2026، توفّر Tunisie TradeNet بوابة لإنشاء الفواتير وإمضائها وإرسالها دون برنامج. نساعدك على الاختيار بين هذه البوابة وOdoo.
+
+- مقارنة بين البوابة وOdoo حسب عدد فواتيرك
+- مرافقة في الانخراط وأول فاتورة
+- انتقال إلى Odoo لاحقًا إذا كبر نشاطك
+
+بوابة El Fatoora خدمة تابعة لـ Tunisie TradeNet، وليست من GrowDev.
+
+### أسئلة شائعة حول الفاتورة الإلكترونية
+
+#### كم تكلّف المطابقة؟
+
+يتوقف السعر على وضعيتك: عدد الفواتير والبرنامج الحالي واختيار Odoo أو بوابة El Fatoora. بعد لقاء أول مجاني تتلقى عرض سعر واضحًا قبل أي عمل. معاليم El Fatoora وشهادة الإمضاء تُدفع على حدة إلى Tunisie TradeNet والوكالة الوطنية للمصادقة الإلكترونية.
+
+#### هل مؤسستي معنية؟
+
+نعم إذا كنت تفوتر خدمات، حتى كنشاط ثانوي، وكذلك المهن الحرة. أما الخدمات المرتبطة ببيع، مثل النقل أو التركيب، فليست معنية إلا إذا كانت نشاطًا مصرّحًا به. نتحقق من ذلك مع محاسبك.
+
+#### ما الخطايا ابتداءً من 2028؟
+
+ابتداءً من 1 جانفي 2028، قد تكلّف كل فاتورة ورقية تصدر بدل فاتورة إلكترونية خطية من 100 إلى 500 د.ت، في حدود 50000 د.ت. أجّل قانون المالية لسنة 2027 الخطايا، لا الإلزام.
+
+#### هل يجب تغيير البرنامج؟
+
+ليس بالضرورة، فمع فواتير قليلة قد تكفي بوابة El Fatoora على الويب. وإذا كنت تستعمل Odoo، أو تريد جمع المبيعات والمخزون والفواتير، نهيّئ Odoo للفاتورة الإلكترونية.
+
+#### ما هي صيغة TEIF؟
+
+TEIF هي صيغة الملف التي تنتظرها El Fatoora للفاتورة الإلكترونية التونسية. تمضي المؤسسة الفاتورة، ثم تسجّلها Tunisie TradeNet وتضيف إليها مرجعها وختمها.
 
 ## منتجات GrowDev: برامج بسيطة صُنعت في تونس
 

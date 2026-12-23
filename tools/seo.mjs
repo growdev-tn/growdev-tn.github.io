@@ -44,7 +44,7 @@ export const SERVICE = { gains: [1, 2, 3, 4], scope: [1, 2, 3, 4, 5, 6], steps: 
 // The Tunisian rules a service page may carry ("tunisia": true in src/site.json, the Odoo page): section #tunisie, keys <dict>.tn.title, tn.lead, tn.r<n>.t, tn.r<n>.p and tn.note
 export const TUNISIA = { rows: [1, 2, 3, 4, 5] };
 // The name of a page in the breadcrumb and in the lists: the word the menu already uses
-const CRUMB = { odoo: "nav.odoo", web: "nav.web", mobile: "nav.mobile", products: "nav.products", contact: "nav.contact", legal: "legal.crumb" };
+const CRUMB = { odoo: "nav.odoo", web: "nav.web", mobile: "nav.mobile", efacture: "nav.efa", products: "nav.products", contact: "nav.contact", legal: "legal.crumb" };
 export const crumbKey = (pg) => CRUMB[pg.id] || `${pg.dict}.crumb`;
 
 /** The founder's own public profiles (src/site.json "profiles"); empty entries are left out. */
@@ -298,7 +298,7 @@ export function llms(cfg, D) {
       `- [${P.name}](${productUrl(cfg, P, "en")}): ${E[`${P.dict}.ld.desc`]} Version ${P.version}, ${P.os}.`,
       ...cfg.langs.filter((l) => l.code !== "en").map((l) => `- [${P.name} (${l.name})](${productUrl(cfg, P, l.code)}): ${D[l.code][`${P.dict}.meta.desc`]}`)
     ]), ""] : []),
-    ...(pagesOf(cfg).some((pg) => pg.kind !== "service") ? ["## More pages", "", ...pagesOf(cfg).filter((pg) => pg.kind !== "service").flatMap((pg) => [
+    ...(pagesOf(cfg).some((pg) => !SERVICES.some((s) => s.id === pg.id)) ? ["## More pages", "", ...pagesOf(cfg).filter((pg) => !SERVICES.some((s) => s.id === pg.id)).flatMap((pg) => [   // every page that is not one of the three services: e-invoicing (23 Dec 2026), products, contact, legal
       `- [${E[crumbKey(pg)]}](${subUrl(cfg, pg, "en")}): ${E[`${pg.dict}.meta.desc`]}`,
       ...cfg.langs.filter((l) => l.code !== "en").map((l) => `- [${D[l.code][crumbKey(pg)]} (${l.name})](${subUrl(cfg, pg, l.code)}): ${D[l.code][`${pg.dict}.meta.desc`]}`)
     ]), ""] : []),

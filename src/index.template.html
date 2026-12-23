@@ -73,6 +73,12 @@
         <a class="btn btn-ghost" href="{{mobHref}}"><span data-i18n="svc.mob.cta"></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
     </div>
+    <!-- E-invoicing (owner, 23 Dec 2026): mandatory for service providers since 1 Jan 2026; the page /facture-electronique/ explains the law and the offer -->
+    <div class="efa-band" data-reveal>
+      <p class="svc__k" data-i18n="svc.efacture.t"></p>
+      <p class="efa-band__p" data-i18n="svc.efacture.p"></p>
+      <a class="btn btn-ghost" href="{{efaHref}}"><span data-i18n="svc.efacture.cta"></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
     <!-- Monthly Odoo support plans (owner, 20 Dec 2026: Bronze, Silver, Gold, his own bullet points; prices HT per month in src/site.json "prices.plans") -->
     <div class="tiers" id="accompagnement" data-reveal>
       <div class="tiers__head">

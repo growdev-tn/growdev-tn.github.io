@@ -283,6 +283,10 @@ html:not([lang="ar"]) .lang a[lang="ar"]{font-family:system-ui,"Segoe UI",Tahoma
 .tiers__head{max-width:640px;margin-bottom:24px}
 .tiers__title{font-size:1.5rem;line-height:2rem;letter-spacing:-.01em}
 .tiers__head p{margin-top:8px;color:var(--ink-2)}
+/* the e-invoicing band under the three service cards (23 Dec 2026): what changed in one line, and a button to the page /facture-electronique/ */
+.efa-band{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:24px;padding:20px 24px;border:1px solid var(--line);border-inline-start:4px solid var(--grow);border-radius:var(--r-card);background:var(--panel-2)}
+.efa-band .svc__k{flex-basis:100%}
+.efa-band__p{flex:1 1 320px;color:var(--ink);font-weight:500}
 .tier-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .tier{display:flex;flex-direction:column;gap:16px;padding:24px;border:1px solid var(--line);border-top:4px solid var(--medal);border-radius:var(--r-card);background:var(--panel)}
 .tier--bronze{--medal:var(--bronze)}.tier--silver{--medal:var(--silver)}.tier--gold{--medal:var(--gold)}
@@ -514,6 +518,12 @@ html:not([lang="ar"]) .lang a[lang="ar"]{font-family:system-ui,"Segoe UI",Tahoma
 .stage__art .mock--odoo:first-child{justify-self:start}
 .stage__art .mock--stock{width:88%;justify-self:end}
 .stage__art .mock--phone{width:88%;justify-self:end}
+/* the e-invoice of the e-invoicing page: signed, with a QR-like square and the reference El Fatoora gives it (skeleton bars, no real number) */
+.stage__art .mock--einv{width:88%;justify-self:end}
+.einv{display:flex;align-items:center;gap:12px}
+.einv__qr{position:relative;flex:none;width:52px;height:52px;border:1px solid var(--line-2);border-radius:4px;background:var(--panel);color:var(--ink-2)}
+.einv__qr::before{content:"";position:absolute;top:4px;left:4px;width:7px;height:7px;background:currentColor;box-shadow:7px 0px,21px 0px,35px 0px,0px 7px,14px 7px,21px 7px,28px 7px,7px 14px,28px 14px,35px 14px,0px 21px,7px 21px,14px 21px,28px 21px,14px 28px,21px 28px,35px 28px,0px 35px,14px 35px,28px 35px,35px 35px}
+.einv__k{color:var(--muted);font:500 .75rem/1rem var(--font-body)}
 .how--3{grid-template-columns:minmax(0,1fr)}
 @media (min-width:640px){.how--3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:900px){.how--3{grid-template-columns:repeat(3,minmax(0,1fr))}}

@@ -72,6 +72,12 @@ const APPROVED = new Set([...Object.values(PRICES), ...Object.values(PLANS)].map
 const AMOUNTS = new RegExp(AMOUNT.source, "gu");
 const amountsIn = (s) => [...String(s).matchAll(AMOUNTS)].map((m) => m[0]);
 const strayAmount = (s) => amountsIn(s).find((a) => !APPROVED.has(a.replace(/\D/g, "")));   // the first amount that is not an approved price
+// The e-invoicing page (owner, 23 Dec 2026) quotes the fines of the law: 100 to 500 DT per paper invoice, at most 50 000 DT (loi de finances 2025, art. 71). They are not prices:
+// they live in src/site.json "efacture.fines" with the date the rules were checked, and may appear only in the keys of that page (and in llms-full.txt, which copies them).
+const EFA = cfg.efacture && typeof cfg.efacture === "object" ? cfg.efacture : {};
+const FINES = new Set(Object.values(EFA.fines || {}).map(String));
+const EFA_DICT = ((cfg.pages || []).find((p) => p && p.id === "efacture") || {}).dict;
+const strayAmountOrFine = (s) => amountsIn(s).find((a) => { const n = a.replace(/\D/g, ""); return !APPROVED.has(n) && !FINES.has(n); });
 const JARGON = /(?<![\w-])(ERP|API|SaaS|CRM|back-?end|front-?end|framework|stack|workflow|DevOps|CI\/CD|cron)(?![\w-])/i;   // words that visitors who do not work in IT do not read: hero, #commande, #methode, contact and #tunisie
 const withoutCode = (html) => html.replace(/<(script|style|svg)\b[\s\S]*?<\/\1>/gi, " ");   // what a visitor reads and what attributes say; not scripts, styles or drawings
 const PRICE_KEYS = /^(?:price\w*|lowPrice|highPrice|minPrice|maxPrice)$/;   // schema.org keys that would put a price into the structured data (price, priceRange, priceCurrency, priceSpecification, ...)
@@ -390,6 +396,11 @@ function checkPage(L) {
         check(spg ? resolveRef(rel, sbtn.href || "").file === subPath(cfg, spg, L.code).slice(1) + "index.html" : sbtn.href === "#contact", `${tag} service ${i + 1} must end with a button to its page (${spg ? spg.folder + "/" : "#contact"})`);
       });
     }
+    // 2. the e-invoicing band (23 Dec 2026): under the three cards, before the plans, one button to the e-invoicing page
+    if (svc) {
+      const band = (svc.html.match(/<div class="efa-band"[\s\S]*?<\/a>\s*<\/div>/) || [""])[0], efaPg = PAGES.find((p) => p.id === "efacture"), bb = parseAttrs((band.match(/<a\b[^>]*>/) || [""])[0]);
+      check(!!band && !!efaPg && svc.html.indexOf(band) > svc.html.lastIndexOf('class="svc"') && (svc.html.indexOf('class="tiers"') < 0 || svc.html.indexOf(band) < svc.html.indexOf('class="tiers"')) && resolveRef(rel, bb.href || "").file === subPath(cfg, efaPg, L.code).slice(1) + "index.html" && textOf(band).includes(D["svc.efacture.cta"]) && !amountIn(textOf(band)), `${tag} #services should show the e-invoicing band (<div class="efa-band">) under the three cards and before the plans, with no amount and one button to the e-invoicing page saying svc.efacture.cta`);
+    }
     // 2a. the monthly Odoo support plans (owner, 20 Dec 2026), under the three service cards: Bronze, Silver, Gold, each with its price (HT, per month) and his own points
     if (svc && Object.keys(PLANS).length) {
       const pl = (svc.html.match(/<div class="tiers" id="accompagnement"[\s\S]*$/) || [""])[0];
@@ -483,7 +494,7 @@ function checkPage(L) {
     const nav = (body.match(/<nav\b[^>]*id="menu"[\s\S]*?<\/nav>/) || [""])[0], foot = (body.match(/<footer\b[\s\S]*?<\/footer>/) || [""])[0];
     const navLinks = [...nav.matchAll(/<a\b[^>]*>/g)].map((m) => parseAttrs(m[0]));
     check(navLinks.length === 6 && ["odoo", "web", "mobile"].every((id) => { const p = PAGES.find((x) => x.id === id); return p && navLinks.some((a) => a.href && resolveRef(rel, a.href).file === subPath(cfg, p, L.code).slice(1) + "index.html"); }) && ["#services", "#about"].every((h) => navLinks.some((a) => a.href === h)) && navLinks.some((a) => /\bnav__cta\b/.test(a.class || "") && a.href === "#contact"), `${tag} the header menu should lead to the Odoo, Websites and Mobile pages, to #services (prices) and #about, and end with the quote button (to #contact)`);
-    for (const id of ["odoo", "web", "mobile", "products", "contact", "legal"]) { const p = PAGES.find((x) => x.id === id); check(!!p && [...foot.matchAll(/<a\b[^>]*>/g)].some((m) => { const h = parseAttrs(m[0]).href; return h && resolveRef(rel, h).file === subPath(cfg, p, L.code).slice(1) + "index.html"; }), `${tag} the footer should link to the ${id} page`); }
+    for (const id of ["odoo", "web", "mobile", "efacture", "products", "contact", "legal"]) { const p = PAGES.find((x) => x.id === id); check(!!p && [...foot.matchAll(/<a\b[^>]*>/g)].some((m) => { const h = parseAttrs(m[0]).href; return h && resolveRef(rel, h).file === subPath(cfg, p, L.code).slice(1) + "index.html"; }), `${tag} the footer should link to the ${id} page`); }
     const hdrCta = [...body.slice(0, body.indexOf("</header>")).matchAll(/<a\b[^>]*>/g)].map((m) => parseAttrs(m[0])).filter((a) => /\bbtn-primary\b/.test(a.class || ""));
     check(hdrCta.length === 1 && hdrCta[0].href === "#contact", `${tag} the header holds one quote button, and it leads to #contact`);
     for (const a of ["about", "faq"]) check(new RegExp(`\\shref="#${a}"`).test(foot), `${tag} the footer should link to #${a}`);
@@ -839,7 +850,7 @@ function checkProduct(P, L) {
 // These rules keep what every page promises: a title, a description and the three languages that say the same, one h1, working links, no amount of money,
 // nothing invented, a way to write to us, and (per kind) the blocks and structured data the page is made of.
 const subSeen = { title: new Map(), desc: new Map() };
-const PAGE_IDS = ["odoo", "web", "mobile", "products", "contact", "legal"];
+const PAGE_IDS = ["odoo", "web", "mobile", "efacture", "products", "contact", "legal"];
 const pgOf = (id) => PAGES.find((p) => p && p.id === id);
 const subRel = (pg, code) => subPath(cfg, pg, code).slice(1) + "index.html";
 const homeRel = (L) => (L.path === "/" ? "index.html" : L.path.slice(1) + "index.html");
@@ -972,10 +983,11 @@ function checkSubpage(pg, L) {
   const hasContactBlock = ids.has("contact");
   check(navLinks.length === 6 && svcPages.every((p) => to(navLinks, subRel(p, L.code))) && ["services", "about"].every((h) => to(navLinks, homeRel(L), h)) && navLinks.some((a) => /\bnav__cta\b/.test(a.class || "") && (hasContactBlock ? a.href === "#contact" : resolveRef(rel, a.href || "").file === subRel(pgOf("contact"), L.code))), `${tag} the header menu should lead to the Odoo, Websites and Mobile pages, to #services and #about of the home page, and end with the quote button`);
   const own = navLinks.filter((a) => a["aria-current"] === "page").map((a) => resolveRef(rel, a.href || "").file);
-  check(pg.kind !== "service" ? own.length === 0 : own.length === 1 && own[0] === rel, `${tag} the menu should mark its own page with aria-current="page" (found ${own.join(", ") || "none"})`);
+  const inMenu = svcPages.includes(pg);   // the e-invoicing page (23 Dec 2026) is a service page that is not in the menu: nothing in the menu is marked there
+  check(!inMenu ? own.length === 0 : own.length === 1 && own[0] === rel, `${tag} ${inMenu ? `the menu should mark its own page with aria-current="page"` : "this page is not in the menu, so no menu link may carry aria-current=\"page\""} (found ${own.join(", ") || "none"})`);
   const hdrCta = [...body.slice(0, body.indexOf("</header>")).matchAll(/<a\b[^>]*>/g)].map((m) => parseAttrs(m[0])).filter((a) => /\bbtn-primary\b/.test(a.class || ""));
   check(hdrCta.length === 1 && (hasContactBlock ? hdrCta[0].href === "#contact" : resolveRef(rel, hdrCta[0].href || "").file === subRel(pgOf("contact"), L.code)), `${tag} the header holds one quote button, leading to the contact block of the page (or to the contact page)`);
-  check(svcPages.every((p) => to(footLinks, subRel(p, L.code))) && to(footLinks, homeRel(L), "about") && to(footLinks, homeRel(L), "faq") && to(footLinks, subRel(pgOf("contact"), L.code)) && to(footLinks, subRel(pgOf("legal"), L.code)), `${tag} the footer should link to the Odoo, Websites, Mobile, Products, Contact and Legal pages and to #about and #faq of the home page`);
+  check([...svcPages, pgOf("efacture")].every((p) => p && to(footLinks, subRel(p, L.code))) && to(footLinks, homeRel(L), "about") && to(footLinks, homeRel(L), "faq") && to(footLinks, subRel(pgOf("contact"), L.code)) && to(footLinks, subRel(pgOf("legal"), L.code)), `${tag} the footer should link to the Odoo, Websites, Mobile, E-invoicing, Contact and Legal pages and to #about and #faq of the home page`);
   const ghLinks = footLinks.filter((a) => /^https:\/\/github\.com/.test(a.href || "")).map((a) => a.href);
   check(PROFILES.github ? ghLinks.length === 1 && ghLinks[0] === PROFILES.github : ghLinks.length === 0, `${tag} the footer shows the GitHub link only when "profiles.github" is set`);
   const liLinks = footLinks.filter((a) => /^https:\/\/(www\.)?linkedin\.com/.test(a.href || "")).map((a) => a.href);
@@ -1022,7 +1034,7 @@ function checkSubpage(pg, L) {
   } else check(waLinks.length === 0, `${tag} no WhatsApp link without a number in src/site.json`);
 
   // nothing invented, no money, the founder's full name
-  const seenText = textOf(withoutCode(body)), money = strayAmount(decode(withoutCode(html)));
+  const seenText = textOf(withoutCode(body)), money = (pg.dict === EFA_DICT ? strayAmountOrFine : strayAmount)(decode(withoutCode(html)));
   check(!money, `${tag} the page states an amount that is not an approved price ("${money}"): only the starting prices of src/site.json "prices" may appear`);
   const invented = INVENTED.exec(seenText);
   check(!invented, `${tag} the page contains "${invented && invented[0]}": no rating, no count of users or downloads, no testimonial`);
@@ -1052,7 +1064,8 @@ function checkSubpage(pg, L) {
     (function walk(v) {
       if (Array.isArray(v)) return v.forEach(walk);
       if (v && typeof v === "object") { for (const [k, x] of Object.entries(v)) { if (PRICE_KEYS.test(k)) priced.push(k); walk(x); } return; }
-      if (typeof v === "string" && strayAmount(v)) amounts.push(strayAmount(v));
+      const stray = pg.dict === EFA_DICT ? strayAmountOrFine : strayAmount;
+      if (typeof v === "string" && stray(v)) amounts.push(stray(v));
     })(graph);
     check(priced.length === 0 && amounts.length === 0, `${tag} JSON-LD states a price key or an amount that is not an approved price (${[...new Set(priced)].join(", ") || amounts[0]})`);
     check(!graph.some((n) => types(n).some((t) => ["Review", "AggregateRating", "Offer", "AggregateOffer"].includes(t))), `${tag} JSON-LD must not contain a Review, a rating or an Offer`);
@@ -1100,7 +1113,8 @@ function checkSubpage(pg, L) {
       check(JSON.stringify(rows) === JSON.stringify(want), `${tag} #tunisie should list the ${TUNISIA.rows.length} rules (${pg.dict}.tn.r1..r${TUNISIA.rows.length}), each as a name and one sentence, in this order`);
       check(tn.includes(D[`${pg.dict}.tn.lead`].replace(/&/g, "&amp;")) || textOf(tn).includes(D[`${pg.dict}.tn.lead`]), `${tag} #tunisie should open with ${pg.dict}.tn.lead`);
       check(textOf(tn).includes(D[`${pg.dict}.tn.note`]), `${tag} #tunisie should end with the note ${pg.dict}.tn.note (the rules change: we confirm them with your accountant)`);
-      check(!amountIn(textOf(tn)) && !/(official|certified|officiel|certifi|رسمي|معتمد)/i.test(textOf(tn)), `${tag} #tunisie must not state an amount, nor claim to be official or certified`);
+      check(!amountIn(textOf(tn)) && !/(official|certified|officiel|certifi(?!cat)|رسمي|معتمد)/i.test(textOf(tn)), `${tag} #tunisie must not state an amount, nor claim to be official or certified (a signature certificate, "certificat", may be named)`);
+      if (pg.tnLink) { const tl = [...tn.matchAll(/<a\b[^>]*class="textlink"[^>]*>([\s\S]*?)<\/a>/g)]; check(tl.length === 1 && resolveRef(rel, parseAttrs(tl[0][0].match(/<a\b[^>]*>/)[0]).href || "").file === subRel(pgOf(pg.tnLink), L.code) && textOf(tl[0][1]) === D[`${pg.dict}.tn.link`], `${tag} #tunisie should end with one link to the ${pg.tnLink} page saying ${pg.dict}.tn.link ("tnLink" in src/site.json)`); }
       const jt = JARGON.exec(textOf(tn));
       check(!jt, `${tag} #tunisie uses the jargon word "${jt && jt[1]}": a manager reads it first. Say what it does instead`);
     }
@@ -1410,7 +1424,7 @@ if (check(has("site.webmanifest"), "site.webmanifest is missing")) {
   const text = (f) => (has(f) ? read(f) : "");
   for (const L of cfg.langs) {
     const D = DICT[L.code];
-    const hit = Object.entries(D).find(([, v]) => typeof v === "string" && strayAmount(v));
+    const hit = Object.entries(D).find(([k, v]) => typeof v === "string" && (EFA_DICT && k.startsWith(EFA_DICT + ".") ? strayAmountOrFine : strayAmount)(v));
     check(!hit, `src/i18n/${L.code}.json: "${hit && hit[0]}" states an amount that is not an approved price ("${hit && strayAmount(hit[1])}")`);
     for (const [k, ids] of Object.entries(NEEDS)) {
       const said = new Set(amountsIn(D[k] || "").map((a) => a.replace(/\D/g, "")));
@@ -1423,8 +1437,29 @@ if (check(has("site.webmanifest"), "site.webmanifest is missing")) {
     for (const k of ["svc.odoo.from", "faq.a1", "odoo.a1"]) check(/Odoo Community/.test(D[k] || "") && !NOLIC.test(D[k] || ""), `src/i18n/${L.code}.json: "${k}" gives the Odoo price: it must name Odoo Community and carry no "licence not included" line`);
   }
   for (const f of ["404.html", "llms.txt", "llms-full.txt", "site.webmanifest"].filter(has)) {
-    const found = strayAmount(decode(f.endsWith(".html") ? withoutCode(read(f)) : read(f)));
+    const found = (f === "llms-full.txt" ? strayAmountOrFine : strayAmount)(decode(f.endsWith(".html") ? withoutCode(read(f)) : read(f)));
     check(!found, `${f} states an amount that is not an approved price ("${found}")`);
+  }
+}
+
+// ---------- the e-invoicing page (owner, 23 Dec 2026): the law as it stood on the day it was checked ----------
+// Sources: finance laws 2025 (art. 71, the fines), 2026 (art. 53, service providers since 1 Jan 2026) and 2027 (art. 73, fines from 1 Jan 2028; the obligation stays), idaraty.tn, elfatoora.tn.
+// The page quotes the fines of src/site.json "efacture.fines", says the date the rules were checked, and a warning comes back after six months so that nobody forgets to check them again.
+{
+  const pg = PAGES.find((p) => p && p.id === "efacture"), F = EFA.fines || {};
+  if (check(!!pg && !!EFA_DICT, `src/site.json "pages" should hold the e-invoicing page ("id": "efacture")`)) {
+    check(JSON.stringify(Object.keys(F)) === JSON.stringify(["perPaperInvoiceMin", "perPaperInvoiceMax", "cap"]) && Object.values(F).every((n) => Number.isInteger(n) && n > 0) && F.perPaperInvoiceMin < F.perPaperInvoiceMax && F.perPaperInvoiceMax < F.cap && /^\d{4}-\d{2}-\d{2}$/.test(EFA.checked || "") && /^\d{4}-\d{2}-\d{2}$/.test(EFA.finesFrom || "") && Array.isArray(EFA.sources) && EFA.sources.length > 0, `src/site.json "efacture" needs "checked" (YYYY-MM-DD), "fines" (perPaperInvoiceMin, perPaperInvoiceMax, cap: whole numbers of DT), "finesFrom" (YYYY-MM-DD) and "sources"`);
+    const age = (Date.now() - Date.parse(EFA.checked)) / 864e5;
+    check(!(age > 183), `the e-invoicing rules were checked on ${EFA.checked}, more than six months ago: check them again (finance law, El Fatoora), then update the page and "efacture.checked" in src/site.json`, "warn");
+    const [y, m, d] = String(EFA.checked || "").split("-").map(Number), fromYear = String(EFA.finesFrom || "").slice(0, 4);
+    const MONTHS = { fr: ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"], en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], ar: ["جانفي", "فيفري", "مارس", "أفريل", "ماي", "جوان", "جويلية", "أوت", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"] };
+    for (const L of cfg.langs) {
+      const D = DICT[L.code], plain = (k) => String(D[k] || "").replace(/(\d)[\s\u00a0\u202f,.](?=\d{3}(?!\d))/g, "$1");   // "50 000" and "50,000" read as 50000
+      for (const k of [`${EFA_DICT}.g2.p`, `${EFA_DICT}.a3`]) check(Object.values(F).every((n) => new RegExp(`(?<!\\d)${n}(?!\\d)`).test(plain(k))) && plain(k).includes(fromYear), `src/i18n/${L.code}.json: "${k}" should state the fines of src/site.json "efacture.fines" (${Object.values(F).join(", ")} DT) and the year they start (${fromYear})`);
+      check(plain(`${EFA_DICT}.tn.r5.p`).includes(fromYear), `src/i18n/${L.code}.json: "${EFA_DICT}.tn.r5.p" should say the year the fines start (${fromYear})`);
+      const note = String(D[`${EFA_DICT}.tn.note`] || "");
+      check(!MONTHS[L.code] || (new RegExp(`(?<!\\d)${d}(?!\\d)`).test(note) && note.includes(String(y)) && note.includes(MONTHS[L.code][m - 1])), `src/i18n/${L.code}.json: "${EFA_DICT}.tn.note" should say the day the rules were checked (${EFA.checked}, src/site.json "efacture.checked")`);
+    }
   }
 }
 

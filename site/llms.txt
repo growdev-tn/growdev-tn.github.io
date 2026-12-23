@@ -41,6 +41,9 @@
 
 ## More pages
 
+- [E-invoicing](https://growdev.tn/en/facture-electronique/): Service providers: El Fatoora e-invoicing has been mandatory in Tunisia since 2026. GrowDev checks whether it applies to you and gets you ready.
+- [Facture électronique (Français)](https://growdev.tn/facture-electronique/): Prestataires de services : la facture électronique El Fatoora est obligatoire en Tunisie depuis 2026. GrowDev vérifie votre cas et prépare votre passage.
+- [الفاتورة الإلكترونية (العربية)](https://growdev.tn/ar/facture-electronique/): مسدو الخدمات: الفاتورة الإلكترونية عبر El Fatoora إلزامية في تونس منذ 2026. تتحقق GrowDev من وضعيتك وتهيّئ انتقالك إليها.
 - [Products](https://growdev.tn/en/products/): The software GrowDev builds in Tunisia, including Planifixator, the focus and movement-break timer for Windows 11, with no account needed.
 - [Produits (Français)](https://growdev.tn/products/): Les logiciels créés par GrowDev en Tunisie, dont Planifixator, le minuteur de concentration et de pauses mouvement pour Windows 11, sans compte.
 - [المنتجات (العربية)](https://growdev.tn/ar/products/): برامج صنعتها GrowDev في تونس، منها Planifixator، مؤقّت التركيز واستراحات الحركة لنظام Windows 11، دون حساب.

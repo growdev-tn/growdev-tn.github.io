@@ -61,7 +61,7 @@ const PAGE_TEMPLATES = Object.fromEntries(KINDS.map((kind) => {
   if (!fs.existsSync(f)) { fail(`src/${kind}.template.html does not exist`); return [kind, ""]; }
   return [kind, withPartials(fs.readFileSync(f, "utf8"), { brandKey: "brand.home" })];
 }));
-const MOCK_NAMES = ["mockShop", "mockOdoo", "mockStock", "mockTrack", "mockPhone"];
+const MOCK_NAMES = ["mockShop", "mockOdoo", "mockStock", "mockTrack", "mockPhone", "mockEinv"];
 const HAS_CONTACT_BLOCK = ["service", "products", "contact"];   // these pages carry a #contact block themselves; the others send the visitor to the contact page
 
 // Asset versions. GitHub Pages lets a browser keep a stylesheet or a script for about ten minutes without asking again, and nothing in
@@ -211,6 +211,7 @@ function navVals(L, from, current, parent) {
     odooHref: to("odoo"), odooAttr: attr("odoo"),
     webHref: to("web"), webAttr: attr("web"),
     mobHref: to("mobile"), mobAttr: attr("mobile"),
+    efaHref: to("efacture"),   // the e-invoicing page (23 Dec 2026): in the footer, on the home page (#services) and under the Tunisian rules of the Odoo page; not in the menu
     productsHref: to("products"), productsAttr: attr("products"),
     contactPageHref: to("contact"), contactHref: to("contact"), legalHref: to("legal")
   };
@@ -284,7 +285,8 @@ function mocks(tr) {
     mockShop: `<div class="mock mock--shop"><div class="mock__bar"><span class="mock__dots"><i></i><i></i><i></i></span><span class="mock__title">${t("mock.shop")}</span></div><div class="mock__body">${item}${item}<div class="mock__sum"><span>${t("mock.cart")}</span><b>${t("mock.items")}</b></div><span class="mock__btn">${t("mock.order")}</span></div></div>`,
     mockOdoo: `<div class="mock mock--odoo"><div class="mock__bar"><span class="mock__brand" dir="ltr">Odoo</span><span class="mock__title">${t("mock.sale")}</span><span class="pill">${t("mock.confirmed")}</span></div><div class="mock__body">${line}${line}${line}</div></div>`,
     mockStock: `<div class="mock mock--stock"><div class="tile"><span class="tile__k">${t("mock.stock")}</span><span class="bars"><i style="--h:84%"></i><i style="--h:62%"></i><i style="--h:38%"></i></span></div><div class="tile"><span class="tile__k">${t("mock.invoice")}</span><span class="pill pill--ok">${check}${t("mock.ready")}</span><span class="sk sk--l"></span><span class="sk sk--s"></span></div></div>`,
-    mockTrack: `<div class="mock mock--phone"><div class="phone"><span class="phone__bar"></span><span class="phone__brand" dir="ltr">Odoo</span><ol class="track"><li class="is-done"><i>${check}</i>${t("mock.received")}</li><li class="is-done"><i>${check}</i>${t("mock.prepared")}</li><li class="is-now"><i></i>${t("mock.shipped")}</li></ol></div></div>`
+    mockTrack: `<div class="mock mock--phone"><div class="phone"><span class="phone__bar"></span><span class="phone__brand" dir="ltr">Odoo</span><ol class="track"><li class="is-done"><i>${check}</i>${t("mock.received")}</li><li class="is-done"><i>${check}</i>${t("mock.prepared")}</li><li class="is-now"><i></i>${t("mock.shipped")}</li></ol></div></div>`,
+    mockEinv: `<div class="mock mock--einv"><div class="mock__bar"><span class="mock__brand" dir="ltr">El Fatoora</span><span class="mock__title">${t("mock.invoice")}</span><span class="pill">${check}${t("mock.signed")}</span></div><div class="mock__body"><span class="einv"><span class="einv__qr"></span><span class="sk-col"><span class="einv__k">${t("mock.ref")}</span><span class="sk sk--l"></span><span class="sk sk--s"></span></span></span></div></div>`
   };
 }
 
@@ -381,7 +383,7 @@ checkProductConfig();
 
 function checkPagesConfig() {
   const ids = new Set(), folders = new Set([...PRODUCTS.map((P) => P.slug), ...cfg.langs.map((l) => l.path.replace(/\//g, "")).filter(Boolean), "assets"]);
-  for (const id of ["odoo", "web", "mobile", "products", "contact", "legal"]) if (!PAGES.some((p) => p && p.id === id)) fail(`src/site.json "pages" must list the page "${id}": the menu, the footer and the home page link to it`);
+  for (const id of ["odoo", "web", "mobile", "efacture", "products", "contact", "legal"]) if (!PAGES.some((p) => p && p.id === id)) fail(`src/site.json "pages" must list the page "${id}": the menu, the footer and the home page link to it`);
   PAGES.forEach((pg, i) => {
     const where = `src/site.json pages[${i}]${pg && pg.id ? ` ("${pg.id}")` : ""}`;
     if (!pg || !/^[a-z][a-z0-9-]*$/.test(pg.id || "")) return fail(`${where}: "id" must be lowercase letters, digits and hyphens`);
@@ -399,6 +401,8 @@ function checkPagesConfig() {
       if (!pg.reel && (!Array.isArray(pg.stage) || pg.stage.length !== 2 || pg.stage.some((m) => !MOCK_NAMES.includes(m)))) fail(`${where}: "stage" must name two of ${MOCK_NAMES.join(", ")} (a service page without a "reel" shows this drawing in its first screen)`);
       if (pg.reel && pg.stage !== undefined) fail(`${where}: a page with a "reel" has no "stage" drawing (the film is its picture): remove "stage"`);
       if (pg.xLink !== "contact" && !PAGES.some((p) => p && p.id === pg.xLink)) fail(`${where}: "xLink" must be "contact" or the id of another page`);
+      // "tnLink": the Tunisian rules end with a link to another page (the Odoo page links to the e-invoicing page), saying <dict>.tn.link
+      if (pg.tnLink !== undefined && (!pg.tunisia || pg.tnLink === pg.id || !PAGES.some((p) => p && p.id === pg.tnLink) || !(`${pg.dict}.tn.link` in D.fr))) fail(`${where}: "tnLink" needs "tunisia": true, the id of another page and the key "${pg.dict}.tn.link"`);
     }
     if (pg.tunisia !== undefined) {
       if (pg.tunisia !== true || pg.kind !== "service") fail(`${where}: "tunisia" can only be true, and only on a service page (it adds the section #tunisie)`);
@@ -414,7 +418,7 @@ checkPagesConfig();
 // A page with "tunisia": true in src/site.json (the Odoo page) carries a section #tunisie between "What we set up" and "How a project goes": the rules a manager asks about first
 // (VAT, stamp duty, withholding tax, retention money, e-invoicing) as a list of rows, with a note that the rules change. The words live in the dictionaries under "<page dict>.tn.".
 // It reuses the "facts" list of the legal page and the muted small text of ".phero__free": no new style. No amount, no claim of certification or of a partnership.
-function tunisiaSection(pg, tr) {
+function tunisiaSection(pg, tr, linkHref) {
   const t = (x) => esc(tr(`${pg.dict}.tn.${x}`));
   const rows = TUNISIA.rows.map((n) => `<div><dt>${t(`r${n}.t`)}</dt><dd>${t(`r${n}.p`)}</dd></div>`).join("\n        ");
   return `<section class="section" id="tunisie" aria-labelledby="tn-title">
@@ -428,7 +432,8 @@ function tunisiaSection(pg, tr) {
         ${rows}
       </dl>
     </div>
-    <p class="phero__free" data-reveal>${t("note")}</p>
+    <p class="phero__free" data-reveal>${t("note")}</p>${pg.tnLink ? `
+    <a class="textlink" href="${linkHref}">${t("link")}<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>` : ""}
   </div>
 </section>
 
@@ -690,7 +695,7 @@ function renderPage(pg, L) {
     stageA, stageB, pheroMedia, pheroSolo: pg.kind === "service" && reel ? " phero__grid--solo" : "", xHref: xTo, productCards, factWa, legalRows,
     headExtra: reel ? `\n<link rel="stylesheet" href="${base}assets/css/reel.css">` : "",
     reelSection: reel ? reelSection(pg, reel, L, tr, base) : "",
-    tunisiaSection: pg.tunisia ? tunisiaSection(pg, tr) : "",
+    tunisiaSection: pg.tunisia ? tunisiaSection(pg, tr, pg.tnLink ? relPath(here, subPath(cfg, pageOf(pg.tnLink), L.code)) : "") : "",
     reelScript: reel ? `<script src="${base}assets/js/reel.js"></script>\n` : "",
     jsonld: JSON.stringify(pageJsonLd(cfg, D, L.code, pg, { ogImage, lastmod: LASTMOD, tr })).replace(/</g, "\\u003c")
   };

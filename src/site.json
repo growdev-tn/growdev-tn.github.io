@@ -30,9 +30,10 @@
     { "id": "nutrichem", "client": "Nutrichem", "points": 2, "confirmed": true }
   ],
   "pages": [
-    { "id": "odoo", "folder": "odoo", "kind": "service", "dict": "odoo", "xid": "diagnostic", "xLink": "contact", "reel": "odoo", "tunisia": true },
+    { "id": "odoo", "folder": "odoo", "kind": "service", "dict": "odoo", "xid": "diagnostic", "xLink": "contact", "reel": "odoo", "tunisia": true, "tnLink": "efacture" },
     { "id": "web", "folder": "websites", "kind": "service", "dict": "web", "xid": "liaison-odoo", "xLink": "odoo", "reel": "web" },
     { "id": "mobile", "folder": "mobile", "kind": "service", "dict": "mob", "xid": "ecotrack", "xLink": "contact", "reel": "mobile" },
+    { "id": "efacture", "folder": "facture-electronique", "kind": "service", "dict": "efa", "xid": "portail", "xLink": "contact", "stage": ["mockOdoo", "mockEinv"], "tunisia": true },
     { "id": "products", "folder": "products", "kind": "products", "dict": "products" },
     { "id": "contact", "folder": "contact", "kind": "contact", "dict": "cpage" },
     { "id": "legal", "folder": "legal", "kind": "legal", "dict": "legal" }
@@ -86,6 +87,17 @@
   },
   "legal": { "registration": "", "taxId": "", "address": "" },
   "prices": { "approved": "2026-12-18", "currency": "DT", "tax": "HT", "from": { "site": 1000, "shop": 2500, "mobile": 4000, "odoo": 6000 }, "plans": { "bronze": 300, "silver": 500, "gold": 800 }, "plansPer": "month", "plansApproved": "2026-12-20" },
+  "efacture": {
+    "checked": "2026-12-23",
+    "fines": { "perPaperInvoiceMin": 100, "perPaperInvoiceMax": 500, "cap": 50000 },
+    "finesFrom": "2028-01-01",
+    "sources": [
+      "Loi de finances 2026 (loi n° 2025-17 du 12 décembre 2025), article 53 : prestataires de services soumis depuis le 1er janvier 2026",
+      "Loi de finances 2025, article 71 : amende de 100 à 500 DT par facture papier, plafond 50 000 DT",
+      "Loi de finances 2027 (loi n° 2026-22 du 10 décembre 2026), article 73 : amendes reportées au 1er janvier 2028, obligation maintenue",
+      "https://www.idaraty.tn (procédures facture électronique et adhésion), https://www.elfatoora.tn"
+    ]
+  },
   "products": [
     {
       "id": "planifixator",
