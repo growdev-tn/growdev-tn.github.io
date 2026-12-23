@@ -53,9 +53,6 @@
 - [E-invoicing](https://growdev.tn/en/facture-electronique/): El Fatoora e-invoicing in Tunisia: TTN enrolment, signature certificate, TEIF format, Odoo or the portal. GrowDev checks your case and gets you ready.
 - [Facture électronique (Français)](https://growdev.tn/facture-electronique/): Facture électronique El Fatoora en Tunisie : adhésion TTN, certificat de signature, format TEIF, Odoo ou portail. GrowDev vérifie votre cas et vous prépare.
 - [الفاتورة الإلكترونية (العربية)](https://growdev.tn/ar/facture-electronique/): الفاتورة الإلكترونية في تونس عبر El Fatoora: الانخراط لدى TTN وشهادة الإمضاء وصيغة TEIF وOdoo أو البوابة. تتحقق GrowDev من وضعيتك وتهيّئك.
-- [E-invoice trial](https://growdev.tn/en/essai-facture-electronique/): Turn a PDF invoice into a TEIF file, the e-invoice format used in Tunisia. The trial runs in your browser: your invoice is not sent anywhere.
-- [Essai e-facture (Français)](https://growdev.tn/essai-facture-electronique/): Transformez une facture PDF en fichier TEIF, le format de la facture électronique en Tunisie. L’essai se fait dans votre navigateur : rien n’est envoyé.
-- [تجربة الفاتورة الإلكترونية (العربية)](https://growdev.tn/ar/essai-facture-electronique/): حوّل فاتورة PDF إلى ملف TEIF، صيغة الفاتورة الإلكترونية في تونس. تجري التجربة داخل متصفحك، ولا تُرسَل فاتورتك إلى أي جهة.
 - [Products](https://growdev.tn/en/products/): The software GrowDev builds in Tunisia, including Planifixator, the focus and movement-break timer for Windows 11, with no account needed.
 - [Produits (Français)](https://growdev.tn/products/): Les logiciels créés par GrowDev en Tunisie, dont Planifixator, le minuteur de concentration et de pauses mouvement pour Windows 11, sans compte.
 - [المنتجات (العربية)](https://growdev.tn/ar/products/): برامج صنعتها GrowDev في تونس، منها Planifixator، مؤقّت التركيز واستراحات الحركة لنظام Windows 11، دون حساب.

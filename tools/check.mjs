@@ -9,7 +9,7 @@ import zlib from "node:zlib";
 import crypto from "node:crypto";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
-import { FAQ_COUNT, SERVICES, PROMISES, STORY, PLAN, shownClients, PRODUCT, productPath, productUrl, pageUrl, AI_SEARCH, AI_TRAINING, pagesOf, subPath, subUrl, SERVICE, TOOL, TUNISIA, crumbKey, serviceNameKey } from "./seo.mjs";
+import { FAQ_COUNT, SERVICES, PROMISES, STORY, PLAN, shownClients, PRODUCT, productPath, productUrl, pageUrl, AI_SEARCH, AI_TRAINING, pagesOf, subPath, subUrl, SERVICE, TUNISIA, crumbKey, serviceNameKey } from "./seo.mjs";
 import { imageSize } from "./imgsize.mjs";
 import { analyticsProblems, analyticsOf, analyticsAttrs, analyticsTextProblems, applyAnalyticsTexts, EVENT_NAMES } from "./analytics.mjs";
 import heroText from "./hero-text.cjs";   // the words of a page's first screen: the same reader as tools/make-og.cjs, which writes them on the share image
@@ -400,8 +400,6 @@ function checkPage(L) {
     if (svc) {
       const band = (svc.html.match(/<div class="efa-band"[\s\S]*?<\/a>\s*<\/div>/) || [""])[0], efaPg = PAGES.find((p) => p.id === "efacture"), bb = parseAttrs((band.match(/<a\b[^>]*>/) || [""])[0]);
       check(!!band && !!efaPg && svc.html.indexOf(band) > svc.html.lastIndexOf('class="svc"') && (svc.html.indexOf('class="tiers"') < 0 || svc.html.indexOf(band) < svc.html.indexOf('class="tiers"')) && resolveRef(rel, bb.href || "").file === subPath(cfg, efaPg, L.code).slice(1) + "index.html" && textOf(band).includes(D["svc.efacture.cta"]) && !amountIn(textOf(band)), `${tag} #services should show the e-invoicing band (<div class="efa-band">) under the three cards and before the plans, with no amount and one button to the e-invoicing page saying svc.efacture.cta`);
-      const essPg = PAGES.find((p) => p.kind === "tool"), tb = parseAttrs((band.match(/<a\b[^>]*>/g) || [])[1] || "");
-      check((band.match(/<a\b/g) || []).length === (essPg ? 2 : 1) && (!essPg || (resolveRef(rel, tb.href || "").file === subPath(cfg, essPg, L.code).slice(1) + "index.html" && textOf(band).includes(D["svc.efacture.try"]))), `${tag} the e-invoicing band should have a second button to the trial page saying svc.efacture.try`);
     }
     // 2a. the monthly Odoo support plans (owner, 20 Dec 2026), under the three service cards: Bronze, Silver, Gold, each with its price (HT, per month) and his own points
     if (svc && Object.keys(PLANS).length) {
@@ -848,15 +846,15 @@ function checkProduct(P, L) {
 }
 
 // ---------- the other pages: Odoo, Websites, Products, Contact, Legal ----------
-// Each entry of "pages" in src/site.json has one page per language (tools/build.mjs, src/service|tool|products|contact|legal.template.html). The kind decides the template and the structured data.
+// Each entry of "pages" in src/site.json has one page per language (tools/build.mjs, src/service|products|contact|legal.template.html). The kind decides the template and the structured data.
 // These rules keep what every page promises: a title, a description and the three languages that say the same, one h1, working links, no amount of money,
 // nothing invented, a way to write to us, and (per kind) the blocks and structured data the page is made of.
 const subSeen = { title: new Map(), desc: new Map() };
-const PAGE_IDS = ["odoo", "web", "mobile", "wordpress", "transformation", "prixodoo", "efacture", "essai", "products", "contact", "legal"];
+const PAGE_IDS = ["odoo", "web", "mobile", "wordpress", "transformation", "prixodoo", "efacture", "products", "contact", "legal"];
 const pgOf = (id) => PAGES.find((p) => p && p.id === id);
 const subRel = (pg, code) => subPath(cfg, pg, code).slice(1) + "index.html";
 const homeRel = (L) => (L.path === "/" ? "index.html" : L.path.slice(1) + "index.html");
-const SECTIONS = { service: (pg) => [...(pg.reel ? ["ecosysteme"] : []), "gains", "contenu", ...(pg.tunisia ? ["tunisie"] : []), "comment", pg.xid, "faq", "contact"], tool: () => ["outil", "suite", "faq", "contact"], products: () => ["catalogue", "sur-mesure", "contact"], contact: () => ["contact", "infos", "suite"], legal: () => ["mentions"] };
+const SECTIONS = { service: (pg) => [...(pg.reel ? ["ecosysteme"] : []), "gains", "contenu", ...(pg.tunisia ? ["tunisie"] : []), "comment", pg.xid, "faq", "contact"], products: () => ["catalogue", "sur-mesure", "contact"], contact: () => ["contact", "infos", "suite"], legal: () => ["mentions"] };
 
 // ---------- the animated overview ("reel") of a page: the words it needs, and the markup the build writes ----------
 // "reels" in src/site.json holds the data (modules, where each sits, which are highlighted); the words are in the dictionaries under "<dict>.reel." and "reel.".
@@ -1020,13 +1018,11 @@ function checkSubpage(pg, L) {
   }
   for (const m of body.matchAll(/<img\b[^>]*>/g)) { const a = parseAttrs(m[0]); check("alt" in a && a.width && a.height, `${tag} <img> needs alt, width and height: ${m[0].slice(0, 80)}`); }
   const scripts = [...html.matchAll(/<script\b[^>]*\ssrc="([^"]+)"/g)].filter((m) => !(ANALYTICS && m[1] === ANALYTICS.src)).map((m) => m[1].split("?")[0].split("/").pop());   // the statistics script is checked in checkAnalytics()
-  const wantScripts = ["boot.js", `dict-${L.code}.js`, "i18n.js", "ui.js", "theme.js", ...(pg.reel ? ["reel.js"] : []), ...(pg.kind === "tool" ? ["teif.js", "essai.js"] : []), "main.js"];
-  check(JSON.stringify(scripts) === JSON.stringify(wantScripts), `${tag} scripts should be ${wantScripts.join(", ")} in this order (found ${scripts.join(", ")}). reel.js belongs to the page with an animated overview ("reel" in src/site.json) and to no other, teif.js and essai.js to the trial e-invoice`);
-  const sheets = links.filter((a) => a.rel === "stylesheet").map((a) => (a.href || "").split("?")[0].split("/").pop()), wantSheets = ["styles.css", ...(pg.reel ? ["reel.css"] : []), ...(pg.kind === "tool" ? ["essai.css"] : [])];
-  check(JSON.stringify(sheets) === JSON.stringify(wantSheets), `${tag} stylesheets should be ${wantSheets.join(", ")} in this order (found ${sheets.join(", ")}). reel.css belongs to the page with an animated overview and to no other, essai.css to the trial e-invoice`);
-  // one page has fields, the trial e-invoice (owner, 23 Dec 2026), and none of them can leave the browser: no <form>, no name, no address to send to
-  if (pg.kind === "tool") check(!/<form\b|<textarea\b|\s(?:form)?action=/.test(body) && ![...body.matchAll(/<(?:input|select|button)\b[^>]*>/g)].some((m) => "name" in parseAttrs(m[0])) && [...body.matchAll(/<button\b[^>]*>/g)].every((m) => parseAttrs(m[0]).type === "button"), `${tag} the fields of the trial must stay fields of this page only: no <form>, no name attribute, no address to send to, and every button of type "button"`);
-  else check(!/<form\b|<input\b|<textarea\b|<select\b/.test(body), `${tag} the page has no form: visitors write by WhatsApp or e-mail`);
+  const wantScripts = ["boot.js", `dict-${L.code}.js`, "i18n.js", "ui.js", "theme.js", ...(pg.reel ? ["reel.js"] : []), "main.js"];
+  check(JSON.stringify(scripts) === JSON.stringify(wantScripts), `${tag} scripts should be ${wantScripts.join(", ")} in this order (found ${scripts.join(", ")}). reel.js belongs to the page with an animated overview ("reel" in src/site.json) and to no other`);
+  const sheets = links.filter((a) => a.rel === "stylesheet").map((a) => (a.href || "").split("?")[0].split("/").pop()), wantSheets = ["styles.css", ...(pg.reel ? ["reel.css"] : [])];
+  check(JSON.stringify(sheets) === JSON.stringify(wantSheets), `${tag} stylesheets should be ${wantSheets.join(", ")} in this order (found ${sheets.join(", ")}). reel.css belongs to the page with an animated overview and to no other`);
+  check(!/<form\b|<input\b|<textarea\b|<select\b/.test(body), `${tag} the page has no form: visitors write by WhatsApp or e-mail`);
 
   // WhatsApp and e-mail: one number, one address, a message that starts the conversation with the four lines to fill in
   const waLinks = [...body.matchAll(/\shref="(https:\/\/wa\.me\/[^"]+)"/g)].map((m) => m[1]);
@@ -1074,24 +1070,18 @@ function checkSubpage(pg, L) {
     check(priced.length === 0 && amounts.length === 0, `${tag} JSON-LD states a price key or an amount that is not an approved price (${[...new Set(priced)].join(", ") || amounts[0]})`);
     check(!graph.some((n) => types(n).some((t) => ["Review", "AggregateRating", "Offer", "AggregateOffer"].includes(t))), `${tag} JSON-LD must not contain a Review, a rating or an Offer`);
 
-    if (pg.kind === "tool") {
-      const wa = byType("WebApplication");
-      check(wa.length === 1 && wa[0].url === url && wa[0].provider && wa[0].provider["@id"] === origin + "/#organization" && wp.mainEntity && wp.mainEntity["@id"] === wa[0]["@id"], `${tag} JSON-LD should describe one WebApplication, the trial tool, at this page's address and provided by the organization`);
-    }
     if (pg.kind === "service") {
       const sv = byType("Service");
       check(sv.length === 1 && sv[0].url === url && sv[0].provider && sv[0].provider["@id"] === origin + "/#organization", `${tag} JSON-LD should describe one Service, pointing to this page (${url}) and provided by the organization`);
-    }
-    if (pg.kind === "service" || pg.kind === "tool") {
-      const faq = byType("FAQPage")[0], want = pg.kind === "tool" ? TOOL.faq : SERVICE.faq;
+      const faq = byType("FAQPage")[0];
       const visible = [...main.matchAll(/<details class="qa"[^>]*>\s*<summary>\s*<h3[^>]*>([\s\S]*?)<\/h3>\s*<\/summary>\s*<div class="qa__a">([\s\S]*?)<\/div>\s*<\/details>/g)].map((m) => ({ q: textOf(m[1]), a: textOf(m[2]) }));
-      check(visible.length === want, `${tag} expected ${want} visible FAQ items, found ${visible.length}`);
+      check(visible.length === SERVICE.faq, `${tag} expected ${SERVICE.faq} visible FAQ items, found ${visible.length}`);
       if (check(faq && faq.mainEntity && faq.mainEntity.length === visible.length, `${tag} FAQPage should list the same ${visible.length} questions as the page`)) faq.mainEntity.forEach((q, i) => {
         check(flat(q.name) === visible[i].q && flat(q.acceptedAnswer.text) === visible[i].a && !/<[a-z]/i.test(q.acceptedAnswer.text), `${tag} FAQ item ${i + 1} differs between the page and the JSON-LD`);
       });
       check(visible.every((v) => /[?؟]$/.test(v.q)), `${tag} every FAQ heading should be a question (ends with ? or ؟)`);
       visible.forEach((v, i) => { const lead = (v.a.match(/^.+?[.!?؟](\s|$)/) || [v.a])[0].trim(); check(lead.split(/\s+/).length >= 5, `${tag} FAQ answer ${i + 1} should open with a sentence that answers on its own, not "${lead}"`); });
-      check(visible.some((v) => /^.+?[.!?؟]/.test(v.a)) && flat(visible[0].a).length > 60, `${tag} FAQ 1 needs a full answer`);
+      check(visible.some((v) => /^.+?[.!?؟]/.test(v.a)) && flat(visible[0].a).length > 60, `${tag} FAQ 1 (the price) needs a full answer`);
     }
     if (pg.kind === "products") {
       const il = byType("ItemList")[0];
@@ -1145,11 +1135,6 @@ function checkSubpage(pg, L) {
     const fin = main.slice(at("contact"));
     check(/<h2\b/.test(fin) && /\bbtn-primary\b/.test(fin) && /\shref="mailto:/.test(fin) && (cfg.whatsapp ? /\shref="https:\/\/wa\.me\//.test(fin) : true), `${tag} the last call needs a title, the WhatsApp button (when a number is set) and the e-mail button`);
   }
-  if (pg.kind === "tool") checkTool(tag, pg, L, D, { rel, main, html, at });
-  // the band that leads to the trial ("tryLink" in src/site.json, the e-invoicing page): right under the first screen
-  const tryBand = (main.match(/<div class="efa-band"[\s\S]*?<\/a>\s*<\/div>/) || [""])[0];
-  if (pg.tryLink) check(resolveRef(rel, parseAttrs((tryBand.match(/<a\b[^>]*>/) || [""])[0]).href || "").file === subRel(pgOf(pg.tryLink), L.code) && ["t", "p", "cta"].every((x) => textOf(tryBand).includes(D[`${pg.dict}.try.${x}`])) && main.indexOf(tryBand) < at(order[0]), `${tag} the band to the trial page ("tryLink" in src/site.json) should come right after the first screen, with ${pg.dict}.try.t, .p and .cta, and lead to the ${L.code} page`);
-  else check(!tryBand, `${tag} carries a band (.efa-band) but no "tryLink" in src/site.json`);
   if (pg.kind === "products") {
     const cat = main.slice(at("catalogue"), at("sur-mesure"));
     const cards = [...cat.matchAll(/<article\b[^>]*class="pcard"[\s\S]*?<\/article>/g)].map((m) => m[0]);
@@ -1191,67 +1176,18 @@ function checkSubpage(pg, L) {
   const row = { code: `${L.code}/${pg.id}`.slice(0, 12), rel, htmlGz: gzKB(Buffer.from(html)), cssGz: gzKB(Buffer.concat(loadedCss.map((f) => fs.readFileSync(f)))), jsGz: gzKB(Buffer.concat(loadedJs.map((f) => fs.readFileSync(f)))), scripts: scripts.length, title: title.length, desc: desc.length };
   check(row.htmlGz <= BUDGET.htmlKB, `${tag} HTML is ${kb(row.htmlGz)} gzipped (budget ${BUDGET.htmlKB} KB)`);
   check(row.cssGz <= BUDGET.cssKB, `${tag} CSS is ${kb(row.cssGz)} gzipped (budget ${BUDGET.cssKB} KB)`);
-  check(row.jsGz <= BUDGET.jsKB, `${tag} JavaScript is ${kb(row.jsGz)} gzipped (budget ${BUDGET.jsKB} KB)`);   // pdf.js is not counted: the trial page downloads it only when a visitor picks a PDF
+  check(row.jsGz <= BUDGET.jsKB, `${tag} JavaScript is ${kb(row.jsGz)} gzipped (budget ${BUDGET.jsKB} KB)`);
   pages.push(row);
 }
 
-// ---------- the trial e-invoice ("kind": "tool", /essai-facture-electronique/) ----------
-// A visitor turns a PDF invoice into a TEIF file in the browser (assets/js/teif.js reads and writes, assets/js/essai.js runs the page, pdf.js opens the PDF). What must never break:
-// nothing leaves the device, the page says that the file is a trial (unsigned, not registered, no legal value), and every sentence a script shows is in the page.
-const PDFJS = "assets/vendor/pdfjs/";
-const SAID = { js: (f) => (has("assets/js/" + f) ? read("assets/js/" + f) : "") };
-function checkTool(tag, pg, L, D, { rel, main, html, at }) {
-  const T = (k) => D[`${pg.dict}.${k}`], tool = main.slice(at("outil"), at("suite")), box = parseAttrs((tool.match(/<div class="ess"[^>]*>/) || [""])[0]), seen = textOf(tool);
-  check(PAGES.some((p) => p && p.id === "efacture" && p.tryLink === pg.id), `src/site.json: the e-invoicing page should lead to the trial ("tryLink": "${pg.id}"): it is the page people find first`);
-  // the files the script asks for: this site only, with their version, and the folder of the picture decoders
-  for (const [k, file] of [["data-pdfjs", PDFJS + "pdf.js"], ["data-worker", PDFJS + "pdf.worker.js"], ["data-sample", "assets/efacture/exemple.pdf"]]) {
-    const r = resolveRef(rel, box[k] || "");
-    if (check(r.file === file && has(file), `${tag} ${k} of the trial tool should be ${file} on this site (found ${box[k] || "nothing"})`)) check((/\?v=([0-9a-f]{8})$/.exec(box[k]) || [])[1] === sha8(file), `${tag} ${k} carries an old version. Run node tools/build.mjs`);
-  }
-  check(resolveRef(rel, (box["data-codecs"] || "") + "jbig2_nowasm_fallback.js").file === PDFJS + "jbig2_nowasm_fallback.js", `${tag} data-codecs of the trial tool should be the folder ${PDFJS}`);
-  // what the page must say, in the first screen, beside the button, on the result and inside the file
-  check(textOf(main.slice(0, at("outil"))).includes(T("k1")) && textOf(main.slice(0, at("outil"))).includes(T("k3")) && seen.includes(T("drop.privacy")), `${tag} the page must say, before a file is chosen, that the invoice stays on the device (${pg.dict}.k1, ${pg.dict}.drop.privacy) and that the trial has no legal value (${pg.dict}.k3)`);
-  const done = tool.slice(tool.indexOf('data-part="done"'));
-  check([T("r.note"), T("r.badge"), T("r.c3"), T("r.c4")].every((x) => x && textOf(done).includes(x)), `${tag} the result must carry the notice (${pg.dict}.r.note), the badge and the two steps that remain (signature, El Fatoora)`);
-  const NOT = { fr: [/ni signé/i, /ne remplace pas/i], en: [/neither signed nor registered/i, /does not replace/i], ar: [/غير مُمضى/, /لا يعوّض/] }[L.code] || [];
-  check(NOT.every((re) => re.test(T("r.note") || "")) && /TEIF|El Fatoora|Tunisie TradeNet/.test(T("r.file") || "") && /ESSAI|TRIAL|تجربة/.test(T("r.file") || ""), `src/i18n/${L.code}.json: "${pg.dict}.r.note" must say that the file is not signed, not registered and does not replace an e-invoice; "${pg.dict}.r.file", written inside the file, must say it is a trial`);
-  const hero = main.slice(0, at("outil"));
-  check(/<div class="phero__media ess-art">\s*<figure class="stage"[^>]*aria-labelledby="stage-cap"[\s\S]*?<div class="stage__art" aria-hidden="true">/.test(hero) && textOf(hero).includes(T("stage.cap")) && textOf(hero).includes(D["mock.trial"]) && !textOf(hero).includes(D["mock.signed"]), `${tag} the drawing of the first screen shows a PDF that becomes a TEIF file, marked "${D["mock.trial"]}" (never "${D["mock.signed"]}"), with its caption in words`);
-  check(/<a\b[^>]*class="btn btn-primary[^"]*"[^>]*\shref="#outil"/.test(hero) && textOf(hero).includes(T("cta")), `${tag} the first screen needs a main button to #outil saying ${pg.dict}.cta (on a small window the tool is below the fold)`);
-  // every sentence and every place the scripts look for is in the page, and the page keeps none that no script uses
-  const js = SAID.js("essai.js"), codes = new Set([...SAID.js("teif.js").matchAll(/(?:bad|warn)\([^;]*?"([a-z]+)"\)/g)].map((m) => m[1]).concat(["cin", "sejour", "mf", "need", "file"]));
-  const inPage = (a) => new Set([...tool.matchAll(new RegExp(`\\sdata-${a}="([^"]+)"`, "g"))].map((m) => m[1]));
-  const same = (what, want, got) => check([...want].every((x) => got.has(x)) && [...got].every((x) => want.has(x)), `${tag} ${what}: the page and assets/js/ disagree (page: ${[...got].join(", ")}; scripts: ${[...want].join(", ")})`);
-  same("the sentences beside the fields (data-code)", codes, inPage("code"));
-  const msgs = new Set([...js.matchAll(/say\(([^)]*)\)|says(?:\.push\(| = \[)([^;]*);|is: ("[a-z]+")/g)].flatMap((m) => [...(m[1] || m[2] || m[3] || "").matchAll(/"([a-z]+)"/g)].map((x) => x[1])).filter((x) => !["is", "PasswordException"].includes(x)));
-  same("the sentences above the form (data-msg)", msgs, inPage("msg"));
-  for (const a of inPage("act")) check(new RegExp(`\\b${a}(?::|, )|data-act="${a}"`).test(js), `${tag} the button data-act="${a}" does nothing: assets/js/essai.js does not know it`);
-  const rates = [...(tool.match(/<select[^>]*data-l="vat"[\s\S]*?<\/select>/) || [""])[0].matchAll(/value="(\d+)"/g)].map((m) => +m[1]);
-  check(JSON.stringify(rates) === JSON.stringify([19, 13, 7, 0]), `${tag} the VAT rates offered should be the Tunisian ones, 19, 13, 7 and 0 (found ${rates.join(", ")})`);
-  for (const f of ["type", "number", "date", "due", "currency", "origin", "stamp", "fodec", "seller.name", "seller.id", "seller.street", "seller.zip", "seller.city", "buyer.type", "buyer.name", "buyer.id", "buyer.street", "buyer.zip", "buyer.city", "buyer.country"]) check((tool.match(new RegExp(`data-f="${f.replace(".", "\\.")}"`, "g")) || []).length === 1, `${tag} the trial needs exactly one field data-f="${f}"`);
-  check(/<noscript>[\s\S]*?<\/noscript>/.test(tool) && /<div class="ess-says" role="status">/.test(tool), `${tag} the trial needs a sentence for visitors without JavaScript, and its messages in a role="status" block`);
-  // after the trial: the three steps, the e-invoicing page, the last call
-  const next = main.slice(at("suite"), at("faq"));
-  check((next.match(/<li\b[^>]*class="how__step"/g) || []).length === TOOL.steps.length && [...next.matchAll(/<a\b[^>]*>/g)].some((m) => resolveRef(rel, parseAttrs(m[0]).href || "").file === subRel(pgOf("efacture"), L.code)), `${tag} #suite should hold ${TOOL.steps.length} steps and a link to the e-invoicing page`);
-  const fin = main.slice(at("contact"));
-  check(/<h2\b/.test(fin) && /\bbtn-primary\b/.test(fin) && /\shref="mailto:/.test(fin), `${tag} the last call needs a title, the WhatsApp button and the e-mail button`);
-  // no promise that is not true: nobody approved or tested it, it is not called free (only the first conversation is)
-  const OVER = /(homologu|agréé|approuvé|approved|certified|certifié|validé par (?:TTN|El Fatoora|Tunisie)|testé avec|tested (?:with|by)|garanti|guaranteed|officiel|official|معتمد|مصادق عليه|رسمي|gratuit|(?<!-)\bfree\b|مجاني)/i;
-  const keys = Object.entries(DICT[L.code]).filter(([k, v]) => (k.startsWith(pg.dict + ".") || k.startsWith(`${EFA_DICT}.try.`) || k === "svc.efacture.try") && typeof v === "string"), over = keys.find(([, v]) => OVER.test(v));
-  check(!over, `src/i18n/${L.code}.json: "${over && over[0]}" says "${over && OVER.exec(over[1])[0]}": the trial is a trial. Nobody approved, certified or tested it, and "free" is kept for the first conversation`);
-  // the legal notice speaks of this page
-  const LG = DICT[L.code], names = { fr: /page d’essai/i, en: /trial page/i, ar: /صفحة تجربة/ }[L.code];
-  check(!names || names.test(LG["legal.data.p1"] || ""), `src/i18n/${L.code}.json: "legal.data.p1" should say what the trial page does with a PDF (read in the browser, not sent, not kept): the site is no longer without fields`);
-}
-
 function checkPagesConfig() {
-  const kinds = new Set(["service", "tool", "products", "contact", "legal"]);
+  const kinds = new Set(["service", "products", "contact", "legal"]);
   check(PAGES.length > 0 && PAGE_IDS.every((id) => pgOf(id)), `src/site.json "pages" should define ${PAGE_IDS.join(", ")} (the menu, the footer and the home page link to them)`);
   check(PAGES.every((p) => p && kinds.has(p.kind) && /^[a-z][a-z0-9-]*$/.test(p.folder || "") && typeof p.dict === "string"), `every entry of "pages" needs a kind (${[...kinds].join(", ")}), a folder and a dict`);
   const folders = [...PAGES.map((p) => p.folder), ...PRODUCTS.map((P) => (productPath(cfg, P, "fr") || "").replace(/\//g, ""))];
   check(new Set(folders).size === folders.length, `two pages share a folder (${folders.join(", ")})`);
   for (const L of cfg.langs) for (const pg of PAGES) {
-    const keys = [...["meta.title", "meta.desc", "eyebrow", "h1", "wa.text"], ...(pg.kind === "legal" ? [] : ["ld.desc"]), ...(pg.kind === "service" ? ["lead", "cta", "cta2", ...(pg.reel ? [] : ["stage.cap"]), "gain.title", "scope.title", "scope.lead", "steps.title", "x.eyebrow", "x.title", "x.p", "x.note", "x.cta", "faq.title"] : pg.kind === "tool" ? ["lead", "crumb", "cta", "stage.cap", "k1", "k3", "drop.privacy", "r.badge", "r.note", "r.file", "s.title", "s.lead", "s.cta", "faq.title"] : [])];
+    const keys = [...["meta.title", "meta.desc", "eyebrow", "h1", "wa.text"], ...(pg.kind === "legal" ? [] : ["ld.desc"]), ...(pg.kind === "service" ? ["lead", "cta", "cta2", ...(pg.reel ? [] : ["stage.cap"]), "gain.title", "scope.title", "scope.lead", "steps.title", "x.eyebrow", "x.title", "x.p", "x.note", "x.cta", "faq.title"] : [])];
     const lack = keys.filter((k) => typeof DICT[L.code][`${pg.dict}.${k}`] !== "string" || !DICT[L.code][`${pg.dict}.${k}`].trim());
     check(lack.length === 0, `src/i18n/${L.code}.json: the ${pg.id} page lacks ${lack.map((k) => pg.dict + "." + k).join(", ")}`);
     if (pg.reel) {
@@ -1648,7 +1584,7 @@ if (check(has("site.webmanifest"), "site.webmanifest is missing")) {
   check(lightOnly >= 1, "styles.css: no light-theme override rules found");
 
   const MARKUP_OK = new Set(["#fff"]); // the toggle's mask
-  const markupFiles = [path.join(ROOT, "src/index.template.html"), path.join(ROOT, "src/product.template.html"), ...["service", "tool", "products", "contact", "legal"].map((n) => path.join(ROOT, `src/${n}.template.html`)), ...(fs.existsSync(path.join(ROOT, "src/partials")) ? fs.readdirSync(path.join(ROOT, "src/partials")).sort().map((f) => path.join(ROOT, "src/partials", f)) : [])].filter((f) => fs.existsSync(f));
+  const markupFiles = [path.join(ROOT, "src/index.template.html"), path.join(ROOT, "src/product.template.html"), ...["service", "products", "contact", "legal"].map((n) => path.join(ROOT, `src/${n}.template.html`)), ...(fs.existsSync(path.join(ROOT, "src/partials")) ? fs.readdirSync(path.join(ROOT, "src/partials")).sort().map((f) => path.join(ROOT, "src/partials", f)) : [])].filter((f) => fs.existsSync(f));
   const tplAll = markupFiles.map((f) => fs.readFileSync(f, "utf8")).join("\n");
   check(!/<(?:linear|radial)Gradient\b/.test(tplAll) && !/(?:linear|radial|conic)-gradient\(/.test(css), "the design is flat: no gradient in the templates or in styles.css");
   const strayMarkup = [...new Set([...tplAll.replace(/<style[\s\S]*?<\/style>/g, "").matchAll(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g)].map((m) => m[0].toLowerCase()))].filter((c) => !MARKUP_OK.has(c));
@@ -2031,79 +1967,6 @@ if (check(has("site.webmanifest"), "site.webmanifest is missing")) {
         initOk = touched.length === 0;
       } catch (e) { initOk = false; }
       check(initOk, "reel.js: init() must do nothing on a page with no [data-reel] box, and must leave the panel as it is (the end card) in a browser without matchMedia, IntersectionObserver or requestAnimationFrame");
-    }
-  }
-}
-
-// ---------- the trial e-invoice: assets/js/teif.js, assets/js/essai.js, assets/css/essai.css and pdf.js ----------
-{
-  const toolPages = PAGES.filter((p) => p && p.kind === "tool"), files = ["assets/js/teif.js", "assets/js/essai.js", "assets/css/essai.css", "assets/efacture/exemple.pdf"];
-  check(toolPages.length <= 1 && files.every((f) => has(f) === toolPages.length > 0), `${files.join(", ")} belong to the page of kind "tool" in src/site.json: ${toolPages.length ? "a file is missing" : "delete the files, or add the page"}`);
-  // pdf.js (Mozilla, Apache-2.0), legacy build, copied unchanged from the npm package pdfjs-dist. To update it, copy the same files of the new version and write the new version and hashes here.
-  // (compared with line endings ignored: git gives a Windows checkout CRLF)
-  const sha8lf = (file) => crypto.createHash("sha256").update(fs.readFileSync(path.join(SITE, file), "latin1").replace(/\r\n/g, "\n"), "latin1").digest("hex").slice(0, 8);
-  const VERSION_PDFJS = "6.5.438", VENDOR = { "LICENSE": "0d542e0c", "LICENSE_JBIG2": "9e66b7f1", "LICENSE_OPENJPEG": "a6af136f", "LICENSE_PDFJS_JBIG2": "aad3cce0", "LICENSE_PDFJS_OPENJPEG": "717fc62d", "jbig2_nowasm_fallback.js": "70150223", "openjpeg_nowasm_fallback.js": "2855f159", "pdf.js": "522ad2c8", "pdf.worker.js": "b4c8353d" };
-  for (const [f, h] of Object.entries(VENDOR)) check(has(PDFJS + f) && sha8lf(PDFJS + f) === h, `${PDFJS}${f} is missing or is not the file of pdfjs-dist ${VERSION_PDFJS}: third-party code is copied unchanged, never edited (hash expected: ${h})`);
-  if (has("assets/vendor")) for (const d of fs.readdirSync(path.join(SITE, "assets/vendor"))) check(d === "pdfjs", `assets/vendor/${d}: only pdf.js is used here (the trial page); a new library needs the owner's approval`);
-  if (has(PDFJS)) for (const f of fs.readdirSync(path.join(SITE, PDFJS))) check(f in VENDOR, `${PDFJS}${f} is not one of the files of pdf.js the site uses`);
-  if (has("assets/efacture/exemple.pdf")) { const b = fs.readFileSync(path.join(SITE, "assets/efacture/exemple.pdf")); check(b.subarray(0, 5).toString("latin1") === "%PDF-" && b.length < 150 * 1024, "assets/efacture/exemple.pdf should be a PDF under 150 KB (node tools/make-sample.cjs)"); }
-
-  // essai.js: runs the page. It writes no sentence, keeps nothing, sends nothing
-  const bare = (s) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[\s;{}(,])\/\/.*$/gm, "$1"), ejs = has(files[1]) ? bare(read(files[1])) : "", tjs = has(files[0]) ? read(files[0]) : "";
-  if (ejs) {
-    check(!/\b(innerHTML|outerHTML|insertAdjacentHTML|insertAdjacentText|createTextNode)\b|document\.write|\beval\s*\(|new\s+Function|\balert\(/.test(ejs), "essai.js: writes markup, or text of its own. An invoice is a file from a stranger: its words go into the page with textContent or as the value of a field, never as HTML");
-    check(![...ejs.matchAll(/(?:textContent|innerText|title|placeholder|ariaLabel)\s*=\s*["'`]([^"'`]*)/g)].some((m) => m[1]), "essai.js: writes a sentence in the page. Every word belongs in the dictionaries; the script shows, hides or copies what the page holds");
-    check([...ejs.matchAll(/\bimport\s*\(([^;]*?)\)\.then/g)].every((m) => m[1] === 'here("pdfjs")') && (ejs.match(/\bimport\b/g) || []).length === 1 && !/https?:/.test(ejs), "essai.js: loads something else than the site's own copy of pdf.js (data-pdfjs)");
-    check(!/\b(localStorage|sessionStorage|indexedDB|caches|navigator\.(?:sendBeacon|serviceWorker)|postMessage)\b/.test(ejs), "essai.js: keeps or sends something. The page promises that the invoice stays on the device and that nothing is kept");
-    check(/useWasm\s*=\s*false/.test(ejs), "essai.js: pdf.js must be told not to use WebAssembly (useWasm = false): the site's security rule does not allow it");
-  }
-  check(!/\b(document|location|navigator)\s*\./.test(bare(tjs)), "teif.js: touches the page. It holds pure functions only (essai.js does the rest), which is what lets this script run it here");
-
-  // essai.css: the flat rules of styles.css hold here too
-  if (has(files[2])) {
-    const code = read(files[2]).replace(/\/\*[\s\S]*?\*\//g, ""), sheet = read("assets/css/styles.css").replace(/\/\*[\s\S]*?\*\//g, "");
-    const stray = [...code.matchAll(/(?:^|[{}])\s*([^{}@]+)\{/g)].flatMap((m) => m[1].split(",")).map((s) => s.trim()).filter((s) => s && !/^(?:\[dir="rtl"\] )?\.ess\b/.test(s));
-    check(stray.length === 0, `essai.css: selector(s) outside the tool: ${stray.slice(0, 4).join(" | ")}. Every selector starts with .ess`);
-    check(!/\.ess\b/.test(sheet), "styles.css: holds a .ess rule. The trial tool has its own file, assets/css/essai.css");
-    const rawC = [...code.matchAll(/#[0-9a-fA-F]{3,8}\b|rgba?\(\s*(?!var\()[^)]*\)|hsla?\([^)]*\)/g)].map((m) => m[0]);
-    check(rawC.length === 0 && !/gradient\(|box-shadow|text-shadow|filter\s*:|!important|position\s*:\s*fixed|@import|@font-face|url\(/.test(code), `essai.css: the design is flat and its colours are tokens (found ${rawC.join(", ") || "a gradient, a shadow, a filter, !important, a fixed position or a loaded file"})`);
-    check(!/(?:^|[;{])\s*(?:left|right|(?:margin|padding|border)-(?:left|right))\s*:/.test(code.replace(/border-right:2px solid var\(--on-btn\)/, "")), "essai.css: use logical properties (inset-inline-start, padding-inline-start…) so that the Arabic page mirrors by itself");
-    const SPACES = new Set([0, 2, 4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96]), odd = [...code.matchAll(/(?:^|[;{])\s*(?:gap|padding|margin)(?:-[a-z-]+)?\s*:\s*([^;}]+)/g)].flatMap((m) => [...m[1].matchAll(/(?<![\w.-])(\d+(?:\.\d+)?)px/g)].map((x) => +x[1])).filter((n) => !SPACES.has(n));
-    check(odd.length === 0, `essai.css: spacing outside the scale of styles.css: ${odd.join(", ")} px`);
-    const known = new Set([...sheet.matchAll(/var\((--[\w-]+)/g), ...sheet.matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1]));
-    check([...code.matchAll(/var\((--[\w-]+)/g)].every((m) => known.has(m[1])), "essai.css: uses a token that styles.css does not define");
-  }
-
-  // teif.js runs here: numbers, control letters, amounts in words, an invoice read from the place of its words, the checks and the file
-  if (tjs) {
-    let E = null;
-    try { const sb = {}; sb.window = sb; vm.runInNewContext(tjs, sb, { filename: "teif.js", timeout: 2000 }); E = sb.GD && sb.GD.teif; } catch (e) { check(false, `teif.js does not load: ${e.message}`); }
-    if (check(E && ["page", "read", "check", "totals", "xml", "fileName", "amountWords", "num", "mfKeyOk", "blank"].every((k) => typeof E[k] === "function"), "teif.js: GD.teif lacks a function the page needs")) {
-      check(["1 250,500", "1.250,500", "1,250.500 DT", "1250.5"].every((s) => E.num(s, "TND") === 1250.5) && E.num("12.500", "TND") === 12.5 && E.num("1.250", "EUR") === 1250, "teif.js: num() misreads an amount");
-      check(["0736202X", "0914089J", "1282182W", "1496298T"].every(E.mfKeyOk) && !E.mfKeyOk("0736202A"), "teif.js: mfKeyOk() no longer finds the control letter of a matricule fiscal");
-      check(E.amountWords(1107.7, "TND") === "MILLE CENT SEPT DINARS et SEPT CENTS MILLIMES".toUpperCase() && E.amountWords(280.081, "TND") === "DEUX CENT QUATRE-VINGTS DINARS ET QUATRE-VINGT-UN MILLIMES" && E.amountWords(3571.97, "EUR") === "TROIS MILLE CINQ CENT SOIXANTE ET ONZE EUROS ET QUATRE-VINGT-DIX-SEPT CENTIMES" && E.amountWords(80200, "TND") === "QUATRE-VINGT MILLE DEUX CENTS DINARS", "teif.js: amountWords() writes an amount wrongly in French");
-      // one A4 page, words placed as an invoicing program would
-      const words = [[40, 60, "Atelier Essai SARL"], [40, 76, "12 rue de Carthage"], [40, 92, "2013 Ben Arous"], [40, 108, "MF : 1234567R/A/M/000"], [380, 60, "Facture N° F-2026-7"], [380, 76, "Date : 15/12/2026"], [320, 140, "Client :"], [320, 156, "Boutique Essai"], [320, 172, "5 avenue de la Liberté"], [320, 188, "4000 Sousse"], [320, 204, "MF : 1111111F/A/M/000"],
-        [40, 260, "Désignation"], [280, 260, "Quantité"], [350, 260, "PU HT"], [430, 260, "TVA"], [490, 260, "Total HT"], [40, 280, "Pose d'une enseigne"], [300, 280, "2"], [350, 280, "125,250"], [430, 280, "19%"], [490, 280, "250,500"], [40, 300, "Transport"], [300, 300, "1"], [350, 300, "30,000"], [430, 300, "7%"], [490, 300, "30,000"],
-        [380, 360, "Total HT"], [490, 360, "280,500"], [380, 376, "TVA"], [490, 376, "49,695"], [380, 392, "Timbre"], [490, 392, "1,000"], [380, 408, "Total TTC"], [490, 408, "331,195"]];
-      const pageOf = (list) => E.page({ width: 595, height: 842, transform: [1, 0, 0, -1, 0, 842] }, list.map(([x, y, str]) => ({ str, dir: "ltr", width: str.length * 5, height: 10, transform: [10, 0, 0, 10, x, 842 - y] })));
-      const inv = E.read([pageOf(words)]), sum = E.totals(inv);
-      const got = [inv.type, inv.number, inv.date, inv.currency, inv.stamp, inv.seller.name, inv.seller.id, inv.seller.zip, inv.seller.city, inv.buyer.name, inv.buyer.id, inv.buyer.city, inv.lines.length, inv.lines[0] && inv.lines[0].desc, inv.lines[0] && inv.lines[0].pu, inv.lines[1] && inv.lines[1].vat, inv.printed.ttc];
-      check(JSON.stringify(got) === JSON.stringify(["I-11", "F-2026-7", "2026-12-15", "TND", 1, "Atelier Essai SARL", "1234567RAM000", "2013", "Ben Arous", "Boutique Essai", "1111111FAM000", "Sousse", 2, "Pose d'une enseigne", 125.25, 7, 331.195]), `teif.js: read() misreads the test invoice of this checker (${JSON.stringify(got)})`);
-      check(sum.ht === 280.5 && sum.tva === 49.695 && sum.ttc === 331.195 && E.check(inv).length === 0, `teif.js: totals() or check() are wrong on the test invoice (${JSON.stringify(sum)}, ${JSON.stringify(E.check(inv))})`);
-      check(E.read([pageOf([])]).chars === 0, "teif.js: a scan (a page without words) must be recognised (chars = 0)");
-      const wrong = E.blank(); wrong.seller.id = "123"; wrong.buyer.type = "I-02"; wrong.buyer.id = "12"; wrong.date = "2026-12-15"; wrong.due = "2026-01-01";
-      const found = E.check(wrong).map((x) => `${x.field}:${x.code}`);
-      check(["seller.name:need", "seller.id:mf", "buyer.id:cin", "due:due", "number:need", "lines.0.desc:need", "lines.0.pu:need"].every((x) => found.includes(x)), `teif.js: check() misses a mistake (found ${found.join(", ")})`);
-      inv.buyer.name = 'A & B <b>"x"</b>'; inv.number = "F/2026/7";
-      const x = E.xml(inv, "note -- of the page"), tagsOf = [...x.matchAll(/<(\/?)([A-Za-z]+)[^>]*?(\/?)>/g)], open = [];
-      let sound = true;
-      for (const m of tagsOf) { if (m[3]) continue; if (!m[1]) open.push(m[2]); else if (open.pop() !== m[2]) sound = false; }
-      const order = ["<InvoiceHeader>", "<Bgm>", "<Dtm>", "<PartnerSection>", "<LinSection>", "<InvoiceMoa>", "<InvoiceTax>"].map((t) => x.indexOf(t));
-      check(sound && !open.length && order.every((n, i) => n > 0 && (!i || n > order[i - 1])), "teif.js: xml() writes a file whose parts are missing, unclosed or in the wrong order");
-      check(x.startsWith('<?xml version="1.0" encoding="UTF-8"?>\n<!-- note - of the page -->\n<TEIF controlingAgency="TTN" version="1.8.8">') && x.includes("A &amp; B &lt;b&gt;") && !x.includes("<b>") && x.includes(">F_2026_7<") && E.fileName(inv) === "TEIF_essai_F_2026_7.xml", "teif.js: xml() must open with the sentence that says it is a trial, escape the words of the invoice and write the number without /");
-      check(!/RefTtnVal|<ds:|Signature/.test(x), "teif.js: xml() must not write a signature or a TTN reference: only TTN gives a reference, and the trial signs nothing");
-      check(x.includes('currencyIdentifier="TND">331.195<') && (x.match(/<Lin>/g) || []).length === 2, "teif.js: xml() loses an amount or a line");
     }
   }
 }
