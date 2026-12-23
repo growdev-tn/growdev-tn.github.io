@@ -1,7 +1,7 @@
 // Regenerates the social share images (site/assets/img/og-*.jpg, 1200 x 630) from tools/og.html, in the look of the site (light theme, flat).
 //
 //   og-<lang>.jpg               the home page                  (fr, ar, en)
-//   og-<page>-<lang>.jpg        a service page ("kind": "service" in src/site.json: odoo, web) and the products page ("kind": "products")
+//   og-<page>-<lang>.jpg        a service page ("kind": "service" in src/site.json: odoo, web), the trial e-invoice ("kind": "tool") and the products page ("kind": "products")
 //   og-<product>-<lang>.jpg     each product page              (planifixator)
 //
 // The contact and legal pages have no image of their own: tools/build.mjs gives them the one of the home page in the same language.
@@ -24,7 +24,7 @@ const OUT = path.join(SITE, "assets", "img");
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "src", "site.json"), "utf8"));
 const host = new URL(cfg.url).hostname;
 const TAG = `GrowDev share image for ${host}`;   // tools/check.mjs looks for exactly this text
-const SHARE = { service: "stage", products: "poster" };   // which kinds of page get an image of their own, and what the right-hand side shows
+const SHARE = { service: "stage", tool: "stage", products: "poster" };   // which kinds of page get an image of their own, and what the right-hand side shows
 
 // Adds JPEG comment (COM) segments right after the JFIF header. They do not change a single pixel; viewers and chat apps ignore them.
 function tagJpeg(file, ...texts) {

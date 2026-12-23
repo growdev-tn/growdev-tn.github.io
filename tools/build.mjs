@@ -2,7 +2,7 @@
 // GrowDev static build — zero dependencies (Node 18+).
 //   src/index.template.html + src/i18n/{fr,ar,en}.json  ->  site/index.html, site/ar/index.html, site/en/index.html
 //   src/product.template.html + the "products" of src/site.json  ->  one page per product and language (site/planifixator/, site/ar/planifixator/, site/en/planifixator/)
-//   src/{service,products,contact,legal}.template.html + the "pages" of src/site.json  ->  one page per page and language (site/odoo/, site/websites/, site/products/, site/contact/, site/legal/ and their /ar/ and /en/ twins)
+//   src/{service,tool,products,contact,legal}.template.html + the "pages" of src/site.json  ->  one page per page and language (site/odoo/, site/websites/, site/products/, site/contact/, site/legal/ and their /ar/ and /en/ twins)
 //   src/partials/*.html (head, header, footer, phone bar, last call, icon sprite) are shared by all the templates.
 //   a page with a "reel" in src/site.json (the Odoo and Websites pages) also gets the animated overview built from "reels" (see reelSection below) and loads assets/css/reel.css and assets/js/reel.js.
 //   plus runtime dictionaries, sitemap.xml, robots.txt, llms.txt, llms-full.txt and (custom domains only) CNAME.
@@ -55,14 +55,14 @@ const HOME_TEMPLATE = withPartials(template, { brandKey: "brand.aria" });
 const PRODUCT_TEMPLATE = withPartials(productTemplate, { brandKey: "brand.home" });
 // The other pages ("pages" in src/site.json, see tools/seo.mjs): one template per kind.
 const PAGES = pagesOf(cfg);
-const KINDS = ["service", "products", "contact", "legal"];
+const KINDS = ["service", "tool", "products", "contact", "legal"];   // "tool": the trial e-invoice (step 24), the one page with fields and with a program of its own
 const PAGE_TEMPLATES = Object.fromEntries(KINDS.map((kind) => {
   const f = path.join(ROOT, `src/${kind}.template.html`);
   if (!fs.existsSync(f)) { fail(`src/${kind}.template.html does not exist`); return [kind, ""]; }
   return [kind, withPartials(fs.readFileSync(f, "utf8"), { brandKey: "brand.home" })];
 }));
-const MOCK_NAMES = ["mockShop", "mockOdoo", "mockStock", "mockTrack", "mockPhone", "mockEinv"];
-const HAS_CONTACT_BLOCK = ["service", "products", "contact"];   // these pages carry a #contact block themselves; the others send the visitor to the contact page
+const MOCK_NAMES = ["mockShop", "mockOdoo", "mockStock", "mockTrack", "mockPhone", "mockEinv", "mockPdf", "mockTeif"];
+const HAS_CONTACT_BLOCK = ["service", "tool", "products", "contact"];   // these pages carry a #contact block themselves; the others send the visitor to the contact page
 
 // Asset versions. GitHub Pages lets a browser keep a stylesheet or a script for about ten minutes without asking again, and nothing in
 // a file name changes when the file does. After a deploy a visitor could therefore receive the NEW page with the OLD stylesheet: a broken
@@ -212,6 +212,7 @@ function navVals(L, from, current, parent) {
     webHref: to("web"), webAttr: attr("web"),
     mobHref: to("mobile"), mobAttr: attr("mobile"),
     wpHref: to("wordpress"), digHref: to("transformation"), prxHref: to("prixodoo"),   // three pages for what people type into Google (step 25, 23 Dec 2026): in the footer and in the links between the pages, not in the menu
+    essHref: to("essai"),   // the trial e-invoice (step 24, 23 Dec 2026): on the home page (#services) and on the e-invoicing page ("tryLink")
     efaHref: to("efacture"),   // the e-invoicing page (23 Dec 2026): in the footer, on the home page (#services) and under the Tunisian rules of the Odoo page; not in the menu
     productsHref: to("products"), productsAttr: attr("products"),
     contactPageHref: to("contact"), contactHref: to("contact"), legalHref: to("legal")
@@ -287,7 +288,10 @@ function mocks(tr) {
     mockOdoo: `<div class="mock mock--odoo"><div class="mock__bar"><span class="mock__brand" dir="ltr">Odoo</span><span class="mock__title">${t("mock.sale")}</span><span class="pill">${t("mock.confirmed")}</span></div><div class="mock__body">${line}${line}${line}</div></div>`,
     mockStock: `<div class="mock mock--stock"><div class="tile"><span class="tile__k">${t("mock.stock")}</span><span class="bars"><i style="--h:84%"></i><i style="--h:62%"></i><i style="--h:38%"></i></span></div><div class="tile"><span class="tile__k">${t("mock.invoice")}</span><span class="pill pill--ok">${check}${t("mock.ready")}</span><span class="sk sk--l"></span><span class="sk sk--s"></span></div></div>`,
     mockTrack: `<div class="mock mock--phone"><div class="phone"><span class="phone__bar"></span><span class="phone__brand" dir="ltr">Odoo</span><ol class="track"><li class="is-done"><i>${check}</i>${t("mock.received")}</li><li class="is-done"><i>${check}</i>${t("mock.prepared")}</li><li class="is-now"><i></i>${t("mock.shipped")}</li></ol></div></div>`,
-    mockEinv: `<div class="mock mock--einv"><div class="mock__bar"><span class="mock__brand" dir="ltr">El Fatoora</span><span class="mock__title">${t("mock.invoice")}</span><span class="pill">${check}${t("mock.signed")}</span></div><div class="mock__body"><span class="einv"><span class="einv__qr"></span><span class="sk-col"><span class="einv__k">${t("mock.ref")}</span><span class="sk sk--l"></span><span class="sk sk--s"></span></span></span></div></div>`
+    mockEinv: `<div class="mock mock--einv"><div class="mock__bar"><span class="mock__brand" dir="ltr">El Fatoora</span><span class="mock__title">${t("mock.invoice")}</span><span class="pill">${check}${t("mock.signed")}</span></div><div class="mock__body"><span class="einv"><span class="einv__qr"></span><span class="sk-col"><span class="einv__k">${t("mock.ref")}</span><span class="sk sk--l"></span><span class="sk sk--s"></span></span></span></div></div>`,
+    // the trial e-invoice: a PDF becomes a structured file (the tags are the ones of a real TEIF file); marked "Trial", never "Signed"
+    mockPdf: `<div class="mock mock--shop"><div class="mock__bar"><span class="mock__brand" dir="ltr">PDF</span><span class="mock__title">${t("mock.invoice")}</span></div><div class="mock__body">${line}${line}${line}</div></div>`,
+    mockTeif: `<div class="mock mock--odoo"><div class="mock__bar"><span class="mock__brand" dir="ltr">TEIF</span><span class="mock__title">${t("mock.invoice")}</span><span class="pill">${t("mock.trial")}</span></div><div class="mock__body">${["InvoiceHeader", "PartnerSection", "LinSection", "InvoiceTax"].map((x) => `<span class="mock__line"><span class="einv__k" dir="ltr">&lt;${x}&gt;</span><span class="sk sk--s"></span></span>`).join("")}</div></div>`
   };
 }
 
@@ -384,7 +388,7 @@ checkProductConfig();
 
 function checkPagesConfig() {
   const ids = new Set(), folders = new Set([...PRODUCTS.map((P) => P.slug), ...cfg.langs.map((l) => l.path.replace(/\//g, "")).filter(Boolean), "assets"]);
-  for (const id of ["odoo", "web", "mobile", "wordpress", "transformation", "prixodoo", "efacture", "products", "contact", "legal"]) if (!PAGES.some((p) => p && p.id === id)) fail(`src/site.json "pages" must list the page "${id}": the menu, the footer and the home page link to it`);
+  for (const id of ["odoo", "web", "mobile", "wordpress", "transformation", "prixodoo", "efacture", "essai", "products", "contact", "legal"]) if (!PAGES.some((p) => p && p.id === id)) fail(`src/site.json "pages" must list the page "${id}": the menu, the footer and the home page link to it`);
   PAGES.forEach((pg, i) => {
     const where = `src/site.json pages[${i}]${pg && pg.id ? ` ("${pg.id}")` : ""}`;
     if (!pg || !/^[a-z][a-z0-9-]*$/.test(pg.id || "")) return fail(`${where}: "id" must be lowercase letters, digits and hyphens`);
@@ -408,7 +412,10 @@ function checkPagesConfig() {
     // "links": a card of "What we set up" leads to another service page ({ "c1": "odoo" }); "related": two to four service pages under the questions. The words of the links are the names of the services (svc.<…>.t).
     const isOther = (id) => id !== pg.id && PAGES.some((p) => p && p.id === id && p.kind === "service");
     if (pg.links !== undefined && (pg.kind !== "service" || !pg.links || typeof pg.links !== "object" || Object.entries(pg.links).some(([c, id]) => !SERVICE.scope.some((n) => c === `c${n}`) || !isOther(id)))) fail(`${where}: "links" goes on a service page and maps a card (c1 to c${SERVICE.scope.length}) to the id of another service page`);
+    // "tryLink": a band under the first screen leads to the trial page (the e-invoicing page), saying <dict>.try.t, .p and .cta
+    if (pg.tryLink !== undefined && (pg.kind !== "service" || !PAGES.some((p) => p && p.id === pg.tryLink && p.kind === "tool") || ["t", "p", "cta"].some((x) => !(`${pg.dict}.try.${x}` in D.fr)))) fail(`${where}: "tryLink" goes on a service page, names a page of kind "tool" and needs the keys "${pg.dict}.try.t", ".p" and ".cta"`);
     if (pg.kind === "service" && (!Array.isArray(pg.related) || pg.related.length < 2 || pg.related.length > 4 || new Set(pg.related).size !== pg.related.length || !pg.related.every(isOther))) fail(`${where}: a service page needs "related", a list of two to four other service pages (the row "see.title" under the questions)`);
+    if (pg.kind === "tool" && JSON.stringify(pg.stage) !== JSON.stringify(["mockPdf", "mockTeif"])) fail(`${where}: the trial page shows its own drawing, "stage": ["mockPdf", "mockTeif"] (a PDF becomes a TEIF file)`);
     if (pg.tunisia !== undefined) {
       if (pg.tunisia !== true || pg.kind !== "service") fail(`${where}: "tunisia" can only be true, and only on a service page (it adds the section #tunisie)`);
       else for (const x of ["title", "lead", "note", ...TUNISIA.rows.flatMap((n) => [`r${n}.t`, `r${n}.p`])]) if (!(`${pg.dict}.tn.${x}` in D.fr)) fail(`${where}: src/i18n/fr.json has no "${pg.dict}.tn.${x}" (the section #tunisie needs it)`);
@@ -617,6 +624,14 @@ function renderProduct(P, L) {
 // a page with its own image has the alt text of it in the dictionary: <dict>.meta.og.alt.
 const waDisplay = (n) => { const d = String(n || ""); return /^216\d{8}$/.test(d) ? `+216 ${d.slice(3, 5)} ${d.slice(5, 8)} ${d.slice(8)}` : d ? `+${d}` : ""; };
 
+// The trial e-invoice (kind "tool"): the files its script asks for only when a visitor picks a PDF. pdf.js (Mozilla, Apache-2.0) is copied into the site: no other host is
+// ever asked. "data-codecs" is a folder: pdf.js adds the name of the picture decoder it needs (scanned invoices). The example is made by tools/make-sample.cjs.
+const TOOL_DIR = "assets/vendor/pdfjs/";
+function toolFiles(L, base) {
+  const at = (f) => `${base}${f}?v=${assetVersion(f, L.code)}`;
+  return { vendorPdfjs: at(TOOL_DIR + "pdf.js"), vendorWorker: at(TOOL_DIR + "pdf.worker.js"), vendorCodecs: base + TOOL_DIR, sampleInvoice: at("assets/efacture/exemple.pdf") };
+}
+
 function renderPage(pg, L) {
   const tr = makeTr(L), dk = (x) => `${pg.dict}.${x}`;
   const here = subPath(cfg, pg, L.code);
@@ -637,7 +652,7 @@ function renderPage(pg, L) {
   // service pages: the two drawings, and where the button of the extra offer leads
   const M = mocks(tr);
   const [stageA, stageB] = (pg.stage || ["mockShop", "mockOdoo"]).map((n) => M[n]);
-  const pheroMedia = pg.kind !== "service" || reel ? "" : `    <div class="phero__media">
+  const pheroMedia = !["service", "tool"].includes(pg.kind) || reel ? "" : `    <div class="phero__media${pg.kind === "tool" ? " ess-art" : ""}">
       <figure class="stage" aria-labelledby="stage-cap">
         <div class="stage__art" aria-hidden="true">
           ${stageA}
@@ -647,6 +662,15 @@ function renderPage(pg, L) {
         <figcaption id="stage-cap"><span>${esc(tr(`${pg.dict}.stage.cap`))}</span></figcaption>
       </figure>
     </div>
+`;
+  const tryBand = !pg.tryLink ? "" : `<div class="wrap">
+  <div class="efa-band" data-reveal>
+    <p class="svc__k">${esc(tr(dk("try.t")))}</p>
+    <p class="efa-band__p">${esc(tr(dk("try.p")))}</p>
+    <a class="btn btn-ghost" href="${relPath(here, subPath(cfg, pageOf(pg.tryLink), L.code))}"><span>${esc(tr(dk("try.cta")))}</span>${arrow}</a>
+  </div>
+</div>
+
 `;
   const xTo = pg.xLink && pg.xLink !== "contact" && pageOf(pg.xLink) ? relPath(here, subPath(cfg, pageOf(pg.xLink), L.code)) : "#contact";
 
@@ -708,8 +732,8 @@ function renderPage(pg, L) {
     mailBody: encodeURIComponent(tr("contact.mailbody")),
     footGithub: PROFILES.github ? `<li><a href="${esc(PROFILES.github)}" rel="me noopener" dir="ltr">GitHub</a></li>` : "",
     footLinkedin: PROFILES.linkedin ? `<li><a href="${esc(PROFILES.linkedin)}" rel="me noopener" dir="ltr">LinkedIn</a></li>` : "",
-    stageA, stageB, pheroMedia, pheroSolo: pg.kind === "service" && reel ? " phero__grid--solo" : "", xHref: xTo, ...cardLinks, relatedRow, productCards, factWa, legalRows,
-    headExtra: reel ? `\n<link rel="stylesheet" href="${base}assets/css/reel.css">` : "",
+    stageA, stageB, pheroMedia, pheroSolo: pg.kind === "service" && reel ? " phero__grid--solo" : "", xHref: xTo, ...cardLinks, relatedRow, tryBand, ...(pg.kind === "tool" ? toolFiles(L, base) : {}), productCards, factWa, legalRows,
+    headExtra: reel || pg.kind === "tool" ? `\n<link rel="stylesheet" href="${base}assets/css/${reel ? "reel" : "essai"}.css">` : "",
     reelSection: reel ? reelSection(pg, reel, L, tr, base) : "",
     tunisiaSection: pg.tunisia ? tunisiaSection(pg, tr, pg.tnLink ? relPath(here, subPath(cfg, pageOf(pg.tnLink), L.code)) : "") : "",
     reelScript: reel ? `<script src="${base}assets/js/reel.js"></script>\n` : "",

@@ -632,6 +632,50 @@ Not necessarily, because with few invoices the El Fatoora web portal may be enou
 
 TEIF is the file format El Fatoora expects for a Tunisian e-invoice. The company signs the invoice, then Tunisie TradeNet registers it and adds its reference and stamp.
 
+## PDF invoice to e-invoice in Tunisia: try it | GrowDev
+
+URL: https://growdev.tn/en/essai-facture-electronique/
+
+Turn a PDF invoice into a TEIF file, the e-invoice format used in Tunisia. The trial runs in your browser: your invoice is not sent anywhere.
+
+Choose a PDF invoice. The tool reads the details, you check them, then you download the file in the TEIF format, the one El Fatoora uses in Tunisia.
+
+The reading happens in your browser. Your invoice is neither sent nor saved.
+
+The tool reads PDFs made by software, mainly in French or English. A scan or a photo is shown, but you copy its details by hand.
+
+This is a trial. The file is neither signed nor registered by Tunisie TradeNet: it does not replace an e-invoice. Do not give it to your client.
+
+### From the trial to a real e-invoice
+
+Three steps separate this file from a valid invoice in Tunisia.
+
+1. Enrolment in El Fatoora: Your company registers with Tunisie TradeNet.
+2. The signature: A certificate from ANCE (TunTrust) signs each invoice.
+3. Sending: El Fatoora checks the invoice, then adds its reference and its QR code.
+
+### Questions about the trial
+
+#### How do I turn a PDF invoice into an e-invoice?
+
+Choose the PDF, check the fields the tool has read, then download the TEIF file. To become a real e-invoice, that file must then be signed and registered by El Fatoora.
+
+#### Is the file I get a valid e-invoice?
+
+No, this file is a trial with no legal value. An e-invoice is signed with a certificate from ANCE (TunTrust), then registered by El Fatoora, which gives it a reference and a QR code.
+
+#### What happens to the invoice I choose?
+
+It stays on your device, because the reading happens in your browser. Nothing is sent to GrowDev or to Tunisie TradeNet, and everything is erased when you close the page.
+
+#### Why is my PDF not read correctly?
+
+The tool only reads the text of a PDF, and each program lays out its invoices in its own way. Correct the fields that were misread. A scan or a photo holds no text: copy the details by hand.
+
+#### Can I send this file to El Fatoora?
+
+No, not as it is: the signature is missing, and your company must first enrol in El Fatoora. GrowDev can prepare the enrolment, the certificate and the sending, from Odoo or from the Tunisie TradeNet portal.
+
 ## GrowDev products: simple software made in Tunisia
 
 URL: https://growdev.tn/en/products/
@@ -674,7 +718,7 @@ URL: https://growdev.tn/en/legal/
 
 Publisher, hosting, personal data and cookies of the GrowDev website, a company based in Tunisia. No cookies, no trackers.
 
-Last updated: 4 December 2026
+Last updated: 23 December 2026
 
 ### Site publisher
 
@@ -686,7 +730,7 @@ The site is hosted by GitHub Pages (GitHub, Inc., United States). The company’
 
 ### Personal data
 
-This site has no form and collects nothing by itself. When you write to us on WhatsApp or by email, we receive your message along with your number or your email address.
+This site collects nothing by itself. The e-invoice trial page reads your PDF in your browser: neither the invoice nor the fields you fill in are sent to us, and nothing is kept. When you write to us on WhatsApp or by email, we receive your message along with your number or your email address.
 
 We use them only to reply to you and prepare your quote. We do not sell them and we do not pass them to third parties for advertising purposes.
 
@@ -1399,6 +1443,50 @@ Pas forcément, car avec peu de factures le portail web d’El Fatoora peut suff
 
 TEIF est le format de fichier attendu par El Fatoora pour une facture électronique tunisienne. L’entreprise signe la facture, puis Tunisie TradeNet l’enregistre et y ajoute sa référence et son cachet.
 
+## Facture PDF en facture électronique : essai | GrowDev
+
+URL: https://growdev.tn/essai-facture-electronique/
+
+Transformez une facture PDF en fichier TEIF, le format de la facture électronique en Tunisie. L’essai se fait dans votre navigateur : rien n’est envoyé.
+
+Choisissez une facture PDF. L’outil lit les informations, vous les vérifiez, puis vous téléchargez le fichier au format TEIF, celui d’El Fatoora en Tunisie.
+
+La lecture se fait dans votre navigateur. Votre facture n’est ni envoyée, ni enregistrée.
+
+L’outil lit les PDF créés par un logiciel, surtout en français ou en anglais. Un scan ou une photo s’affiche, mais se recopie à la main.
+
+Ceci est un essai. Le fichier n’est ni signé, ni enregistré par Tunisie TradeNet : il ne remplace pas une facture électronique. Ne le remettez pas à votre client.
+
+### De l’essai à la vraie facture électronique
+
+Trois étapes séparent ce fichier d’une facture valable en Tunisie.
+
+1. L’adhésion à El Fatoora: Votre entreprise s’inscrit auprès de Tunisie TradeNet.
+2. La signature: Un certificat de l’ANCE (TunTrust) signe chaque facture.
+3. L’envoi: El Fatoora contrôle la facture, puis ajoute sa référence et son QR code.
+
+### Questions sur l’essai
+
+#### Comment transformer une facture PDF en facture électronique ?
+
+Choisissez le PDF, vérifiez les champs lus par l’outil, puis téléchargez le fichier TEIF. Pour devenir une vraie facture électronique, ce fichier doit ensuite être signé et enregistré par El Fatoora.
+
+#### Le fichier obtenu est-il une facture électronique valable ?
+
+Non, ce fichier est un essai sans valeur légale. Une facture électronique est signée avec un certificat de l’ANCE (TunTrust), puis enregistrée par El Fatoora, qui lui donne une référence et un QR code.
+
+#### Que devient la facture que je choisis ?
+
+Elle reste sur votre appareil, car la lecture se fait dans votre navigateur. Rien n’est envoyé à GrowDev ni à Tunisie TradeNet, et tout s’efface quand vous fermez la page.
+
+#### Pourquoi mon PDF n’est-il pas bien lu ?
+
+L’outil lit seulement le texte d’un PDF, et chaque logiciel présente ses factures à sa façon. Corrigez les champs mal lus. Un scan ou une photo ne contient pas de texte : recopiez les informations.
+
+#### Puis-je envoyer ce fichier à El Fatoora ?
+
+Non, pas tel quel : il manque la signature, et votre entreprise doit d’abord adhérer à El Fatoora. GrowDev peut préparer l’adhésion, le certificat et l’envoi depuis Odoo ou depuis le portail de Tunisie TradeNet.
+
 ## Produits GrowDev : des logiciels simples, créés en Tunisie
 
 URL: https://growdev.tn/products/
@@ -1441,7 +1529,7 @@ URL: https://growdev.tn/legal/
 
 Éditeur, hébergement, données personnelles et cookies du site GrowDev, société basée en Tunisie. Aucun cookie, aucun traceur.
 
-Dernière mise à jour : 4 décembre 2026
+Dernière mise à jour : 23 décembre 2026
 
 ### Éditeur du site
 
@@ -1453,7 +1541,7 @@ Le site est hébergé par GitHub Pages (GitHub, Inc., États-Unis). Le nom de do
 
 ### Données personnelles
 
-Ce site ne contient aucun formulaire et ne collecte rien de lui-même. Quand vous nous écrivez sur WhatsApp ou par e-mail, nous recevons votre message ainsi que votre numéro ou votre adresse e-mail.
+Ce site ne collecte rien de lui-même. La page d’essai de la facture électronique lit votre PDF dans votre navigateur : ni la facture ni les champs que vous remplissez ne nous sont envoyés, et rien n’est conservé. Quand vous nous écrivez sur WhatsApp ou par e-mail, nous recevons votre message ainsi que votre numéro ou votre adresse e-mail.
 
 Nous les utilisons uniquement pour vous répondre et préparer votre devis. Nous ne les vendons pas et ne les transmettons pas à des tiers à des fins publicitaires.
 
@@ -2166,6 +2254,50 @@ URL: https://growdev.tn/ar/facture-electronique/
 
 TEIF هي صيغة الملف التي تنتظرها El Fatoora للفاتورة الإلكترونية التونسية. تمضي المؤسسة الفاتورة، ثم تسجّلها Tunisie TradeNet وتضيف إليها مرجعها وختمها.
 
+## تحويل فاتورة PDF إلى فاتورة إلكترونية في تونس | GrowDev
+
+URL: https://growdev.tn/ar/essai-facture-electronique/
+
+حوّل فاتورة PDF إلى ملف TEIF، صيغة الفاتورة الإلكترونية في تونس. تجري التجربة داخل متصفحك، ولا تُرسَل فاتورتك إلى أي جهة.
+
+اختر فاتورة PDF. تقرأ الأداة المعلومات، وتتحقق منها أنت، ثم تنزّل الملف بصيغة TEIF، وهي صيغة منصة El Fatoora في تونس.
+
+تتم القراءة داخل متصفحك. لا تُرسَل فاتورتك ولا تُحفَظ.
+
+تقرأ الأداة ملفات PDF التي تُنشئها البرامج، وخاصة بالفرنسية أو الإنجليزية. أما الصورة أو النسخة الممسوحة ضوئيًا فتُعرَض، وتنقل معلوماتها بنفسك.
+
+هذه تجربة. الملف غير مُمضى وغير مسجّل لدى Tunisie TradeNet، فلا يعوّض الفاتورة الإلكترونية. لا تسلّمه إلى حريفك.
+
+### من التجربة إلى الفاتورة الإلكترونية الحقيقية
+
+ثلاث مراحل تفصل هذا الملف عن فاتورة صالحة في تونس.
+
+1. الانخراط في El Fatoora: تسجّل مؤسستك لدى Tunisie TradeNet.
+2. الإمضاء: تُمضى كل فاتورة بشهادة من الوكالة الوطنية للمصادقة الإلكترونية (TunTrust).
+3. الإرسال: تراقب El Fatoora الفاتورة، ثم تضيف إليها مرجعها ورمز QR.
+
+### أسئلة حول التجربة
+
+#### كيف أحوّل فاتورة PDF إلى فاتورة إلكترونية؟
+
+اختر ملف PDF، وتحقق من الخانات التي قرأتها الأداة، ثم نزّل ملف TEIF. ولكي يصبح فاتورة إلكترونية حقيقية، يجب بعد ذلك إمضاؤه وتسجيله لدى El Fatoora.
+
+#### هل الملف الذي أحصل عليه فاتورة إلكترونية صالحة؟
+
+لا، هذا الملف تجربة بلا قيمة قانونية. تُمضى الفاتورة الإلكترونية بشهادة من الوكالة الوطنية للمصادقة الإلكترونية (TunTrust)، ثم تسجّلها El Fatoora وتمنحها مرجعًا ورمز QR.
+
+#### ماذا يحدث للفاتورة التي أختارها؟
+
+تبقى على جهازك، لأن القراءة تتم داخل متصفحك. لا يُرسَل شيء إلى GrowDev ولا إلى Tunisie TradeNet، ويُمحى كل شيء عند إغلاق الصفحة.
+
+#### لماذا لم تُقرأ فاتورتي بشكل صحيح؟
+
+تقرأ الأداة نص ملف PDF فقط، ولكل برنامج طريقته في عرض الفواتير. صحّح الخانات التي لم تُقرأ جيدًا. أما الصورة أو النسخة الممسوحة ضوئيًا فلا تحتوي على نص: انقل معلوماتها بنفسك.
+
+#### هل يمكنني إرسال هذا الملف إلى El Fatoora؟
+
+لا، ليس كما هو: ينقصه الإمضاء، ويجب أن تنخرط مؤسستك أولًا في El Fatoora. يمكن لـ GrowDev أن تحضّر الانخراط والشهادة والإرسال، من Odoo أو من بوابة Tunisie TradeNet.
+
 ## منتجات GrowDev: برامج بسيطة صُنعت في تونس
 
 URL: https://growdev.tn/ar/products/
@@ -2208,7 +2340,7 @@ URL: https://growdev.tn/ar/legal/
 
 الناشر والاستضافة والبيانات الشخصية وملفات تعريف الارتباط لموقع GrowDev، شركة مقرها تونس. لا ملفات تعريف ارتباط ولا أدوات تتبّع.
 
-آخر تحديث: 4 ديسمبر 2026
+آخر تحديث: 23 ديسمبر 2026
 
 ### ناشر الموقع
 
@@ -2220,7 +2352,7 @@ URL: https://growdev.tn/ar/legal/
 
 ### البيانات الشخصية
 
-لا يحتوي هذا الموقع على أي استمارة ولا يجمع شيئًا بنفسه. عندما تراسلنا على واتساب أو بالبريد الإلكتروني، نستلم رسالتك مع رقمك أو عنوان بريدك الإلكتروني.
+لا يجمع هذا الموقع شيئًا بنفسه. تقرأ صفحة تجربة الفاتورة الإلكترونية ملف PDF داخل متصفحك: لا تُرسَل إلينا الفاتورة ولا الخانات التي تملؤها، ولا يُحفَظ منها شيء. عندما تراسلنا على واتساب أو بالبريد الإلكتروني، نستلم رسالتك مع رقمك أو عنوان بريدك الإلكتروني.
 
 نستعملها فقط للرد عليك وإعداد عرض السعر. ولا نبيعها ولا نحيلها إلى أطراف أخرى لأغراض إعلانية.
 

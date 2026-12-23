@@ -41,6 +41,8 @@ export const subPath = (cfg, pg, lang) => cfg.langs.find((l) => l.code === lang)
 export const subUrl = (cfg, pg, lang) => cfg.url + subPath(cfg, pg, lang);
 // The blocks a service page writes (dictionary keys <dict>.g<n>, c<n>, s<n>, x.c<n>, q<n> and a<n>)
 export const SERVICE = { gains: [1, 2, 3, 4], scope: [1, 2, 3, 4, 5, 6], steps: [1, 2, 3, 4], extra: [1, 2, 3], faq: 5 };
+// The trial e-invoice (kind "tool"): its questions (<dict>.q<n> / .a<n>) and the steps after the trial (<dict>.s<n>.t / .p)
+export const TOOL = { steps: [1, 2, 3], faq: 5 };
 // The Tunisian rules a service page may carry ("tunisia": true in src/site.json, the Odoo page): section #tunisie, keys <dict>.tn.title, tn.lead, tn.r<n>.t, tn.r<n>.p and tn.note
 export const TUNISIA = { rows: [1, 2, 3, 4, 5] };
 // The name of a page in the breadcrumb and in the lists: the word the menu already uses
@@ -174,14 +176,14 @@ export function productJsonLd(cfg, D, lang, P, ctx) {
 }
 
 /** One @graph for one of the other pages ("pages" in src/site.json): the organisation, the founder, the site, the page and its breadcrumb, plus what the kind adds:
- *  service -> a Service (same @id as on the home page) and a FAQPage; products -> an ItemList of the products; contact -> a ContactPage with its contact point; legal -> nothing more.
+ *  service -> a Service (same @id as on the home page) and a FAQPage; tool -> a WebApplication and a FAQPage; products -> an ItemList of the products; contact -> a ContactPage with its contact point; legal -> nothing more.
  *  No price anywhere. ctx.tr(key) reads the page's own language and records the key as used. */
 export function pageJsonLd(cfg, D, lang, pg, ctx) {
   const tr = ctx.tr, k = (x) => `${pg.dict}.${x}`;
   const url = cfg.url, page = subUrl(cfg, pg, lang), home = pageUrl(cfg, lang);
   const org = url + "/#organization", website = url + "/#website", founder = url + "/#founder";
   const webpage = page + "#webpage", crumbs = page + "#breadcrumb", service = url + "/#service-" + pg.id, list = page + "#products";
-  const isService = pg.kind === "service", isList = pg.kind === "products";
+  const app = page + "#tool", isService = pg.kind === "service", isTool = pg.kind === "tool", isList = pg.kind === "products";
   const graph = [
     {
       "@type": ["Organization", "ProfessionalService"], "@id": org, name: cfg.name, url: url + "/",
@@ -198,8 +200,8 @@ export function pageJsonLd(cfg, D, lang, pg, ctx) {
     {
       "@type": pg.kind === "contact" ? ["WebPage", "ContactPage"] : isList ? ["WebPage", "CollectionPage"] : "WebPage",
       "@id": webpage, url: page, name: tr(k("meta.title")), description: tr(k("meta.desc")), inLanguage: lang,
-      isPartOf: { "@id": website }, about: { "@id": isService ? service : org }, breadcrumb: { "@id": crumbs },
-      ...(isService ? { mainEntity: { "@id": service } } : isList ? { mainEntity: { "@id": list } } : {}),
+      isPartOf: { "@id": website }, about: { "@id": isService ? service : isTool ? app : org }, breadcrumb: { "@id": crumbs },
+      ...(isService || isTool ? { mainEntity: { "@id": isTool ? app : service } } : isList ? { mainEntity: { "@id": list } } : {}),
       primaryImageOfPage: { "@type": "ImageObject", url: ctx.ogImage, width: 1200, height: 630 },
       dateModified: ctx.lastmod
     },
@@ -213,9 +215,13 @@ export function pageJsonLd(cfg, D, lang, pg, ctx) {
   ];
   if (isService) {
     graph.push({ "@type": "Service", "@id": service, name: tr(serviceNameKey(pg)), description: tr(k("ld.desc")), provider: { "@id": org }, areaServed: AREA, url: page });
+  }
+  // the trial tool: what it is, in the words of the page; no price, no rating, and "browserRequirements" says it runs in the browser
+  if (isTool) graph.push({ "@type": "WebApplication", "@id": app, name: tr(crumbKey(pg)), url: page, description: tr(k("ld.desc")), applicationCategory: "BusinessApplication", operatingSystem: "Any", browserRequirements: "Requires JavaScript", inLanguage: cfg.langs.map((l) => l.code), provider: { "@id": org }, mainEntityOfPage: { "@id": webpage } });
+  if (isService || isTool) {
     graph.push({
       "@type": "FAQPage", "@id": page + "#faq", url: page + "#faq", inLanguage: lang, isPartOf: { "@id": webpage },
-      mainEntity: Array.from({ length: SERVICE.faq }, (_, i) => ({ "@type": "Question", name: tr(k(`q${i + 1}`)), acceptedAnswer: { "@type": "Answer", text: tr(k(`a${i + 1}`)) } }))
+      mainEntity: Array.from({ length: isTool ? TOOL.faq : SERVICE.faq }, (_, i) => ({ "@type": "Question", name: tr(k(`q${i + 1}`)), acceptedAnswer: { "@type": "Answer", text: tr(k(`a${i + 1}`)) } }))
     });
   }
   if (isList) graph.push({
@@ -332,6 +338,11 @@ function pageSection(out, cfg, T, L, pg) {
     for (const n of SERVICE.extra) out.push(`- ${k(`x.c${n}`)}`);
     out.push("", k("x.note"), "", `### ${k("faq.title")}`, "");
     for (let i = 1; i <= SERVICE.faq; i++) out.push(`#### ${k(`q${i}`)}`, "", k(`a${i}`), "");
+  } else if (pg.kind === "tool") {
+    out.push(k("lead"), "", k("drop.privacy"), "", k("drop.tip"), "", k("r.note"), "", `### ${k("s.title")}`, "", k("s.lead"), "");
+    for (const n of TOOL.steps) out.push(`${n}. ${k(`s${n}.t`)}: ${k(`s${n}.p`)}`);
+    out.push("", `### ${k("faq.title")}`, "");
+    for (let i = 1; i <= TOOL.faq; i++) out.push(`#### ${k(`q${i}`)}`, "", k(`a${i}`), "");
   } else if (pg.kind === "products") {
     out.push(k("lead"), "");
     for (const P of cfg.products || []) out.push(`- ${P.name}: ${strip(T[`${P.dict}.card.kind`])}. ${strip(T[`${P.dict}.card.p`])} Version ${P.version}, ${P.os}.`);

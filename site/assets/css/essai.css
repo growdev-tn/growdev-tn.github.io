@@ -1,0 +1,126 @@
+/* GrowDev: the trial e-invoice (/essai-facture-electronique/). Loaded only by that page, after styles.css; every selector starts with .ess (tools/check.mjs).
+   The rules of styles.css hold here too: colours through tokens only, flat surfaces, the same spacing scale, var(--ease), and logical properties so Arabic mirrors by itself.
+   Fields have a border in var(--muted), not var(--line): the edge of a field must read at 3:1 or more. Text in a field is 16px, or a phone zooms in. */
+.ess{display:grid;gap:24px}
+.ess [hidden]{display:none}
+.ess-title{font-size:1.5rem;line-height:2rem;letter-spacing:-.01em}
+.ess-title:focus{outline:none}
+.ess-hint,.ess-or{max-width:62ch;color:var(--ink-2);font-size:.875rem;line-height:1.25rem}
+.ess-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+
+/* the drawing of the first screen and the button that leads to the tool: on a wide window only. On a phone the tool comes right after the words */
+@media (max-width:899px){.ess-art,.ess-jump{display:none}}
+
+/* the three steps: the one being done is filled, the ones done keep the accent colour */
+.ess-steps{display:flex;flex-wrap:wrap;gap:8px 24px}
+.ess-steps li{display:inline-flex;align-items:center;gap:8px;color:var(--ink-2);font:600 .875rem/1.25rem var(--font-body)}
+.ess-steps b{display:grid;place-items:center;width:24px;height:24px;border:1px solid var(--line-2);border-radius:50%;background:var(--panel);font-size:.75rem;line-height:1rem}
+.ess[data-step="1"] .ess-steps li:nth-child(1),.ess[data-step="2"] .ess-steps li:nth-child(2),.ess[data-step="3"] .ess-steps li:nth-child(3){color:var(--ink)}
+.ess[data-step="1"] .ess-steps li:nth-child(1) b,.ess[data-step="2"] .ess-steps li:nth-child(2) b,.ess[data-step="3"] .ess-steps li:nth-child(3) b{border-color:var(--btn);background:var(--btn);color:var(--on-btn)}
+
+/* 1. the file */
+.ess-drop{display:grid;justify-items:center;gap:16px;padding:40px 16px;border:2px dashed var(--line-2);border-radius:var(--r-card);background:var(--panel);text-align:center;transition:background-color .3s var(--ease),border-color .3s var(--ease)}
+.ess-drop.is-over{border-color:var(--grow-ink);background:var(--tint)}
+.ess-pick{position:relative;cursor:pointer}
+.ess-pick:focus-within{outline:2px solid var(--grow-ink);outline-offset:4px}
+@media (hover:none){.ess-or{display:none}}
+
+/* what the tool says */
+.ess-says{display:grid;gap:8px}
+.ess-say{padding:12px 16px;border:1px solid var(--line);border-inline-start:4px solid var(--grow);border-radius:var(--r-btn);background:var(--panel);color:var(--ink)}
+.ess-say--warn{border-inline-start-color:var(--gold)}
+.ess-say--bad{border-inline-start-color:var(--ink)}
+
+/* 2. the PDF beside the fields */
+.ess-edit,.ess-done,.ess-cards{display:grid;gap:24px;min-width:0}
+.ess-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.ess-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.ess-prev,.ess-xml{border:1px solid var(--line);border-radius:var(--r-card);background:var(--panel-2)}
+.ess-prev summary,.ess-xml summary{padding:12px 16px;font:600 1rem/1.5rem var(--font-body);cursor:pointer}
+.ess-pages{display:grid;gap:12px;max-height:80vh;padding:0 12px 12px;overflow:auto}
+.ess-pages canvas{width:100%;height:auto;border:1px solid var(--line-2);border-radius:4px;background:var(--logo-plate)}
+.ess-card{padding:24px 16px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--panel)}
+.ess-card legend{float:inline-start;width:100%;margin-bottom:16px;padding:0;font:600 1.125rem/1.75rem var(--font-body)}
+.ess-card legend+*{clear:both}
+.ess-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px 12px}
+.ess-f{grid-column:1/-1;min-width:0}
+.ess-f--2{grid-column:span 2}.ess-f--4{grid-column:span 4}
+.ess-f label{display:grid;gap:4px}
+.ess-f label>span{color:var(--ink-2);font:600 .875rem/1.25rem var(--font-body)}
+.ess-f input:not([type="checkbox"]),.ess-f select{width:100%;min-width:0;min-height:44px;padding:8px 12px;border:1px solid var(--muted);border-radius:var(--r-btn);background-color:var(--bg);color:var(--ink);font-size:1rem;line-height:1.5rem}
+.ess-f input::placeholder{color:var(--muted);opacity:1}
+.ess-f input:focus-visible,.ess-f select:focus-visible{outline-offset:0}
+.ess-f [aria-invalid="true"]{border-color:var(--ink);border-width:2px}
+.ess-err{position:relative;margin-top:4px;padding-inline-start:24px;color:var(--ink);font-size:.875rem;line-height:1.25rem;font-weight:600}
+.ess-err::before{content:"!";position:absolute;inset-inline-start:0;top:2px;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 .75rem/1rem var(--font-body)}
+.ess-err.is-warn{color:var(--ink-2);font-weight:400}
+.ess-err.is-warn::before{background:var(--gold);color:var(--bg-2)}
+.ess-tick{display:flex;align-items:center;align-self:start;gap:12px;min-height:44px}
+@media (min-width:640px){.ess-tick{margin-top:24px}}
+.ess-tick input{width:24px;height:24px;margin:0;accent-color:var(--btn)}
+.ess-tick span{color:var(--ink)}
+
+/* the lines of the invoice: one block per line, on one row when there is room */
+.ess-lines{display:grid;gap:16px;margin-bottom:16px}
+.ess-line{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel-2)}
+.ess-l--n{grid-column:auto}
+.ess-l--sum{align-self:center;color:var(--ink-2);font-size:.875rem;line-height:1.25rem}
+.ess-l--sum b{color:var(--ink);font-size:1rem;line-height:1.5rem;white-space:nowrap}
+.ess-del{display:grid;place-items:center;justify-self:end;width:44px;height:44px;border:1px solid var(--line-2);border-radius:var(--r-btn);background:var(--panel);transition:border-color .3s var(--ease),background-color .3s var(--ease)}
+.ess-del:hover{border-color:var(--grow-ink);background:var(--tint)}
+.ess-del:disabled{visibility:hidden}
+.ess-del svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+
+.ess-sums{margin-top:24px}
+.ess-sums>div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-top:1px solid var(--line)}
+.ess-sums dt{color:var(--ink-2)}
+.ess-sums dd{font-weight:600;white-space:nowrap}
+.ess-sums .ess-ttc{font-size:1.125rem;line-height:1.75rem}
+.ess-ttc dt{color:var(--ink);font-weight:600}
+.ess-ok{margin-top:8px;color:var(--grow-ink);font-weight:600}
+.ess-go{display:grid;justify-items:start;gap:12px}
+.ess-go .ess-say{justify-self:stretch}
+
+/* 3. the file */
+.ess-done{padding-top:24px;border-top:1px solid var(--line)}
+.ess-half{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.ess-inv{padding:24px 16px;border:1px solid var(--line-2);border-radius:var(--r-card);background:var(--panel)}
+.ess-badge{display:inline-block;padding:4px 12px;border:1px solid var(--gold);border-radius:999px;font:600 .875rem/1.25rem var(--font-body)}
+.ess-inv__t{margin-top:16px;font-size:1.25rem;line-height:1.75rem;overflow-wrap:anywhere}
+.ess-inv__d{color:var(--ink-2)}
+[dir="rtl"] .ess-inv__d{text-align:end}
+.ess-inv dl{margin-top:16px}
+.ess-inv dl>div{padding:12px 0;border-top:1px solid var(--line)}
+.ess-inv dt{color:var(--muted);font:600 .875rem/1.25rem var(--font-body)}
+.ess-inv dd{display:grid;justify-items:start;overflow-wrap:anywhere}
+.ess-inv dd span{color:var(--ink-2);font-size:.875rem;line-height:1.25rem}
+.ess-ttn{display:flex;align-items:center;gap:16px;padding-top:16px;border-top:1px solid var(--line)}
+.ess-qr{flex:none;width:64px;height:64px;border:2px dashed var(--line-2);border-radius:4px}
+.ess-ttn p{display:grid}
+.ess-ttn p span{color:var(--ink-2);font-size:.875rem;line-height:1.25rem}
+.ess-next{display:grid;align-content:start;gap:16px}
+.ess-next .btn{white-space:normal;text-align:center}
+.ess-marks{display:grid;gap:12px;margin-bottom:8px}
+.ess-marks li{position:relative;padding-inline-start:40px;color:var(--ink-2)}
+.ess-marks li::before{content:"";position:absolute;inset-inline-start:0;top:0;width:24px;height:24px;border:2px solid var(--line-2);border-radius:50%}
+.ess-marks .is-done{color:var(--ink);font-weight:600}
+.ess-marks .is-done::before{border-color:var(--btn);background:var(--btn)}
+.ess-marks .is-done::after{content:"";position:absolute;inset-inline-start:8px;top:4px;width:8px;height:12px;border-right:2px solid var(--on-btn);border-bottom:2px solid var(--on-btn);transform:rotate(45deg)}
+.ess-xml pre{max-height:480px;margin:0;padding:16px;overflow:auto;border-top:1px solid var(--line);font:400 .75rem/1.25rem ui-monospace,SFMono-Regular,Consolas,monospace;text-align:left}
+
+@media (min-width:640px){
+  .ess-drop{padding:48px 32px}
+  .ess-card,.ess-inv{padding:24px}
+  .ess-f--3{grid-column:span 3}
+  .ess-line{grid-template-columns:repeat(12,minmax(0,1fr));align-items:start}
+  .ess-l--desc{grid-column:1/-1}
+  .ess-l--n{grid-column:span 3}
+  .ess-l--sum{grid-column:span 9}
+  .ess-del{grid-column:span 3}
+}
+@media (min-width:900px){.ess-half{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}}
+@media (min-width:1024px){
+  .ess-cols{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}
+  .ess-edit.is-solo .ess-cols{grid-template-columns:minmax(0,800px)}
+  .ess-prev{position:sticky;top:calc(var(--header-h) + 16px)}
+}

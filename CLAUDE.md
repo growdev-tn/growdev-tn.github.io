@@ -4,7 +4,7 @@ Read this first, then `docs/HANDOVER.md` (where the project stands, open tasks) 
 
 ## 1. What this is
 
-The company site of **GrowDev** (Tunisia), **https://growdev.tn/**: Odoo ERP and websites/online shops for retail and trading businesses of 5 to 50 people, plus the product Planifixator. Trilingual: French `/`, Arabic `/ar/` (right to left), English `/en/`. 36 pages (12 × 3) plus `404.html`. Owner: Aziz (Mohamed Aziz Chaibi). GitHub: organisation `growdev-tn`, repository `growdev-tn/growdev-tn.github.io`, served by GitHub Pages from GitHub Actions. Domain, DNS zone and mailbox: OVHcloud (**never delete OVH's free hosting: it holds the mailbox**).
+The company site of **GrowDev** (Tunisia), **https://growdev.tn/**: Odoo ERP and websites/online shops for retail and trading businesses of 5 to 50 people, plus the product Planifixator. Trilingual: French `/`, Arabic `/ar/` (right to left), English `/en/`. 39 pages (13 × 3) plus `404.html`. Owner: Aziz (Mohamed Aziz Chaibi). GitHub: organisation `growdev-tn`, repository `growdev-tn/growdev-tn.github.io`, served by GitHub Pages from GitHub Actions. Domain, DNS zone and mailbox: OVHcloud (**never delete OVH's free hosting: it holds the mailbox**).
 
 **Language.** Reply to the owner in English. Project notes and memory are written in French.
 
@@ -22,7 +22,7 @@ The company site of **GrowDev** (Tunisia), **https://growdev.tn/**: Odoo ERP and
 | Task | Command |
 |---|---|
 | Build (src to site) | `node tools/build.mjs` (Node 18+; or Docker below). Fails on a missing or mismatched translation |
-| Check | `node tools/check.mjs` (about 6,350 checks; exit 1 on any failure; one intended warning: Planifixator's download address is a placeholder) |
+| Check | `node tools/check.mjs` (about 13,400 checks; exit 1 on any failure; one intended warning: Planifixator's download address is a placeholder) |
 | Preview | `npm run serve` (http://localhost:8080, needs python3) |
 | Live check | `bash tools/verify-launch.sh` (about 250 checks against the live site; the *Live check* workflow runs it after each deploy and every Monday) |
 | Share images | `node tools/build.mjs`, `npm run og`, `node tools/build.mjs` again (only after a first-screen change; needs Playwright locally) |
@@ -55,7 +55,8 @@ Every local stylesheet, script and image URL ends in `?v=<hash of the file>`: af
 - **Colours only from tokens** (the two blocks at the top of `styles.css`: `:root` dark, `:root[data-theme="light"]` light). Every token has a value in both themes; text must reach 4.5:1 and graphics 3:1, which the checker computes.
 - **Spacing scale** 0, 2, 4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96 px; one easing `var(--ease)`; logical CSS properties (so right-to-left works).
 - **JavaScript:** pages are readable without it; no `innerHTML`, no text written by script (the film and story scripts move words, they never write one); no network call in our own scripts; the only storage keys are `gd-theme` and `gd-lang`. `boot.js` stays a plain script in `<head>` without `defer`. `theme.js` stays exactly as it is (the owner asked for the button and its wave to stay).
-- **No forms.** Contact is WhatsApp or e-mail.
+- **No forms.** Contact is WhatsApp or e-mail. One page has fields to fill in, the e-invoice trial (below): they are read in the browser, never sent, never stored.
+- **The e-invoice trial (step 24, 23 Dec 2026):** `/essai-facture-electronique/` (kind `tool`, dict `try.`) turns a PDF invoice into a TEIF 1.8.8 XML file **in the visitor's browser**. Always say that the file is a trial: not signed, not registered with TTN, no legal value. Never write approved, tested with TTN, compliant or free. `teif.js` holds the rules (reading, amounts, XML; no DOM), `essai.js` the page (no text of its own, no network, no storage). The reader is **pdf.js**, the only library of the site, self-hosted in `site/assets/vendor/pdfjs/`, never edited, and loaded only when a visitor chooses a file. After a change to `xml()`, validate the output against TTN's schema (`docs/ARCHITECTURE.md` §6.11).
 - **Never put `backdrop-filter`, `filter` or `transform` on `.site-header`** (it hosts the fixed mobile menu).
 - **Images with `width` and `height`** need `height:auto` in any rule that sets their width.
 - **i18n:** same keys in FR, AR, EN, same `{vars}` and tags. Write each language for its readers; do not translate sentence by sentence. Arabic needs a native reader before it is called final.

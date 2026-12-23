@@ -193,6 +193,30 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://growdev.tn/en/facture-electronique/"/>
   </url>
   <url>
+    <loc>https://growdev.tn/essai-facture-electronique/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://growdev.tn/essai-facture-electronique/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://growdev.tn/ar/essai-facture-electronique/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://growdev.tn/en/essai-facture-electronique/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://growdev.tn/en/essai-facture-electronique/"/>
+  </url>
+  <url>
+    <loc>https://growdev.tn/ar/essai-facture-electronique/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://growdev.tn/essai-facture-electronique/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://growdev.tn/ar/essai-facture-electronique/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://growdev.tn/en/essai-facture-electronique/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://growdev.tn/en/essai-facture-electronique/"/>
+  </url>
+  <url>
+    <loc>https://growdev.tn/en/essai-facture-electronique/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://growdev.tn/essai-facture-electronique/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://growdev.tn/ar/essai-facture-electronique/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://growdev.tn/en/essai-facture-electronique/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://growdev.tn/en/essai-facture-electronique/"/>
+  </url>
+  <url>
     <loc>https://growdev.tn/products/</loc>
     <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://growdev.tn/products/"/>

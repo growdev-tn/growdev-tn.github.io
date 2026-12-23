@@ -1,0 +1,272 @@
+<!--include:head-->
+
+<!--include:header-->
+<!--include:icons-->
+
+<main id="main">
+
+<!-- The trial e-invoice (owner, 23 Dec 2026): a visitor picks a PDF invoice, checks what was read, downloads a TEIF file. Everything happens in the browser:
+     no server, nothing sent, nothing kept, no form element. assets/js/teif.js reads and writes, assets/js/essai.js runs this block; every word is here, the
+     scripts only show, hide or copy them ([data-msg], [data-code], [data-out]). The file is unsigned and unregistered: the page must go on saying so. -->
+<section class="phero" aria-labelledby="page-title">
+  <div class="wrap phero__grid">
+    <div class="phero__copy">
+      <nav class="crumbs" aria-label="Fil d’Ariane" data-i18n-attr="aria-label:bc.label">
+        <ol>
+          <li><a href="{{home}}" data-i18n="bc.home"></a></li>
+          <li><span aria-current="page" data-i18n="%%crumb%%"></span></li>
+        </ol>
+      </nav>
+      <p class="eyebrow" data-i18n="%%dict%%.eyebrow"></p>
+      <h1 id="page-title" data-i18n="%%dict%%.h1"></h1>
+      <p class="phero__lead" data-i18n="%%dict%%.lead"></p>
+      <ul class="phero__note">
+        <li data-i18n="%%dict%%.k1"></li>
+        <li data-i18n="%%dict%%.k2"></li>
+        <li data-i18n="%%dict%%.k3"></li>
+      </ul>
+      <div class="cta-row ess-jump">
+        <a class="btn btn-primary btn-lg" href="#outil"><span data-i18n="%%dict%%.cta"></span></a>
+      </div>
+    </div>
+{{pheroMedia}}  </div>
+</section>
+
+<section class="section" id="outil" aria-labelledby="drop-title" style="padding-top:0">
+  <div class="wrap">
+    <div class="ess" data-step="1" data-pdfjs="{{vendorPdfjs}}" data-worker="{{vendorWorker}}" data-codecs="{{vendorCodecs}}" data-sample="{{sampleInvoice}}">
+      <ol class="ess-steps">
+        <li><b aria-hidden="true">1</b><span data-i18n="%%dict%%.st1"></span></li>
+        <li><b aria-hidden="true">2</b><span data-i18n="%%dict%%.st2"></span></li>
+        <li><b aria-hidden="true">3</b><span data-i18n="%%dict%%.st3"></span></li>
+      </ol>
+      <noscript><p class="ess-say ess-say--bad" data-i18n="%%dict%%.nojs"></p></noscript>
+
+      <!-- 1. the file -->
+      <div class="ess-drop" data-part="drop">
+        <h2 class="ess-title" id="drop-title" data-i18n="%%dict%%.drop.title"></h2>
+        <label class="btn btn-primary btn-lg ess-pick"><input class="sr-only" type="file" accept=".pdf,application/pdf" data-act="file"><span data-i18n="%%dict%%.drop.btn"></span></label>
+        <p class="ess-or" data-i18n="%%dict%%.drop.or"></p>
+        <div class="ess-row">
+          <button class="btn btn-ghost" type="button" data-act="sample" data-i18n="%%dict%%.drop.sample"></button>
+          <button class="btn btn-ghost" type="button" data-act="blank" data-i18n="%%dict%%.drop.blank"></button>
+        </div>
+        <p class="ess-hint" data-i18n="%%dict%%.drop.privacy"></p>
+        <p class="ess-hint" data-i18n="%%dict%%.drop.tip"></p>
+      </div>
+
+      <div class="ess-says" role="status">
+        <p class="ess-say" data-msg="reading" hidden data-i18n="%%dict%%.m.reading"></p>
+        <p class="ess-say ess-say--bad" data-msg="notpdf" hidden data-i18n="%%dict%%.m.notpdf"></p>
+        <p class="ess-say ess-say--bad" data-msg="big" hidden data-i18n="%%dict%%.m.big"></p>
+        <p class="ess-say ess-say--bad" data-msg="password" hidden data-i18n="%%dict%%.m.password"></p>
+        <p class="ess-say ess-say--bad" data-msg="broken" hidden data-i18n="%%dict%%.m.broken"></p>
+        <p class="ess-say ess-say--bad" data-msg="engine" hidden data-i18n="%%dict%%.m.engine"></p>
+        <p class="ess-say ess-say--warn" data-msg="scan" hidden data-i18n="%%dict%%.m.scan"></p>
+        <p class="ess-say" data-msg="read" hidden data-i18n="%%dict%%.m.read"></p>
+        <p class="ess-say" data-msg="sample" hidden data-i18n="%%dict%%.m.sample"></p>
+        <p class="ess-say ess-say--warn" data-msg="long" hidden data-i18n="%%dict%%.m.long"></p>
+        <p class="ess-say ess-say--warn" data-msg="ras" hidden data-i18n="%%dict%%.m.ras"></p>
+      </div>
+
+      <!-- 2. the check: the PDF beside the fields -->
+      <div class="ess-edit" data-part="edit" hidden>
+        <div class="ess-head">
+          <h2 class="ess-title" tabindex="-1" data-title data-i18n="%%dict%%.edit.title"></h2>
+          <button class="btn btn-ghost btn-sm" type="button" data-act="reset" data-i18n="%%dict%%.reset"></button>
+        </div>
+        <div class="ess-cols">
+          <details class="ess-prev" data-part="prev" open>
+            <summary data-i18n="%%dict%%.prev"></summary>
+            <div class="ess-pages" data-out="pages" data-alt="" data-i18n-attr="data-alt:%%dict%%.prev.alt"></div>
+          </details>
+          <div class="ess-cards">
+            <fieldset class="ess-card">
+              <legend data-i18n="%%dict%%.seller"></legend>
+              <div class="ess-grid">
+                <div class="ess-f"><label><span data-i18n="%%dict%%.f.name"></span><input type="text" dir="auto" autocomplete="off" data-f="seller.name"></label><p class="ess-err" data-err="seller.name" hidden></p></div>
+                <div class="ess-f"><label><span data-i18n="%%dict%%.f.mf"></span><input type="text" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="1234567R/A/M/000" data-f="seller.id"></label><p class="ess-err" data-err="seller.id" hidden></p></div>
+                <div class="ess-f"><label><span data-i18n="%%dict%%.f.street"></span><input type="text" dir="auto" autocomplete="off" data-f="seller.street"></label><p class="ess-err" data-err="seller.street" hidden></p></div>
+                <div class="ess-f ess-f--2"><label><span data-i18n="%%dict%%.f.zip"></span><input type="text" inputmode="numeric" dir="ltr" autocomplete="off" data-f="seller.zip"></label><p class="ess-err" data-err="seller.zip" hidden></p></div>
+                <div class="ess-f ess-f--4"><label><span data-i18n="%%dict%%.f.city"></span><input type="text" dir="auto" autocomplete="off" data-f="seller.city"></label><p class="ess-err" data-err="seller.city" hidden></p></div>
+              </div>
+            </fieldset>
+
+            <fieldset class="ess-card">
+              <legend data-i18n="%%dict%%.buyer"></legend>
+              <div class="ess-grid">
+                <div class="ess-f"><label><span data-i18n="%%dict%%.f.name"></span><input type="text" dir="auto" autocomplete="off" data-f="buyer.name"></label><p class="ess-err" data-err="buyer.name" hidden></p></div>
+                <div class="ess-f ess-f--3"><label><span data-i18n="%%dict%%.f.idtype"></span><select data-f="buyer.type">
+                  <option value="I-01" data-i18n="%%dict%%.f.mf"></option>
+                  <option value="I-02" data-i18n="%%dict%%.id.cin"></option>
+                  <option value="I-03" data-i18n="%%dict%%.id.stay"></option>
+                  <option value="I-04" data-i18n="%%dict%%.id.abroad"></option>
+                </select></label></div>
+                <div class="ess-f ess-f--3"><label><span data-i18n="%%dict%%.f.id"></span><input type="text" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" data-f="buyer.id"></label><p class="ess-err" data-err="buyer.id" hidden></p></div>
+                <div class="ess-f"><label><span data-i18n="%%dict%%.f.street"></span><input type="text" dir="auto" autocomplete="off" data-f="buyer.street"></label></div>
+                <div class="ess-f ess-f--2"><label><span data-i18n="%%dict%%.f.zip"></span><input type="text" inputmode="numeric" dir="ltr" autocomplete="off" data-f="buyer.zip"></label></div>
+                <div class="ess-f ess-f--4"><label><span data-i18n="%%dict%%.f.city"></span><input type="text" dir="auto" autocomplete="off" data-f="buyer.city"></label><p class="ess-err" data-err="buyer.city" hidden></p></div>
+                <div class="ess-f ess-f--3" data-when="abroad" hidden><label><span data-i18n="%%dict%%.f.country"></span><input type="text" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="2" placeholder="FR" data-f="buyer.country"></label><p class="ess-err" data-err="buyer.country" hidden></p></div>
+              </div>
+            </fieldset>
+
+            <fieldset class="ess-card">
+              <legend data-i18n="%%dict%%.inv"></legend>
+              <div class="ess-grid">
+                <div class="ess-f ess-f--3"><label><span data-i18n="%%dict%%.f.type"></span><select data-f="type">
+                  <option value="I-11" data-i18n="%%dict%%.type.inv"></option>
+                  <option value="I-12" data-i18n="%%dict%%.type.credit"></option>
+                </select></label></div>
+                <div class="ess-f ess-f--3"><label><span data-i18n="%%dict%%.f.number"></span><input type="text" dir="ltr" autocomplete="off" spellcheck="false" maxlength="70" data-f="number"></label><p class="ess-err" data-err="number" hidden></p></div>
+                <div class="ess-f ess-f--3"><label><span data-i18n="%%dict%%.f.date"></span><input type="date" data-f="date"></label><p class="ess-err" data-err="date" hidden></p></div>
+                <div class="ess-f ess-f--3"><label><span data-i18n="%%dict%%.f.due"></span><input type="date" data-f="due"></label><p class="ess-err" data-err="due" hidden></p></div>
+                <div class="ess-f ess-f--3"><label><span data-i18n="%%dict%%.f.cur"></span><select data-f="currency">
+                  <option value="TND" data-i18n="%%dict%%.cur.tnd"></option>
+                  <option value="EUR" data-i18n="%%dict%%.cur.eur"></option>
+                  <option value="USD" data-i18n="%%dict%%.cur.usd"></option>
+                </select></label></div>
+                <div class="ess-f ess-f--3" data-when="credit" hidden><label><span data-i18n="%%dict%%.f.origin"></span><input type="text" dir="ltr" autocomplete="off" spellcheck="false" maxlength="70" data-f="origin"></label></div>
+              </div>
+            </fieldset>
+
+            <fieldset class="ess-card">
+              <legend data-i18n="%%dict%%.lines"></legend>
+              <div class="ess-lines" data-out="lines"></div>
+              <template data-tpl="line">
+                <div class="ess-line" role="group" data-line>
+                  <div class="ess-f ess-l--desc"><label><span data-i18n="%%dict%%.f.desc"></span><input type="text" dir="auto" autocomplete="off" data-l="desc"></label><p class="ess-err" data-err="desc" hidden></p></div>
+                  <div class="ess-f ess-l--n"><label><span data-i18n="%%dict%%.f.qty"></span><input type="text" inputmode="decimal" dir="ltr" autocomplete="off" data-l="qty"></label><p class="ess-err" data-err="qty" hidden></p></div>
+                  <div class="ess-f ess-l--n"><label><span data-i18n="%%dict%%.f.pu"></span><input type="text" inputmode="decimal" dir="ltr" autocomplete="off" data-l="pu"></label><p class="ess-err" data-err="pu" hidden></p></div>
+                  <div class="ess-f ess-l--n"><label><span data-i18n="%%dict%%.f.disc"></span><input type="text" inputmode="decimal" dir="ltr" autocomplete="off" data-l="disc"></label><p class="ess-err" data-err="disc" hidden></p></div>
+                  <div class="ess-f ess-l--n"><label><span data-i18n="%%dict%%.f.vat"></span><select dir="ltr" data-l="vat"><option value="19">19 %</option><option value="13">13 %</option><option value="7">7 %</option><option value="0">0 %</option></select></label></div>
+                  <p class="ess-l--sum"><span data-i18n="%%dict%%.f.sum"></span> <b dir="ltr" data-sum></b></p>
+                  <button class="ess-del" type="button" data-act="del"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr-only" data-i18n="%%dict%%.del"></span></button>
+                </div>
+              </template>
+              <p class="ess-err" data-err="lines" hidden></p>
+              <button class="btn btn-ghost btn-sm" type="button" data-act="add" data-i18n="%%dict%%.add"></button>
+            </fieldset>
+
+            <fieldset class="ess-card">
+              <legend data-i18n="%%dict%%.sums"></legend>
+              <div class="ess-grid">
+                <div class="ess-f ess-f--3"><label><span data-i18n="%%dict%%.f.stamp"></span><input type="text" inputmode="decimal" dir="ltr" autocomplete="off" data-f="stamp"></label><p class="ess-err" data-err="stamp" hidden></p></div>
+                <label class="ess-f ess-f--3 ess-tick"><input type="checkbox" data-f="fodec"><span data-i18n="%%dict%%.f.fodec"></span></label>
+              </div>
+              <dl class="ess-sums">
+                <div><dt data-i18n="%%dict%%.t.ht"></dt><dd dir="ltr" data-out="ht"></dd></div>
+                <div data-when="fodec" hidden><dt data-i18n="%%dict%%.t.fodec"></dt><dd dir="ltr" data-out="fodec"></dd></div>
+                <div><dt data-i18n="%%dict%%.t.vat"></dt><dd dir="ltr" data-out="tva"></dd></div>
+                <div><dt data-i18n="%%dict%%.f.stamp"></dt><dd dir="ltr" data-out="stamp"></dd></div>
+                <div class="ess-ttc"><dt data-i18n="%%dict%%.t.ttc"></dt><dd dir="ltr" data-out="ttc"></dd></div>
+                <div data-when="printed" hidden><dt data-i18n="%%dict%%.t.pdf"></dt><dd dir="ltr" data-out="printed"></dd></div>
+              </dl>
+              <p class="ess-ok" data-when="same" hidden data-i18n="%%dict%%.t.same"></p>
+              <p class="ess-err" data-err="total" hidden></p>
+            </fieldset>
+
+            <div class="ess-go">
+              <p class="ess-say ess-say--bad" role="alert" data-when="errors" hidden><span data-i18n="%%dict%%.e.sum"></span> <b dir="ltr" data-out="errors"></b></p>
+              <button class="btn btn-primary btn-lg" type="button" data-act="make" data-i18n="%%dict%%.go"></button>
+              <p class="ess-hint" data-i18n="%%dict%%.k3"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. the file: what is done, what is not -->
+      <div class="ess-done" data-part="done" hidden>
+        <h2 class="ess-title" tabindex="-1" data-title data-i18n="%%dict%%.r.title"></h2>
+        <p class="ess-say ess-say--warn" data-i18n="%%dict%%.r.note"></p>
+        <div class="ess-half">
+          <div class="ess-inv">
+            <p class="ess-badge" data-i18n="%%dict%%.r.badge"></p>
+            <p class="ess-inv__t"><span data-when="invoice" data-i18n="%%dict%%.type.inv"></span><span data-when="credit" hidden data-i18n="%%dict%%.type.credit"></span> <b dir="ltr" data-out="v.number"></b></p>
+            <p class="ess-inv__d" dir="ltr" data-out="v.date"></p>
+            <dl>
+              <div><dt data-i18n="%%dict%%.v.from"></dt><dd><b dir="auto" data-out="v.seller"></b><span dir="ltr" data-out="v.sid"></span></dd></div>
+              <div><dt data-i18n="%%dict%%.v.to"></dt><dd><b dir="auto" data-out="v.buyer"></b><span dir="ltr" data-out="v.bid"></span></dd></div>
+              <div><dt data-i18n="%%dict%%.t.ttc"></dt><dd><b dir="ltr" data-out="v.ttc"></b><span lang="fr" dir="ltr" data-out="v.words"></span></dd></div>
+            </dl>
+            <div class="ess-ttn"><span class="ess-qr" aria-hidden="true"></span><p><b data-i18n="%%dict%%.v.ref"></b><span data-i18n="%%dict%%.v.after"></span></p></div>
+          </div>
+          <div class="ess-next">
+            <ul class="ess-marks">
+              <li class="is-done" data-i18n="%%dict%%.r.c1"></li>
+              <li class="is-done" data-i18n="%%dict%%.r.c2"></li>
+              <li data-i18n="%%dict%%.r.c3"></li>
+              <li data-i18n="%%dict%%.r.c4"></li>
+            </ul>
+            <button class="btn btn-primary btn-lg" type="button" data-act="save" data-i18n="%%dict%%.r.dl"></button>
+            <a class="btn btn-ghost btn-lg" href="#contact"><span data-i18n="%%dict%%.r.next"></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+        <details class="ess-xml"><summary data-i18n="%%dict%%.r.xml"></summary><pre role="region" aria-label="XML" dir="ltr" translate="no" tabindex="0" data-out="xml"></pre></details>
+      </div>
+
+      <!-- words the script copies beside a field, and the sentence written inside the file -->
+      <div hidden>
+        <span data-code="need" data-i18n="%%dict%%.e.need"></span>
+        <span data-code="mf" data-i18n="%%dict%%.e.mf"></span>
+        <span data-code="mfkey" data-i18n="%%dict%%.e.mfkey"></span>
+        <span data-code="cin" data-i18n="%%dict%%.e.cin"></span>
+        <span data-code="sejour" data-i18n="%%dict%%.e.stay"></span>
+        <span data-code="same" data-i18n="%%dict%%.e.same"></span>
+        <span data-code="country" data-i18n="%%dict%%.e.country"></span>
+        <span data-code="due" data-i18n="%%dict%%.e.due"></span>
+        <span data-code="lines" data-i18n="%%dict%%.e.lines"></span>
+        <span data-code="pos" data-i18n="%%dict%%.e.pos"></span>
+        <span data-code="disc" data-i18n="%%dict%%.e.disc"></span>
+        <span data-code="zero" data-i18n="%%dict%%.e.zero"></span>
+        <span data-code="total" data-i18n="%%dict%%.e.total"></span>
+        <span data-code="file" data-i18n="%%dict%%.r.file"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="suite" aria-labelledby="next-title">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <h2 class="h2" id="next-title" data-i18n="%%dict%%.s.title"></h2>
+      <p class="lead" data-i18n="%%dict%%.s.lead"></p>
+    </div>
+    <ol class="how how--3">
+      <li class="how__step" data-reveal><span class="how__n" aria-hidden="true">01</span><h3 data-i18n="%%dict%%.s1.t"></h3><p data-i18n="%%dict%%.s1.p"></p></li>
+      <li class="how__step" data-reveal style="--d:1"><span class="how__n" aria-hidden="true">02</span><h3 data-i18n="%%dict%%.s2.t"></h3><p data-i18n="%%dict%%.s2.p"></p></li>
+      <li class="how__step" data-reveal style="--d:2"><span class="how__n" aria-hidden="true">03</span><h3 data-i18n="%%dict%%.s3.t"></h3><p data-i18n="%%dict%%.s3.p"></p></li>
+    </ol>
+    <a class="textlink" href="{{efaHref}}"><span data-i18n="%%dict%%.s.cta"></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq">
+    <div class="sec-head" data-reveal>
+      <h2 class="h2" id="faq-title" data-i18n="%%dict%%.faq.title"></h2>
+    </div>
+    <div class="faq__list" data-reveal>
+      <details class="qa" name="%%dict%%-faq"><summary><h3 data-i18n="%%dict%%.q1"></h3></summary><div class="qa__a"><p data-i18n="%%dict%%.a1"></p></div></details>
+      <details class="qa" name="%%dict%%-faq"><summary><h3 data-i18n="%%dict%%.q2"></h3></summary><div class="qa__a"><p data-i18n="%%dict%%.a2"></p></div></details>
+      <details class="qa" name="%%dict%%-faq"><summary><h3 data-i18n="%%dict%%.q3"></h3></summary><div class="qa__a"><p data-i18n="%%dict%%.a3"></p></div></details>
+      <details class="qa" name="%%dict%%-faq"><summary><h3 data-i18n="%%dict%%.q4"></h3></summary><div class="qa__a"><p data-i18n="%%dict%%.a4"></p></div></details>
+      <details class="qa" name="%%dict%%-faq"><summary><h3 data-i18n="%%dict%%.q5"></h3></summary><div class="qa__a"><p data-i18n="%%dict%%.a5"></p></div></details>
+    </div>
+  </div>
+</section>
+
+<!--include:final-->
+</main>
+
+<!--include:footer-->
+<!--include:quick-->
+
+<script src="{{base}}assets/js/dict-{{lang}}.js"></script>
+<script src="{{base}}assets/js/i18n.js"></script>
+<script src="{{base}}assets/js/ui.js"></script>
+<script src="{{base}}assets/js/theme.js"></script>
+<script src="{{base}}assets/js/teif.js"></script>
+<script src="{{base}}assets/js/essai.js"></script>
+<script src="{{base}}assets/js/main.js"></script>
+</body>
+</html>
