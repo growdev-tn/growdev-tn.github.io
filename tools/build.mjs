@@ -15,7 +15,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { execSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { jsonLd, productJsonLd, pageJsonLd, sitemap, robots, llms, llmsFull, pageUrl, productPath, productUrl, pagesOf, subPath, subUrl, crumbKey, TUNISIA, SERVICES } from "./seo.mjs";
+import { jsonLd, productJsonLd, pageJsonLd, sitemap, robots, llms, llmsFull, pageUrl, productPath, productUrl, pagesOf, subPath, subUrl, crumbKey, serviceNameKey, TUNISIA, SERVICE, SERVICES } from "./seo.mjs";
 import { imageSize } from "./imgsize.mjs";
 import { analyticsProblems, analyticsOf, analyticsHead, analyticsTextProblems, applyAnalyticsTexts, eventAttrs } from "./analytics.mjs";
 
@@ -211,6 +211,7 @@ function navVals(L, from, current, parent) {
     odooHref: to("odoo"), odooAttr: attr("odoo"),
     webHref: to("web"), webAttr: attr("web"),
     mobHref: to("mobile"), mobAttr: attr("mobile"),
+    wpHref: to("wordpress"), digHref: to("transformation"), prxHref: to("prixodoo"),   // three pages for what people type into Google (step 25, 23 Dec 2026): in the footer and in the links between the pages, not in the menu
     efaHref: to("efacture"),   // the e-invoicing page (23 Dec 2026): in the footer, on the home page (#services) and under the Tunisian rules of the Odoo page; not in the menu
     productsHref: to("products"), productsAttr: attr("products"),
     contactPageHref: to("contact"), contactHref: to("contact"), legalHref: to("legal")
@@ -383,7 +384,7 @@ checkProductConfig();
 
 function checkPagesConfig() {
   const ids = new Set(), folders = new Set([...PRODUCTS.map((P) => P.slug), ...cfg.langs.map((l) => l.path.replace(/\//g, "")).filter(Boolean), "assets"]);
-  for (const id of ["odoo", "web", "mobile", "efacture", "products", "contact", "legal"]) if (!PAGES.some((p) => p && p.id === id)) fail(`src/site.json "pages" must list the page "${id}": the menu, the footer and the home page link to it`);
+  for (const id of ["odoo", "web", "mobile", "wordpress", "transformation", "prixodoo", "efacture", "products", "contact", "legal"]) if (!PAGES.some((p) => p && p.id === id)) fail(`src/site.json "pages" must list the page "${id}": the menu, the footer and the home page link to it`);
   PAGES.forEach((pg, i) => {
     const where = `src/site.json pages[${i}]${pg && pg.id ? ` ("${pg.id}")` : ""}`;
     if (!pg || !/^[a-z][a-z0-9-]*$/.test(pg.id || "")) return fail(`${where}: "id" must be lowercase letters, digits and hyphens`);
@@ -404,6 +405,10 @@ function checkPagesConfig() {
       // "tnLink": the Tunisian rules end with a link to another page (the Odoo page links to the e-invoicing page), saying <dict>.tn.link
       if (pg.tnLink !== undefined && (!pg.tunisia || pg.tnLink === pg.id || !PAGES.some((p) => p && p.id === pg.tnLink) || !(`${pg.dict}.tn.link` in D.fr))) fail(`${where}: "tnLink" needs "tunisia": true, the id of another page and the key "${pg.dict}.tn.link"`);
     }
+    // "links": a card of "What we set up" leads to another service page ({ "c1": "odoo" }); "related": two to four service pages under the questions. The words of the links are the names of the services (svc.<…>.t).
+    const isOther = (id) => id !== pg.id && PAGES.some((p) => p && p.id === id && p.kind === "service");
+    if (pg.links !== undefined && (pg.kind !== "service" || !pg.links || typeof pg.links !== "object" || Object.entries(pg.links).some(([c, id]) => !SERVICE.scope.some((n) => c === `c${n}`) || !isOther(id)))) fail(`${where}: "links" goes on a service page and maps a card (c1 to c${SERVICE.scope.length}) to the id of another service page`);
+    if (pg.kind === "service" && (!Array.isArray(pg.related) || pg.related.length < 2 || pg.related.length > 4 || new Set(pg.related).size !== pg.related.length || !pg.related.every(isOther))) fail(`${where}: a service page needs "related", a list of two to four other service pages (the row "see.title" under the questions)`);
     if (pg.tunisia !== undefined) {
       if (pg.tunisia !== true || pg.kind !== "service") fail(`${where}: "tunisia" can only be true, and only on a service page (it adds the section #tunisie)`);
       else for (const x of ["title", "lead", "note", ...TUNISIA.rows.flatMap((n) => [`r${n}.t`, `r${n}.p`])]) if (!(`${pg.dict}.tn.${x}` in D.fr)) fail(`${where}: src/i18n/fr.json has no "${pg.dict}.tn.${x}" (the section #tunisie needs it)`);
@@ -645,6 +650,17 @@ function renderPage(pg, L) {
 `;
   const xTo = pg.xLink && pg.xLink !== "contact" && pageOf(pg.xLink) ? relPath(here, subPath(cfg, pageOf(pg.xLink), L.code)) : "#contact";
 
+  // the links to the other service pages: under a card ("links") and in a row between the questions and the last call ("related")
+  const pageLink = (id) => `<a class="textlink" href="${relPath(here, subPath(cfg, pageOf(id), L.code))}">${esc(tr(serviceNameKey(pageOf(id))))}${arrow}</a>`;
+  const cardLinks = Object.fromEntries(SERVICE.scope.map((n) => [`cardLink${n}`, pg.links && pageOf(pg.links[`c${n}`]) ? pageLink(pg.links[`c${n}`]) : ""]));
+  const relatedRow = pg.kind !== "service" ? "" : `<nav class="seealso" aria-labelledby="see-title">
+  <div class="wrap seealso__in">
+    <p class="seealso__t" id="see-title">${esc(tr("see.title"))}</p>
+    <ul>${(pg.related || []).filter(pageOf).map((id) => `<li>${pageLink(id)}</li>`).join("")}</ul>
+  </div>
+</nav>
+`;
+
   // the products page: one card per product
   const productCards = pg.kind !== "products" ? "" : PRODUCTS.map((P) => {
     const d = productDims.get(`${P.id}/poster`) || { w: 480, h: 480 };
@@ -692,7 +708,7 @@ function renderPage(pg, L) {
     mailBody: encodeURIComponent(tr("contact.mailbody")),
     footGithub: PROFILES.github ? `<li><a href="${esc(PROFILES.github)}" rel="me noopener" dir="ltr">GitHub</a></li>` : "",
     footLinkedin: PROFILES.linkedin ? `<li><a href="${esc(PROFILES.linkedin)}" rel="me noopener" dir="ltr">LinkedIn</a></li>` : "",
-    stageA, stageB, pheroMedia, pheroSolo: pg.kind === "service" && reel ? " phero__grid--solo" : "", xHref: xTo, productCards, factWa, legalRows,
+    stageA, stageB, pheroMedia, pheroSolo: pg.kind === "service" && reel ? " phero__grid--solo" : "", xHref: xTo, ...cardLinks, relatedRow, productCards, factWa, legalRows,
     headExtra: reel ? `\n<link rel="stylesheet" href="${base}assets/css/reel.css">` : "",
     reelSection: reel ? reelSection(pg, reel, L, tr, base) : "",
     tunisiaSection: pg.tunisia ? tunisiaSection(pg, tr, pg.tnLink ? relPath(here, subPath(cfg, pageOf(pg.tnLink), L.code)) : "") : "",

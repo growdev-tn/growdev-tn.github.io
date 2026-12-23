@@ -45,7 +45,9 @@ export const SERVICE = { gains: [1, 2, 3, 4], scope: [1, 2, 3, 4, 5, 6], steps: 
 export const TUNISIA = { rows: [1, 2, 3, 4, 5] };
 // The name of a page in the breadcrumb and in the lists: the word the menu already uses
 const CRUMB = { odoo: "nav.odoo", web: "nav.web", mobile: "nav.mobile", efacture: "nav.efa", products: "nav.products", contact: "nav.contact", legal: "legal.crumb" };
-export const crumbKey = (pg) => CRUMB[pg.id] || `${pg.dict}.crumb`;
+// The name of a service in full ("Applications mobiles", "Prix d’Odoo"): the structured data, the links between the pages ("links" and "related" in src/site.json)
+export const serviceNameKey = (pg) => `${(SERVICES.find((s) => s.id === pg.id) || { key: `svc.${pg.id}` }).key}.t`;
+export const crumbKey = (pg) => CRUMB[pg.id] || (pg.kind === "service" ? serviceNameKey(pg) : `${pg.dict}.crumb`);   // WordPress, digital transformation and the price of Odoo (23 Dec 2026) use the name of the service
 
 /** The founder's own public profiles (src/site.json "profiles"); empty entries are left out. */
 export const personProfiles = (cfg) => ["github", "linkedin"].map((k) => cfg.profiles && cfg.profiles[k]).filter(Boolean);
@@ -70,7 +72,7 @@ export function jsonLd(cfg, D, lang, ctx) {
       address: { "@type": "PostalAddress", ...(cfg.city ? { addressLocality: cfg.city } : {}), addressCountry: "TN" },
       areaServed: AREA,
       knowsLanguage: cfg.langs.map((l) => l.code),
-      knowsAbout: ["Odoo", "ERP", "Websites", "Online shops", "Mobile apps", "WordPress", "PrestaShop", "Flutter", "Kotlin", "Python", "Django", "Business automation"],
+      knowsAbout: ["Odoo", "Odoo Community", "ERP", "Websites", "Online shops", "WordPress", "WooCommerce", "PrestaShop", "Mobile apps", "Flutter", "Kotlin", "E-invoicing in Tunisia (El Fatoora, TEIF)", "Digital transformation", "Business automation", "Python", "Django"],
       founder: { "@id": founder },
       contactPoint: {
         "@type": "ContactPoint", contactType: "sales", email: cfg.email,
@@ -210,7 +212,7 @@ export function pageJsonLd(cfg, D, lang, pg, ctx) {
     }
   ];
   if (isService) {
-    graph.push({ "@type": "Service", "@id": service, name: tr(`${(SERVICES.find((s) => s.id === pg.id) || { key: `svc.${pg.id}` }).key}.t`), description: tr(k("ld.desc")), provider: { "@id": org }, areaServed: AREA, url: page });
+    graph.push({ "@type": "Service", "@id": service, name: tr(serviceNameKey(pg)), description: tr(k("ld.desc")), provider: { "@id": org }, areaServed: AREA, url: page });
     graph.push({
       "@type": "FAQPage", "@id": page + "#faq", url: page + "#faq", inLanguage: lang, isPartOf: { "@id": webpage },
       mainEntity: Array.from({ length: SERVICE.faq }, (_, i) => ({ "@type": "Question", name: tr(k(`q${i + 1}`)), acceptedAnswer: { "@type": "Answer", text: tr(k(`a${i + 1}`)) } }))
@@ -298,7 +300,7 @@ export function llms(cfg, D) {
       `- [${P.name}](${productUrl(cfg, P, "en")}): ${E[`${P.dict}.ld.desc`]} Version ${P.version}, ${P.os}.`,
       ...cfg.langs.filter((l) => l.code !== "en").map((l) => `- [${P.name} (${l.name})](${productUrl(cfg, P, l.code)}): ${D[l.code][`${P.dict}.meta.desc`]}`)
     ]), ""] : []),
-    ...(pagesOf(cfg).some((pg) => !SERVICES.some((s) => s.id === pg.id)) ? ["## More pages", "", ...pagesOf(cfg).filter((pg) => !SERVICES.some((s) => s.id === pg.id)).flatMap((pg) => [   // every page that is not one of the three services: e-invoicing (23 Dec 2026), products, contact, legal
+    ...(pagesOf(cfg).some((pg) => !SERVICES.some((s) => s.id === pg.id)) ? ["## More pages", "", ...pagesOf(cfg).filter((pg) => !SERVICES.some((s) => s.id === pg.id)).flatMap((pg) => [   // every page that is not one of the three services: WordPress, digital transformation, price of Odoo and e-invoicing (23 Dec 2026), products, contact, legal
       `- [${E[crumbKey(pg)]}](${subUrl(cfg, pg, "en")}): ${E[`${pg.dict}.meta.desc`]}`,
       ...cfg.langs.filter((l) => l.code !== "en").map((l) => `- [${D[l.code][crumbKey(pg)]} (${l.name})](${subUrl(cfg, pg, l.code)}): ${D[l.code][`${pg.dict}.meta.desc`]}`)
     ]), ""] : []),

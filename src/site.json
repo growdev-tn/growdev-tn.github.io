@@ -30,10 +30,13 @@
     { "id": "nutrichem", "client": "Nutrichem", "points": 2, "confirmed": true }
   ],
   "pages": [
-    { "id": "odoo", "folder": "odoo", "kind": "service", "dict": "odoo", "xid": "diagnostic", "xLink": "contact", "reel": "odoo", "tunisia": true, "tnLink": "efacture" },
-    { "id": "web", "folder": "websites", "kind": "service", "dict": "web", "xid": "liaison-odoo", "xLink": "odoo", "reel": "web" },
-    { "id": "mobile", "folder": "mobile", "kind": "service", "dict": "mob", "xid": "ecotrack", "xLink": "contact", "reel": "mobile" },
-    { "id": "efacture", "folder": "facture-electronique", "kind": "service", "dict": "efa", "xid": "portail", "xLink": "contact", "stage": ["mockOdoo", "mockEinv"], "tunisia": true },
+    { "id": "odoo", "folder": "odoo", "kind": "service", "dict": "odoo", "xid": "diagnostic", "xLink": "contact", "reel": "odoo", "tunisia": true, "tnLink": "efacture", "links": { "c6": "web" }, "related": ["prixodoo", "efacture", "transformation"] },
+    { "id": "web", "folder": "websites", "kind": "service", "dict": "web", "xid": "liaison-odoo", "xLink": "odoo", "reel": "web", "links": { "c6": "wordpress" }, "related": ["wordpress", "odoo", "mobile"] },
+    { "id": "mobile", "folder": "mobile", "kind": "service", "dict": "mob", "xid": "ecotrack", "xLink": "contact", "reel": "mobile", "related": ["web", "odoo", "transformation"] },
+    { "id": "wordpress", "folder": "wordpress", "kind": "service", "dict": "wp", "xid": "choisir", "xLink": "web", "stage": ["mockShop", "mockPhone"], "links": { "c6": "odoo" }, "related": ["web", "prixodoo", "transformation"] },
+    { "id": "transformation", "folder": "transformation-digitale", "kind": "service", "dict": "dig", "xid": "diagnostic", "xLink": "contact", "stage": ["mockOdoo", "mockTrack"], "tunisia": true, "links": { "c1": "odoo", "c2": "web", "c3": "efacture", "c4": "mobile" }, "related": ["odoo", "wordpress", "prixodoo"] },
+    { "id": "prixodoo", "folder": "prix-odoo", "kind": "service", "dict": "prx", "xid": "suivi", "xLink": "contact", "stage": ["mockOdoo", "mockStock"], "links": { "c5": "web", "c6": "efacture" }, "related": ["odoo", "efacture", "transformation"] },
+    { "id": "efacture", "folder": "facture-electronique", "kind": "service", "dict": "efa", "xid": "portail", "xLink": "contact", "stage": ["mockOdoo", "mockEinv"], "tunisia": true, "related": ["odoo", "prixodoo", "transformation"] },
     { "id": "products", "folder": "products", "kind": "products", "dict": "products" },
     { "id": "contact", "folder": "contact", "kind": "contact", "dict": "cpage" },
     { "id": "legal", "folder": "legal", "kind": "legal", "dict": "legal" }

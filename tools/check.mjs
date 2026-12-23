@@ -9,7 +9,7 @@ import zlib from "node:zlib";
 import crypto from "node:crypto";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
-import { FAQ_COUNT, SERVICES, PROMISES, STORY, PLAN, shownClients, PRODUCT, productPath, productUrl, pageUrl, AI_SEARCH, AI_TRAINING, pagesOf, subPath, subUrl, SERVICE, TUNISIA, crumbKey } from "./seo.mjs";
+import { FAQ_COUNT, SERVICES, PROMISES, STORY, PLAN, shownClients, PRODUCT, productPath, productUrl, pageUrl, AI_SEARCH, AI_TRAINING, pagesOf, subPath, subUrl, SERVICE, TUNISIA, crumbKey, serviceNameKey } from "./seo.mjs";
 import { imageSize } from "./imgsize.mjs";
 import { analyticsProblems, analyticsOf, analyticsAttrs, analyticsTextProblems, applyAnalyticsTexts, EVENT_NAMES } from "./analytics.mjs";
 import heroText from "./hero-text.cjs";   // the words of a page's first screen: the same reader as tools/make-og.cjs, which writes them on the share image
@@ -494,7 +494,7 @@ function checkPage(L) {
     const nav = (body.match(/<nav\b[^>]*id="menu"[\s\S]*?<\/nav>/) || [""])[0], foot = (body.match(/<footer\b[\s\S]*?<\/footer>/) || [""])[0];
     const navLinks = [...nav.matchAll(/<a\b[^>]*>/g)].map((m) => parseAttrs(m[0]));
     check(navLinks.length === 6 && ["odoo", "web", "mobile"].every((id) => { const p = PAGES.find((x) => x.id === id); return p && navLinks.some((a) => a.href && resolveRef(rel, a.href).file === subPath(cfg, p, L.code).slice(1) + "index.html"); }) && ["#services", "#about"].every((h) => navLinks.some((a) => a.href === h)) && navLinks.some((a) => /\bnav__cta\b/.test(a.class || "") && a.href === "#contact"), `${tag} the header menu should lead to the Odoo, Websites and Mobile pages, to #services (prices) and #about, and end with the quote button (to #contact)`);
-    for (const id of ["odoo", "web", "mobile", "efacture", "products", "contact", "legal"]) { const p = PAGES.find((x) => x.id === id); check(!!p && [...foot.matchAll(/<a\b[^>]*>/g)].some((m) => { const h = parseAttrs(m[0]).href; return h && resolveRef(rel, h).file === subPath(cfg, p, L.code).slice(1) + "index.html"; }), `${tag} the footer should link to the ${id} page`); }
+    for (const id of ["odoo", "web", "mobile", "wordpress", "transformation", "prixodoo", "efacture", "products", "contact", "legal"]) { const p = PAGES.find((x) => x.id === id); check(!!p && [...foot.matchAll(/<a\b[^>]*>/g)].some((m) => { const h = parseAttrs(m[0]).href; return h && resolveRef(rel, h).file === subPath(cfg, p, L.code).slice(1) + "index.html"; }), `${tag} the footer should link to the ${id} page`); }
     const hdrCta = [...body.slice(0, body.indexOf("</header>")).matchAll(/<a\b[^>]*>/g)].map((m) => parseAttrs(m[0])).filter((a) => /\bbtn-primary\b/.test(a.class || ""));
     check(hdrCta.length === 1 && hdrCta[0].href === "#contact", `${tag} the header holds one quote button, and it leads to #contact`);
     for (const a of ["about", "faq"]) check(new RegExp(`\\shref="#${a}"`).test(foot), `${tag} the footer should link to #${a}`);
@@ -850,7 +850,7 @@ function checkProduct(P, L) {
 // These rules keep what every page promises: a title, a description and the three languages that say the same, one h1, working links, no amount of money,
 // nothing invented, a way to write to us, and (per kind) the blocks and structured data the page is made of.
 const subSeen = { title: new Map(), desc: new Map() };
-const PAGE_IDS = ["odoo", "web", "mobile", "efacture", "products", "contact", "legal"];
+const PAGE_IDS = ["odoo", "web", "mobile", "wordpress", "transformation", "prixodoo", "efacture", "products", "contact", "legal"];
 const pgOf = (id) => PAGES.find((p) => p && p.id === id);
 const subRel = (pg, code) => subPath(cfg, pg, code).slice(1) + "index.html";
 const homeRel = (L) => (L.path === "/" ? "index.html" : L.path.slice(1) + "index.html");
@@ -987,7 +987,7 @@ function checkSubpage(pg, L) {
   check(!inMenu ? own.length === 0 : own.length === 1 && own[0] === rel, `${tag} ${inMenu ? `the menu should mark its own page with aria-current="page"` : "this page is not in the menu, so no menu link may carry aria-current=\"page\""} (found ${own.join(", ") || "none"})`);
   const hdrCta = [...body.slice(0, body.indexOf("</header>")).matchAll(/<a\b[^>]*>/g)].map((m) => parseAttrs(m[0])).filter((a) => /\bbtn-primary\b/.test(a.class || ""));
   check(hdrCta.length === 1 && (hasContactBlock ? hdrCta[0].href === "#contact" : resolveRef(rel, hdrCta[0].href || "").file === subRel(pgOf("contact"), L.code)), `${tag} the header holds one quote button, leading to the contact block of the page (or to the contact page)`);
-  check([...svcPages, pgOf("efacture")].every((p) => p && to(footLinks, subRel(p, L.code))) && to(footLinks, homeRel(L), "about") && to(footLinks, homeRel(L), "faq") && to(footLinks, subRel(pgOf("contact"), L.code)) && to(footLinks, subRel(pgOf("legal"), L.code)), `${tag} the footer should link to the Odoo, Websites, Mobile, E-invoicing, Contact and Legal pages and to #about and #faq of the home page`);
+  check([...svcPages, ...["wordpress", "transformation", "prixodoo", "efacture"].map(pgOf)].every((p) => p && to(footLinks, subRel(p, L.code))) && to(footLinks, homeRel(L), "about") && to(footLinks, homeRel(L), "faq") && to(footLinks, subRel(pgOf("contact"), L.code)) && to(footLinks, subRel(pgOf("legal"), L.code)), `${tag} the footer should link to the Odoo, Websites, Mobile, WordPress, Digital transformation, Odoo price, E-invoicing, Contact and Legal pages and to #about and #faq of the home page`);
   const ghLinks = footLinks.filter((a) => /^https:\/\/github\.com/.test(a.href || "")).map((a) => a.href);
   check(PROFILES.github ? ghLinks.length === 1 && ghLinks[0] === PROFILES.github : ghLinks.length === 0, `${tag} the footer shows the GitHub link only when "profiles.github" is set`);
   const liLinks = footLinks.filter((a) => /^https:\/\/(www\.)?linkedin\.com/.test(a.href || "")).map((a) => a.href);
@@ -1124,7 +1124,14 @@ function checkSubpage(pg, L) {
     check(/class="xpanel/.test(x) && count(x, /<li\b/g) === SERVICE.extra.length && /<h2\b/.test(x), `${tag} #${pg.xid} should be a panel with a title and ${SERVICE.extra.length} points`);
     const target = pg.xLink === "contact" ? "#contact" : null, xb = [...x.matchAll(/<a\b[^>]*class="btn[^"]*"[^>]*>/g)].map((m) => parseAttrs(m[0])).pop() || {};
     check(target ? xb.href === target : resolveRef(rel, xb.href || "").file === subRel(pgOf(pg.xLink), L.code), `${tag} the button of #${pg.xid} should lead to ${target || "the " + pg.xLink + " page"}`);
-    if (pg.id === "odoo") check(/(\bpaid\b|payant|مدفوع)/i.test(textOf(x)) && !/(\bfree\b|gratuit|مجاني)/i.test(textOf(x)), `${tag} #${pg.xid} must say the assessment is paid, and must not call it free`);
+    if (["odoo", "transformation"].includes(pg.id)) check(/(\bpaid\b|payant|مدفوع)/i.test(textOf(x)) && !/(\bfree\b|gratuit|مجاني)/i.test(textOf(x)), `${tag} #${pg.xid} must say the assessment is paid, and must not call it free`);
+    // the links between the service pages ("links" and "related" of src/site.json): the right page in the same language, named with the full name of the service, and nothing else
+    const linkOf = (h) => { const m = h.match(/<a\b[^>]*class="textlink"[^>]*>([\s\S]*?)<\/a>/); return m ? [resolveRef(rel, parseAttrs(m[0].match(/<a\b[^>]*>/)[0]).href || "").file, textOf(m[1])] : null; };
+    const wantLink = (id) => (pgOf(id) ? [subRel(pgOf(id), L.code), D[serviceNameKey(pgOf(id))]] : null);
+    const cardHtml = [...part("contenu").matchAll(/<article\b[^>]*class="fcard"[\s\S]*?<\/article>/g)].map((m) => m[0]);
+    check(JSON.stringify(cardHtml.map(linkOf)) === JSON.stringify(SERVICE.scope.map((n) => (pg.links && pg.links[`c${n}`] ? wantLink(pg.links[`c${n}`]) : null))), `${tag} the cards of #contenu should carry exactly the links of "links" in src/site.json, each to the ${L.code} page and named like the service`);
+    const see = (main.match(/<nav class="seealso" aria-labelledby="see-title">[\s\S]*?<\/nav>/) || [""])[0];
+    check(Array.isArray(pg.related) && pg.related.length >= 2 && JSON.stringify([...see.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => linkOf(m[1]))) === JSON.stringify(pg.related.map(wantLink)) && main.indexOf('class="seealso"') > at("faq") && main.indexOf('class="seealso"') < at("contact"), `${tag} the row "${D["see.title"]}" between #faq and #contact should link to the pages of "related" in src/site.json (${(pg.related || []).join(", ")}), in this order, in ${L.code}`);
     const fin = main.slice(at("contact"));
     check(/<h2\b/.test(fin) && /\bbtn-primary\b/.test(fin) && /\shref="mailto:/.test(fin) && (cfg.whatsapp ? /\shref="https:\/\/wa\.me\//.test(fin) : true), `${tag} the last call needs a title, the WhatsApp button (when a number is set) and the e-mail button`);
   }
@@ -1417,10 +1424,12 @@ if (check(has("site.webmanifest"), "site.webmanifest is missing")) {
   for (const L of cfg.langs) {
     const D = DICT[L.code], HT = { fr: /\bHT\b/, en: /excluding VAT/, ar: /دون اعتبار الأداءات/ }[L.code], MONTH = { fr: /\bmois\b/, en: /\bmonth\b/, ar: /شهر/ }[L.code];
     for (const id of Object.keys(PL)) { const said = amountsIn(D[`plan.${id}.price`] || "").map((a) => a.replace(/\D/g, "")); check(said.length === 1 && said[0] === String(PL[id]), `src/i18n/${L.code}.json: "plan.${id}.price" should state ${PL[id]} DT (src/site.json "prices.plans")`); }
+    // the price page of Odoo says each plan in one line: its amount, before tax, per month
+    Object.keys(PL).forEach((id, i) => { const k = `prx.x.c${i + 1}`, said = amountsIn(D[k] || "").map((a) => a.replace(/\D/g, "")); check(said.length === 1 && said[0] === String(PL[id]) && (!HT || HT.test(D[k])) && (!MONTH || MONTH.test(D[k])), `src/i18n/${L.code}.json: "${k}" should state the ${id} plan, ${PL[id]} DT per month before tax (src/site.json "prices.plans")`); });
     if (HT && MONTH) check(HT.test(D["plans.per"] || "") && MONTH.test(D["plans.per"] || ""), `src/i18n/${L.code}.json: "plans.per" should say the plan prices are per month and before tax`);
   }
   // which figures each text must carry
-  const NEEDS = { "svc.odoo.from": ["odoo"], "svc.web.from": ["site", "shop"], "svc.mob.from": ["mobile"], "faq.a1": WANT, "odoo.a1": ["odoo"], "web.a1": ["site", "shop"], "mob.a1": ["mobile"] };
+  const NEEDS = { "svc.odoo.from": ["odoo"], "svc.web.from": ["site", "shop"], "svc.mob.from": ["mobile"], "faq.a1": WANT, "odoo.a1": ["odoo"], "web.a1": ["site", "shop"], "mob.a1": ["mobile"], "wp.a1": ["site", "shop"], "dig.a4": WANT, "prx.h1": ["odoo"], "prx.a1": ["odoo"] };
   const text = (f) => (has(f) ? read(f) : "");
   for (const L of cfg.langs) {
     const D = DICT[L.code];
@@ -1434,7 +1443,7 @@ if (check(has("site.webmanifest"), "site.webmanifest is missing")) {
     // the prices are before tax, and the Odoo one is for Odoo Community (owner, 19 Dec: no licence to pay, so no "licence not included" line): each language names it where it gives the Odoo figure
     const HT = { fr: /\bHT\b/, en: /excluding VAT/, ar: /دون اعتبار الأداءات/ }[L.code], NOLIC = /licence (?:Odoo )?non incluse|licence not included|دون احتساب (?:ال)?رخصة/;
     if (HT) for (const k of Object.keys(NEEDS)) check(HT.test(D[k] || ""), `src/i18n/${L.code}.json: "${k}" gives a price without saying it is before tax`);
-    for (const k of ["svc.odoo.from", "faq.a1", "odoo.a1"]) check(/Odoo Community/.test(D[k] || "") && !NOLIC.test(D[k] || ""), `src/i18n/${L.code}.json: "${k}" gives the Odoo price: it must name Odoo Community and carry no "licence not included" line`);
+    for (const k of ["svc.odoo.from", "faq.a1", "odoo.a1", "dig.a4", "prx.a1"]) check(/Odoo Community/.test(D[k] || "") && !NOLIC.test(D[k] || ""), `src/i18n/${L.code}.json: "${k}" gives the Odoo price: it must name Odoo Community and carry no "licence not included" line`);
   }
   for (const f of ["404.html", "llms.txt", "llms-full.txt", "site.webmanifest"].filter(has)) {
     const found = (f === "llms-full.txt" ? strayAmountOrFine : strayAmount)(decode(f.endsWith(".html") ? withoutCode(read(f)) : read(f)));

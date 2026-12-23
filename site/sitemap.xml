@@ -97,6 +97,78 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://growdev.tn/en/mobile/"/>
   </url>
   <url>
+    <loc>https://growdev.tn/wordpress/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://growdev.tn/wordpress/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://growdev.tn/ar/wordpress/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://growdev.tn/en/wordpress/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://growdev.tn/en/wordpress/"/>
+  </url>
+  <url>
+    <loc>https://growdev.tn/ar/wordpress/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://growdev.tn/wordpress/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://growdev.tn/ar/wordpress/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://growdev.tn/en/wordpress/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://growdev.tn/en/wordpress/"/>
+  </url>
+  <url>
+    <loc>https://growdev.tn/en/wordpress/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://growdev.tn/wordpress/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://growdev.tn/ar/wordpress/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://growdev.tn/en/wordpress/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://growdev.tn/en/wordpress/"/>
+  </url>
+  <url>
+    <loc>https://growdev.tn/transformation-digitale/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://growdev.tn/transformation-digitale/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://growdev.tn/ar/transformation-digitale/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://growdev.tn/en/transformation-digitale/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://growdev.tn/en/transformation-digitale/"/>
+  </url>
+  <url>
+    <loc>https://growdev.tn/ar/transformation-digitale/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://growdev.tn/transformation-digitale/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://growdev.tn/ar/transformation-digitale/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://growdev.tn/en/transformation-digitale/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://growdev.tn/en/transformation-digitale/"/>
+  </url>
+  <url>
+    <loc>https://growdev.tn/en/transformation-digitale/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://growdev.tn/transformation-digitale/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://growdev.tn/ar/transformation-digitale/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://growdev.tn/en/transformation-digitale/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://growdev.tn/en/transformation-digitale/"/>
+  </url>
+  <url>
+    <loc>https://growdev.tn/prix-odoo/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://growdev.tn/prix-odoo/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://growdev.tn/ar/prix-odoo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://growdev.tn/en/prix-odoo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://growdev.tn/en/prix-odoo/"/>
+  </url>
+  <url>
+    <loc>https://growdev.tn/ar/prix-odoo/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://growdev.tn/prix-odoo/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://growdev.tn/ar/prix-odoo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://growdev.tn/en/prix-odoo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://growdev.tn/en/prix-odoo/"/>
+  </url>
+  <url>
+    <loc>https://growdev.tn/en/prix-odoo/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://growdev.tn/prix-odoo/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://growdev.tn/ar/prix-odoo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://growdev.tn/en/prix-odoo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://growdev.tn/en/prix-odoo/"/>
+  </url>
+  <url>
     <loc>https://growdev.tn/facture-electronique/</loc>
     <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://growdev.tn/facture-electronique/"/>

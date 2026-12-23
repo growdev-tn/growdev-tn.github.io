@@ -86,6 +86,26 @@ Measured with OpenSEO (Tunisia, French; one Arabic query). One day, one location
 - "Boutique en ligne Tunisie" is held by fashion shops (shoppers). The matching intent is "**créer** une boutique en ligne Tunisie".
 - Search Console and visit data do not exist yet, so everything in §2 stays a hypothesis until a month of real queries is in.
 
+## 2c. What people type, and who ranks (23 Dec 2026)
+
+Read in a browser in Tunisia, Google in French (`gl=tn`), plus Google's own autocomplete. A snapshot of one day, no volumes (OpenSEO would give them). It is what step 25 is built on.
+
+| Theme | What Google completes | Page that answers |
+|---|---|---|
+| Odoo | odoo tunisie · **odoo tunisie prix** · prix odoo tunisie · odoo community · odoo tunisia | `/odoo/`, **`/prix-odoo/`** |
+| ERP | erp tunisie · logiciel erp tunisie · prix erp tunisie · intégrateur erp tunisie · logiciel de gestion de stock tunisie | `/odoo/`, `/prix-odoo/` |
+| E-invoicing | facture électronique tunisie (ttn, inscription, 2026, pdf, loi, odoo) · el fatoora · الفاتورة الإلكترونية تونس | `/facture-electronique/` |
+| Web | création site web tunisie (prix) · agence création site web tunisie · création site e commerce tunisie · متجر الكتروني تونس | `/websites/` |
+| WordPress | wordpress tunisie · développeur / agence / freelance wordpress tunisie · site wordpress tunisie · maintenance site wordpress | **`/wordpress/`** |
+| Mobile | développement application mobile tunisie · prix application mobile tunisie | `/mobile/` |
+| Digital | transformation digitale tunisie · transition digitale tunisie · التحول الرقمي في تونس | **`/transformation-digitale/`** |
+
+- `growdev.tn` was **not seen** on the first page for any of these. About ten of its pages are indexed, with the new titles.
+- What ranks: small Tunisian sites with **one page per question** and the query in the title. An AI answer showed above most of the results read, quoting pages of that kind.
+- "intégrateur odoo tunisie" shows a **Google Business Profile** of a competitor (Sfax, 13 reviews) and LinkedIn and Facebook pages. GrowDev has no Business Profile and no company page (§6, lines 4 and 5): do these first.
+- "People also ask": tarif Odoo en Tunisie, Odoo gratuit ou payant, inconvénients d'Odoo, coût d'une application mobile. They are now questions of `/prix-odoo/` and `/mobile/`.
+- **Compare again after four to eight weeks** in Search Console (Performance → Queries, country Tunisia), then rewrite the titles that are shown but not clicked.
+
 ## 3. Launch checklist (in this order)
 
 1. **Deploy and check HTTPS** (see `docs/DEPLOY.md`). The *Live check* workflow does this after every deploy (and every Monday); `bash tools/verify-launch.sh` shows the details on your computer. Open `/`, `/ar/`, `/en/`, `/sitemap.xml`, `/robots.txt`, `/llms.txt` once yourself.

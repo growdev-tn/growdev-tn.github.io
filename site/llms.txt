@@ -1,11 +1,11 @@
 # GrowDev
 
-> GrowDev is a company based in Tunisia. It builds showcase websites and online shops, sets up the Odoo ERP for sales, stock and invoices, and connects the two, for businesses in Tunisia, across Africa and worldwide, in French, Arabic and English.
+> GrowDev is a company based in Tunisia. It sets up the Odoo ERP for sales, stock and invoices, builds websites, online shops and mobile apps, prepares businesses for e-invoicing and connects these tools, for businesses in Tunisia, across Africa and worldwide, in French, Arabic and English.
 
 ## Key facts
 
 - Name: GrowDev (slogan: "Your growth, our code.")
-- Services: Websites (showcase sites and online shops) and Odoo ERP, with a link between the two
+- Services: Odoo ERP, websites (showcase sites and online shops, with WordPress, PrestaShop or custom-built), mobile apps and e-invoicing, connected to each other if you wish
 - Based in: Ben Arous, Tunisia · Africa · Worldwide
 - Languages: Français · العربية · English
 - How it starts: A free first conversation, then a clear quote before work starts
@@ -17,21 +17,21 @@
 
 ## Pages
 
-- [GrowDev en français](https://growdev.tn/): GrowDev crée votre site vitrine ou boutique en ligne et met en place Odoo pour vos ventes, votre stock et vos factures, en Tunisie. Premier échange gratuit.
-- [GrowDev بالعربية](https://growdev.tn/ar/): تصمّم GrowDev موقعك التعريفي أو متجرك الإلكتروني وتركّب Odoo لمبيعاتك ومخزونك وفواتيرك في تونس. اللقاء الأول مجاني.
-- [GrowDev in English](https://growdev.tn/en/): GrowDev builds your showcase website or online shop and sets up Odoo for your sales, stock and invoices, in Tunisia. The first conversation is free.
+- [GrowDev en français](https://growdev.tn/): GrowDev installe Odoo et crée des sites WordPress, des boutiques en ligne et des applications mobiles en Tunisie. Facture électronique. Premier échange gratuit.
+- [GrowDev بالعربية](https://growdev.tn/ar/): تركّب GrowDev نظام Odoo وتنشئ مواقع ووردبريس ومتاجر إلكترونية وتطبيقات هاتف في تونس، وتهيّئك للفاتورة الإلكترونية. اللقاء الأول مجاني.
+- [GrowDev in English](https://growdev.tn/en/): GrowDev sets up Odoo and builds WordPress sites, online shops and mobile apps in Tunisia, and prepares you for e-invoicing. The first conversation is free.
 
 ## Services
 
 - [Odoo ERP](https://growdev.tn/en/odoo/): We set up Odoo Community to run your stock and your Tunisian accounting, with your sales and invoices in one place.
-- [ERP Odoo (Français)](https://growdev.tn/odoo/): GrowDev installe Odoo pour commerces et distributeurs en Tunisie : ventes, achats, stock et factures au même endroit, avec formation. Premier échange gratuit.
-- [نظام Odoo (العربية)](https://growdev.tn/ar/odoo/): تركّب GrowDev نظام Odoo للمتاجر والموزعين في تونس: المبيعات والمشتريات والمخزون والفواتير في مكان واحد، مع التكوين. اللقاء الأول مجاني.
+- [ERP Odoo (Français)](https://growdev.tn/odoo/): GrowDev installe Odoo Community en Tunisie : ventes, achats, stock, factures et comptabilité, avec formation. À partir de 6 000 DT HT, sans licence à payer.
+- [نظام Odoo (العربية)](https://growdev.tn/ar/odoo/): تركّب GrowDev نظام Odoo Community في تونس: المبيعات والمشتريات والمخزون والفواتير والمحاسبة، مع التكوين. ابتداءً من 6000 د.ت دون اعتبار الأداءات.
 - [Websites](https://growdev.tn/en/websites/): We build your showcase website or online shop, easy to use on a phone and in three languages.
-- [Sites web (Français)](https://growdev.tn/websites/): GrowDev crée votre site vitrine ou boutique en ligne en Tunisie : lisible sur téléphone, en arabe, français et anglais, avec WhatsApp. Premier échange gratuit.
-- [مواقع الويب (العربية)](https://growdev.tn/ar/websites/): تنشئ GrowDev موقعك التعريفي أو متجرك الإلكتروني في تونس: واضح على الهاتف، بالعربية والفرنسية والإنجليزية، مع واتساب. اللقاء الأول مجاني.
+- [Sites web (Français)](https://growdev.tn/websites/): Création de site vitrine dès 1 000 DT HT et de boutique en ligne dès 2 500 DT HT en Tunisie. WordPress, PrestaShop ou sur mesure, en français, arabe et anglais.
+- [مواقع الويب (العربية)](https://growdev.tn/ar/websites/): إنشاء موقع تعريفي ابتداءً من 1000 د.ت ومتجر إلكتروني ابتداءً من 2500 د.ت في تونس، دون اعتبار الأداءات. ووردبريس أو PrestaShop أو برمجة مخصصة.
 - [Mobile apps](https://growdev.tn/en/mobile/): We build your Android and iPhone app, clear and simple to use.
-- [Applications mobiles (Français)](https://growdev.tn/mobile/): GrowDev crée votre application mobile en Tunisie : Flutter pour Android et iPhone, ou Android natif en Kotlin. En arabe, français et anglais.
-- [تطبيقات الهاتف (العربية)](https://growdev.tn/ar/mobile/): تنشئ GrowDev تطبيق هاتفك في تونس: Flutter لأندرويد وآيفون، أو تطبيق أندرويد أصلي بلغة Kotlin. بالعربية والفرنسية والإنجليزية.
+- [Applications mobiles (Français)](https://growdev.tn/mobile/): Développement d’application mobile en Tunisie, à partir de 4 000 DT HT : Flutter pour Android et iPhone, ou Android natif. En français, arabe et anglais.
+- [تطبيقات الهاتف (العربية)](https://growdev.tn/ar/mobile/): تطوير تطبيقات الهاتف في تونس ابتداءً من 4000 د.ت دون اعتبار الأداءات: Flutter لأندرويد وآيفون، أو أندرويد أصلي. بالعربية والفرنسية والإنجليزية.
 
 ## Products
 
@@ -41,9 +41,18 @@
 
 ## More pages
 
-- [E-invoicing](https://growdev.tn/en/facture-electronique/): Service providers: El Fatoora e-invoicing has been mandatory in Tunisia since 2026. GrowDev checks whether it applies to you and gets you ready.
-- [Facture électronique (Français)](https://growdev.tn/facture-electronique/): Prestataires de services : la facture électronique El Fatoora est obligatoire en Tunisie depuis 2026. GrowDev vérifie votre cas et prépare votre passage.
-- [الفاتورة الإلكترونية (العربية)](https://growdev.tn/ar/facture-electronique/): مسدو الخدمات: الفاتورة الإلكترونية عبر El Fatoora إلزامية في تونس منذ 2026. تتحقق GrowDev من وضعيتك وتهيّئ انتقالك إليها.
+- [WordPress websites](https://growdev.tn/en/wordpress/): WordPress developers in Tunisia: showcase site from 1,000 DT, WooCommerce shop from 2,500 DT excluding VAT, and redesigns. In Arabic, French and English.
+- [Site WordPress (Français)](https://growdev.tn/wordpress/): Développeurs WordPress en Tunisie : site vitrine dès 1 000 DT HT, boutique WooCommerce dès 2 500 DT HT, refonte de site. En français, arabe et anglais.
+- [مواقع ووردبريس (العربية)](https://growdev.tn/ar/wordpress/): مطوّرو ووردبريس في تونس: موقع تعريفي ابتداءً من 1000 د.ت، ومتجر WooCommerce ابتداءً من 2500 د.ت، دون اعتبار الأداءات، وتجديد المواقع القائمة.
+- [Digital transformation](https://growdev.tn/en/transformation-digitale/): Digital transformation in Tunisia: where to start and what it costs. Odoo ERP, website, e-invoicing and mobile app, one step at a time.
+- [Transformation digitale (Français)](https://growdev.tn/transformation-digitale/): Transformation digitale en Tunisie : par où commencer et combien ça coûte. ERP Odoo, site web, facture électronique et application mobile, étape par étape.
+- [التحول الرقمي (العربية)](https://growdev.tn/ar/transformation-digitale/): التحول الرقمي في تونس: من أين تبدأ وكم يكلّف؟ نظام Odoo وموقع ويب وفاتورة إلكترونية وتطبيق هاتف، خطوة بخطوة مع GrowDev.
+- [Odoo price](https://growdev.tn/en/prix-odoo/): How much does Odoo cost in Tunisia? Odoo Community set up from 6,000 DT excluding VAT, no licence to pay. What changes the price, and monthly support.
+- [Prix d’Odoo (Français)](https://growdev.tn/prix-odoo/): Combien coûte Odoo en Tunisie ? Mise en place d’Odoo Community à partir de 6 000 DT HT, sans licence à payer. Ce qui fait varier le prix, et le suivi au mois.
+- [سعر Odoo (العربية)](https://growdev.tn/ar/prix-odoo/): كم يكلّف Odoo في تونس؟ تركيب Odoo Community ابتداءً من 6000 د.ت دون اعتبار الأداءات، ودون رخصة مدفوعة. ما الذي يغيّر السعر، والمتابعة الشهرية.
+- [E-invoicing](https://growdev.tn/en/facture-electronique/): El Fatoora e-invoicing in Tunisia: TTN enrolment, signature certificate, TEIF format, Odoo or the portal. GrowDev checks your case and gets you ready.
+- [Facture électronique (Français)](https://growdev.tn/facture-electronique/): Facture électronique El Fatoora en Tunisie : adhésion TTN, certificat de signature, format TEIF, Odoo ou portail. GrowDev vérifie votre cas et vous prépare.
+- [الفاتورة الإلكترونية (العربية)](https://growdev.tn/ar/facture-electronique/): الفاتورة الإلكترونية في تونس عبر El Fatoora: الانخراط لدى TTN وشهادة الإمضاء وصيغة TEIF وOdoo أو البوابة. تتحقق GrowDev من وضعيتك وتهيّئك.
 - [Products](https://growdev.tn/en/products/): The software GrowDev builds in Tunisia, including Planifixator, the focus and movement-break timer for Windows 11, with no account needed.
 - [Produits (Français)](https://growdev.tn/products/): Les logiciels créés par GrowDev en Tunisie, dont Planifixator, le minuteur de concentration et de pauses mouvement pour Windows 11, sans compte.
 - [المنتجات (العربية)](https://growdev.tn/ar/products/): برامج صنعتها GrowDev في تونس، منها Planifixator، مؤقّت التركيز واستراحات الحركة لنظام Windows 11، دون حساب.

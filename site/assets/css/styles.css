@@ -469,6 +469,12 @@ html:not([lang="ar"]) .lang a[lang="ar"]{font-family:system-ui,"Segoe UI",Tahoma
 .fcard__n{color:var(--grow-ink);font:700 .875rem/1.25rem var(--font-body)}
 .fcard h3{font-size:1.125rem;line-height:1.75rem}
 .fcard p{color:var(--ink-2)}
+/* "links" of src/site.json: a card that names another service leads to its page; "related": the row of pages under the questions */
+.fcard .textlink{align-self:flex-start;margin-top:auto;padding:8px 0}
+.seealso__in{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;padding-bottom:64px}
+.seealso__t{color:var(--muted);font:600 .875rem/1.25rem var(--font-body)}
+.seealso ul{display:flex;flex-wrap:wrap;gap:0 24px}
+.seealso .textlink{margin-top:0}
 .fcard__img{align-self:flex-start;width:auto;height:auto;max-width:100%;margin-top:8px;border:1px solid var(--line-2);border-radius:8px}
 .dev__h{margin-bottom:12px;font-size:1.25rem;line-height:1.75rem}
 .shots-box{margin-top:64px}

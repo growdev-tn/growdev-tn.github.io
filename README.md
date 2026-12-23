@@ -4,7 +4,7 @@ The site of **GrowDev** (Tunisia): **Odoo ERP** and **websites and online shops*
 
 Live address: **https://growdev.tn/** · French `/` · Arabic `/ar/` (right-to-left) · English `/en/`
 
-No framework, no runtime dependencies, no cookies, no third-party requests (the optional visit counter is self-hosted on the site's own domain, off until configured: `docs/ANALYTICS.md`). A zero-dependency Node script turns a few templates and three dictionaries into **21 real HTML pages** (7 pages × 3 languages: the home page, Odoo, Websites, Products, Contact, Legal notice, Planifixator).
+No framework, no runtime dependencies, no cookies, no third-party requests (the optional visit counter is self-hosted on the site's own domain, off until configured: `docs/ANALYTICS.md`). A zero-dependency Node script turns a few templates and three dictionaries into **36 real HTML pages** (12 pages × 3 languages: the home page, Odoo, Websites, Mobile, WordPress, Digital transformation, Price of Odoo, E-invoicing, Products, Contact, Legal notice, Planifixator).
 
 **What a visitor sees.** The home page says in one screen what GrowDev sells and offers one button (WhatsApp or e-mail, never a form). Then two services, a short animated story that follows one order from the web shop to Odoo to the customer's phone ("Follow one order"), how a project goes, who is behind GrowDev, six questions, and the last call. The animation is an extra: the same four pictures are plain HTML on a phone, with "reduce motion", and without JavaScript. The Odoo page and the Websites page each have a second one, a 15-second film in a dark panel (`#ecosysteme`): nine modules (Odoo: customers, sales, shop, till, stock, purchasing, invoicing, team, reports; Websites: website, shop, languages, WhatsApp, payment, search, link with Odoo, speed, phone-ready) connect around one hub (the word "odoo" redrawn, or GrowDev's own mark) and four of them light up in turn; without JavaScript, or with "reduce motion", the panel shows its last card, with the same words. The look is flat and light (Manrope; IBM Plex Sans Arabic on the Arabic pages), with a dark theme behind the sun/moon button in the header, which switches with a wave that starts at the button. The visitor's two choices (theme, language) are kept on their device (`localStorage`: `gd-theme`, `gd-lang`; no cookie).
 
@@ -12,7 +12,7 @@ No framework, no runtime dependencies, no cookies, no third-party requests (the 
 
 **Edit `src/` and the hand-written files in `site/assets/` (stylesheet, scripts, fonts, pictures). Never edit a generated file.** Every build (locally and in CI) overwrites them:
 
-`site/**/index.html` (the 21 pages) · `site/assets/js/dict-*.js` · `site/sitemap.xml` · `site/robots.txt` · `site/llms.txt` · `site/llms-full.txt`
+`site/**/index.html` (the 36 pages) · `site/assets/js/dict-*.js` · `site/sitemap.xml` · `site/robots.txt` · `site/llms.txt` · `site/llms-full.txt`
 
 `site/CNAME` is managed by the build too: it exists only when `url` in `src/site.json` is a custom domain. `site/404.html` is hand-written, but the build gives it its file versions and theme settings.
 

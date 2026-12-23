@@ -6,9 +6,9 @@ Source: https://growdev.tn/ · Contact: admin@growdev.tn
 
 URL: https://growdev.tn/en/
 
-## GrowDev | Websites and Odoo ERP for Businesses in Tunisia
+## Odoo ERP, Websites and Mobile Apps in Tunisia | GrowDev
 
-GrowDev builds your showcase website or online shop and sets up Odoo for your sales, stock and invoices, in Tunisia. The first conversation is free.
+GrowDev sets up Odoo and builds WordPress sites, online shops and mobile apps in Tunisia, and prepares you for e-invoicing. The first conversation is free.
 
 Sell online. Run everything in one place.
 
@@ -141,11 +141,11 @@ No, Planifixator is built for Windows 11 only. There is no version for macOS or 
 
 Open Windows Settings, then Apps, and uninstall Planifixator like any other program. It asks you before it deletes your settings and statistics.
 
-## Odoo ERP in Tunisia: sales, stock and invoices | GrowDev
+## Odoo ERP in Tunisia: setup, training, support | GrowDev
 
 URL: https://growdev.tn/en/odoo/
 
-GrowDev sets up Odoo for shops and distributors in Tunisia: sales, purchases, stock and invoices in one place, with training. The first conversation is free.
+GrowDev sets up Odoo Community in Tunisia: sales, purchases, stock, invoices and accounting, with training. From 6,000 DT excluding VAT, no licence to pay.
 
 Odoo Community brings together your sales, purchases, stock and accounting. GrowDev sets it up, trains your team and stays by your side.
 
@@ -218,11 +218,11 @@ Yes, we import your products, customers, suppliers and stock levels from your fi
 
 We train your team, then support is free for 12 months: fixes and help. Backups and security are guaranteed.
 
-## Websites and online shops in Tunisia | GrowDev
+## Web design in Tunisia: websites and online shops | GrowDev
 
 URL: https://growdev.tn/en/websites/
 
-GrowDev builds a showcase website or online shop in Tunisia: readable on a phone, in Arabic, French and English, with WhatsApp. The first conversation is free.
+Showcase website from 1,000 DT and online shop from 2,500 DT excluding VAT, in Tunisia. WordPress, PrestaShop or custom-built, in Arabic, French and English.
 
 Your showcase site or online shop: clear on a phone, in Arabic, French and English, with a WhatsApp button.
 
@@ -283,11 +283,11 @@ Yes, if the chosen tool allows it, such as WordPress: we train you to change you
 
 Yes, we can connect your website or online shop to Odoo: orders then arrive directly in your sales, with no retyping. It is a separate service, itemised in your quote.
 
-## Mobile apps for Android and iPhone in Tunisia | GrowDev
+## Mobile app development in Tunisia | GrowDev
 
 URL: https://growdev.tn/en/mobile/
 
-GrowDev builds your mobile app in Tunisia: Flutter for Android and iPhone, or native Android in Kotlin. In Arabic, French and English.
+Mobile app development in Tunisia, from 4,000 DT excluding VAT: Flutter for Android and iPhone, or native Android. In Arabic, French and English.
 
 One Flutter app for Android and iPhone, or a native Android app in Kotlin and Jetpack Compose. In Arabic, French and English.
 
@@ -348,11 +348,218 @@ Yes, if your project needs it: the essential screens and useful data stay availa
 
 Yes, we can connect the app to Odoo, your website or your database: orders, customers and stock stay up to date everywhere. The details are in your quote.
 
+## WordPress websites in Tunisia: build and redesign | GrowDev
+
+URL: https://growdev.tn/en/wordpress/
+
+WordPress developers in Tunisia: showcase site from 1,000 DT, WooCommerce shop from 2,500 DT excluding VAT, and redesigns. In Arabic, French and English.
+
+We build your showcase site or online shop with WordPress, or redesign the site you have. In Arabic, French and English.
+
+### What you gain
+
+- You stay in control: Texts, photos, products: you change them yourself.
+- Clear on a phone: Every page is designed for the small screen first.
+- Ready for Google: Titles, descriptions and speed handled from the start.
+- 12 months of free support: Free fixes and help, backups and security guaranteed.
+
+### What we do with WordPress
+
+A new site, or a fresh start for yours.
+
+- Showcase site: Your services, photos and contact details, in a few pages.
+- WooCommerce shop: Catalogue, basket and orders, payment on delivery or online.
+- Site redesign: A new design for a site that has aged or is hard to read on a phone.
+- Three languages: French, Arabic (right to left) and English.
+- WhatsApp in one tap: A button to write to you, always within reach.
+- Connected to Odoo: Optional: orders arrive in Odoo, with no retyping.
+
+### How a WordPress project works
+
+1. We listen: Your business, your customers, and your current site if you have one.
+2. You see the design: You approve the pages before we build them.
+3. We build: Pages, photos and texts, tested on a phone.
+4. You take over: We put the site online and show you how to edit it.
+
+### WordPress, PrestaShop or custom-built?
+
+The right choice depends on what you sell and on who will keep the site up to date.
+
+- WordPress: a showcase site, a blog or a small shop
+- PrestaShop: a shop with a large catalogue
+- Custom-built: an idea that fits no template
+
+WordPress, WooCommerce and PrestaShop are trademarks of their respective owners; this page claims no partnership.
+
+### Frequently asked questions about WordPress
+
+#### How much does a WordPress website cost in Tunisia?
+
+A WordPress showcase site starts at 1,000 DT and an online shop at 2,500 DT, excluding VAT. The final price depends on the number of pages, the languages, the sales features and the content to prepare. After a free first conversation, you receive a clear quote before any work.
+
+#### Can you redesign an existing WordPress site?
+
+Yes, we redesign existing WordPress sites, such as the one of Nutrichem, and we check every page on a phone.
+
+#### Should I choose WordPress or PrestaShop to sell online?
+
+WordPress with WooCommerce suits a small shop or a site with a lot of content. PrestaShop is a better fit for a large catalogue. We advise you once we have seen your products.
+
+#### Who looks after the site once it is online?
+
+We stay by your side for 12 months after launch: free fixes and help, backups and security guaranteed. You change your texts, photos and products yourself, and we show you how.
+
+#### Does a WordPress site help me get found on Google?
+
+Yes, if its pages clearly answer what your customers search for, with good titles and a fast site. We prepare all of that, but nobody can guarantee first place.
+
+## Digital transformation for small firms in Tunisia | GrowDev
+
+URL: https://growdev.tn/en/transformation-digitale/
+
+Digital transformation in Tunisia: where to start and what it costs. Odoo ERP, website, e-invoicing and mobile app, one step at a time.
+
+Less paper, less retyping, customers who find you online. We move forward with you, one step at a time.
+
+### What it changes
+
+- Typed once: An order entered once feeds the stock and the invoice.
+- Up-to-date figures: Sales, stock and payments in one place.
+- Customers who find you: Your business is clear online, on a phone too.
+- A team that keeps up: Everyone is trained on what they really use.
+
+### Six possible projects
+
+You do not need them all. Choose a starting point.
+
+- Run the business: Sales, purchases, stock, invoices and accounting in one place.
+- Be visible and sell: A showcase website or an online shop.
+- Invoice electronically: The move to El Fatoora, checked with your accountant.
+- Work from the phone: An app for your customers or your teams in the field.
+- Automate repetitive tasks: Reports, copying between files, messages: a tool can do it.
+- Train your team: Everyone learns the tool with examples from your business.
+
+### Where to start, depending on your situation
+
+Five common situations, and the simplest first step.
+
+- Orders on paper or in Excel: Start with Odoo: sales, stock and invoices in one place.
+- Nowhere to be found online: Start with a clear showcase site, with a WhatsApp button.
+- Selling in the shop only: Add an online shop, then connect it to your stock.
+- Selling services: Check your case with your accountant: e-invoicing has been required for service providers since 2026.
+- No clear idea yet: Start with the assessment: it shows where your time goes.
+
+One first step is enough. You decide on the next one when it works.
+
+### How we move forward with you
+
+1. We look at your working day: Who does what, with which tools, and what takes time.
+2. We choose a first step: The most useful one first, with a clear quote.
+3. We put it in place: Settings, your data moved over, and training.
+4. You decide what comes next: You have 12 months of free support. The next step comes when you are ready.
+
+### An assessment before you invest
+
+We watch how your team works and spot the tasks a tool can do for you.
+
+- A written report: what takes time and what can be automated
+- A quick demonstration on one of your tasks
+- A step-by-step plan, from the most useful to the least urgent
+
+Paid assessment, cost announced after the first conversation. Confidentiality agreement signed before any document.
+
+### Frequently asked questions about digital transformation
+
+#### What is digital transformation for a business?
+
+Digital transformation means replacing paper, scattered files and retyping with tools that work together. For a small firm, that can be orders received online, stock that is always up to date and invoices prepared from the sales.
+
+#### Where should a small firm start?
+
+Start with the task that takes the most time each week, not with a big project. It is often the orders, the stock or the invoices. One tool that is really used is better than five that are forgotten.
+
+#### Does a small business need an ERP?
+
+An ERP becomes useful as soon as your sales, stock and invoices are scattered across several files. It is software that brings all the management into one place. If a simple spreadsheet is still enough for you, we will say so.
+
+#### How much does digital transformation cost for a small firm?
+
+The cost depends on the first step you choose: from 1,000 DT for a showcase site, 2,500 DT for an online shop, 4,000 DT for a mobile app and 6,000 DT for Odoo Community with no licence to pay, all excluding VAT. You receive a clear quote before any work.
+
+#### Is there public support for digitalisation in Tunisia?
+
+Yes, public programmes exist, mostly for industrial companies. Their conditions and dates change: check them with APII (the Agency for the Promotion of Industry and Innovation) before you start your project.
+
+## Odoo price in Tunisia: from 6,000 DT excl. VAT | GrowDev
+
+URL: https://growdev.tn/en/prix-odoo/
+
+How much does Odoo cost in Tunisia? Odoo Community set up from 6,000 DT excluding VAT, no licence to pay. What changes the price, and monthly support.
+
+This is the starting price to set up Odoo Community, with no licence to pay. Here is what a project includes and what changes the price.
+
+### What an Odoo project includes
+
+- A look at your business: How you work, and what Odoo should do first.
+- Odoo set up for you: Sales, purchases, stock and invoices, the way you work.
+- Training for your team: In Arabic, French or English.
+- 12 months of free support: Free fixes and help after launch.
+
+### What changes the price
+
+Six questions to ask yourself before you request a quote.
+
+- The number of features: Sales and stock only, or also the till, purchases and accounting?
+- Your data: How many products, customers and files need to be moved over?
+- Custom work: Is Odoo enough as it is, or does your trade need its own development?
+- Training: How many people will use Odoo, and to do what?
+- Your website: Should online orders arrive in Odoo?
+- E-invoicing: Do you invoice services? El Fatoora probably applies to you.
+
+### How we price your project
+
+1. A free first conversation: You describe your business and what slows you down.
+2. The list of what you need: We separate the essentials from what can wait.
+3. A clear quote: Steps, deliverables and price, before any work.
+4. You decide: We start once you agree, with the essentials.
+
+### Monthly support, if you want it
+
+Three plans, from remote help to an on-site visit every week.
+
+- Bronze pack, 300 DT per month excluding VAT: remote help and configuration
+- Silver pack, 500 DT per month excluding VAT: all of Bronze, plus modules and KPIs
+- Gold pack, 800 DT per month excluding VAT: all of Silver, plus 1 on-site visit per week
+
+Prices per month, excluding VAT. You choose once Odoo is set up.
+
+### Frequently asked questions about the price of Odoo
+
+#### What does Odoo cost in Tunisia?
+
+Setting up Odoo Community with GrowDev starts at 6,000 DT excluding VAT, with no licence to pay. The final price depends on the number of features, the data to move over, custom development and training. After a free first conversation, you receive a clear quote before any work.
+
+#### Is Odoo free or paid?
+
+The Odoo Community edition is free: there is no licence to pay. The Enterprise edition is paid, with a subscription per user. In both cases, installation, configuration and training take work, and that work is what you pay for.
+
+#### Should I choose Odoo Community or Enterprise?
+
+We install Odoo Community, which handles sales, purchases, stock, the till and invoices with no licence to pay. Enterprise adds applications reserved for its subscribers. Already on Enterprise? We can look at moving you to Community, as with Nutrichem.
+
+#### What are the drawbacks of Odoo?
+
+Odoo takes real work at the start: sorting your data, configuring the tool and training your team. It also has to be adapted to Tunisian rules, such as VAT and stamp duty. That is why we go step by step, starting with the essentials.
+
+#### Are there costs after the launch?
+
+Support is free for 12 months after launch: fixes and help. If you want regular follow-up, our plans start at 300 DT per month excluding VAT. Any other cost, such as hosting, is written in your quote.
+
 ## E-invoicing in Tunisia (El Fatoora) | GrowDev
 
 URL: https://growdev.tn/en/facture-electronique/
 
-Service providers: El Fatoora e-invoicing has been mandatory in Tunisia since 2026. GrowDev checks whether it applies to you and gets you ready.
+El Fatoora e-invoicing in Tunisia: TTN enrolment, signature certificate, TEIF format, Odoo or the portal. GrowDev checks your case and gets you ready.
 
 Since 1 January 2026, service providers must invoice electronically. GrowDev checks whether this applies to you, prepares your enrolment and puts your invoicing in order.
 
@@ -566,9 +773,9 @@ admin@growdev.tn · WhatsApp +21625135166
 
 URL: https://growdev.tn/
 
-## GrowDev | Sites web et ERP Odoo pour entreprises en Tunisie
+## ERP Odoo, sites web et mobile en Tunisie | GrowDev
 
-GrowDev crée votre site vitrine ou boutique en ligne et met en place Odoo pour vos ventes, votre stock et vos factures, en Tunisie. Premier échange gratuit.
+GrowDev installe Odoo et crée des sites WordPress, des boutiques en ligne et des applications mobiles en Tunisie. Facture électronique. Premier échange gratuit.
 
 Vendez en ligne. Gérez tout au même endroit.
 
@@ -701,11 +908,11 @@ Non, Planifixator est conçu pour Windows 11 uniquement. Il n’existe pas de ve
 
 Ouvrez les Paramètres de Windows, puis Applications, et désinstallez Planifixator comme n’importe quel autre programme. Il vous demande avant de supprimer vos réglages et vos statistiques.
 
-## ERP Odoo en Tunisie : ventes, stock et factures | GrowDev
+## Intégrateur Odoo en Tunisie : ERP, stock, factures | GrowDev
 
 URL: https://growdev.tn/odoo/
 
-GrowDev installe Odoo pour commerces et distributeurs en Tunisie : ventes, achats, stock et factures au même endroit, avec formation. Premier échange gratuit.
+GrowDev installe Odoo Community en Tunisie : ventes, achats, stock, factures et comptabilité, avec formation. À partir de 6 000 DT HT, sans licence à payer.
 
 Odoo Community réunit vos ventes, vos achats, votre stock et votre comptabilité. GrowDev l’installe, forme vos équipes et reste à vos côtés.
 
@@ -778,11 +985,11 @@ Oui, nous importons vos produits, clients, fournisseurs et niveaux de stock depu
 
 Nous formons vos équipes, puis le support est offert pendant 12 mois : corrections et assistance. Les sauvegardes et la sécurité sont garanties.
 
-## Sites web et boutiques en ligne en Tunisie | GrowDev
+## Création de site web en Tunisie, dès 1 000 DT HT | GrowDev
 
 URL: https://growdev.tn/websites/
 
-GrowDev crée votre site vitrine ou boutique en ligne en Tunisie : lisible sur téléphone, en arabe, français et anglais, avec WhatsApp. Premier échange gratuit.
+Création de site vitrine dès 1 000 DT HT et de boutique en ligne dès 2 500 DT HT en Tunisie. WordPress, PrestaShop ou sur mesure, en français, arabe et anglais.
 
 Votre site vitrine ou votre boutique en ligne : clair sur téléphone, en arabe, français et anglais, avec un bouton WhatsApp.
 
@@ -843,11 +1050,11 @@ Oui, si l’outil choisi le permet, comme WordPress : nous vous formons pour cha
 
 Oui, nous pouvons relier votre site ou votre boutique à Odoo : les commandes arrivent alors directement dans vos ventes, sans ressaisie. C’est un service à part, détaillé dans votre devis.
 
-## Applications mobiles Android et iPhone en Tunisie | GrowDev
+## Développement d’application mobile en Tunisie | GrowDev
 
 URL: https://growdev.tn/mobile/
 
-GrowDev crée votre application mobile en Tunisie : Flutter pour Android et iPhone, ou Android natif en Kotlin. En arabe, français et anglais.
+Développement d’application mobile en Tunisie, à partir de 4 000 DT HT : Flutter pour Android et iPhone, ou Android natif. En français, arabe et anglais.
 
 Une seule application Flutter pour Android et iPhone, ou une application Android native en Kotlin et Jetpack Compose. En arabe, français et anglais.
 
@@ -908,11 +1115,218 @@ Oui, si votre projet le demande : les écrans essentiels et les données utiles 
 
 Oui, nous pouvons relier l’application à Odoo, à votre site ou à votre base de données : commandes, clients et stock restent à jour partout. Le détail figure dans votre devis.
 
+## Site WordPress en Tunisie : création et refonte | GrowDev
+
+URL: https://growdev.tn/wordpress/
+
+Développeurs WordPress en Tunisie : site vitrine dès 1 000 DT HT, boutique WooCommerce dès 2 500 DT HT, refonte de site. En français, arabe et anglais.
+
+Nous créons votre site vitrine ou votre boutique avec WordPress, ou nous refaisons votre site actuel. En français, arabe et anglais.
+
+### Ce que vous gagnez
+
+- Vous gardez la main: Textes, photos, produits : vous les changez vous-même.
+- Clair sur téléphone: Chaque page est pensée d’abord pour le petit écran.
+- Prêt pour Google: Titres, descriptions et rapidité soignés dès le départ.
+- 12 mois de support offerts: Corrections et assistance gratuites, sauvegardes et sécurité garanties.
+
+### Ce que nous faisons avec WordPress
+
+Un nouveau site, ou un nouveau départ pour le vôtre.
+
+- Site vitrine: Vos services, vos photos et vos coordonnées, en quelques pages.
+- Boutique WooCommerce: Catalogue, panier et commandes, paiement à la livraison ou en ligne.
+- Refonte de site: Un nouveau design pour un site vieilli ou difficile à lire sur téléphone.
+- Trois langues: Français, arabe (de droite à gauche) et anglais.
+- WhatsApp en un geste: Un bouton pour vous écrire, à portée de doigt.
+- Relié à Odoo: En option : les commandes arrivent dans Odoo, sans ressaisie.
+
+### Comment se passe un projet WordPress
+
+1. Nous écoutons: Votre activité, vos clients, et votre site actuel si vous en avez un.
+2. Vous voyez la maquette: Vous validez les pages avant la construction.
+3. Nous construisons: Pages, photos et textes, testés sur téléphone.
+4. Vous prenez la main: Nous mettons le site en ligne et vous montrons comment le modifier.
+
+### WordPress, PrestaShop ou sur mesure ?
+
+Le bon choix dépend de ce que vous vendez et de qui tiendra le site à jour.
+
+- WordPress : un site vitrine, un blog ou une petite boutique
+- PrestaShop : une boutique avec un grand catalogue
+- Sur mesure : une idée qui n’entre dans aucun modèle
+
+WordPress, WooCommerce et PrestaShop sont des marques de leurs propriétaires respectifs ; cette page ne revendique aucun partenariat.
+
+### Questions fréquentes sur WordPress
+
+#### Combien coûte un site WordPress en Tunisie ?
+
+Un site vitrine WordPress commence à 1 000 DT HT et une boutique en ligne à 2 500 DT HT. Le prix final dépend du nombre de pages, des langues, des fonctions de vente et des contenus à préparer. Après un premier échange gratuit, vous recevez un devis clair avant tout travail.
+
+#### Pouvez-vous refaire un site WordPress existant ?
+
+Oui, nous refaisons le design d’un site WordPress existant, comme celui de Nutrichem, et nous vérifions chaque page sur téléphone.
+
+#### Faut-il choisir WordPress ou PrestaShop pour vendre en ligne ?
+
+WordPress avec WooCommerce convient à une petite boutique ou à un site riche en contenu. PrestaShop est plus adapté à un grand catalogue. Nous vous conseillons après avoir vu vos produits.
+
+#### Qui s’occupe du site après la mise en ligne ?
+
+Nous restons à vos côtés pendant 12 mois après la mise en ligne : corrections et assistance gratuites, sauvegardes et sécurité garanties. Vous changez vous-même vos textes, vos photos et vos produits, et nous vous montrons comment.
+
+#### Un site WordPress aide-t-il à être trouvé sur Google ?
+
+Oui, si ses pages répondent clairement à ce que vos clients cherchent, avec de bons titres et un site rapide. Nous préparons tout cela, mais personne ne peut garantir la première place.
+
+## Transformation digitale des PME en Tunisie | GrowDev
+
+URL: https://growdev.tn/transformation-digitale/
+
+Transformation digitale en Tunisie : par où commencer et combien ça coûte. ERP Odoo, site web, facture électronique et application mobile, étape par étape.
+
+Moins de papier, moins de ressaisie, des clients qui vous trouvent en ligne. Nous avançons avec vous, une étape à la fois.
+
+### Ce que cela change
+
+- Une seule saisie: Une commande notée une fois sert au stock et à la facture.
+- Des chiffres à jour: Ventes, stock et paiements visibles au même endroit.
+- Des clients qui vous trouvent: Votre activité est claire en ligne, sur téléphone aussi.
+- Une équipe qui suit: Chacun est formé sur ce qu’il utilise vraiment.
+
+### Six chantiers possibles
+
+Pas besoin de tout faire. Choisissez un point de départ.
+
+- Gérer l’entreprise: Ventes, achats, stock, factures et comptabilité au même endroit.
+- Être visible et vendre: Un site vitrine ou une boutique en ligne.
+- Facturer en électronique: Le passage à El Fatoora, vérifié avec votre comptable.
+- Travailler depuis le téléphone: Une application pour vos clients ou vos équipes sur le terrain.
+- Automatiser les tâches répétitives: Rapports, copies entre fichiers, messages : un outil peut s’en charger.
+- Former vos équipes: Chacun apprend l’outil avec des exemples de votre activité.
+
+### Par où commencer, selon votre situation
+
+Cinq situations courantes, et le premier pas le plus simple.
+
+- Commandes sur papier ou Excel: Commencez par Odoo : ventes, stock et factures au même endroit.
+- Introuvable en ligne: Commencez par un site vitrine clair, avec un bouton WhatsApp.
+- Ventes en magasin seulement: Ajoutez une boutique en ligne, puis reliez-la à votre stock.
+- Prestations de services: Vérifiez votre cas avec votre comptable : la facture électronique est obligatoire pour les prestataires depuis 2026.
+- Pas d’idée précise: Commencez par le diagnostic : il montre où part votre temps.
+
+Un premier pas suffit. La suite se décide quand il fonctionne.
+
+### Comment nous avançons avec vous
+
+1. Nous regardons votre journée: Qui fait quoi, avec quels outils, et ce qui prend du temps.
+2. Nous choisissons un premier pas: Le plus utile d’abord, avec un devis clair.
+3. Nous le mettons en place: Réglages, reprise de vos données et formation.
+4. Vous décidez de la suite: Vous avez 12 mois de support offerts. L’étape suivante vient quand vous êtes prêt.
+
+### Un diagnostic avant d’investir
+
+Nous observons le travail de vos équipes et repérons les tâches qu’un outil peut faire à votre place.
+
+- Un rapport écrit : ce qui prend du temps et ce qui peut être automatisé
+- Une démonstration rapide sur l’une de vos tâches
+- Un plan par étapes, du plus utile au moins urgent
+
+Diagnostic payant, coût annoncé après le premier échange. Accord de confidentialité signé avant tout document.
+
+### Questions fréquentes sur la transformation digitale
+
+#### Qu’est-ce que la transformation digitale d’une entreprise ?
+
+La transformation digitale consiste à remplacer le papier, les fichiers dispersés et la ressaisie par des outils reliés entre eux. Pour une PME, ce sont par exemple des commandes reçues en ligne, un stock à jour et des factures préparées à partir des ventes.
+
+#### Par où commencer la transformation digitale d’une PME ?
+
+Commencez par la tâche qui prend le plus de temps chaque semaine, pas par un grand projet. Ce sont souvent les commandes, le stock ou les factures. Un premier outil bien utilisé vaut mieux que cinq outils oubliés.
+
+#### Une petite entreprise a-t-elle besoin d’un ERP ?
+
+Un ERP devient utile dès que vos ventes, votre stock et vos factures sont dispersés entre plusieurs fichiers. C’est un logiciel qui réunit toute la gestion au même endroit. Si un simple tableau vous suffit encore, nous vous le dirons.
+
+#### Combien coûte la transformation digitale d’une PME ?
+
+Le coût dépend de la première étape choisie : à partir de 1 000 DT HT pour un site vitrine, 2 500 DT HT pour une boutique en ligne, 4 000 DT HT pour une application mobile et 6 000 DT HT pour Odoo Community, sans licence à payer. Vous recevez un devis clair avant tout travail.
+
+#### Existe-t-il des aides à la digitalisation en Tunisie ?
+
+Oui, des programmes publics existent, surtout pour les entreprises industrielles. Leurs conditions et leurs dates changent : vérifiez-les auprès de l’APII (Agence de promotion de l’industrie et de l’innovation) avant de lancer votre projet.
+
+## Prix d’Odoo en Tunisie : dès 6 000 DT HT | GrowDev
+
+URL: https://growdev.tn/prix-odoo/
+
+Combien coûte Odoo en Tunisie ? Mise en place d’Odoo Community à partir de 6 000 DT HT, sans licence à payer. Ce qui fait varier le prix, et le suivi au mois.
+
+C’est le prix de départ pour mettre en place Odoo Community, sans licence à payer. Voici ce que comprend un projet et ce qui fait varier le prix.
+
+### Ce que comprend un projet Odoo
+
+- L’analyse de votre activité: Comment vous travaillez, et ce qu’Odoo doit faire en premier.
+- Odoo réglé pour vous: Ventes, achats, stock et factures, à votre façon de travailler.
+- La formation de vos équipes: En arabe, en français ou en anglais.
+- 12 mois de support offerts: Corrections et assistance gratuites après la mise en ligne.
+
+### Ce qui fait varier le prix
+
+Six questions à vous poser avant de demander un devis.
+
+- Le nombre de fonctions: Les ventes et le stock seulement, ou aussi la caisse, les achats et la comptabilité ?
+- Vos données: Combien de produits, de clients et de fichiers faut-il reprendre ?
+- Le sur-mesure: Odoo suffit-il tel quel, ou faut-il un développement pour votre métier ?
+- La formation: Combien de personnes vont utiliser Odoo, et pour faire quoi ?
+- Votre site web: Les commandes en ligne doivent-elles arriver dans Odoo ?
+- La facture électronique: Vous facturez des services ? El Fatoora vous concerne sans doute.
+
+### Comment nous chiffrons votre projet
+
+1. Un premier échange gratuit: Vous décrivez votre activité et ce qui vous ralentit.
+2. La liste de vos besoins: Nous séparons l’essentiel de ce qui peut attendre.
+3. Un devis clair: Étapes, livrables et prix, avant tout travail.
+4. Vous décidez: Nous commençons après votre accord, par l’essentiel.
+
+### Un suivi au mois, si vous en voulez un
+
+Trois forfaits, de l’assistance à distance à la visite sur site chaque semaine.
+
+- Pack Bronze, 300 DT HT par mois : assistance et configuration à distance
+- Pack Silver, 500 DT HT par mois : tout le Bronze, plus les modules et les KPI
+- Pack Gold, 800 DT HT par mois : tout le Silver, plus 1 visite sur site par semaine
+
+Prix hors taxes, par mois. Vous choisissez après la mise en place d’Odoo.
+
+### Questions fréquentes sur le prix d’Odoo
+
+#### Quel est le tarif d’Odoo en Tunisie ?
+
+La mise en place d’Odoo Community par GrowDev commence à 6 000 DT HT, sans licence à payer. Le prix final dépend du nombre de fonctions, des données à reprendre, des développements sur mesure et de la formation. Après un premier échange gratuit, vous recevez un devis clair avant tout travail.
+
+#### Odoo est-il gratuit ou payant ?
+
+La version Odoo Community est gratuite : il n’y a pas de licence à payer. La version Enterprise est payante, avec un abonnement par utilisateur. Dans les deux cas, l’installation, les réglages et la formation demandent du travail, et c’est ce travail que vous payez.
+
+#### Faut-il choisir Odoo Community ou Enterprise ?
+
+Nous installons Odoo Community, qui gère les ventes, les achats, le stock, la caisse et les factures sans licence à payer. Enterprise ajoute des applications réservées à ses abonnés. Vous êtes déjà sur Enterprise ? Nous pouvons étudier le passage à Community, comme avec Nutrichem.
+
+#### Quels sont les inconvénients d’Odoo ?
+
+Odoo demande un vrai travail au départ : trier vos données, régler l’outil et former vos équipes. Il faut aussi l’adapter aux règles tunisiennes, comme la TVA et le timbre fiscal. C’est pourquoi nous avançons par étapes, en commençant par l’essentiel.
+
+#### Y a-t-il des frais après la mise en route ?
+
+Le support est offert pendant 12 mois après la mise en ligne : corrections et assistance. Si vous voulez un suivi régulier, nos forfaits commencent à 300 DT HT par mois. Les autres frais éventuels, comme l’hébergement, figurent dans votre devis.
+
 ## Facture électronique en Tunisie (El Fatoora) | GrowDev
 
 URL: https://growdev.tn/facture-electronique/
 
-Prestataires de services : la facture électronique El Fatoora est obligatoire en Tunisie depuis 2026. GrowDev vérifie votre cas et prépare votre passage.
+Facture électronique El Fatoora en Tunisie : adhésion TTN, certificat de signature, format TEIF, Odoo ou portail. GrowDev vérifie votre cas et vous prépare.
 
 Depuis le 1er janvier 2026, les prestataires de services doivent facturer par voie électronique. GrowDev vérifie si vous êtes concerné, prépare votre adhésion et met votre facturation en règle.
 
@@ -1126,9 +1540,9 @@ admin@growdev.tn · WhatsApp +21625135166
 
 URL: https://growdev.tn/ar/
 
-## GrowDev | مواقع الويب ونظام Odoo ERP للمؤسسات في تونس
+## نظام Odoo ومواقع الويب وتطبيقات الهاتف في تونس | GrowDev
 
-تصمّم GrowDev موقعك التعريفي أو متجرك الإلكتروني وتركّب Odoo لمبيعاتك ومخزونك وفواتيرك في تونس. اللقاء الأول مجاني.
+تركّب GrowDev نظام Odoo وتنشئ مواقع ووردبريس ومتاجر إلكترونية وتطبيقات هاتف في تونس، وتهيّئك للفاتورة الإلكترونية. اللقاء الأول مجاني.
 
 بِع عبر الإنترنت. وأدِر كل شيء من مكان واحد.
 
@@ -1261,11 +1675,11 @@ Planifixator مؤقّت للتركيز واستراحات الحركة لنظا�
 
 افتح إعدادات Windows ثم التطبيقات، وأزِل Planifixator كأي برنامج آخر. وهو يسألك قبل أن يحذف إعداداتك وإحصاءاتك.
 
-## نظام Odoo في تونس: المبيعات والمخزون والفواتير | GrowDev
+## نظام Odoo ERP في تونس: المبيعات والمخزون والفواتير | GrowDev
 
 URL: https://growdev.tn/ar/odoo/
 
-تركّب GrowDev نظام Odoo للمتاجر والموزعين في تونس: المبيعات والمشتريات والمخزون والفواتير في مكان واحد، مع التكوين. اللقاء الأول مجاني.
+تركّب GrowDev نظام Odoo Community في تونس: المبيعات والمشتريات والمخزون والفواتير والمحاسبة، مع التكوين. ابتداءً من 6000 د.ت دون اعتبار الأداءات.
 
 يجمع Odoo Community مبيعاتك ومشترياتك ومخزونك ومحاسبتك. تركّبه GrowDev، وتكوّن فريقك، وتبقى إلى جانبك.
 
@@ -1338,11 +1752,11 @@ URL: https://growdev.tn/ar/odoo/
 
 نكوّن فريقك، ثم يكون الدعم مجانيًا لمدة 12 شهرًا: إصلاحات ومساعدة. النسخ الاحتياطي والأمان مضمونان.
 
-## مواقع ومتاجر إلكترونية في تونس | GrowDev
+## إنشاء موقع ويب أو متجر إلكتروني في تونس | GrowDev
 
 URL: https://growdev.tn/ar/websites/
 
-تنشئ GrowDev موقعك التعريفي أو متجرك الإلكتروني في تونس: واضح على الهاتف، بالعربية والفرنسية والإنجليزية، مع واتساب. اللقاء الأول مجاني.
+إنشاء موقع تعريفي ابتداءً من 1000 د.ت ومتجر إلكتروني ابتداءً من 2500 د.ت في تونس، دون اعتبار الأداءات. ووردبريس أو PrestaShop أو برمجة مخصصة.
 
 موقعك التعريفي أو متجرك الإلكتروني: واضح على الهاتف، بالعربية والفرنسية والإنجليزية، مع زر واتساب.
 
@@ -1403,11 +1817,11 @@ URL: https://growdev.tn/ar/websites/
 
 نعم، نستطيع ربط موقعك أو متجرك بـ Odoo: فتصل الطلبات مباشرة إلى مبيعاتك دون إعادة كتابة. وهي خدمة مستقلة، تُفصَّل في عرض السعر.
 
-## تطبيقات الهاتف لأندرويد وآيفون في تونس | GrowDev
+## تطوير تطبيقات الهاتف في تونس: أندرويد وآيفون | GrowDev
 
 URL: https://growdev.tn/ar/mobile/
 
-تنشئ GrowDev تطبيق هاتفك في تونس: Flutter لأندرويد وآيفون، أو تطبيق أندرويد أصلي بلغة Kotlin. بالعربية والفرنسية والإنجليزية.
+تطوير تطبيقات الهاتف في تونس ابتداءً من 4000 د.ت دون اعتبار الأداءات: Flutter لأندرويد وآيفون، أو أندرويد أصلي. بالعربية والفرنسية والإنجليزية.
 
 تطبيق Flutter واحد لأندرويد وآيفون، أو تطبيق أندرويد أصلي بـ Kotlin وJetpack Compose. بالعربية والفرنسية والإنجليزية.
 
@@ -1468,11 +1882,218 @@ Flutter إن أردت أندرويد وآيفون بتطبيق واحد، وKotl
 
 نعم، نستطيع ربط التطبيق بـ Odoo أو بموقعك أو بقاعدة بياناتك: تبقى الطلبات والزبائن والمخزون محدَّثة في كل مكان. وتُفصَّل في عرض السعر.
 
+## إنشاء موقع ووردبريس WordPress في تونس | GrowDev
+
+URL: https://growdev.tn/ar/wordpress/
+
+مطوّرو ووردبريس في تونس: موقع تعريفي ابتداءً من 1000 د.ت، ومتجر WooCommerce ابتداءً من 2500 د.ت، دون اعتبار الأداءات، وتجديد المواقع القائمة.
+
+ننشئ موقعك التعريفي أو متجرك باستعمال WordPress، أو نجدّد موقعك الحالي. بالعربية والفرنسية والإنجليزية.
+
+### ما الذي تكسبه
+
+- التحكّم بيدك: النصوص والصور والمنتجات: تغيّرها بنفسك.
+- واضح على الهاتف: نصمّم كل صفحة للشاشة الصغيرة أولًا.
+- جاهز لجوجل: عناوين وأوصاف وسرعة نعتني بها منذ البداية.
+- 12 شهرًا من الدعم المجاني: إصلاحات ومساعدة مجانية، ونسخ احتياطي وأمان مضمونان.
+
+### ما ننجزه باستعمال ووردبريس
+
+موقع جديد، أو بداية جديدة لموقعك.
+
+- موقع تعريفي: خدماتك وصورك وبيانات الاتصال بك، في بضع صفحات.
+- متجر WooCommerce: كتالوج وسلة وطلبيات، والدفع عند التسليم أو عبر الإنترنت.
+- تجديد موقع قائم: تصميم جديد لموقع قديم أو صعب القراءة على الهاتف.
+- ثلاث لغات: العربية (من اليمين إلى اليسار) والفرنسية والإنجليزية.
+- واتساب بلمسة واحدة: زر لمراسلتك، دائمًا في متناول الزائر.
+- مرتبط بـ Odoo: اختياري: تصل الطلبيات إلى Odoo دون إعادة كتابة.
+
+### كيف يسير مشروع ووردبريس
+
+1. نستمع إليك: نشاطك وزبائنك، وموقعك الحالي إن وُجد.
+2. ترى التصميم: توافق على الصفحات قبل بنائها.
+3. نبني الموقع: صفحات وصور ونصوص، نختبرها على الهاتف.
+4. تتسلّم الموقع: نضع الموقع على الإنترنت ونريك كيف تعدّله.
+
+### WordPress أم PrestaShop أم برمجة مخصصة؟
+
+يتوقف الاختيار الصحيح على ما تبيعه وعلى من سيحدّث الموقع.
+
+- WordPress: موقع تعريفي أو مدوّنة أو متجر صغير
+- PrestaShop: متجر بكتالوج كبير
+- برمجة مخصصة: فكرة لا يناسبها أي قالب جاهز
+
+WordPress وWooCommerce وPrestaShop علامات تجارية لأصحابها؛ ولا تدّعي هذه الصفحة أي شراكة.
+
+### أسئلة شائعة حول ووردبريس
+
+#### كم يكلّف موقع ووردبريس في تونس؟
+
+يبدأ موقع ووردبريس التعريفي من 1000 د.ت والمتجر الإلكتروني من 2500 د.ت، دون اعتبار الأداءات. يتوقف السعر النهائي على عدد الصفحات واللغات ووظائف البيع والمحتوى المطلوب إعداده. بعد لقاء أول مجاني تتلقى عرض سعر واضحًا قبل أي عمل.
+
+#### هل يمكنكم تجديد موقع ووردبريس موجود؟
+
+نعم، نجدّد تصميم مواقع ووردبريس القائمة، مثل موقع Nutrichem، ونتحقق من كل صفحة على الهاتف.
+
+#### ووردبريس أم PrestaShop للبيع عبر الإنترنت؟
+
+يناسب ووردبريس مع WooCommerce متجرًا صغيرًا أو موقعًا غنيًا بالمحتوى. أما PrestaShop فأنسب لكتالوج كبير. ننصحك بعد الاطلاع على منتجاتك.
+
+#### من يتابع الموقع بعد إطلاقه؟
+
+نبقى إلى جانبك 12 شهرًا بعد الإطلاق: إصلاحات ومساعدة مجانية، ونسخ احتياطي وأمان مضمونان. تغيّر نصوصك وصورك ومنتجاتك بنفسك، ونريك كيف تفعل ذلك.
+
+#### هل يساعدني موقع ووردبريس على الظهور في جوجل؟
+
+نعم، إذا أجابت صفحاته بوضوح عمّا يبحث عنه زبائنك، بعناوين جيدة وموقع سريع. نهيّئ كل ذلك، لكن لا أحد يستطيع ضمان المرتبة الأولى.
+
+## التحول الرقمي للمؤسسات الصغرى والمتوسطة في تونس | GrowDev
+
+URL: https://growdev.tn/ar/transformation-digitale/
+
+التحول الرقمي في تونس: من أين تبدأ وكم يكلّف؟ نظام Odoo وموقع ويب وفاتورة إلكترونية وتطبيق هاتف، خطوة بخطوة مع GrowDev.
+
+ورق أقل، وإعادة كتابة أقل، وزبائن يجدونك على الإنترنت. نتقدّم معك خطوة بخطوة.
+
+### ما الذي يتغيّر
+
+- كتابة واحدة تكفي: طلبية تُسجَّل مرة واحدة تُحدّث المخزون والفاتورة.
+- أرقام محدَّثة: المبيعات والمخزون والمدفوعات في مكان واحد.
+- زبائن يجدونك: نشاطك واضح على الإنترنت، وعلى الهاتف أيضًا.
+- فريق يواكب التغيير: يتكوّن كل فرد على ما يستعمله فعلًا.
+
+### ستة مشاريع ممكنة
+
+لا حاجة إلى إنجازها كلها. اختر نقطة بداية.
+
+- إدارة المؤسسة: المبيعات والمشتريات والمخزون والفواتير والمحاسبة في مكان واحد.
+- الظهور والبيع: موقع تعريفي أو متجر إلكتروني.
+- الفوترة الإلكترونية: الانتقال إلى El Fatoora، بعد التحقق مع محاسبك.
+- العمل من الهاتف: تطبيق لزبائنك أو لفرقك في الميدان.
+- أتمتة المهام المتكررة: التقارير والنسخ بين الملفات والرسائل: يمكن لأداة أن تتكفّل بها.
+- تكوين فريقك: يتعلّم كل فرد الأداة بأمثلة من نشاطك.
+
+### من أين تبدأ حسب وضعيتك
+
+خمس وضعيات شائعة، وأبسط خطوة أولى لكل منها.
+
+- طلبيات على الورق أو في Excel: ابدأ بـ Odoo: المبيعات والمخزون والفواتير في مكان واحد.
+- لا أحد يجدك على الإنترنت: ابدأ بموقع تعريفي واضح، مع زر واتساب.
+- بيع في المحل فقط: أضف متجرًا إلكترونيًا، ثم اربطه بمخزونك.
+- إسداء خدمات: تحقق من وضعيتك مع محاسبك: الفاتورة الإلكترونية إلزامية لمسدي الخدمات منذ 2026.
+- لا فكرة محددة بعد: ابدأ بالتشخيص: يبيّن لك أين يذهب وقتك.
+
+خطوة أولى واحدة تكفي. وتقرّر ما بعدها عندما تنجح.
+
+### كيف نتقدّم معك
+
+1. ننظر إلى يوم عملك: من يفعل ماذا، وبأي أدوات، وما الذي يستهلك الوقت.
+2. نختار خطوة أولى: الأكثر فائدة أولًا، مع عرض سعر واضح.
+3. ننجزها: الإعداد ونقل بياناتك والتكوين.
+4. تقرّر ما يلي: لك 12 شهرًا من الدعم المجاني. وتأتي الخطوة التالية عندما تكون مستعدًا.
+
+### تشخيص قبل أن تستثمر
+
+نلاحظ عمل فريقك ونحدّد المهام التي يمكن لأداة أن تنجزها بدلًا عنكم.
+
+- تقرير مكتوب: ما يستهلك الوقت وما يمكن أتمتته
+- عرض تجريبي سريع على إحدى مهامك
+- خطة على مراحل، من الأكثر فائدة إلى الأقل استعجالًا
+
+التشخيص مدفوع، ونعلمك بكلفته بعد اللقاء الأول. نمضي اتفاق سرية قبل تسلّم أي وثيقة.
+
+### أسئلة شائعة حول التحول الرقمي
+
+#### ما هو التحول الرقمي للمؤسسة؟
+
+التحول الرقمي هو تعويض الورق والملفات المتفرقة وإعادة الكتابة بأدوات مترابطة. وهو يعني مثلًا لمؤسسة صغيرة: طلبيات تصل عبر الإنترنت، ومخزونًا محدَّثًا، وفواتير تُعَدّ انطلاقًا من المبيعات.
+
+#### من أين تبدأ مؤسسة صغيرة تحولها الرقمي؟
+
+ابدأ بالمهمة التي تستهلك أكبر وقت كل أسبوع، لا بمشروع ضخم. وغالبًا ما تكون الطلبيات أو المخزون أو الفواتير. أداة واحدة تُستعمل فعلًا خير من خمس أدوات منسية.
+
+#### هل تحتاج مؤسسة صغيرة إلى نظام ERP؟
+
+يصبح نظام ERP مفيدًا متى توزعت مبيعاتك ومخزونك وفواتيرك بين ملفات كثيرة. وهو برنامج يجمع كل التصرف في مكان واحد. وإن كان جدول بسيط لا يزال يكفيك، فسنقول لك ذلك.
+
+#### كم يكلّف التحول الرقمي لمؤسسة صغيرة؟
+
+تتوقف الكلفة على الخطوة الأولى التي تختارها: ابتداءً من 1000 د.ت لموقع تعريفي، ومن 2500 د.ت لمتجر إلكتروني، ومن 4000 د.ت لتطبيق هاتف، ومن 6000 د.ت لنظام Odoo Community دون رخصة مدفوعة، وكلها دون اعتبار الأداءات. وتتلقى عرض سعر واضحًا قبل أي عمل.
+
+#### هل توجد برامج دعم للرقمنة في تونس؟
+
+نعم، توجد برامج عمومية، موجّهة خصوصًا إلى المؤسسات الصناعية. وشروطها وآجالها تتغيّر: تحقق منها لدى وكالة النهوض بالصناعة والتجديد (APII) قبل إطلاق مشروعك.
+
+## سعر Odoo في تونس ابتداءً من 6000 د.ت دون أداءات | GrowDev
+
+URL: https://growdev.tn/ar/prix-odoo/
+
+كم يكلّف Odoo في تونس؟ تركيب Odoo Community ابتداءً من 6000 د.ت دون اعتبار الأداءات، ودون رخصة مدفوعة. ما الذي يغيّر السعر، والمتابعة الشهرية.
+
+هذا سعر البداية لتركيب Odoo Community، دون رخصة مدفوعة. إليك ما يشمله المشروع وما يغيّر السعر.
+
+### ما الذي يشمله مشروع Odoo
+
+- تحليل نشاطك: كيف تعمل، وما الذي يجب أن ينجزه Odoo أولًا.
+- ضبط Odoo لك: المبيعات والمشتريات والمخزون والفواتير، حسب طريقة عملك.
+- تكوين فريقك: بالعربية أو الفرنسية أو الإنجليزية.
+- 12 شهرًا من الدعم المجاني: إصلاحات ومساعدة مجانية بعد الإطلاق.
+
+### ما الذي يغيّر السعر
+
+ستة أسئلة اطرحها على نفسك قبل طلب عرض السعر.
+
+- عدد الوظائف: المبيعات والمخزون فقط، أم الصندوق والمشتريات والمحاسبة أيضًا؟
+- بياناتك: كم عدد المنتجات والزبائن والملفات المراد نقلها؟
+- التطوير المخصص: هل يكفيك Odoo كما هو، أم تحتاج مهنتك إلى تطوير خاص؟
+- التكوين: كم شخصًا سيستعمل Odoo، ولأي عمل؟
+- موقعك: هل يجب أن تصل الطلبيات من الموقع إلى Odoo؟
+- الفاتورة الإلكترونية: هل تفوتر خدمات؟ على الأرجح تخصّك El Fatoora.
+
+### كيف نحدّد سعر مشروعك
+
+1. لقاء أول مجاني: تصف لنا نشاطك وما يبطئ عملك.
+2. قائمة احتياجاتك: نميّز بين الأساسي وما يمكن تأجيله.
+3. عرض سعر واضح: المراحل والمخرجات والسعر، قبل أي عمل.
+4. القرار لك: نبدأ بعد موافقتك، وبالأساسي أولًا.
+
+### متابعة شهرية، إن رغبت فيها
+
+ثلاث باقات، من المساعدة عن بُعد إلى زيارة أسبوعية في مقرّك.
+
+- الباقة البرونزية، 300 د.ت شهريًا دون اعتبار الأداءات: مساعدة وإعداد عن بُعد
+- الباقة الفضية، 500 د.ت شهريًا دون اعتبار الأداءات: كل البرونزية، مع الوحدات ومؤشرات الأداء
+- الباقة الذهبية، 800 د.ت شهريًا دون اعتبار الأداءات: كل الفضية، مع زيارة واحدة كل أسبوع
+
+الأسعار شهرية ودون اعتبار الأداءات. تختار بعد تركيب Odoo.
+
+### أسئلة شائعة حول سعر Odoo
+
+#### ما هو سعر Odoo في تونس؟
+
+يبدأ تركيب Odoo Community مع GrowDev من 6000 د.ت دون اعتبار الأداءات ودون رخصة مدفوعة. يتوقف السعر النهائي على عدد الوظائف وحجم البيانات المراد نقلها والتطويرات المخصصة والتكوين. بعد لقاء أول مجاني تتلقى عرض سعر واضحًا قبل أي عمل.
+
+#### هل Odoo مجاني أم مدفوع؟
+
+نسخة Odoo Community مجانية، فلا رخصة تُدفع. أما نسخة Enterprise فمدفوعة باشتراك عن كل مستعمل. وفي الحالتين يتطلب التركيب والإعداد والتكوين عملًا، وهذا العمل هو ما تدفع ثمنه.
+
+#### هل أختار Odoo Community أم Enterprise؟
+
+نركّب Odoo Community الذي يدير المبيعات والمشتريات والمخزون والصندوق والفواتير دون رخصة مدفوعة. وتضيف Enterprise تطبيقات مخصصة لمشتركيها. هل تستعمل Enterprise حاليًا؟ يمكننا دراسة الانتقال إلى Community، كما هو الحال مع Nutrichem.
+
+#### ما هي عيوب Odoo؟
+
+يتطلب Odoo عملًا حقيقيًا في البداية: فرز بياناتك وضبط الأداة وتكوين فريقك. ويجب أيضًا تكييفه مع القواعد التونسية، مثل الأداء على القيمة المضافة والطابع الجبائي. لذلك نتقدّم على مراحل ونبدأ بالأساسي.
+
+#### هل توجد مصاريف بعد الانطلاق؟
+
+الدعم مجاني لمدة 12 شهرًا بعد الإطلاق: إصلاحات ومساعدة. وإن أردت متابعة منتظمة، تبدأ باقاتنا من 300 د.ت شهريًا دون اعتبار الأداءات. وأي مصاريف أخرى، مثل الاستضافة، تُذكر في عرض السعر.
+
 ## الفاتورة الإلكترونية في تونس (El Fatoora) | GrowDev
 
 URL: https://growdev.tn/ar/facture-electronique/
 
-مسدو الخدمات: الفاتورة الإلكترونية عبر El Fatoora إلزامية في تونس منذ 2026. تتحقق GrowDev من وضعيتك وتهيّئ انتقالك إليها.
+الفاتورة الإلكترونية في تونس عبر El Fatoora: الانخراط لدى TTN وشهادة الإمضاء وصيغة TEIF وOdoo أو البوابة. تتحقق GrowDev من وضعيتك وتهيّئك.
 
 منذ 1 جانفي 2026، يجب على مسدي الخدمات إصدار فواتيرهم إلكترونيًا. تتحقق GrowDev هل أنت معنيّ، وتحضّر انخراطك، وتضع فوترتك في الإطار القانوني.
 

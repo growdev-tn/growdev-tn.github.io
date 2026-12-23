@@ -6,7 +6,7 @@ Written with the *dev-architect* method: constitution first, then architecture, 
 
 | Question | Answer |
 |---|---|
-| Project type | Marketing site, static, three languages, 21 pages |
+| Project type | Marketing site, static, three languages, 36 pages |
 | Users | Owners and managers of businesses that sell or distribute goods, 5 to 50 people: Tunisia first, then Africa, then the world. Often on a phone. Reading Arabic, French or English |
 | Scale | Low traffic with spikes (a shared link on WhatsApp or LinkedIn) |
 | Team and budget | One developer; no hosting budget |
