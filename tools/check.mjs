@@ -1457,6 +1457,10 @@ if (check(has("site.webmanifest"), "site.webmanifest is missing")) {
       const D = DICT[L.code], plain = (k) => String(D[k] || "").replace(/(\d)[\s\u00a0\u202f,.](?=\d{3}(?!\d))/g, "$1");   // "50 000" and "50,000" read as 50000
       for (const k of [`${EFA_DICT}.g2.p`, `${EFA_DICT}.a3`]) check(Object.values(F).every((n) => new RegExp(`(?<!\\d)${n}(?!\\d)`).test(plain(k))) && plain(k).includes(fromYear), `src/i18n/${L.code}.json: "${k}" should state the fines of src/site.json "efacture.fines" (${Object.values(F).join(", ")} DT) and the year they start (${fromYear})`);
       check(plain(`${EFA_DICT}.tn.r5.p`).includes(fromYear), `src/i18n/${L.code}.json: "${EFA_DICT}.tn.r5.p" should say the year the fines start (${fromYear})`);
+      // the Odoo module (owner's choice, 23 Dec 2026): the page says what it does, never that TTN approved or tested it (only a simulation and a test certificate were used)
+      const OVERCLAIM = /(homologu|agréé|approuvé|approved|certified|certifié|validé par (?:TTN|El Fatoora)|testé avec (?:TTN|El Fatoora)|tested (?:with|by) (?:TTN|El Fatoora)|conforme garanti|conformité garantie|guaranteed|معتمد|مصادق عليه)/i;
+      const over = Object.entries(D).find(([k, v]) => k.startsWith(EFA_DICT + ".") && typeof v === "string" && OVERCLAIM.test(v));
+      check(!over, `src/i18n/${L.code}.json: "${over && over[0]}" says "${over && OVERCLAIM.exec(over[1])[0]}": the e-invoicing page may say what the Odoo module does, not that TTN or anyone approved, certified or tested it`);
       const note = String(D[`${EFA_DICT}.tn.note`] || "");
       check(!MONTHS[L.code] || (new RegExp(`(?<!\\d)${d}(?!\\d)`).test(note) && note.includes(String(y)) && note.includes(MONTHS[L.code][m - 1])), `src/i18n/${L.code}.json: "${EFA_DICT}.tn.note" should say the day the rules were checked (${EFA.checked}, src/site.json "efacture.checked")`);
     }
