@@ -294,7 +294,8 @@ html:not([lang="ar"]) .lang a[lang="ar"]{font-family:system-ui,"Segoe UI",Tahoma
 .tier__medal{flex:none;width:24px;height:24px;border-radius:50%;background:var(--medal);box-shadow:inset 0 0 0 4px rgba(var(--bg-rgb),.28)}
 .tier__price{color:var(--ink-2)}
 .tier__price b{margin-inline-end:4px;color:var(--ink);font-size:1.75rem;line-height:2.25rem;font-weight:700}
-@media (min-width:900px){.tier-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tier--pack{--medal:var(--grow)}
+@media (min-width:900px){.tier-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tier-grid--2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ---------- Home: 3. follow one order ----------
    The rules right below are the still version: four pictures stacked on a phone, in a grid on a tablet. A phone, reduced motion and a browser without

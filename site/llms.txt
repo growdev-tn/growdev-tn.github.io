@@ -27,8 +27,8 @@
 - [ERP Odoo (Français)](https://growdev.tn/odoo/): GrowDev installe Odoo Community en Tunisie : ventes, achats, stock, factures et comptabilité, avec formation. À partir de 6 000 DT HT, sans licence à payer.
 - [نظام Odoo (العربية)](https://growdev.tn/ar/odoo/): تركّب GrowDev نظام Odoo Community في تونس: المبيعات والمشتريات والمخزون والفواتير والمحاسبة، مع التكوين. ابتداءً من 6000 د.ت دون اعتبار الأداءات.
 - [Websites](https://growdev.tn/en/websites/): We build your showcase website or online shop, easy to use on a phone and in three languages.
-- [Sites web (Français)](https://growdev.tn/websites/): Création de site vitrine dès 1 000 DT HT et de boutique en ligne dès 2 500 DT HT en Tunisie. WordPress, PrestaShop ou sur mesure, en français, arabe et anglais.
-- [مواقع الويب (العربية)](https://growdev.tn/ar/websites/): إنشاء موقع تعريفي ابتداءً من 1000 د.ت ومتجر إلكتروني ابتداءً من 2500 د.ت في تونس، دون اعتبار الأداءات. ووردبريس أو PrestaShop أو برمجة مخصصة.
+- [Sites web (Français)](https://growdev.tn/websites/): Création de site vitrine dès 1 000 DT HT et de boutique en ligne dès 2 250 DT HT en Tunisie. WordPress, PrestaShop ou sur mesure, en français, arabe et anglais.
+- [مواقع الويب (العربية)](https://growdev.tn/ar/websites/): إنشاء موقع تعريفي ابتداءً من 1000 د.ت ومتجر إلكتروني ابتداءً من 2250 د.ت في تونس، دون اعتبار الأداءات. ووردبريس أو PrestaShop أو برمجة مخصصة.
 - [Mobile apps](https://growdev.tn/en/mobile/): We build your Android and iPhone app, clear and simple to use.
 - [Applications mobiles (Français)](https://growdev.tn/mobile/): Développement d’application mobile en Tunisie, à partir de 4 000 DT HT : Flutter pour Android et iPhone, ou Android natif. En français, arabe et anglais.
 - [تطبيقات الهاتف (العربية)](https://growdev.tn/ar/mobile/): تطوير تطبيقات الهاتف في تونس ابتداءً من 4000 د.ت دون اعتبار الأداءات: Flutter لأندرويد وآيفون، أو أندرويد أصلي. بالعربية والفرنسية والإنجليزية.
@@ -41,9 +41,9 @@
 
 ## More pages
 
-- [WordPress websites](https://growdev.tn/en/wordpress/): WordPress developers in Tunisia: showcase site from 1,000 DT, WooCommerce shop from 2,500 DT excluding VAT, and redesigns. In Arabic, French and English.
-- [Site WordPress (Français)](https://growdev.tn/wordpress/): Développeurs WordPress en Tunisie : site vitrine dès 1 000 DT HT, boutique WooCommerce dès 2 500 DT HT, refonte de site. En français, arabe et anglais.
-- [مواقع ووردبريس (العربية)](https://growdev.tn/ar/wordpress/): مطوّرو ووردبريس في تونس: موقع تعريفي ابتداءً من 1000 د.ت، ومتجر WooCommerce ابتداءً من 2500 د.ت، دون اعتبار الأداءات، وتجديد المواقع القائمة.
+- [WordPress websites](https://growdev.tn/en/wordpress/): WordPress developers in Tunisia: showcase site from 1,000 DT, WooCommerce shop from 2,250 DT excluding VAT, and redesigns. In Arabic, French and English.
+- [Site WordPress (Français)](https://growdev.tn/wordpress/): Développeurs WordPress en Tunisie : site vitrine dès 1 000 DT HT, boutique WooCommerce dès 2 250 DT HT, refonte de site. En français, arabe et anglais.
+- [مواقع ووردبريس (العربية)](https://growdev.tn/ar/wordpress/): مطوّرو ووردبريس في تونس: موقع تعريفي ابتداءً من 1000 د.ت، ومتجر WooCommerce ابتداءً من 2250 د.ت، دون اعتبار الأداءات، وتجديد المواقع القائمة.
 - [Digital transformation](https://growdev.tn/en/transformation-digitale/): Digital transformation in Tunisia: where to start and what it costs. Odoo ERP, website, e-invoicing and mobile app, one step at a time.
 - [Transformation digitale (Français)](https://growdev.tn/transformation-digitale/): Transformation digitale en Tunisie : par où commencer et combien ça coûte. ERP Odoo, site web, facture électronique et application mobile, étape par étape.
 - [التحول الرقمي (العربية)](https://growdev.tn/ar/transformation-digitale/): التحول الرقمي في تونس: من أين تبدأ وكم يكلّف؟ نظام Odoo وموقع ويب وفاتورة إلكترونية وتطبيق هاتف، خطوة بخطوة مع GrowDev.
@@ -53,6 +53,12 @@
 - [E-invoicing](https://growdev.tn/en/facture-electronique/): El Fatoora e-invoicing in Tunisia: TTN enrolment, signature certificate, TEIF format, Odoo or the portal. GrowDev checks your case and gets you ready.
 - [Facture électronique (Français)](https://growdev.tn/facture-electronique/): Facture électronique El Fatoora en Tunisie : adhésion TTN, certificat de signature, format TEIF, Odoo ou portail. GrowDev vérifie votre cas et vous prépare.
 - [الفاتورة الإلكترونية (العربية)](https://growdev.tn/ar/facture-electronique/): الفاتورة الإلكترونية في تونس عبر El Fatoora: الانخراط لدى TTN وشهادة الإمضاء وصيغة TEIF وOdoo أو البوابة. تتحقق GrowDev من وضعيتك وتهيّئك.
+- [E-invoice trial](https://growdev.tn/en/essai-facture-electronique/): Turn a PDF invoice into a TEIF file, the e-invoice format used in Tunisia. The trial runs in your browser: your invoice is not sent anywhere.
+- [Essai e-facture (Français)](https://growdev.tn/essai-facture-electronique/): Transformez une facture PDF en fichier TEIF, le format de la facture électronique en Tunisie. L’essai se fait dans votre navigateur : rien n’est envoyé.
+- [تجربة الفاتورة الإلكترونية (العربية)](https://growdev.tn/ar/essai-facture-electronique/): حوّل فاتورة PDF إلى ملف TEIF، صيغة الفاتورة الإلكترونية في تونس. تجري التجربة داخل متصفحك، ولا تُرسَل فاتورتك إلى أي جهة.
+- [Prices](https://growdev.tn/en/tarifs/): GrowDev’s prices in Tunisia, excluding VAT: websites, online shops, search engine optimisation and maintenance. A clear quote before any work starts.
+- [Tarifs (Français)](https://growdev.tn/tarifs/): Les tarifs de GrowDev en Tunisie, hors taxes : sites web, boutiques en ligne, référencement et maintenance. Un devis clair avant tout travail.
+- [الأسعار (العربية)](https://growdev.tn/ar/tarifs/): أسعار GrowDev في تونس دون اعتبار الأداءات: مواقع الويب والمتاجر الإلكترونية وتحسين الظهور في Google والصيانة. عرض سعر واضح قبل أي عمل.
 - [Products](https://growdev.tn/en/products/): The software GrowDev builds in Tunisia, including Planifixator, the focus and movement-break timer for Windows 11, with no account needed.
 - [Produits (Français)](https://growdev.tn/products/): Les logiciels créés par GrowDev en Tunisie, dont Planifixator, le minuteur de concentration et de pauses mouvement pour Windows 11, sans compte.
 - [المنتجات (العربية)](https://growdev.tn/ar/products/): برامج صنعتها GrowDev في تونس، منها Planifixator، مؤقّت التركيز واستراحات الحركة لنظام Windows 11، دون حساب.
@@ -73,7 +79,7 @@
 
 ## FAQ
 
-- [How much does a project cost?](https://growdev.tn/en/#faq): Our prices start at 1,000 DT excluding VAT for a showcase site, 2,500 DT for an online shop, 4,000 DT for a mobile app and 6,000 DT for an Odoo Community setup, with no licence fee.
+- [How much does a project cost?](https://growdev.tn/en/#faq): Our prices start at 1,000 DT excluding VAT for a showcase site, 2,250 DT for an online shop, 4,000 DT for a mobile app and 6,000 DT for an Odoo Community setup, with no licence fee.
 - [Is the first conversation really free?](https://growdev.tn/en/#faq): Yes, the first conversation is free.
 - [Is Odoo a good fit for a Tunisian small or medium business?](https://growdev.tn/en/#faq): Yes, as soon as your sales, stock or invoicing are spread across separate files and tools.
 - [Can my website connect to Odoo?](https://growdev.tn/en/#faq): Yes, we can connect your website or online shop to Odoo.

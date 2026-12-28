@@ -1,0 +1,52 @@
+<!--include:head-->
+
+<!--include:header-->
+<!--include:icons-->
+
+<main id="main">
+
+<!-- The price list (kind "prices", /tarifs/): one section per group of "priceList" in src/site.json, then the starting prices of Odoo and of a mobile app, then the last call -->
+<section class="phero phero--solo" aria-labelledby="page-title">
+  <div class="wrap">
+    <div class="phero__copy">
+      <nav class="crumbs" aria-label="Fil d’Ariane" data-i18n-attr="aria-label:bc.label">
+        <ol>
+          <li><a href="{{home}}" data-i18n="bc.home"></a></li>
+          <li><span aria-current="page" data-i18n="%%crumb%%"></span></li>
+        </ol>
+      </nav>
+      <p class="eyebrow" data-i18n="%%dict%%.eyebrow"></p>
+      <h1 id="page-title" data-i18n="%%dict%%.h1"></h1>
+      <p class="phero__lead" data-i18n="%%dict%%.lead"></p>
+      <p class="phero__free" data-i18n="%%dict%%.note"></p>
+    </div>
+  </div>
+</section>
+
+{{priceGroups}}
+
+<section class="section" id="autres" aria-labelledby="other-title" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <h2 class="h2" id="other-title" data-i18n="%%dict%%.other.t"></h2>
+    </div>
+    <div class="tier-grid tier-grid--2" data-reveal>
+      <article class="fcard"><h3 data-i18n="svc.odoo.t"></h3><p data-i18n="svc.odoo.from"></p><a class="textlink" href="{{prxHref}}"><span data-i18n="svc.prixodoo.t"></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+      <article class="fcard"><h3 data-i18n="svc.mob.t"></h3><p data-i18n="svc.mob.from"></p><a class="textlink" href="{{mobHref}}"><span data-i18n="svc.mob.cta"></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+    </div>
+  </div>
+</section>
+
+<!--include:final-->
+</main>
+
+<!--include:footer-->
+<!--include:quick-->
+
+<script src="{{base}}assets/js/dict-{{lang}}.js"></script>
+<script src="{{base}}assets/js/i18n.js"></script>
+<script src="{{base}}assets/js/ui.js"></script>
+<script src="{{base}}assets/js/theme.js"></script>
+<script src="{{base}}assets/js/main.js"></script>
+</body>
+</html>

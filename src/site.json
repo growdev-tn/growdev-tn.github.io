@@ -36,7 +36,9 @@
     { "id": "wordpress", "folder": "wordpress", "kind": "service", "dict": "wp", "xid": "choisir", "xLink": "web", "stage": ["mockShop", "mockPhone"], "links": { "c6": "odoo" }, "related": ["web", "prixodoo", "transformation"] },
     { "id": "transformation", "folder": "transformation-digitale", "kind": "service", "dict": "dig", "xid": "diagnostic", "xLink": "contact", "stage": ["mockOdoo", "mockTrack"], "tunisia": true, "links": { "c1": "odoo", "c2": "web", "c3": "efacture", "c4": "mobile" }, "related": ["odoo", "wordpress", "prixodoo"] },
     { "id": "prixodoo", "folder": "prix-odoo", "kind": "service", "dict": "prx", "xid": "suivi", "xLink": "contact", "stage": ["mockOdoo", "mockStock"], "links": { "c5": "web", "c6": "efacture" }, "related": ["odoo", "efacture", "transformation"] },
-    { "id": "efacture", "folder": "facture-electronique", "kind": "service", "dict": "efa", "xid": "portail", "xLink": "contact", "stage": ["mockOdoo", "mockEinv"], "tunisia": true, "related": ["odoo", "prixodoo", "transformation"] },
+    { "id": "efacture", "folder": "facture-electronique", "kind": "service", "dict": "efa", "xid": "portail", "xLink": "contact", "stage": ["mockOdoo", "mockEinv"], "tunisia": true, "tryLink": "essai", "related": ["odoo", "prixodoo", "transformation"] },
+    { "id": "essai", "folder": "essai-facture-electronique", "kind": "tool", "dict": "try", "stage": ["mockPdf", "mockTeif"] },
+    { "id": "tarifs", "folder": "tarifs", "kind": "prices", "dict": "tar" },
     { "id": "products", "folder": "products", "kind": "products", "dict": "products" },
     { "id": "contact", "folder": "contact", "kind": "contact", "dict": "cpage" },
     { "id": "legal", "folder": "legal", "kind": "legal", "dict": "legal" }
@@ -89,7 +91,18 @@
     }
   },
   "legal": { "registration": "", "taxId": "", "address": "" },
-  "prices": { "approved": "2026-12-18", "currency": "DT", "tax": "HT", "from": { "site": 1000, "shop": 2500, "mobile": 4000, "odoo": 6000 }, "plans": { "bronze": 300, "silver": 500, "gold": 800 }, "plansPer": "month", "plansApproved": "2026-12-20" },
+  "prices": { "approved": "2026-12-28", "currency": "DT", "tax": "HT", "from": { "site": 1000, "shop": 2250, "mobile": 4000, "odoo": 6000 }, "plans": { "bronze": 300, "silver": 500, "gold": 800 }, "plansPer": "month", "plansApproved": "2026-12-20" },
+  "priceList": {
+    "approved": "2026-12-28",
+    "currency": "DT",
+    "tax": "HT",
+    "groups": [
+      { "id": "site", "anchor": "sites", "per": "project", "packs": { "essentiel": 1000, "business": 2250, "premium": 4500 } },
+      { "id": "shop", "anchor": "boutiques", "per": "project", "packs": { "starter": 2250, "growth": 4500, "enterprise": null } },
+      { "id": "seo", "anchor": "referencement", "per": "month", "packs": { "essentiel": 450, "growth": 900, "enterprise": 1800 } },
+      { "id": "care", "anchor": "maintenance", "per": "month", "packs": { "securite": 62, "excellence": 269 } }
+    ]
+  },
   "efacture": {
     "checked": "2026-12-23",
     "fines": { "perPaperInvoiceMin": 100, "perPaperInvoiceMax": 500, "cap": 50000 },

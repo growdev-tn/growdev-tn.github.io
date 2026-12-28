@@ -42,7 +42,7 @@ We build your showcase website or online shop, easy to use on a phone and in thr
 - Easy to read on a phone, in Arabic, French and English
 - Connected to Odoo if you wish
 
-Showcase site from 1,000 DT, online shop from 2,500 DT, excluding VAT
+Showcase site from 1,000 DT, online shop from 2,250 DT, excluding VAT
 
 ### Mobile apps
 
@@ -222,7 +222,7 @@ We train your team, then support is free for 12 months: fixes and help. Backups 
 
 URL: https://growdev.tn/en/websites/
 
-Showcase website from 1,000 DT and online shop from 2,500 DT excluding VAT, in Tunisia. WordPress, PrestaShop or custom-built, in Arabic, French and English.
+Showcase website from 1,000 DT and online shop from 2,250 DT excluding VAT, in Tunisia. WordPress, PrestaShop or custom-built, in Arabic, French and English.
 
 Your showcase site or online shop: clear on a phone, in Arabic, French and English, with a WhatsApp button.
 
@@ -265,7 +265,7 @@ Don’t have Odoo yet? We can set it up for you too.
 
 #### How much does a website cost?
 
-A showcase site starts at 1,000 DT and an online shop at 2,500 DT, excluding VAT. The final price depends on your project: type of site, number of pages, languages, sales features and content to prepare. After a free first conversation, you receive a clear quote before any work starts.
+A showcase site starts at 1,000 DT and an online shop at 2,250 DT, excluding VAT. The final price depends on your project: type of site, number of pages, languages, sales features and content to prepare. After a free first conversation, you receive a clear quote before any work starts.
 
 #### Will my website be easy to read on a phone?
 
@@ -352,7 +352,7 @@ Yes, we can connect the app to Odoo, your website or your database: orders, cust
 
 URL: https://growdev.tn/en/wordpress/
 
-WordPress developers in Tunisia: showcase site from 1,000 DT, WooCommerce shop from 2,500 DT excluding VAT, and redesigns. In Arabic, French and English.
+WordPress developers in Tunisia: showcase site from 1,000 DT, WooCommerce shop from 2,250 DT excluding VAT, and redesigns. In Arabic, French and English.
 
 We build your showcase site or online shop with WordPress, or redesign the site you have. In Arabic, French and English.
 
@@ -395,7 +395,7 @@ WordPress, WooCommerce and PrestaShop are trademarks of their respective owners;
 
 #### How much does a WordPress website cost in Tunisia?
 
-A WordPress showcase site starts at 1,000 DT and an online shop at 2,500 DT, excluding VAT. The final price depends on the number of pages, the languages, the sales features and the content to prepare. After a free first conversation, you receive a clear quote before any work.
+A WordPress showcase site starts at 1,000 DT and an online shop at 2,250 DT, excluding VAT. The final price depends on the number of pages, the languages, the sales features and the content to prepare. After a free first conversation, you receive a clear quote before any work.
 
 #### Can you redesign an existing WordPress site?
 
@@ -484,7 +484,7 @@ An ERP becomes useful as soon as your sales, stock and invoices are scattered ac
 
 #### How much does digital transformation cost for a small firm?
 
-The cost depends on the first step you choose: from 1,000 DT for a showcase site, 2,500 DT for an online shop, 4,000 DT for a mobile app and 6,000 DT for Odoo Community with no licence to pay, all excluding VAT. You receive a clear quote before any work.
+The cost depends on the first step you choose: from 1,000 DT for a showcase site, 2,250 DT for an online shop, 4,000 DT for a mobile app and 6,000 DT for Odoo Community with no licence to pay, all excluding VAT. You receive a clear quote before any work.
 
 #### Is there public support for digitalisation in Tunisia?
 
@@ -632,6 +632,96 @@ Not necessarily, because with few invoices the El Fatoora web portal may be enou
 
 TEIF is the file format El Fatoora expects for a Tunisian e-invoice. The company signs the invoice, then Tunisie TradeNet registers it and adds its reference and stamp.
 
+## PDF invoice to e-invoice in Tunisia: try it | GrowDev
+
+URL: https://growdev.tn/en/essai-facture-electronique/
+
+Turn a PDF invoice into a TEIF file, the e-invoice format used in Tunisia. The trial runs in your browser: your invoice is not sent anywhere.
+
+Choose a PDF invoice. The tool reads the details, you check them, then you download the file in the TEIF format, the one El Fatoora uses in Tunisia.
+
+The reading happens in your browser. Your invoice is neither sent nor saved.
+
+The tool reads PDFs made by software, mainly in French or English. A scan or a photo is shown, but you copy its details by hand.
+
+This is a trial. The file is neither signed nor registered by Tunisie TradeNet: it does not replace an e-invoice. Do not give it to your client.
+
+### From the trial to a real e-invoice
+
+Three steps separate this file from a valid invoice in Tunisia.
+
+1. Enrolment in El Fatoora: Your company registers with Tunisie TradeNet.
+2. The signature: A certificate from ANCE (TunTrust) signs each invoice.
+3. Sending: El Fatoora checks the invoice, then adds its reference and its QR code.
+
+### Questions about the trial
+
+#### How do I turn a PDF invoice into an e-invoice?
+
+Choose the PDF, check the fields the tool has read, then download the TEIF file. To become a real e-invoice, that file must then be signed and registered by El Fatoora.
+
+#### Is the file I get a valid e-invoice?
+
+No, this file is a trial with no legal value. An e-invoice is signed with a certificate from ANCE (TunTrust), then registered by El Fatoora, which gives it a reference and a QR code.
+
+#### What happens to the invoice I choose?
+
+It stays on your device, because the reading happens in your browser. Nothing is sent to GrowDev or to Tunisie TradeNet, and everything is erased when you close the page.
+
+#### Why is my PDF not read correctly?
+
+The tool only reads the text of a PDF, and each program lays out its invoices in its own way. Correct the fields that were misread. A scan or a photo holds no text: copy the details by hand.
+
+#### Can I send this file to El Fatoora?
+
+No, not as it is: the signature is missing, and your company must first enrol in El Fatoora. GrowDev can prepare the enrolment, the certificate and the sending, from Odoo or from the Tunisie TradeNet portal.
+
+## Prices: website, online shop and SEO in Tunisia | GrowDev
+
+URL: https://growdev.tn/en/tarifs/
+
+GrowDev’s prices in Tunisia, excluding VAT: websites, online shops, search engine optimisation and maintenance. A clear quote before any work starts.
+
+Choose the pack closest to what you need. You receive a quote before any work starts.
+
+Starting prices, excluding VAT. The final price is in your quote.
+
+### Websites
+
+To present your business and receive enquiries.
+
+- Essential pack (1,000 DT excluding VAT): Up to 5 pages; Easy to read on a phone; WhatsApp button; Prepared for Google
+- Business pack (2,250 DT excluding VAT): Everything in the Essential pack; Up to 10 pages; A design drawn for your brand; Blog
+- Premium pack (4,500 DT excluding VAT): Everything in the Business pack; As many pages as your project needs; Custom animations; Newsletter
+
+### Online shops
+
+To sell online, with payment on delivery or online.
+
+- Starter pack (2,250 DT excluding VAT): Up to 50 products; Catalogue, basket and orders; Easy to read on a phone
+- Growth pack (4,500 DT excluding VAT): Everything in the Starter pack; Up to 500 products; A design drawn for your brand; Blog and sales reports
+- Enterprise pack (On quote): Everything in the Growth pack; As many products as your business needs; Connected to Odoo or your other tools
+
+### Search engine optimisation (SEO)
+
+To be easier to find on Google. Nobody can guarantee a position.
+
+- SEO Essential (450 DT per month, excluding VAT): Technical review of your site; 10 pages optimised; 2 blog articles per month; One report per month
+- SEO Growth (900 DT per month, excluding VAT): Everything in SEO Essential; All your pages optimised; 4 blog articles per month; One report every two weeks
+- SEO Enterprise (1,800 DT per month, excluding VAT): Everything in SEO Growth; 8 blog articles per month; Content prepared for AI assistants; One report per week
+
+### Maintenance
+
+To keep your site up to date and protected.
+
+- Security pack (62 DT per month, excluding VAT): Technical updates; One backup per week; Site monitoring; Help by e-mail
+- Excellence pack (269 DT per month, excluding VAT): Everything in the Security pack; One backup per day; Small changes included; Your requests handled first
+
+### Odoo and mobile apps
+
+- Odoo ERP: From 6,000 DT excluding VAT, with Odoo Community
+- Mobile apps: From 4,000 DT excluding VAT
+
 ## GrowDev products: simple software made in Tunisia
 
 URL: https://growdev.tn/en/products/
@@ -674,7 +764,7 @@ URL: https://growdev.tn/en/legal/
 
 Publisher, hosting, personal data and cookies of the GrowDev website, a company based in Tunisia. No cookies, no trackers.
 
-Last updated: 4 December 2026
+Last updated: 23 December 2026
 
 ### Site publisher
 
@@ -686,7 +776,7 @@ The site is hosted by GitHub Pages (GitHub, Inc., United States). The company’
 
 ### Personal data
 
-This site has no form and collects nothing by itself. When you write to us on WhatsApp or by email, we receive your message along with your number or your email address.
+This site collects nothing by itself. The e-invoice trial page reads your PDF in your browser: neither the invoice nor the fields you fill in are sent to us, and nothing is kept. When you write to us on WhatsApp or by email, we receive your message along with your number or your email address.
 
 We use them only to reply to you and prepare your quote. We do not sell them and we do not pass them to third parties for advertising purposes.
 
@@ -739,7 +829,7 @@ Mohamed Aziz Chaibi, Founder of GrowDev, full stack developer specialised in Odo
 
 ### How much does a project cost?
 
-Our prices start at 1,000 DT excluding VAT for a showcase site, 2,500 DT for an online shop, 4,000 DT for a mobile app and 6,000 DT for an Odoo Community setup, with no licence fee. The final price depends on your project: number of features, data to migrate, custom development and training. After a free first conversation, you receive a clear quote before any work starts.
+Our prices start at 1,000 DT excluding VAT for a showcase site, 2,250 DT for an online shop, 4,000 DT for a mobile app and 6,000 DT for an Odoo Community setup, with no licence fee. The final price depends on your project: number of features, data to migrate, custom development and training. After a free first conversation, you receive a clear quote before any work starts.
 
 ### Is the first conversation really free?
 
@@ -809,7 +899,7 @@ Nous créons votre site vitrine ou votre boutique en ligne, clair sur téléphon
 - Lisible sur téléphone, en arabe, français et anglais
 - Relié à Odoo si vous le souhaitez
 
-Site vitrine dès 1 000 DT HT, boutique en ligne dès 2 500 DT HT
+Site vitrine dès 1 000 DT HT, boutique en ligne dès 2 250 DT HT
 
 ### Applications mobiles
 
@@ -989,7 +1079,7 @@ Nous formons vos équipes, puis le support est offert pendant 12 mois : correcti
 
 URL: https://growdev.tn/websites/
 
-Création de site vitrine dès 1 000 DT HT et de boutique en ligne dès 2 500 DT HT en Tunisie. WordPress, PrestaShop ou sur mesure, en français, arabe et anglais.
+Création de site vitrine dès 1 000 DT HT et de boutique en ligne dès 2 250 DT HT en Tunisie. WordPress, PrestaShop ou sur mesure, en français, arabe et anglais.
 
 Votre site vitrine ou votre boutique en ligne : clair sur téléphone, en arabe, français et anglais, avec un bouton WhatsApp.
 
@@ -1032,7 +1122,7 @@ Vous n’avez pas encore Odoo ? Nous pouvons aussi l’installer pour vous.
 
 #### Combien coûte un site web ?
 
-Un site vitrine commence à 1 000 DT HT et une boutique en ligne à 2 500 DT HT. Le prix final dépend de votre projet : type de site, nombre de pages, langues, fonctions de vente et contenus à préparer. Après un premier échange gratuit, vous recevez un devis clair avant tout travail.
+Un site vitrine commence à 1 000 DT HT et une boutique en ligne à 2 250 DT HT. Le prix final dépend de votre projet : type de site, nombre de pages, langues, fonctions de vente et contenus à préparer. Après un premier échange gratuit, vous recevez un devis clair avant tout travail.
 
 #### Mon site sera-t-il lisible sur téléphone ?
 
@@ -1119,7 +1209,7 @@ Oui, nous pouvons relier l’application à Odoo, à votre site ou à votre base
 
 URL: https://growdev.tn/wordpress/
 
-Développeurs WordPress en Tunisie : site vitrine dès 1 000 DT HT, boutique WooCommerce dès 2 500 DT HT, refonte de site. En français, arabe et anglais.
+Développeurs WordPress en Tunisie : site vitrine dès 1 000 DT HT, boutique WooCommerce dès 2 250 DT HT, refonte de site. En français, arabe et anglais.
 
 Nous créons votre site vitrine ou votre boutique avec WordPress, ou nous refaisons votre site actuel. En français, arabe et anglais.
 
@@ -1162,7 +1252,7 @@ WordPress, WooCommerce et PrestaShop sont des marques de leurs propriétaires re
 
 #### Combien coûte un site WordPress en Tunisie ?
 
-Un site vitrine WordPress commence à 1 000 DT HT et une boutique en ligne à 2 500 DT HT. Le prix final dépend du nombre de pages, des langues, des fonctions de vente et des contenus à préparer. Après un premier échange gratuit, vous recevez un devis clair avant tout travail.
+Un site vitrine WordPress commence à 1 000 DT HT et une boutique en ligne à 2 250 DT HT. Le prix final dépend du nombre de pages, des langues, des fonctions de vente et des contenus à préparer. Après un premier échange gratuit, vous recevez un devis clair avant tout travail.
 
 #### Pouvez-vous refaire un site WordPress existant ?
 
@@ -1251,7 +1341,7 @@ Un ERP devient utile dès que vos ventes, votre stock et vos factures sont dispe
 
 #### Combien coûte la transformation digitale d’une PME ?
 
-Le coût dépend de la première étape choisie : à partir de 1 000 DT HT pour un site vitrine, 2 500 DT HT pour une boutique en ligne, 4 000 DT HT pour une application mobile et 6 000 DT HT pour Odoo Community, sans licence à payer. Vous recevez un devis clair avant tout travail.
+Le coût dépend de la première étape choisie : à partir de 1 000 DT HT pour un site vitrine, 2 250 DT HT pour une boutique en ligne, 4 000 DT HT pour une application mobile et 6 000 DT HT pour Odoo Community, sans licence à payer. Vous recevez un devis clair avant tout travail.
 
 #### Existe-t-il des aides à la digitalisation en Tunisie ?
 
@@ -1399,6 +1489,96 @@ Pas forcément, car avec peu de factures le portail web d’El Fatoora peut suff
 
 TEIF est le format de fichier attendu par El Fatoora pour une facture électronique tunisienne. L’entreprise signe la facture, puis Tunisie TradeNet l’enregistre et y ajoute sa référence et son cachet.
 
+## Facture PDF en facture électronique : essai | GrowDev
+
+URL: https://growdev.tn/essai-facture-electronique/
+
+Transformez une facture PDF en fichier TEIF, le format de la facture électronique en Tunisie. L’essai se fait dans votre navigateur : rien n’est envoyé.
+
+Choisissez une facture PDF. L’outil lit les informations, vous les vérifiez, puis vous téléchargez le fichier au format TEIF, celui d’El Fatoora en Tunisie.
+
+La lecture se fait dans votre navigateur. Votre facture n’est ni envoyée, ni enregistrée.
+
+L’outil lit les PDF créés par un logiciel, surtout en français ou en anglais. Un scan ou une photo s’affiche, mais se recopie à la main.
+
+Ceci est un essai. Le fichier n’est ni signé, ni enregistré par Tunisie TradeNet : il ne remplace pas une facture électronique. Ne le remettez pas à votre client.
+
+### De l’essai à la vraie facture électronique
+
+Trois étapes séparent ce fichier d’une facture valable en Tunisie.
+
+1. L’adhésion à El Fatoora: Votre entreprise s’inscrit auprès de Tunisie TradeNet.
+2. La signature: Un certificat de l’ANCE (TunTrust) signe chaque facture.
+3. L’envoi: El Fatoora contrôle la facture, puis ajoute sa référence et son QR code.
+
+### Questions sur l’essai
+
+#### Comment transformer une facture PDF en facture électronique ?
+
+Choisissez le PDF, vérifiez les champs lus par l’outil, puis téléchargez le fichier TEIF. Pour devenir une vraie facture électronique, ce fichier doit ensuite être signé et enregistré par El Fatoora.
+
+#### Le fichier obtenu est-il une facture électronique valable ?
+
+Non, ce fichier est un essai sans valeur légale. Une facture électronique est signée avec un certificat de l’ANCE (TunTrust), puis enregistrée par El Fatoora, qui lui donne une référence et un QR code.
+
+#### Que devient la facture que je choisis ?
+
+Elle reste sur votre appareil, car la lecture se fait dans votre navigateur. Rien n’est envoyé à GrowDev ni à Tunisie TradeNet, et tout s’efface quand vous fermez la page.
+
+#### Pourquoi mon PDF n’est-il pas bien lu ?
+
+L’outil lit seulement le texte d’un PDF, et chaque logiciel présente ses factures à sa façon. Corrigez les champs mal lus. Un scan ou une photo ne contient pas de texte : recopiez les informations.
+
+#### Puis-je envoyer ce fichier à El Fatoora ?
+
+Non, pas tel quel : il manque la signature, et votre entreprise doit d’abord adhérer à El Fatoora. GrowDev peut préparer l’adhésion, le certificat et l’envoi depuis Odoo ou depuis le portail de Tunisie TradeNet.
+
+## Tarifs : site web, boutique et SEO en Tunisie | GrowDev
+
+URL: https://growdev.tn/tarifs/
+
+Les tarifs de GrowDev en Tunisie, hors taxes : sites web, boutiques en ligne, référencement et maintenance. Un devis clair avant tout travail.
+
+Choisissez le pack le plus proche de votre besoin. Vous recevez un devis avant tout travail.
+
+Prix de départ hors taxes (HT). Le prix final figure dans votre devis.
+
+### Sites web
+
+Pour présenter votre activité et recevoir des demandes.
+
+- Pack Essentiel (1 000 DT HT): Jusqu’à 5 pages; Lisible sur téléphone; Bouton WhatsApp; Préparé pour Google
+- Pack Business (2 250 DT HT): Tout le Pack Essentiel; Jusqu’à 10 pages; Design dessiné pour votre marque; Blog
+- Pack Premium (4 500 DT HT): Tout le Pack Business; Nombre de pages selon votre projet; Animations sur mesure; Newsletter
+
+### Boutiques en ligne
+
+Pour vendre en ligne, avec paiement à la livraison ou en ligne.
+
+- Pack Starter (2 250 DT HT): Jusqu’à 50 produits; Catalogue, panier et commandes; Lisible sur téléphone
+- Pack Growth (4 500 DT HT): Tout le Pack Starter; Jusqu’à 500 produits; Design dessiné pour votre marque; Blog et rapports de ventes
+- Pack Enterprise (Sur devis): Tout le Pack Growth; Nombre de produits selon votre activité; Liaison avec Odoo ou vos autres outils
+
+### Référencement (SEO)
+
+Pour être plus visible sur Google. Personne ne peut garantir une position.
+
+- SEO Essentiel (450 DT HT par mois): Analyse technique de votre site; 10 pages optimisées; 2 articles de blog par mois; Un rapport par mois
+- SEO Growth (900 DT HT par mois): Tout le SEO Essentiel; Toutes vos pages optimisées; 4 articles de blog par mois; Un rapport toutes les deux semaines
+- SEO Enterprise (1 800 DT HT par mois): Tout le SEO Growth; 8 articles de blog par mois; Contenus préparés pour les assistants IA; Un rapport par semaine
+
+### Maintenance
+
+Pour garder votre site à jour et protégé.
+
+- Pack Sécurité (62 DT HT par mois): Mises à jour techniques; Une sauvegarde par semaine; Surveillance du site; Aide par e-mail
+- Pack Excellence (269 DT HT par mois): Tout le Pack Sécurité; Une sauvegarde par jour; Petites modifications incluses; Demandes traitées en priorité
+
+### Odoo et applications mobiles
+
+- ERP Odoo: À partir de 6 000 DT HT, avec Odoo Community
+- Applications mobiles: À partir de 4 000 DT HT
+
 ## Produits GrowDev : des logiciels simples, créés en Tunisie
 
 URL: https://growdev.tn/products/
@@ -1441,7 +1621,7 @@ URL: https://growdev.tn/legal/
 
 Éditeur, hébergement, données personnelles et cookies du site GrowDev, société basée en Tunisie. Aucun cookie, aucun traceur.
 
-Dernière mise à jour : 4 décembre 2026
+Dernière mise à jour : 23 décembre 2026
 
 ### Éditeur du site
 
@@ -1453,7 +1633,7 @@ Le site est hébergé par GitHub Pages (GitHub, Inc., États-Unis). Le nom de do
 
 ### Données personnelles
 
-Ce site ne contient aucun formulaire et ne collecte rien de lui-même. Quand vous nous écrivez sur WhatsApp ou par e-mail, nous recevons votre message ainsi que votre numéro ou votre adresse e-mail.
+Ce site ne collecte rien de lui-même. La page d’essai de la facture électronique lit votre PDF dans votre navigateur : ni la facture ni les champs que vous remplissez ne nous sont envoyés, et rien n’est conservé. Quand vous nous écrivez sur WhatsApp ou par e-mail, nous recevons votre message ainsi que votre numéro ou votre adresse e-mail.
 
 Nous les utilisons uniquement pour vous répondre et préparer votre devis. Nous ne les vendons pas et ne les transmettons pas à des tiers à des fins publicitaires.
 
@@ -1506,7 +1686,7 @@ Mohamed Aziz Chaibi, Fondateur de GrowDev, développeur full stack spécialisé 
 
 ### Combien coûte un projet ?
 
-Nos prix commencent à 1 000 DT HT pour un site vitrine, 2 500 DT HT pour une boutique en ligne, 4 000 DT HT pour une application mobile et 6 000 DT HT pour la mise en place d’Odoo Community, sans licence à payer. Le prix final dépend de votre projet : nombre de fonctions, données à reprendre, développements sur mesure et formation. Après un premier échange gratuit, vous recevez un devis clair avant tout travail.
+Nos prix commencent à 1 000 DT HT pour un site vitrine, 2 250 DT HT pour une boutique en ligne, 4 000 DT HT pour une application mobile et 6 000 DT HT pour la mise en place d’Odoo Community, sans licence à payer. Le prix final dépend de votre projet : nombre de fonctions, données à reprendre, développements sur mesure et formation. Après un premier échange gratuit, vous recevez un devis clair avant tout travail.
 
 ### Le premier échange est vraiment gratuit ?
 
@@ -1576,7 +1756,7 @@ URL: https://growdev.tn/ar/
 - واضح على الهاتف، بالعربية والفرنسية والإنجليزية
 - مرتبط بـ Odoo إن رغبت
 
-موقع تعريفي ابتداءً من 1000 د.ت، ومتجر إلكتروني ابتداءً من 2500 د.ت، دون اعتبار الأداءات
+موقع تعريفي ابتداءً من 1000 د.ت، ومتجر إلكتروني ابتداءً من 2250 د.ت، دون اعتبار الأداءات
 
 ### تطبيقات الهاتف
 
@@ -1756,7 +1936,7 @@ URL: https://growdev.tn/ar/odoo/
 
 URL: https://growdev.tn/ar/websites/
 
-إنشاء موقع تعريفي ابتداءً من 1000 د.ت ومتجر إلكتروني ابتداءً من 2500 د.ت في تونس، دون اعتبار الأداءات. ووردبريس أو PrestaShop أو برمجة مخصصة.
+إنشاء موقع تعريفي ابتداءً من 1000 د.ت ومتجر إلكتروني ابتداءً من 2250 د.ت في تونس، دون اعتبار الأداءات. ووردبريس أو PrestaShop أو برمجة مخصصة.
 
 موقعك التعريفي أو متجرك الإلكتروني: واضح على الهاتف، بالعربية والفرنسية والإنجليزية، مع زر واتساب.
 
@@ -1799,7 +1979,7 @@ URL: https://growdev.tn/ar/websites/
 
 #### كم يكلّف موقع ويب؟
 
-يبدأ الموقع التعريفي من 1000 د.ت والمتجر الإلكتروني من 2500 د.ت، دون اعتبار الأداءات. يتوقف السعر النهائي على مشروعك: نوع الموقع وعدد الصفحات واللغات ووظائف البيع والمحتوى الواجب إعداده. بعد لقاء أول مجاني تتلقى عرض سعر واضحًا قبل أي عمل.
+يبدأ الموقع التعريفي من 1000 د.ت والمتجر الإلكتروني من 2250 د.ت، دون اعتبار الأداءات. يتوقف السعر النهائي على مشروعك: نوع الموقع وعدد الصفحات واللغات ووظائف البيع والمحتوى الواجب إعداده. بعد لقاء أول مجاني تتلقى عرض سعر واضحًا قبل أي عمل.
 
 #### هل سيكون موقعي واضحًا على الهاتف؟
 
@@ -1886,7 +2066,7 @@ Flutter إن أردت أندرويد وآيفون بتطبيق واحد، وKotl
 
 URL: https://growdev.tn/ar/wordpress/
 
-مطوّرو ووردبريس في تونس: موقع تعريفي ابتداءً من 1000 د.ت، ومتجر WooCommerce ابتداءً من 2500 د.ت، دون اعتبار الأداءات، وتجديد المواقع القائمة.
+مطوّرو ووردبريس في تونس: موقع تعريفي ابتداءً من 1000 د.ت، ومتجر WooCommerce ابتداءً من 2250 د.ت، دون اعتبار الأداءات، وتجديد المواقع القائمة.
 
 ننشئ موقعك التعريفي أو متجرك باستعمال WordPress، أو نجدّد موقعك الحالي. بالعربية والفرنسية والإنجليزية.
 
@@ -1929,7 +2109,7 @@ WordPress وWooCommerce وPrestaShop علامات تجارية لأصحابها�
 
 #### كم يكلّف موقع ووردبريس في تونس؟
 
-يبدأ موقع ووردبريس التعريفي من 1000 د.ت والمتجر الإلكتروني من 2500 د.ت، دون اعتبار الأداءات. يتوقف السعر النهائي على عدد الصفحات واللغات ووظائف البيع والمحتوى المطلوب إعداده. بعد لقاء أول مجاني تتلقى عرض سعر واضحًا قبل أي عمل.
+يبدأ موقع ووردبريس التعريفي من 1000 د.ت والمتجر الإلكتروني من 2250 د.ت، دون اعتبار الأداءات. يتوقف السعر النهائي على عدد الصفحات واللغات ووظائف البيع والمحتوى المطلوب إعداده. بعد لقاء أول مجاني تتلقى عرض سعر واضحًا قبل أي عمل.
 
 #### هل يمكنكم تجديد موقع ووردبريس موجود؟
 
@@ -2018,7 +2198,7 @@ URL: https://growdev.tn/ar/transformation-digitale/
 
 #### كم يكلّف التحول الرقمي لمؤسسة صغيرة؟
 
-تتوقف الكلفة على الخطوة الأولى التي تختارها: ابتداءً من 1000 د.ت لموقع تعريفي، ومن 2500 د.ت لمتجر إلكتروني، ومن 4000 د.ت لتطبيق هاتف، ومن 6000 د.ت لنظام Odoo Community دون رخصة مدفوعة، وكلها دون اعتبار الأداءات. وتتلقى عرض سعر واضحًا قبل أي عمل.
+تتوقف الكلفة على الخطوة الأولى التي تختارها: ابتداءً من 1000 د.ت لموقع تعريفي، ومن 2250 د.ت لمتجر إلكتروني، ومن 4000 د.ت لتطبيق هاتف، ومن 6000 د.ت لنظام Odoo Community دون رخصة مدفوعة، وكلها دون اعتبار الأداءات. وتتلقى عرض سعر واضحًا قبل أي عمل.
 
 #### هل توجد برامج دعم للرقمنة في تونس؟
 
@@ -2166,6 +2346,96 @@ URL: https://growdev.tn/ar/facture-electronique/
 
 TEIF هي صيغة الملف التي تنتظرها El Fatoora للفاتورة الإلكترونية التونسية. تمضي المؤسسة الفاتورة، ثم تسجّلها Tunisie TradeNet وتضيف إليها مرجعها وختمها.
 
+## تحويل فاتورة PDF إلى فاتورة إلكترونية في تونس | GrowDev
+
+URL: https://growdev.tn/ar/essai-facture-electronique/
+
+حوّل فاتورة PDF إلى ملف TEIF، صيغة الفاتورة الإلكترونية في تونس. تجري التجربة داخل متصفحك، ولا تُرسَل فاتورتك إلى أي جهة.
+
+اختر فاتورة PDF. تقرأ الأداة المعلومات، وتتحقق منها أنت، ثم تنزّل الملف بصيغة TEIF، وهي صيغة منصة El Fatoora في تونس.
+
+تتم القراءة داخل متصفحك. لا تُرسَل فاتورتك ولا تُحفَظ.
+
+تقرأ الأداة ملفات PDF التي تُنشئها البرامج، وخاصة بالفرنسية أو الإنجليزية. أما الصورة أو النسخة الممسوحة ضوئيًا فتُعرَض، وتنقل معلوماتها بنفسك.
+
+هذه تجربة. الملف غير مُمضى وغير مسجّل لدى Tunisie TradeNet، فلا يعوّض الفاتورة الإلكترونية. لا تسلّمه إلى حريفك.
+
+### من التجربة إلى الفاتورة الإلكترونية الحقيقية
+
+ثلاث مراحل تفصل هذا الملف عن فاتورة صالحة في تونس.
+
+1. الانخراط في El Fatoora: تسجّل مؤسستك لدى Tunisie TradeNet.
+2. الإمضاء: تُمضى كل فاتورة بشهادة من الوكالة الوطنية للمصادقة الإلكترونية (TunTrust).
+3. الإرسال: تراقب El Fatoora الفاتورة، ثم تضيف إليها مرجعها ورمز QR.
+
+### أسئلة حول التجربة
+
+#### كيف أحوّل فاتورة PDF إلى فاتورة إلكترونية؟
+
+اختر ملف PDF، وتحقق من الخانات التي قرأتها الأداة، ثم نزّل ملف TEIF. ولكي يصبح فاتورة إلكترونية حقيقية، يجب بعد ذلك إمضاؤه وتسجيله لدى El Fatoora.
+
+#### هل الملف الذي أحصل عليه فاتورة إلكترونية صالحة؟
+
+لا، هذا الملف تجربة بلا قيمة قانونية. تُمضى الفاتورة الإلكترونية بشهادة من الوكالة الوطنية للمصادقة الإلكترونية (TunTrust)، ثم تسجّلها El Fatoora وتمنحها مرجعًا ورمز QR.
+
+#### ماذا يحدث للفاتورة التي أختارها؟
+
+تبقى على جهازك، لأن القراءة تتم داخل متصفحك. لا يُرسَل شيء إلى GrowDev ولا إلى Tunisie TradeNet، ويُمحى كل شيء عند إغلاق الصفحة.
+
+#### لماذا لم تُقرأ فاتورتي بشكل صحيح؟
+
+تقرأ الأداة نص ملف PDF فقط، ولكل برنامج طريقته في عرض الفواتير. صحّح الخانات التي لم تُقرأ جيدًا. أما الصورة أو النسخة الممسوحة ضوئيًا فلا تحتوي على نص: انقل معلوماتها بنفسك.
+
+#### هل يمكنني إرسال هذا الملف إلى El Fatoora؟
+
+لا، ليس كما هو: ينقصه الإمضاء، ويجب أن تنخرط مؤسستك أولًا في El Fatoora. يمكن لـ GrowDev أن تحضّر الانخراط والشهادة والإرسال، من Odoo أو من بوابة Tunisie TradeNet.
+
+## أسعار مواقع الويب والمتاجر وSEO في تونس | GrowDev
+
+URL: https://growdev.tn/ar/tarifs/
+
+أسعار GrowDev في تونس دون اعتبار الأداءات: مواقع الويب والمتاجر الإلكترونية وتحسين الظهور في Google والصيانة. عرض سعر واضح قبل أي عمل.
+
+اختر الباقة الأقرب إلى حاجتك. تتلقى عرض سعر قبل أي عمل.
+
+أسعار ابتدائية دون اعتبار الأداءات. السعر النهائي مذكور في عرض السعر.
+
+### مواقع الويب
+
+لتقديم نشاطك وتلقّي الطلبات.
+
+- الباقة الأساسية (1000 د.ت دون اعتبار الأداءات): حتى 5 صفحات; سهل القراءة على الهاتف; زر واتساب; مُهيّأ لمحرك Google
+- باقة الأعمال (2250 د.ت دون اعتبار الأداءات): كل ما في الباقة الأساسية; حتى 10 صفحات; تصميم خاص بعلامتك; مدوّنة
+- الباقة المتميزة (4500 د.ت دون اعتبار الأداءات): كل ما في باقة الأعمال; عدد الصفحات حسب مشروعك; حركات مصمّمة خصيصًا لك; نشرة بريدية
+
+### المتاجر الإلكترونية
+
+للبيع عبر الإنترنت، مع الدفع عند التسليم أو عبر الإنترنت.
+
+- باقة الانطلاق (2250 د.ت دون اعتبار الأداءات): حتى 50 منتجًا; قائمة المنتجات والسلة والطلبات; سهل القراءة على الهاتف
+- باقة النمو (4500 د.ت دون اعتبار الأداءات): كل ما في باقة الانطلاق; حتى 500 منتج; تصميم خاص بعلامتك; مدوّنة وتقارير المبيعات
+- باقة المؤسسات (حسب الطلب): كل ما في باقة النمو; عدد المنتجات حسب نشاطك; ربط مع Odoo أو أدواتك الأخرى
+
+### تحسين الظهور في محركات البحث (SEO)
+
+ليجدك الزبائن بسهولة أكبر على Google. لا أحد يستطيع ضمان ترتيب معيّن.
+
+- SEO الأساسية (450 د.ت شهريًا، دون اعتبار الأداءات): فحص تقني لموقعك; تحسين 10 صفحات; مقالان في المدوّنة كل شهر; تقرير كل شهر
+- SEO النمو (900 د.ت شهريًا، دون اعتبار الأداءات): كل ما في SEO الأساسية; تحسين كل صفحاتك; 4 مقالات في المدوّنة كل شهر; تقرير كل أسبوعين
+- SEO المؤسسات (1800 د.ت شهريًا، دون اعتبار الأداءات): كل ما في SEO النمو; 8 مقالات في المدوّنة كل شهر; محتوى مُهيّأ لمساعدي الذكاء الاصطناعي; تقرير كل أسبوع
+
+### الصيانة
+
+ليبقى موقعك محدّثًا ومحميًا.
+
+- باقة الأمان (62 د.ت شهريًا، دون اعتبار الأداءات): تحديثات تقنية; نسخة احتياطية كل أسبوع; مراقبة الموقع; مساعدة عبر البريد الإلكتروني
+- باقة التميّز (269 د.ت شهريًا، دون اعتبار الأداءات): كل ما في باقة الأمان; نسخة احتياطية كل يوم; تعديلات صغيرة مشمولة; معالجة طلباتك بالأولوية
+
+### نظام Odoo وتطبيقات الهاتف
+
+- نظام Odoo: ابتداءً من 6000 د.ت دون اعتبار الأداءات، مع Odoo Community
+- تطبيقات الهاتف: ابتداءً من 4000 د.ت دون اعتبار الأداءات
+
 ## منتجات GrowDev: برامج بسيطة صُنعت في تونس
 
 URL: https://growdev.tn/ar/products/
@@ -2208,7 +2478,7 @@ URL: https://growdev.tn/ar/legal/
 
 الناشر والاستضافة والبيانات الشخصية وملفات تعريف الارتباط لموقع GrowDev، شركة مقرها تونس. لا ملفات تعريف ارتباط ولا أدوات تتبّع.
 
-آخر تحديث: 4 ديسمبر 2026
+آخر تحديث: 23 ديسمبر 2026
 
 ### ناشر الموقع
 
@@ -2220,7 +2490,7 @@ URL: https://growdev.tn/ar/legal/
 
 ### البيانات الشخصية
 
-لا يحتوي هذا الموقع على أي استمارة ولا يجمع شيئًا بنفسه. عندما تراسلنا على واتساب أو بالبريد الإلكتروني، نستلم رسالتك مع رقمك أو عنوان بريدك الإلكتروني.
+لا يجمع هذا الموقع شيئًا بنفسه. تقرأ صفحة تجربة الفاتورة الإلكترونية ملف PDF داخل متصفحك: لا تُرسَل إلينا الفاتورة ولا الخانات التي تملؤها، ولا يُحفَظ منها شيء. عندما تراسلنا على واتساب أو بالبريد الإلكتروني، نستلم رسالتك مع رقمك أو عنوان بريدك الإلكتروني.
 
 نستعملها فقط للرد عليك وإعداد عرض السعر. ولا نبيعها ولا نحيلها إلى أطراف أخرى لأغراض إعلانية.
 
@@ -2273,7 +2543,7 @@ URL: https://growdev.tn/ar/legal/
 
 ### كم يكلّف المشروع؟
 
-تبدأ أسعارنا من 1000 د.ت دون اعتبار الأداءات للموقع التعريفي، ومن 2500 د.ت للمتجر الإلكتروني، ومن 4000 د.ت لتطبيق الهاتف، ومن 6000 د.ت لتركيز Odoo Community دون رخصة مدفوعة. يتوقف السعر النهائي على مشروعك: عدد الوظائف وحجم البيانات المراد ترحيلها والتطويرات المخصصة والتكوين. بعد لقاء أول مجاني، تتلقى عرض سعر واضحًا قبل أي عمل.
+تبدأ أسعارنا من 1000 د.ت دون اعتبار الأداءات للموقع التعريفي، ومن 2250 د.ت للمتجر الإلكتروني، ومن 4000 د.ت لتطبيق الهاتف، ومن 6000 د.ت لتركيز Odoo Community دون رخصة مدفوعة. يتوقف السعر النهائي على مشروعك: عدد الوظائف وحجم البيانات المراد ترحيلها والتطويرات المخصصة والتكوين. بعد لقاء أول مجاني، تتلقى عرض سعر واضحًا قبل أي عمل.
 
 ### هل اللقاء الأول مجاني فعلًا؟
 

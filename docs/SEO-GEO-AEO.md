@@ -94,7 +94,7 @@ Read in a browser in Tunisia, Google in French (`gl=tn`), plus Google's own auto
 |---|---|---|
 | Odoo | odoo tunisie · **odoo tunisie prix** · prix odoo tunisie · odoo community · odoo tunisia | `/odoo/`, **`/prix-odoo/`** |
 | ERP | erp tunisie · logiciel erp tunisie · prix erp tunisie · intégrateur erp tunisie · logiciel de gestion de stock tunisie | `/odoo/`, `/prix-odoo/` |
-| E-invoicing | facture électronique tunisie (ttn, inscription, 2026, pdf, loi, odoo) · el fatoora · الفاتورة الإلكترونية تونس | `/facture-electronique/` |
+| E-invoicing | facture électronique tunisie (ttn, inscription, 2026, pdf, loi, odoo) · el fatoora · الفاتورة الإلكترونية تونس | `/facture-electronique/`, and since step 24 `/essai-facture-electronique/` (a tool to try) |
 | Web | création site web tunisie (prix) · agence création site web tunisie · création site e commerce tunisie · متجر الكتروني تونس | `/websites/` |
 | WordPress | wordpress tunisie · développeur / agence / freelance wordpress tunisie · site wordpress tunisie · maintenance site wordpress | **`/wordpress/`** |
 | Mobile | développement application mobile tunisie · prix application mobile tunisie | `/mobile/` |
