@@ -263,17 +263,19 @@ function finish(html, L, vals, file) {
 
 // The WhatsApp address with a ready first message (the page the visitor comes from is named in it). Empty when no number is set in src/site.json.
 const waHref = (text) => (cfg.whatsapp ? `https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(text)}` : "");
+const socialIcon = (id) => `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 const chatIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg>`;
-// The links to WhatsApp of a page (first screen of the home page, final block, phone bar, footer); each is written only when a number is set.
+// The links to WhatsApp of a page (first screen of the home page, final block, phone bar, footer, round button of wide screens); each is written only when a number is set.
 function whatsapp(tr, textKey) {
   const text = tr(textKey), href = waHref(text);
   const parts = { waButton: tr("contact.wa"), quickWa: tr("quick.wa"), footWa: tr("foot.wa") };
-  if (!href) return { waButton: "", quickWa: "", footWa: "", heroWa: "" };
+  if (!href) return { waButton: "", quickWa: "", footWa: "", waFloat: "", heroWa: "" };
   return {
     heroWa: `<a class="btn btn-ghost btn-lg" href="${href}" rel="noopener"${eventAttrs(ANALYTICS, "whatsapp-click", "hero")}>${chatIcon}<span>${esc(parts.quickWa)}</span></a>`,
     waButton: `<a class="btn btn-primary btn-lg" href="${href}" rel="noopener"${eventAttrs(ANALYTICS, "whatsapp-click", "final")}>${chatIcon}<span>${esc(parts.waButton)}</span></a>`,
     quickWa: `<a class="btn btn-ghost" href="${href}" rel="noopener"${eventAttrs(ANALYTICS, "whatsapp-click", "phone-bar")}>${chatIcon}<span>${esc(parts.quickWa)}</span></a>`,
-    footWa: `<li><a href="${href}" rel="noopener" dir="ltr"${eventAttrs(ANALYTICS, "whatsapp-click", "footer")}>${esc(parts.footWa)}</a></li>`
+    footWa: `<li>${socialIcon("wa")}<a href="${href}" rel="noopener" dir="ltr"${eventAttrs(ANALYTICS, "whatsapp-click", "footer")}><span class="sr-only">${esc(parts.footWa)} </span>${waDisplay(cfg.whatsapp)}</a></li>`,
+    waFloat: `<a class="wa-float" href="${href}" rel="noopener" aria-label="${esc(parts.waButton)}"${eventAttrs(ANALYTICS, "whatsapp-click", "float")}>${socialIcon("wa")}</a>`
   };
 }
 
@@ -335,8 +337,8 @@ function render(L) {
     mailSubject: encodeURIComponent(tr("contact.mailsubject")),
     mailBody: encodeURIComponent(tr("contact.mailbody")),
     ...whatsapp(tr, "contact.wa.text"),
-    footGithub: PROFILES.github ? `<li><a href="${esc(PROFILES.github)}" rel="me noopener" dir="ltr">GitHub</a></li>` : "",
-    footLinkedin: PROFILES.linkedin ? `<li><a href="${esc(PROFILES.linkedin)}" rel="me noopener" dir="ltr">LinkedIn</a></li>` : "",
+    footGithub: PROFILES.github ? `<li><a href="${esc(PROFILES.github)}" rel="me noopener" aria-label="GitHub">${socialIcon("github")}</a></li>` : "",
+    footLinkedin: PROFILES.linkedin ? `<li><a href="${esc(PROFILES.linkedin)}" rel="me noopener" aria-label="LinkedIn">${socialIcon("linkedin")}</a></li>` : "",
     aboutLinkedin: PROFILES.linkedin ? `<a class="textlink" href="${esc(PROFILES.linkedin)}" rel="me noopener" dir="ltr">LinkedIn</a>` : "",
     jsonld: JSON.stringify(jsonLd(cfg, D, L.code, { ogImage, lastmod: LASTMOD })).replace(/</g, "\\u003c")
   };
@@ -621,8 +623,8 @@ function renderProduct(P, L) {
     ...navVals(L, pp(L), "product", "products"),
     ...whatsapp(tr, `${P.dict}.wa.text`),
     langLinks: cfg.langs.map((o) => `<a href="${o.code === L.code ? "#top" : relPath(pp(L), pp(o))}" hreflang="${o.code}" lang="${o.code}" data-lang="${o.code}" title="${o.name}"${o.code === L.code ? ' aria-current="page"' : ""}>${o.label}</a>`).join(""),
-    footGithub: PROFILES.github ? `<li><a href="${esc(PROFILES.github)}" rel="me noopener" dir="ltr">GitHub</a></li>` : "",
-    footLinkedin: PROFILES.linkedin ? `<li><a href="${esc(PROFILES.linkedin)}" rel="me noopener" dir="ltr">LinkedIn</a></li>` : "",
+    footGithub: PROFILES.github ? `<li><a href="${esc(PROFILES.github)}" rel="me noopener" aria-label="GitHub">${socialIcon("github")}</a></li>` : "",
+    footLinkedin: PROFILES.linkedin ? `<li><a href="${esc(PROFILES.linkedin)}" rel="me noopener" aria-label="LinkedIn">${socialIcon("linkedin")}</a></li>` : "",
     headExtra: "",
     productName: esc(P.name), nameLang: L.code === "ar" ? ' lang="en"' : "", version: esc(P.version), os: esc(P.os), downloadUrl: esc(P.download.url),
     pmedia: pmedia(P, L, tr, base), screens, tray, presets,
@@ -798,8 +800,8 @@ function renderPage(pg, L) {
     ...whatsapp(tr, dk("wa.text")),
     mailSubject: encodeURIComponent(tr("contact.mailsubject")),
     mailBody: encodeURIComponent(tr("contact.mailbody")),
-    footGithub: PROFILES.github ? `<li><a href="${esc(PROFILES.github)}" rel="me noopener" dir="ltr">GitHub</a></li>` : "",
-    footLinkedin: PROFILES.linkedin ? `<li><a href="${esc(PROFILES.linkedin)}" rel="me noopener" dir="ltr">LinkedIn</a></li>` : "",
+    footGithub: PROFILES.github ? `<li><a href="${esc(PROFILES.github)}" rel="me noopener" aria-label="GitHub">${socialIcon("github")}</a></li>` : "",
+    footLinkedin: PROFILES.linkedin ? `<li><a href="${esc(PROFILES.linkedin)}" rel="me noopener" aria-label="LinkedIn">${socialIcon("linkedin")}</a></li>` : "",
     stageA, stageB, pheroMedia, pheroSolo: pg.kind === "service" && reel ? " phero__grid--solo" : "", xHref: xTo, ...cardLinks, relatedRow, tryBand, ...(pg.kind === "tool" ? toolFiles(L, base) : {}), productCards, priceJump, priceCats: priceCatBlocks, factWa, legalRows,
     headExtra: reel || pg.kind === "tool" ? `\n<link rel="stylesheet" href="${base}assets/css/${reel ? "reel" : "essai"}.css">` : "",
     reelSection: reel ? reelSection(pg, reel, L, tr, base) : "",

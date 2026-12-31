@@ -20,6 +20,7 @@
   --line:#313131;--line-2:#444444;
   --grow:#6fd0a6;--grow-ink:#6fd0a6;--sky:#00bafc;
   --btn:#1e7f5f;--btn-hover:#17694e;--on-btn:#ffffff;--tint:#1b2d25;
+  --foot:#262b28;--foot-ink:#ffffff;--foot-ink-2:#c3c7c1;--foot-line:#444b47;--foot-accent:#6fd0a6;--logo-ink:#101828;--logo-grow:#0f6b4f;--wa:#168a45;--wa-hover:#107038;
   --logo-plate:#fff;--pop-shadow:none;
   --bronze:#c98a5a;--silver:#b9c2cb;--gold:#e2b93b;
   --font-display:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -37,6 +38,7 @@
   --line:#e4e7ec;--line-2:#d0d5dd;
   --grow:#0f6b4f;--grow-ink:#0f6b4f;--sky:#0086c3;
   --btn:#0f6b4f;--btn-hover:#0b5640;--on-btn:#ffffff;--tint:#e8f3ee;
+  --foot:#262b28;--foot-ink:#ffffff;--foot-ink-2:#c3c7c1;--foot-line:#444b47;--foot-accent:#6fd0a6;--logo-ink:#101828;--logo-grow:#0f6b4f;--wa:#168a45;--wa-hover:#107038;
   --logo-plate:#fff;--pop-shadow:0 14px 34px -14px rgba(16,24,40,.4);
   --bronze:#a8683a;--silver:#8e99a4;--gold:#c99a12;
   color-scheme:light;
@@ -121,14 +123,33 @@ html:not([lang="ar"]) .lang a[lang="ar"]{font-family:system-ui,"Segoe UI",Tahoma
 .nav__cta{display:none}
 
 /* Footer */
-.site-footer{padding:64px 0 32px;border-top:1px solid var(--line);background:var(--bg-2)}
-.foot{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,3fr);gap:32px 48px}
-.foot p{max-width:40ch;margin-top:12px;color:var(--ink-2)}
-.foot h2{margin-bottom:12px;font:600 .875rem/1.25rem var(--font-body);color:var(--muted)}
-.foot li+li{margin-top:8px}
+/* dark in both themes (owner, 31 Dec 2026): the shared tokens take the --foot values inside it */
+.site-footer{--ink:var(--foot-ink);--ink-2:var(--foot-ink-2);--muted:var(--foot-ink-2);--line:var(--foot-line);--grow-ink:var(--foot-accent);padding:64px 0 32px;border-top:1px solid var(--line);background:var(--foot);color:var(--ink)}
+.foot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 32px}
+.foot p{max-width:40ch;margin-top:24px;color:var(--ink-2)}
+.foot h2{margin-bottom:24px;font:600 1.125rem/1.75rem var(--font-body);color:var(--ink)}
+.foot li+li{margin-top:12px}
 .foot li{color:var(--ink-2)}
 .foot a{color:var(--ink-2);transition:color .3s var(--ease)}
 .foot a:hover{color:var(--grow-ink)}
+.foot .foot__card{display:flex;flex-direction:column;text-align:center;align-items:center;justify-content:center;gap:12px;min-height:160px;padding:24px 16px;border-radius:var(--r-card);background:var(--logo-plate);color:var(--logo-ink)}
+.foot__card .brand-word{display:block;font-weight:700;font-size:1.5rem;line-height:2rem;color:var(--logo-ink)}
+.foot__card .brand-word span{color:var(--logo-grow)}
+.foot__tag{display:block;font-size:.875rem;line-height:1.25rem}
+.foot__social{display:flex;gap:12px;margin-top:24px}
+.foot .foot__social li{margin:0}
+.foot .foot__social a{display:grid;place-items:center;width:40px;height:40px;margin:0;padding:0;border-radius:50%;background:var(--foot-line);color:var(--ink)}
+.foot .foot__social a:hover{color:var(--grow-ink)}
+.foot__social svg{width:20px;height:20px}
+.foot__contact li{display:flex;gap:12px}
+.foot__contact svg{flex:none;width:20px;height:20px;margin-top:2px;color:var(--grow-ink)}
+/* the round WhatsApp button (owner, 31 Dec 2026): wide screens only, the phone bar has its own */
+.wa-float{position:fixed;inset-block-end:24px;inset-inline-start:24px;z-index:40;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--wa);color:var(--on-btn);transition:background-color .3s var(--ease)}
+.wa-float:hover{background:var(--wa-hover)}
+.wa-float svg{width:32px;height:32px}
+@media (min-width:1141px) and (max-width:1420px){.site-footer{padding-bottom:96px}}
+@media (max-width:1140px){.wa-float{display:none}}
+@media print{.wa-float{display:none}}
 /* Text links in the footer are 24px high. Padding gives them a 32px tap area; the equal negative margin keeps the lines in place. */
 .foot li a,.facts dd a{display:inline-block;padding:4px 0;margin:-4px 0}
 .legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:.875rem;line-height:1.25rem}

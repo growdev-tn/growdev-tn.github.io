@@ -470,7 +470,7 @@ function checkPage(L) {
     }
     check(!/<form\b|<textarea\b|<select\b/.test(body) && !/<input\b/.test(body), `${tag} the page has a form field: the site has no form, a visitor writes on WhatsApp or by e-mail`);
     const waLinks = [...html.matchAll(/href="(https:\/\/wa\.me\/[^"]*)"/g)].map((m) => decode(m[1]));
-    if (cfg.whatsapp) check(waLinks.length === 4 && /<div class="hero__cta">[\s\S]*?href="https:\/\/wa\.me\//.test(html) && waLinks.every((h) => h.startsWith(`https://wa.me/${cfg.whatsapp}?text=`) && decodeURIComponent(h.split("?text=")[1]).length >= 30), `${tag} WhatsApp should be offered four times (the first screen, the last call, the phone bar, the footer), each link to wa.me/${cfg.whatsapp} with a ready first message (found ${waLinks.length})`);
+    if (cfg.whatsapp) check(waLinks.length === 5 && /<div class="hero__cta">[\s\S]*?href="https:\/\/wa\.me\//.test(html) && waLinks.every((h) => h.startsWith(`https://wa.me/${cfg.whatsapp}?text=`) && decodeURIComponent(h.split("?text=")[1]).length >= 30), `${tag} WhatsApp should be offered five times (the first screen, the last call, the phone bar, the footer, the round button), each link to wa.me/${cfg.whatsapp} with a ready first message (found ${waLinks.length})`);
     else check(waLinks.length === 0, `${tag} no WhatsApp link may appear while "whatsapp" is empty in src/site.json (found ${waLinks.length})`);
 
     // the phone bar: the two ways to start, fixed to the bottom of a small screen (the CSS shows it below the menu breakpoint)
@@ -1316,7 +1316,7 @@ function checkAnalytics() {
       for (const m of html.matchAll(/<a\b[^>]*>/g)) {
         const a = parseAttrs(m[0]);
         const wa = /^https:\/\/wa\.me\//.test(a.href || ""), mail = a.id === "mail-cta";
-        if (wa) check(a["data-umami-event"] === "whatsapp-click" && ["final", "phone-bar", "footer", "contact-page"].includes(a["data-umami-event-place"]), `${f}: a WhatsApp link should report "whatsapp-click" with its place: ${m[0].slice(0, 90)}`);
+        if (wa) check(a["data-umami-event"] === "whatsapp-click" && ["hero", "final", "phone-bar", "footer", "contact-page", "float"].includes(a["data-umami-event-place"]), `${f}: a WhatsApp link should report "whatsapp-click" with its place: ${m[0].slice(0, 90)}`);
         if (mail) check(a["data-umami-event"] === "email-click" && a["data-umami-event-place"] === "final", `${f}: the e-mail button should report "email-click": ${m[0].slice(0, 90)}`);
         if (a["data-umami-event"] !== undefined) check(EVENT_NAMES.includes(a["data-umami-event"]), `${f}: unknown click event "${a["data-umami-event"]}"`);
       }
@@ -1642,6 +1642,9 @@ if (check(has("site.webmanifest"), "site.webmanifest is missing")) {
     check(isHex(bg) && bg.toLowerCase() === THEME_COLOR[th].toLowerCase(), `styles.css --bg (${th}) is ${bg} but the ${th} theme-color is ${THEME_COLOR[th]} (src/site.json "themeColor"): the browser bar would not match the page`);
   }
 
+  // --- the footer is dark in both themes: its own surface and texts, and the round WhatsApp button ---
+  { const css = read("assets/css/styles.css"), all = (n) => [...css.matchAll(new RegExp(`(?<![\\w-])${n}:(#[0-9a-f]{6})(?=[;}])`, "gi"))].map((m) => m[1]);
+    for (const [fg, bg, min] of [["--foot-ink", "--foot", 4.5], ["--foot-ink-2", "--foot", 4.5], ["--foot-accent", "--foot", 4.5], ["--foot-ink", "--foot-line", 3], ["--on-btn", "--wa", 3], ["--on-btn", "--wa-hover", 3]]) { const f = all(fg), b = all(bg); check(f.length === 2 && b.length === 2 && f.every((c, i) => ratio(c, b[i]) >= min), `styles.css: ${fg} on ${bg} must have a contrast of ${min}:1 in both themes`); } }
   // --- contrast: text 4.5:1, graphics and large gradient text 3:1, on every surface of the theme ---
   const resolve = (T, name, depth = 0) => {
     const v = T[name]; if (v === undefined) return null;

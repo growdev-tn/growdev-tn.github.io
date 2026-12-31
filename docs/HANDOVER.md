@@ -45,6 +45,8 @@ After step 4 the owner asked for more motion and for the logos of Odoo and WordP
 
 **Step 27, 31 Dec: every price list on one page, by category.** The owner asked to move the monthly Odoo packs from the home page to `/tarifs/`, to sort the prices by category and to add movement; a UX review and a UI review were done first. `/tarifs/` now has four categories (Odoo, websites and online shops, mobile, SEO and maintenance), a row of links with the lowest price of each, "price per project" or "price per month" in words on each group, and the e-invoicing band (no price). The home page keeps one line that leads to the packs. No amount changed. `tar.site.t` is now "Sites vitrines" and `tar.care.t` "Maintenance WordPress" (step 28, same day: the owner says the two maintenance packs are for WordPress sites). `docs/ARCHITECTURE.md` §6.12. Arabic of the 13 new texts: native reading to do.
 
+**Step 29, 31 Dec: new footer and round WhatsApp button.** Asked by the owner. Four columns on a dark band (logo card, quick links, services, contact) and a WhatsApp button fixed at the bottom of wide screens. Not shown because nobody gave them: opening hours, street address, other social pages. Changes are now made directly in the owner's folder, without an archive.
+
 The old single-page site (hero chart, project builder, simulator, situation guide, technical profile, technology logos, clients carousel) is described in the documents marked *snapshot* in the README. Git history has the code.
 
 ## Open tasks

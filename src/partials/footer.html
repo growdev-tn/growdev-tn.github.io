@@ -2,35 +2,45 @@
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="brand" href="#top" aria-label="GrowDev, haut de page" data-i18n-attr="aria-label:brand.aria"><img src="{{base}}assets/img/emblem-96.webp" width="40" height="40" alt="" loading="lazy"><span class="brand-word">Grow<span>Dev</span></span></a>
-        <p data-i18n="foot.tag"></p>
+        <a class="foot__card" href="#top" aria-label="GrowDev, haut de page" data-i18n-attr="aria-label:brand.aria"><img src="{{base}}assets/img/emblem-256.webp" width="72" height="72" alt="" loading="lazy"><span><span class="brand-word">Grow<span>Dev</span></span><span class="foot__tag" data-i18n="foot.tag"></span></span></a>
+        <p data-i18n="foot.about"></p>
+        <ul class="foot__social">
+          {{footGithub}}
+          {{footLinkedin}}
+        </ul>
       </div>
       <div>
         <h2 data-i18n="foot.nav"></h2>
         <ul>
-          <li><a href="{{odooHref}}" data-i18n="nav.odoo"></a></li>
-          <li><a href="{{webHref}}" data-i18n="nav.web"></a></li>
-          <li><a href="{{mobHref}}" data-i18n="nav.mobile"></a></li>
-          <li><a href="{{efaHref}}" data-i18n="nav.efa"></a></li>
-          <li><a href="{{wpHref}}" data-i18n="svc.wordpress.t"></a></li>
-          <li><a href="{{digHref}}" data-i18n="svc.transformation.t"></a></li>
-          <li><a href="{{prxHref}}" data-i18n="svc.prixodoo.t"></a></li>
+          <li><a href="{{brandHref}}" data-i18n="bc.home"></a></li>
           <li><a href="{{pricesHref}}" data-i18n="nav.prices"></a></li>
+          <li><a href="{{prxHref}}" data-i18n="svc.prixodoo.t"></a></li>
           <li><a href="{{productsHref}}" data-i18n="nav.products"></a></li>
+          <li><a href="{{home}}#realisations" data-i18n="cases.title"></a></li>
           <li><a href="{{home}}#about" data-i18n="nav.about"></a></li>
           <li><a href="{{home}}#faq" data-i18n="nav.faq"></a></li>
           <li><a href="{{contactPageHref}}" data-i18n="nav.contact"></a></li>
         </ul>
       </div>
       <div>
-        <h2 data-i18n="foot.contact"></h2>
+        <h2 data-i18n="foot.services"></h2>
         <ul>
-          <li><a href="mailto:admin@growdev.tn" dir="ltr"{{evMailFoot}}>admin@growdev.tn</a></li>
+          <li><a href="{{odooHref}}" data-i18n="nav.odoo"></a></li>
+          <li><a href="{{webHref}}" data-i18n="nav.web"></a></li>
+          <li><a href="{{wpHref}}" data-i18n="svc.wordpress.t"></a></li>
+          <li><a href="{{mobHref}}" data-i18n="svc.mob.t"></a></li>
+          <li><a href="{{efaHref}}" data-i18n="nav.efa"></a></li>
+          <li><a href="{{digHref}}" data-i18n="svc.transformation.t"></a></li>
+          <li><a href="{{pricesHref}}#referencement" data-i18n="tar.cat.follow.t"></a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="foot.contact"></h2>
+        <ul class="foot__contact">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="foot.where"></span></li>
           {{footWa}}
-          {{footGithub}}
-          {{footLinkedin}}
-          <li data-i18n="foot.where"></li>
-          <li data-i18n="foot.langs"></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:admin@growdev.tn" dir="ltr"{{evMailFoot}}>admin@growdev.tn</a></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"/></svg><span data-i18n="foot.langs"></span></li>
         </ul>
       </div>
     </div>
@@ -40,3 +50,4 @@
     </div>
   </div>
 </footer>
+{{waFloat}}
