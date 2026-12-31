@@ -9,7 +9,7 @@ import zlib from "node:zlib";
 import crypto from "node:crypto";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
-import { FAQ_COUNT, SERVICES, PROMISES, STORY, PLAN, shownClients, PRODUCT, productPath, productUrl, pageUrl, AI_SEARCH, AI_TRAINING, pagesOf, subPath, subUrl, SERVICE, TOOL, TUNISIA, crumbKey, serviceNameKey, priceList, priceText, packPoints } from "./seo.mjs";
+import { FAQ_COUNT, SERVICES, PROMISES, STORY, PLAN, shownClients, PRODUCT, productPath, productUrl, pageUrl, AI_SEARCH, AI_TRAINING, pagesOf, subPath, subUrl, SERVICE, TOOL, TUNISIA, crumbKey, serviceNameKey, priceList, priceCats, catKeys, catGroups, catFrom, planPoints, priceText, packPoints } from "./seo.mjs";
 import { imageSize } from "./imgsize.mjs";
 import { analyticsProblems, analyticsOf, analyticsAttrs, analyticsTextProblems, applyAnalyticsTexts, EVENT_NAMES } from "./analytics.mjs";
 import heroText from "./hero-text.cjs";   // the words of a page's first screen: the same reader as tools/make-og.cjs, which writes them on the share image
@@ -397,30 +397,19 @@ function checkPage(L) {
         check(spg ? resolveRef(rel, sbtn.href || "").file === subPath(cfg, spg, L.code).slice(1) + "index.html" : sbtn.href === "#contact", `${tag} service ${i + 1} must end with a button to its page (${spg ? spg.folder + "/" : "#contact"})`);
       });
     }
-    // 2. the e-invoicing band (23 Dec 2026): under the three cards, before the plans, one button to the e-invoicing page
+    // 2. the e-invoicing band (23 Dec 2026): under the three cards, one button to the e-invoicing page
     if (svc) {
       const band = (svc.html.match(/<div class="efa-band"[\s\S]*?<\/a>\s*<\/div>/) || [""])[0], efaPg = PAGES.find((p) => p.id === "efacture"), bb = parseAttrs((band.match(/<a\b[^>]*>/) || [""])[0]);
-      check(!!band && !!efaPg && svc.html.indexOf(band) > svc.html.lastIndexOf('class="svc"') && (svc.html.indexOf('class="tiers"') < 0 || svc.html.indexOf(band) < svc.html.indexOf('class="tiers"')) && resolveRef(rel, bb.href || "").file === subPath(cfg, efaPg, L.code).slice(1) + "index.html" && textOf(band).includes(D["svc.efacture.cta"]) && !amountIn(textOf(band)), `${tag} #services should show the e-invoicing band (<div class="efa-band">) under the three cards and before the plans, with no amount and one button to the e-invoicing page saying svc.efacture.cta`);
+      check(!!band && !!efaPg && svc.html.indexOf(band) > svc.html.lastIndexOf('class="svc"') && resolveRef(rel, bb.href || "").file === subPath(cfg, efaPg, L.code).slice(1) + "index.html" && textOf(band).includes(D["svc.efacture.cta"]) && !amountIn(textOf(band)), `${tag} #services should show the e-invoicing band (<div class="efa-band">) under the three cards, with no amount and one button to the e-invoicing page saying svc.efacture.cta`);
       const essPg = PAGES.find((p) => p.kind === "tool"), tb = parseAttrs((band.match(/<a\b[^>]*>/g) || [])[1] || "");
       check((band.match(/<a\b/g) || []).length === (essPg ? 2 : 1) && (!essPg || (resolveRef(rel, tb.href || "").file === subPath(cfg, essPg, L.code).slice(1) + "index.html" && textOf(band).includes(D["svc.efacture.try"]))), `${tag} the e-invoicing band should have a second button to the trial page saying svc.efacture.try`);
     }
-    // 2a. the monthly Odoo support plans (owner, 20 Dec 2026), under the three service cards: Bronze, Silver, Gold, each with its price (HT, per month) and his own points
-    if (svc && Object.keys(PLANS).length) {
-      const pl = (svc.html.match(/<div class="tiers" id="accompagnement"[\s\S]*$/) || [""])[0];
-      const arts = [...pl.matchAll(/<article class="tier tier--(\w+)" id="plan-(\w+)">([\s\S]*?)<\/article>/g)];
-      check(!!pl && svc.html.indexOf('class="tiers"') > svc.html.lastIndexOf('class="svc"') && /<h3\b[^>]*>/.test(pl) && textOf((pl.match(/<h3\b[^>]*>([\s\S]*?)<\/h3>/) || [])[1] || "") === D["plans.title"], `${tag} #services should end with the monthly plans (<div class="tiers" id="accompagnement">), titled with an h3 saying plans.title`);
-      if (check(JSON.stringify(arts.map((m) => m[1])) === JSON.stringify(Object.keys(PLANS)) && arts.every((m) => m[1] === m[2]), `${tag} the plans should be ${Object.keys(PLANS).join(", ")}, in this order, as <article class="tier tier--<id>" id="plan-<id>">`)) for (const [, id, , inner] of arts) {
-        const pts = [...inner.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map((m) => textOf(m[1])), want = Object.keys(D).filter((k) => new RegExp(`^plan\\.${id}\\.c\\d+$`).test(k)).sort().map((k) => D[k]);
-        check(/<h4\b/.test(inner) && textOf((inner.match(/<h4\b[^>]*>([\s\S]*?)<\/h4>/) || [])[1] || "") === D[`plan.${id}.t`], `${tag} the ${id} plan needs its name as an h4 (plan.${id}.t)`);
-        check(textOf((inner.match(/<p class="tier__price">([\s\S]*?)<\/p>/) || [])[1] || "") === flat(`${D[`plan.${id}.price`]} ${D["plans.per"]}`), `${tag} the ${id} plan should show its price, plan.${id}.price + plans.per`);
-        check(want.length >= 2 && JSON.stringify(pts) === JSON.stringify(want), `${tag} the ${id} plan should list its points plan.${id}.c1..c${want.length}, in order`);
-      }
-      // the cards' own classes belong to them alone: on 20 Dec they were called "plan", which is also the three steps of #methode, and took its three-column grid
-      const own = new Set([...pl.matchAll(/\sclass="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/)).filter((c) => /^tiers?\b/.test(c)));
-      const outside = body.replace(pl, "");
-      const clash = [...own].filter((c) => [...outside.matchAll(/\sclass="([^"]*)"/g)].some((m) => m[1].split(/\s+/).includes(c)));
-      check(clash.length === 0, `${tag} the class(es) ${clash.join(", ")} of the monthly plans are also used elsewhere on the page: give the plans names of their own`);
-    } else check(!svc || !/class="tiers"/.test(svc.html), `${tag} #services shows plans, but src/site.json has no "prices.plans"`);
+    // 2a. the monthly Odoo plans are on the price list (owner, 31 Dec 2026): the home page keeps one line under the e-invoicing band, with the lowest plan and a link to them, and no card
+    if (svc) {
+      const line = (svc.html.match(/<p class="plans-more" id="accompagnement"[\s\S]*?<\/p>/) || [""])[0], tarPg = PAGES.find((p) => p.kind === "prices"), la = parseAttrs((line.match(/<a\b[^>]*>/) || [""])[0]), lr = resolveRef(rel, la.href || "");
+      check(!!line && svc.html.indexOf(line) > svc.html.indexOf('class="efa-band"') && textOf(line).includes(flat(D["plans.more"])) && textOf(line).includes(flat(D["plans.cta"])) && !!tarPg && lr.file === subPath(cfg, tarPg, L.code).slice(1) + "index.html" && lr.hash === "accompagnement", `${tag} #services should end with one line on the monthly Odoo packs (<p class="plans-more" id="accompagnement">: plans.more, plans.cta), leading to #accompagnement on the price list`);
+      check(!/\sclass="tiers?\b/.test(body), `${tag} the home page shows a price card (class "tier"): since 31 Dec 2026 every price list is on the page /${tarPg ? tarPg.folder : "tarifs"}/`);
+    }
     // 2b. Réalisations (src/site.json "cases", owner's facts of 19 Dec 2026): only confirmed cases of clients who agreed in writing, each saying who did the work
     {
       const CASES = Array.isArray(cfg.cases) ? cfg.cases : [], shownCases = CASES.filter((k) => k && k.confirmed === true);
@@ -857,7 +846,7 @@ const PAGE_IDS = ["odoo", "web", "mobile", "wordpress", "transformation", "prixo
 const pgOf = (id) => PAGES.find((p) => p && p.id === id);
 const subRel = (pg, code) => subPath(cfg, pg, code).slice(1) + "index.html";
 const homeRel = (L) => (L.path === "/" ? "index.html" : L.path.slice(1) + "index.html");
-const SECTIONS = { service: (pg) => [...(pg.reel ? ["ecosysteme"] : []), "gains", "contenu", ...(pg.tunisia ? ["tunisie"] : []), "comment", pg.xid, "faq", "contact"], tool: () => ["outil", "suite", "faq", "contact"], prices: () => [...priceList(cfg).map((g) => g.anchor), "autres", "contact"], products: () => ["catalogue", "sur-mesure", "contact"], contact: () => ["contact", "infos", "suite"], legal: () => ["mentions"] };
+const SECTIONS = { service: (pg) => [...(pg.reel ? ["ecosysteme"] : []), "gains", "contenu", ...(pg.tunisia ? ["tunisie"] : []), "comment", pg.xid, "faq", "contact"], tool: () => ["outil", "suite", "faq", "contact"], prices: () => [...priceCats(cfg).flatMap((c) => [c.anchor, ...(c.plans ? ["accompagnement"] : []), ...catGroups(cfg, c).map((g) => g.anchor).filter((a) => a !== c.anchor)]), "contact"], products: () => ["catalogue", "sur-mesure", "contact"], contact: () => ["contact", "infos", "suite"], legal: () => ["mentions"] };
 
 // ---------- the animated overview ("reel") of a page: the words it needs, and the markup the build writes ----------
 // "reels" in src/site.json holds the data (modules, where each sits, which are highlighted); the words are in the dictionaries under "<dict>.reel." and "reel.".
@@ -1150,7 +1139,7 @@ function checkSubpage(pg, L) {
   // the band that leads to the trial ("tryLink" in src/site.json, the e-invoicing page): right under the first screen
   const tryBand = (main.match(/<div class="efa-band"[\s\S]*?<\/a>\s*<\/div>/) || [""])[0];
   if (pg.tryLink) check(resolveRef(rel, parseAttrs((tryBand.match(/<a\b[^>]*>/) || [""])[0]).href || "").file === subRel(pgOf(pg.tryLink), L.code) && ["t", "p", "cta"].every((x) => textOf(tryBand).includes(D[`${pg.dict}.try.${x}`])) && main.indexOf(tryBand) < at(order[0]), `${tag} the band to the trial page ("tryLink" in src/site.json) should come right after the first screen, with ${pg.dict}.try.t, .p and .cta, and lead to the ${L.code} page`);
-  else check(!tryBand, `${tag} carries a band (.efa-band) but no "tryLink" in src/site.json`);
+  else if (pg.kind !== "prices") check(!tryBand, `${tag} carries a band (.efa-band) but no "tryLink" in src/site.json`);
   if (pg.kind === "prices") checkPriceList(tag, pg, L, D, main);
   if (pg.kind === "products") {
     const cat = main.slice(at("catalogue"), at("sur-mesure"));
@@ -1198,18 +1187,39 @@ function checkSubpage(pg, L) {
 }
 
 // ---------- the price list ("kind": "prices", /tarifs/) ----------
-// Every pack of src/site.json "priceList" is on the page, in order, with its own amount (or "on quote"), before tax, per month when it is a monthly service, and its points.
+// The page is a row of links, then one block per category of "priceList.categories" (owner, 31 Dec 2026: every price list of the site is here, by category). Every pack and every monthly
+// Odoo plan is in its category, in order, with its own amount (or "on quote"), before tax, per month when it is a monthly service, and its points.
 function checkPriceList(tag, pg, L, D, main) {
-  const cards = [...main.matchAll(/<article class="tier tier--pack" id="([\w-]+)">([\s\S]*?)<\/article>/g)].map((m) => ({ id: m[1], html: m[2] }));
-  const want = priceList(cfg).flatMap((g) => Object.entries(g.packs).map(([id, n]) => ({ id: `${g.id}-${id}`, key: `${pg.dict}.${g.id}.${id}`, g, n, pack: id })));
-  if (check(JSON.stringify(cards.map((x) => x.id)) === JSON.stringify(want.map((x) => x.id)), `${tag} the page should hold one card per pack of "priceList", in this order: ${want.map((x) => x.id).join(", ")}`)) want.forEach((w, i) => {
-    const h = cards[i].html, price = textOf((h.match(/<p class="tier__price">([\s\S]*?)<\/p>/) || [])[1] || "");
-    check(textOf((h.match(/<h3\b[^>]*>([\s\S]*?)<\/h3>/) || [])[1] || "") === D[`${w.key}.t`], `${tag} the card ${w.id} needs its name as an h3 (${w.key}.t)`);
-    check(price === flat(w.n === null ? D[`${pg.dict}.quote`] : `${priceText(w.n, L.code)} ${w.g.per === "month" ? D["plans.per"] : D[`${pg.dict}.per`]}`), `${tag} the card ${w.id} should show ${w.n === null ? "that it is on quote" : `${w.n} DT, before tax${w.g.per === "month" ? ", per month" : ""}`} (found "${price}")`);
-    check(JSON.stringify([...h.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map((m) => textOf(m[1]))) === JSON.stringify(packPoints(D, pg, w.g.id, w.pack).map((k) => flat(D[k]))), `${tag} the card ${w.id} should list its points ${w.key}.c1, c2…, in order`);
+  const T = (k) => D[`${pg.dict}.${k}`], cats = priceCats(cfg), count = (h, re) => (h.match(re) || []).length, one = (h, re) => textOf((h.match(re) || [])[1] || "");
+  // the links to the categories: name, lowest price of the category (never "from" a plan or a pack that is not there), before the first category
+  const jump = (main.match(/<nav class="pjump"[\s\S]*?<\/nav>/) || [""])[0], links = [...jump.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].map((m) => ({ href: parseAttrs(`<a${m[1]}>`).href, text: textOf(m[2]) }));
+  check(parseAttrs((jump.match(/<nav\b[^>]*>/) || [""])[0])["aria-label"] === T("cat.label") && main.indexOf(jump) < main.indexOf('<section class="pcat"'), `${tag} the links to the categories (<nav class="pjump">, named ${pg.dict}.cat.label) should come before the first category`);
+  check(JSON.stringify(links) === JSON.stringify(cats.map((c) => { const f = catFrom(cfg, c); return { href: `#${c.anchor}`, text: flat(`${D[catKeys(pg, c).n]} ${T("from")} ${priceText(f.n, L.code)}${f.month ? ` ${T("month")}` : ""}`) }; })), `${tag} there should be one link per category of "priceList.categories", with its name and its lowest price (found ${links.map((x) => x.text).join(" | ")})`);
+  const blocks = [...main.matchAll(/<section class="pcat" id="([\w-]+)"[^>]*>([\s\S]*?)<\/section>/g)].map((m) => ({ id: m[1], html: m[2] }));
+  if (!check(JSON.stringify(blocks.map((x) => x.id)) === JSON.stringify(cats.map((c) => c.anchor)), `${tag} the page should hold one <section class="pcat"> per category, in this order: ${cats.map((c) => c.anchor).join(", ")}`)) return;
+  cats.forEach((c, i) => {
+    const h = blocks[i].html, K = catKeys(pg, c), groups = [...(c.plans ? [{ t: D["plans.title"], per: "month", want: Object.keys(PLANS).map((id) => ({ id: `plan-${id}`, cls: `tier--${id}`, name: D[`plan.${id}.t`], price: `${D[`plan.${id}.price`]} ${D["plans.per"]}`, points: planPoints(D, id) })) }] : []),
+      ...catGroups(cfg, c).map((g) => ({ t: T(`${g.id}.t`), per: g.per, want: Object.entries(g.packs).map(([id, n]) => ({ id: `${g.id}-${id}`, cls: "tier--pack", name: T(`${g.id}.${id}.t`), price: n === null ? T("quote") : `${priceText(n, L.code)} ${g.per === "month" ? D["plans.per"] : T("per")}`, points: packPoints(D, pg, g.id, id) })) }))];
+    check(one(h, /<h2\b[^>]*>([\s\S]*?)<\/h2>/) === flat(D[K.t]), `${tag} the category ${c.id} needs its name as an h2 (${K.t})`);
+    // a starting price: the same sentence as on the home page, and a link to the page of the service
+    const start = (h.match(new RegExp(`<article class="tier tier--from" id="start-${c.start}"[\\s\\S]*?<\\/article>`)) || [""])[0];
+    check(c.start ? one(start, /<p class="tier__price">([\s\S]*?)<\/p>/) === flat(D[K.from]) && /<a class="textlink"/.test(start) && count(start, /<li\b/g) === 3 : !/tier--from/.test(h), `${tag} the category ${c.id} ${c.start ? `should open with its starting price (${K.from}), what it covers and a link` : "has no starting price of its own"}`);
+    const parts = h.split(/<div class="tiers"/).slice(1);
+    if (check(parts.length === groups.length, `${tag} the category ${c.id} should hold ${groups.length} group(s) of cards (found ${parts.length})`)) groups.forEach((g, j) => {
+      const head = parts[j].slice(0, parts[j].indexOf('class="tier-grid')), cards = [...parts[j].matchAll(/<article class="tier ([\w-]+)" id="([\w-]+)">([\s\S]*?)<\/article>/g)];
+      check(one(head, /<h3\b[^>]*>([\s\S]*?)<\/h3>/) === flat(g.t) && one(head, /<span class="tiers__per">([\s\S]*?)<\/span>/) === T(`tag.${g.per}`), `${tag} the group "${g.t}" needs its name as an h3 and says in words that its prices are per ${g.per}`);
+      if (check(JSON.stringify(cards.map((m) => [m[1], m[2]])) === JSON.stringify(g.want.map((w) => [w.cls, w.id])), `${tag} the group "${g.t}" should hold the cards ${g.want.map((w) => w.id).join(", ")}, in this order`)) g.want.forEach((w, n) => {
+        const x = cards[n][3], price = one(x, /<p class="tier__price">([\s\S]*?)<\/p>/);
+        check(one(x, /<h4\b[^>]*>([\s\S]*?)<\/h4>/) === flat(w.name), `${tag} the card ${w.id} needs its name as an h4 ("${w.name}")`);
+        check(price === flat(w.price), `${tag} the card ${w.id} should show "${flat(w.price)}" (found "${price}")`);
+        check(w.points.length >= 2 && JSON.stringify([...x.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map((m) => textOf(m[1]))) === JSON.stringify(w.points.map((k) => flat(D[k]))), `${tag} the card ${w.id} should list its points ${w.points.join(", ")}, in order`);
+      });
+    });
   });
-  const rest = main.slice(main.indexOf('id="autres"'));
-  check(["svc.odoo.from", "svc.mob.from"].every((k) => textOf(rest).includes(flat(D[k]))), `${tag} the end of the price list should repeat the starting prices of Odoo and of a mobile app (svc.odoo.from, svc.mob.from)`);
+  check(count(main, /<article class="tier /g) === cats.filter((c) => c.start).length + Object.keys(PLANS).length + priceList(cfg).reduce((n, g) => n + Object.keys(g.packs).length, 0), `${tag} the page holds a price card that is not in src/site.json`);
+  // e-invoicing has no price: one band after the last category says so and leads to its page
+  const band = (main.match(/<div class="efa-band[^"]*"[\s\S]*?<\/a>\s*<\/div>/) || [""])[0], bandAt = main.indexOf(band);
+  check(!!band && bandAt > main.lastIndexOf('<section class="pcat"') && textOf(band).includes(flat(T("efa.p"))) && !amountIn(textOf(band)) && resolveRef(subRel(pg, L.code), parseAttrs((band.match(/<a\b[^>]*>/) || [""])[0]).href || "").file === subRel(pgOf("efacture"), L.code), `${tag} the page should end with the e-invoicing band (${pg.dict}.efa.p), with no amount, leading to the e-invoicing page`);
 }
 
 // ---------- the trial e-invoice ("kind": "tool", /essai-facture-electronique/) ----------
@@ -1268,7 +1278,7 @@ function checkPagesConfig() {
   const folders = [...PAGES.map((p) => p.folder), ...PRODUCTS.map((P) => (productPath(cfg, P, "fr") || "").replace(/\//g, ""))];
   check(new Set(folders).size === folders.length, `two pages share a folder (${folders.join(", ")})`);
   for (const L of cfg.langs) for (const pg of PAGES) {
-    const keys = [...["meta.title", "meta.desc", "eyebrow", "h1", "wa.text"], ...(["legal", "prices"].includes(pg.kind) ? [] : ["ld.desc"]), ...(pg.kind === "prices" ? ["lead", "note", "per", "quote", "other.t", ...priceList(cfg).flatMap((g) => [`${g.id}.t`, `${g.id}.p`, ...Object.keys(g.packs).map((id) => `${g.id}.${id}.t`)])] : []), ...(pg.kind === "service" ? ["lead", "cta", "cta2", ...(pg.reel ? [] : ["stage.cap"]), "gain.title", "scope.title", "scope.lead", "steps.title", "x.eyebrow", "x.title", "x.p", "x.note", "x.cta", "faq.title"] : pg.kind === "tool" ? ["lead", "crumb", "cta", "stage.cap", "k1", "k3", "drop.privacy", "r.badge", "r.note", "r.file", "s.title", "s.lead", "s.cta", "faq.title"] : [])];
+    const keys = [...["meta.title", "meta.desc", "eyebrow", "h1", "wa.text"], ...(["legal", "prices"].includes(pg.kind) ? [] : ["ld.desc"]), ...(pg.kind === "prices" ? ["lead", "note", "per", "quote", "from", "month", "tag.project", "tag.month", "cat.label", "efa.p", ...priceCats(cfg).filter((c) => !c.start).flatMap((c) => [`cat.${c.id}.t`, `cat.${c.id}.p`]), ...priceList(cfg).flatMap((g) => [`${g.id}.t`, `${g.id}.p`, ...Object.keys(g.packs).map((id) => `${g.id}.${id}.t`)])] : []), ...(pg.kind === "service" ? ["lead", "cta", "cta2", ...(pg.reel ? [] : ["stage.cap"]), "gain.title", "scope.title", "scope.lead", "steps.title", "x.eyebrow", "x.title", "x.p", "x.note", "x.cta", "faq.title"] : pg.kind === "tool" ? ["lead", "crumb", "cta", "stage.cap", "k1", "k3", "drop.privacy", "r.badge", "r.note", "r.file", "s.title", "s.lead", "s.cta", "faq.title"] : [])];
     const lack = keys.filter((k) => typeof DICT[L.code][`${pg.dict}.${k}`] !== "string" || !DICT[L.code][`${pg.dict}.${k}`].trim());
     check(lack.length === 0, `src/i18n/${L.code}.json: the ${pg.id} page lacks ${lack.map((k) => pg.dict + "." + k).join(", ")}`);
     if (pg.reel) {
@@ -1507,6 +1517,7 @@ if (check(has("site.webmanifest"), "site.webmanifest is missing")) {
     for (const id of Object.keys(PL)) { const said = amountsIn(D[`plan.${id}.price`] || "").map((a) => a.replace(/\D/g, "")); check(said.length === 1 && said[0] === String(PL[id]), `src/i18n/${L.code}.json: "plan.${id}.price" should state ${PL[id]} DT (src/site.json "prices.plans")`); }
     // the price page of Odoo says each plan in one line: its amount, before tax, per month
     Object.keys(PL).forEach((id, i) => { const k = `prx.x.c${i + 1}`, said = amountsIn(D[k] || "").map((a) => a.replace(/\D/g, "")); check(said.length === 1 && said[0] === String(PL[id]) && (!HT || HT.test(D[k])) && (!MONTH || MONTH.test(D[k])), `src/i18n/${L.code}.json: "${k}" should state the ${id} plan, ${PL[id]} DT per month before tax (src/site.json "prices.plans")`); });
+    { const said = amountsIn(D["plans.more"] || "").map((a) => a.replace(/\D/g, "")); check(said.length === 1 && said[0] === String(Math.min(...Object.values(PL))) && (!HT || HT.test(D["plans.more"])) && (!MONTH || MONTH.test(D["plans.more"])), `src/i18n/${L.code}.json: "plans.more" should state the lowest monthly plan, ${Math.min(...Object.values(PL))} DT per month before tax`); }
     if (HT && MONTH) check(HT.test(D["plans.per"] || "") && MONTH.test(D["plans.per"] || ""), `src/i18n/${L.code}.json: "plans.per" should say the plan prices are per month and before tax`);
   }
   // the price list (owner, 28 Dec 2026): whole amounts or null ("on quote"), a date, rising prices in each group, and the same first price as the rest of the site

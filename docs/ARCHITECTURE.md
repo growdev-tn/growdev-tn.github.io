@@ -313,11 +313,14 @@ The Websites page carries the same film with its own content (12 Dec 2026): Grow
 
 ### 6.12 The price list (`/tarifs/`, kind `prices`)
 
-One section per group of `"priceList"` in `src/site.json` (`site`, `shop`, `seo`, `care`), one card per pack, then the starting prices of Odoo and of a mobile app (the same texts as the home cards) and the last call.
+Every price list of the site is on this page, by category (owner, 31 Dec 2026). `"priceList.categories"` in `src/site.json` gives the four blocks and their order: **Odoo** (starting price, then the monthly packs Bronze, Silver, Gold, `#accompagnement`), **websites and online shops** (`#sites`, `#boutiques`), **mobile app** (`#mobile`), **SEO and maintenance** (`#referencement`, `#maintenance`). A category has a `start` (a key of `prices.from`), `plans`, or `groups` of packs. A row of links with the lowest price of each category comes first (`.pjump`; pinned under the header from 900 px wide and 640 px high). Then the e-invoicing band (no price) and the last call.
 
+- **Project or month.** Each group of cards says it in words (`tar.tag.project`, `tar.tag.month`), not by colour.
+- **Home page.** No price card any more: one line (`plans.more`, `plans.cta`) leads to `/tarifs/#accompagnement`; the line keeps the id `accompagnement`, for old links.
+- **Movement.** Cards rise one after the other (`.is-in`), then, once half of a card is on the screen (`.is-drawn`, `reveal()` in `ui.js`), its top line draws, its price settles by 8 px and its check marks are ticked. Once, in less than a second. Refused: a price that counts up (it shows false prices), a card that lifts under the pointer (it is not a link), a pack that pulses (a hidden "most popular"). All hidden states are inside `@media screen and (prefers-reduced-motion:no-preference)` and behind `.js`. `reveal()` now counts what a jump has passed as seen, on every page.
 - **One source for the amounts.** `priceText()` in `tools/seo.mjs` prints them as each language writes them (1 080 DT, 1,080 DT, 1080 د.ت). No `tar.*` text holds an amount. `null` prints "on quote".
-- **Rules in the checker.** Every pack in order with its name, amount, "before tax", "per month" when it is monthly, and its points; rising prices in each group; the first website and shop packs equal to `prices.from`; an amount that is neither in `prices` nor in `priceList` fails anywhere on the site.
-- **Look.** The cards reuse `.tier` (the monthly Odoo plans) with `.tier--pack`; `.tier-grid--2` is for two cards. No new script, no share image of its own (the home page's is used), no price in the structured data.
+- **Rules in the checker.** The links and the blocks follow the categories; every pack and monthly plan in its category, in order, with its name, amount, "before tax", "per month" when it is monthly, and its points; rising prices in each group; the first website and shop packs equal to `prices.from`; an amount that is neither in `prices` nor in `priceList` fails anywhere on the site.
+- **Look.** The packs are `.tier--pack`, the monthly Odoo plans `.tier--bronze/silver/gold`, a starting price `.tier--from` (wide, no coloured line: it is not a pack); `.tier-grid--2` is for two cards. No new script, no share image of its own (the home page's is used), no price in the structured data.
 
 ## 7. What each page kind holds
 

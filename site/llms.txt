@@ -56,9 +56,9 @@
 - [E-invoice trial](https://growdev.tn/en/essai-facture-electronique/): Turn a PDF invoice into a TEIF file, the e-invoice format used in Tunisia. The trial runs in your browser: your invoice is not sent anywhere.
 - [Essai e-facture (Français)](https://growdev.tn/essai-facture-electronique/): Transformez une facture PDF en fichier TEIF, le format de la facture électronique en Tunisie. L’essai se fait dans votre navigateur : rien n’est envoyé.
 - [تجربة الفاتورة الإلكترونية (العربية)](https://growdev.tn/ar/essai-facture-electronique/): حوّل فاتورة PDF إلى ملف TEIF، صيغة الفاتورة الإلكترونية في تونس. تجري التجربة داخل متصفحك، ولا تُرسَل فاتورتك إلى أي جهة.
-- [Prices](https://growdev.tn/en/tarifs/): GrowDev’s prices in Tunisia, excluding VAT: websites, online shops, search engine optimisation and maintenance. A clear quote before any work starts.
-- [Tarifs (Français)](https://growdev.tn/tarifs/): Les tarifs de GrowDev en Tunisie, hors taxes : sites web, boutiques en ligne, référencement et maintenance. Un devis clair avant tout travail.
-- [الأسعار (العربية)](https://growdev.tn/ar/tarifs/): أسعار GrowDev في تونس دون اعتبار الأداءات: مواقع الويب والمتاجر الإلكترونية وتحسين الظهور في Google والصيانة. عرض سعر واضح قبل أي عمل.
+- [Prices](https://growdev.tn/en/tarifs/): All GrowDev prices in Tunisia, excluding VAT: Odoo, websites, online shops, mobile apps, SEO and maintenance. A clear quote before any work starts.
+- [Tarifs (Français)](https://growdev.tn/tarifs/): Tous les tarifs de GrowDev en Tunisie, hors taxes : Odoo, sites web, boutiques en ligne, applications mobiles, SEO et maintenance. Devis avant tout travail.
+- [الأسعار (العربية)](https://growdev.tn/ar/tarifs/): كل أسعار GrowDev في تونس دون اعتبار الأداءات: Odoo ومواقع الويب والمتاجر الإلكترونية وتطبيقات الهاتف وSEO والصيانة. عرض سعر واضح قبل أي عمل.
 - [Products](https://growdev.tn/en/products/): The software GrowDev builds in Tunisia, including Planifixator, the focus and movement-break timer for Windows 11, with no account needed.
 - [Produits (Français)](https://growdev.tn/products/): Les logiciels créés par GrowDev en Tunisie, dont Planifixator, le minuteur de concentration et de pauses mouvement pour Windows 11, sans compte.
 - [المنتجات (العربية)](https://growdev.tn/ar/products/): برامج صنعتها GrowDev في تونس، منها Planifixator، مؤقّت التركيز واستراحات الحركة لنظام Windows 11، دون حساب.

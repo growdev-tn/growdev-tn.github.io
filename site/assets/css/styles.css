@@ -277,7 +277,7 @@ html:not([lang="ar"]) .lang a[lang="ar"]{font-family:system-ui,"Segoe UI",Tahoma
 @media (min-width:640px){.svc{padding:32px}.svc h3{font-size:1.5rem;line-height:2rem}}
 @media (min-width:900px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.svc-grid>.svc:nth-child(odd):last-child{grid-column:1/-1}}
 @media (min-width:1140px){.svc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.svc-grid>.svc:nth-child(odd):last-child{grid-column:auto}}
-/* the monthly Odoo support plans under the three services (20 Dec 2026): a medal colour per plan, the price, the owner's points.
+/* the monthly Odoo support plans (20 Dec 2026; on the price list since 31 Dec): a medal colour per plan, the price, the owner's points.
    Class "tier", not "plan": .plan is the three steps of #methode (a grid of three columns), and the two once collided (20 Dec) */
 .tiers{margin-top:48px}
 .tiers__head{max-width:640px;margin-bottom:24px}
@@ -296,6 +296,63 @@ html:not([lang="ar"]) .lang a[lang="ar"]{font-family:system-ui,"Segoe UI",Tahoma
 .tier__price b{margin-inline-end:4px;color:var(--ink);font-size:1.75rem;line-height:2.25rem;font-weight:700}
 .tier--pack{--medal:var(--grow)}
 @media (min-width:900px){.tier-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tier-grid--2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.plans-more{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:24px;color:var(--ink-2)}
+.plans-more .textlink{margin-top:0}
+
+/* ---------- The price list (/tarifs/): links to the categories, one open block per category, cards that draw themselves once (31 Dec 2026) ----------
+   Everything that hides a mark or shifts a block is in the "motion" @media at the end: without JavaScript, with reduced motion and on paper the page is simply complete. */
+.pjump{z-index:30;margin-bottom:16px;background:var(--bg);border-block:1px solid var(--line)}
+.pjump ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pjump a{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:64px;height:100%;padding:8px 0;color:var(--ink-2);font-size:.875rem;line-height:1.25rem;transition:color .3s var(--ease)}
+.pjump b{font-size:1rem;line-height:1.5rem;font-weight:600}
+.pjump a::after{content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--grow-ink);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--ease)}
+[dir="rtl"] .pjump a::after{transform-origin:100% 50%}
+.pjump a:hover,.pjump a[aria-current]{color:var(--ink)}
+.pjump a[aria-current]::after{transform:none}
+.pcat{padding-bottom:64px}
+.pcat__in{padding-top:48px;border-top:1px solid var(--line-2)}
+.pjump+.pcat .pcat__in{border-top:0}
+.pcat .sec-head{margin-bottom:32px}
+.pcat .h2{font-size:1.875rem;line-height:2.25rem}
+.pcat .sec-head+.tiers{margin-top:0}
+.tiers__per{display:inline-block;margin-top:8px;padding:2px 12px;border:1px solid var(--line-2);border-radius:999px;color:var(--ink-2);font:600 .875rem/1.25rem var(--font-body)}
+.pcat .tier{position:relative}
+.pcat .tier__name{font-size:1.125rem;line-height:1.75rem;font-weight:600}
+.pcat .tier__price b{font-size:1.875rem}
+.pcat .tier--from{gap:24px;border-top:1px solid var(--line)}
+.tier--from .tier__price b{margin-inline:4px}
+.tier__side{display:grid;gap:8px;justify-items:start}
+.efa-band--end{margin-block:0 64px}
+@media (min-width:640px){.pcat{padding-bottom:80px}.pcat__in{padding-top:64px}.pcat .h2{font-size:2.25rem;line-height:2.5rem}.tiers__title{display:inline-block;margin-inline-end:12px;vertical-align:middle}.tiers__per{margin-top:0;vertical-align:middle}}
+@media (min-width:900px){
+  .pjump ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .pcat .tier--from{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}
+  .pcat .tier-grid>:nth-child(2){--d:1}.pcat .tier-grid>:nth-child(3){--d:2}
+}
+@media (min-height:640px) and (min-width:900px){
+  .pjump{position:sticky;top:var(--header-h)}
+  .pcat{scroll-margin-top:32px}
+  .pcat [id],.pcat a,.efa-band--end a{scroll-margin-top:80px}
+}
+.pcat{--off:0 100% 0 0}
+[dir="rtl"] .pcat{--off:0 0 0 100%}
+.pcat .checks li:nth-child(2){--k:1}.pcat .checks li:nth-child(3){--k:2}.pcat .checks li:nth-child(n+4){--k:3}
+@media screen and (prefers-reduced-motion:no-preference){
+  /* the cards of a row rise one after the other (the row itself carries data-reveal and stays still) */
+  .js .pcat .tier-grid[data-reveal]{opacity:1;transform:none}
+  .js .pcat .tier-grid>.tier{border-top-color:var(--line);transition:opacity .45s var(--ease),transform .45s var(--ease);transition-delay:calc(var(--d,0)*60ms)}
+  .js .pcat .tier-grid:not(.is-in)>.tier{opacity:0;transform:translateY(12px)}
+  /* .is-drawn (half of the card is on the screen): the top line draws, the price settles, the check marks are ticked in order */
+  .js .pcat .tier-grid>.tier::before{content:"";position:absolute;inset:-4px -1px auto;height:24px;border:1px solid transparent;border-top:4px solid var(--medal);border-radius:var(--r-card) var(--r-card) 0 0;pointer-events:none;transition:clip-path .5s var(--ease) calc(var(--d,0)*60ms)}
+  .js .pcat .tier-grid>.tier:not(.is-drawn)::before{clip-path:inset(var(--off))}
+  .js .pcat .tier-grid>.tier.is-drawn::before{clip-path:inset(0)}
+  .js .pcat .tier__price{transition:transform .5s var(--ease) calc(var(--d,0)*60ms + 60ms)}
+  .js .pcat .tier:not(.is-drawn) .tier__price{transform:translateY(8px)}
+  .js .pcat .tier:not(.is-drawn) .checks li::before{clip-path:inset(100% 100% 0 0)}
+  .js .pcat .is-drawn .checks li::before{animation:pk-tick .3s var(--ease) calc(var(--d,0)*60ms + var(--k,0)*60ms + 120ms) backwards}
+}
+@keyframes pk-tick{0%{clip-path:inset(12px 100% 0 0)}35%{clip-path:inset(12px 0 0 0)}100%{clip-path:inset(0)}}
+@media print{.js [data-reveal]{opacity:1;transform:none}.pjump{display:none}}
 
 /* ---------- Home: 3. follow one order ----------
    The rules right below are the still version: four pictures stacked on a phone, in a grid on a tablet. A phone, reduced motion and a browser without

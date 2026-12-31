@@ -5,7 +5,7 @@
 
 <main id="main">
 
-<!-- The price list (kind "prices", /tarifs/): one section per group of "priceList" in src/site.json, then the starting prices of Odoo and of a mobile app, then the last call -->
+<!-- The price list (kind "prices", /tarifs/): a row of links to the categories, then one block per category of "priceList" in src/site.json (starting price, monthly Odoo packs, groups of packs), then the last call -->
 <section class="phero phero--solo" aria-labelledby="page-title">
   <div class="wrap">
     <div class="phero__copy">
@@ -23,19 +23,18 @@
   </div>
 </section>
 
-{{priceGroups}}
+{{priceJump}}
 
-<section class="section" id="autres" aria-labelledby="other-title" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <h2 class="h2" id="other-title" data-i18n="%%dict%%.other.t"></h2>
-    </div>
-    <div class="tier-grid tier-grid--2" data-reveal>
-      <article class="fcard"><h3 data-i18n="svc.odoo.t"></h3><p data-i18n="svc.odoo.from"></p><a class="textlink" href="{{prxHref}}"><span data-i18n="svc.prixodoo.t"></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
-      <article class="fcard"><h3 data-i18n="svc.mob.t"></h3><p data-i18n="svc.mob.from"></p><a class="textlink" href="{{mobHref}}"><span data-i18n="svc.mob.cta"></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
-    </div>
+{{priceCats}}
+
+<!-- E-invoicing has no price: one line and the way to its page -->
+<div class="wrap">
+  <div class="efa-band efa-band--end" data-reveal>
+    <p class="svc__k" data-i18n="svc.efacture.t"></p>
+    <p class="efa-band__p" data-i18n="%%dict%%.efa.p"></p>
+    <a class="btn btn-ghost" href="{{efaHref}}"><span data-i18n="svc.efacture.cta"></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </div>
-</section>
+</div>
 
 <!--include:final-->
 </main>

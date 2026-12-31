@@ -80,43 +80,8 @@
       <a class="btn btn-ghost" href="{{efaHref}}"><span data-i18n="svc.efacture.cta"></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <a class="btn btn-ghost" href="{{essHref}}"><span data-i18n="svc.efacture.try"></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
-    <!-- Monthly Odoo support plans (owner, 20 Dec 2026: Bronze, Silver, Gold, his own bullet points; prices HT per month in src/site.json "prices.plans") -->
-    <div class="tiers" id="accompagnement" data-reveal>
-      <div class="tiers__head">
-        <h3 class="tiers__title" data-i18n="plans.title"></h3>
-        <p data-i18n="plans.lead"></p>
-      </div>
-      <div class="tier-grid">
-        <article class="tier tier--bronze" id="plan-bronze">
-          <h4 class="tier__name"><span class="tier__medal" aria-hidden="true"></span><span data-i18n="plan.bronze.t"></span></h4>
-          <p class="tier__price"><b data-i18n="plan.bronze.price"></b> <span data-i18n="plans.per"></span></p>
-          <ul class="checks">
-            <li data-i18n="plan.bronze.c1"></li>
-            <li data-i18n="plan.bronze.c2"></li>
-            <li data-i18n="plan.bronze.c3"></li>
-          </ul>
-        </article>
-        <article class="tier tier--silver" id="plan-silver">
-          <h4 class="tier__name"><span class="tier__medal" aria-hidden="true"></span><span data-i18n="plan.silver.t"></span></h4>
-          <p class="tier__price"><b data-i18n="plan.silver.price"></b> <span data-i18n="plans.per"></span></p>
-          <ul class="checks">
-            <li data-i18n="plan.silver.c1"></li>
-            <li data-i18n="plan.silver.c2"></li>
-            <li data-i18n="plan.silver.c3"></li>
-            <li data-i18n="plan.silver.c4"></li>
-          </ul>
-        </article>
-        <article class="tier tier--gold" id="plan-gold">
-          <h4 class="tier__name"><span class="tier__medal" aria-hidden="true"></span><span data-i18n="plan.gold.t"></span></h4>
-          <p class="tier__price"><b data-i18n="plan.gold.price"></b> <span data-i18n="plans.per"></span></p>
-          <ul class="checks">
-            <li data-i18n="plan.gold.c1"></li>
-            <li data-i18n="plan.gold.c2"></li>
-            <li data-i18n="plan.gold.c3"></li>
-          </ul>
-        </article>
-      </div>
-    </div>
+    <!-- The monthly Odoo support packs live on the price list since 31 Dec 2026 (owner); one line leads there. The id stays: old links still land here -->
+    <p class="plans-more" id="accompagnement" data-reveal><span data-i18n="plans.more"></span> <a class="textlink" href="{{plansHref}}"><span data-i18n="plans.cta"></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
   </div>
 </section>
 

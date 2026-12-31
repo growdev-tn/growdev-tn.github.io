@@ -56,13 +56,7 @@ We build your Android and iPhone app, clear and simple to use.
 
 From 4,000 DT excluding VAT
 
-### Monthly Odoo support
-
-Once Odoo is set up, choose the follow-up that suits you.
-
-- Bronze pack (300 DT per month, excluding VAT): Help and answers to your questions; Odoo configuration; Remote support only
-- Silver pack (500 DT per month, excluding VAT): Everything in the Bronze pack; Module installation and customisation; KPI setup; Remote support
-- Gold pack (800 DT per month, excluding VAT): Everything in the Silver pack; 1 on-site visit per week; Regular follow-up and guidance
+Once Odoo is set up, you can add monthly support from 300 DT per month, excluding VAT.
 
 ## Planifixator — Planifixator: focus and break timer for Windows 11 | GrowDev
 
@@ -680,13 +674,31 @@ No, not as it is: the signature is missing, and your company must first enrol in
 
 URL: https://growdev.tn/en/tarifs/
 
-GrowDev’s prices in Tunisia, excluding VAT: websites, online shops, search engine optimisation and maintenance. A clear quote before any work starts.
+All GrowDev prices in Tunisia, excluding VAT: Odoo, websites, online shops, mobile apps, SEO and maintenance. A clear quote before any work starts.
 
 Choose the pack closest to what you need. You receive a quote before any work starts.
 
 Starting prices, excluding VAT. The final price is in your quote.
 
-### Websites
+### Odoo ERP
+
+We set up Odoo Community to run your stock and your Tunisian accounting, with your sales and invoices in one place.
+
+- From 6,000 DT excluding VAT, with Odoo Community
+
+#### Monthly Odoo support
+
+Once Odoo is set up, choose the follow-up that suits you.
+
+- Bronze pack (300 DT per month, excluding VAT): Help and answers to your questions; Odoo configuration; Remote support only
+- Silver pack (500 DT per month, excluding VAT): Everything in the Bronze pack; Module installation and customisation; KPI setup; Remote support
+- Gold pack (800 DT per month, excluding VAT): Everything in the Silver pack; 1 on-site visit per week; Regular follow-up and guidance
+
+### Websites and online shops
+
+A site to present your business, or a shop to sell online.
+
+#### Showcase websites
 
 To present your business and receive enquiries.
 
@@ -694,7 +706,7 @@ To present your business and receive enquiries.
 - Business pack (2,250 DT excluding VAT): Everything in the Essential pack; Up to 10 pages; A design drawn for your brand; Blog
 - Premium pack (4,500 DT excluding VAT): Everything in the Business pack; As many pages as your project needs; Custom animations; Newsletter
 
-### Online shops
+#### Online shops
 
 To sell online, with payment on delivery or online.
 
@@ -702,7 +714,17 @@ To sell online, with payment on delivery or online.
 - Growth pack (4,500 DT excluding VAT): Everything in the Starter pack; Up to 500 products; A design drawn for your brand; Blog and sales reports
 - Enterprise pack (On quote): Everything in the Growth pack; As many products as your business needs; Connected to Odoo or your other tools
 
-### Search engine optimisation (SEO)
+### Mobile apps
+
+We build your Android and iPhone app, clear and simple to use.
+
+- From 4,000 DT excluding VAT
+
+### SEO and maintenance
+
+Two monthly services, for a site that is already online.
+
+#### Search engine optimisation (SEO)
 
 To be easier to find on Google. Nobody can guarantee a position.
 
@@ -710,17 +732,16 @@ To be easier to find on Google. Nobody can guarantee a position.
 - SEO Growth (900 DT per month, excluding VAT): Everything in SEO Essential; All your pages optimised; 4 blog articles per month; One report every two weeks
 - SEO Enterprise (1,800 DT per month, excluding VAT): Everything in SEO Growth; 8 blog articles per month; Content prepared for AI assistants; One report per week
 
-### Maintenance
+#### Website maintenance
 
 To keep your site up to date and protected.
 
 - Security pack (62 DT per month, excluding VAT): Technical updates; One backup per week; Site monitoring; Help by e-mail
 - Excellence pack (269 DT per month, excluding VAT): Everything in the Security pack; One backup per day; Small changes included; Your requests handled first
 
-### Odoo and mobile apps
+### E-invoicing
 
-- Odoo ERP: From 6,000 DT excluding VAT, with Odoo Community
-- Mobile apps: From 4,000 DT excluding VAT
+This service has no listed price. You receive a quote before any work starts.
 
 ## GrowDev products: simple software made in Tunisia
 
@@ -913,13 +934,7 @@ Nous créons votre application Android et iPhone, claire et simple à utiliser.
 
 À partir de 4 000 DT HT
 
-### Accompagnement Odoo au mois
-
-Après la mise en place d’Odoo, choisissez le suivi qui vous convient.
-
-- Pack Bronze (300 DT HT par mois): Assistance et réponses aux questions; Configuration Odoo; Support uniquement à distance
-- Pack Silver (500 DT HT par mois): Tout le Pack Bronze; Installation et personnalisation des modules; Configuration des KPI; Support à distance
-- Pack Gold (800 DT HT par mois): Tout le Pack Silver; 1 visite sur site par semaine; Suivi et accompagnement régulier
+Après la mise en place d’Odoo, un suivi est possible à partir de 300 DT HT par mois.
 
 ## Planifixator — Planifixator : minuteur de pauses pour Windows 11 | GrowDev
 
@@ -1537,13 +1552,31 @@ Non, pas tel quel : il manque la signature, et votre entreprise doit d’abord a
 
 URL: https://growdev.tn/tarifs/
 
-Les tarifs de GrowDev en Tunisie, hors taxes : sites web, boutiques en ligne, référencement et maintenance. Un devis clair avant tout travail.
+Tous les tarifs de GrowDev en Tunisie, hors taxes : Odoo, sites web, boutiques en ligne, applications mobiles, SEO et maintenance. Devis avant tout travail.
 
 Choisissez le pack le plus proche de votre besoin. Vous recevez un devis avant tout travail.
 
 Prix de départ hors taxes (HT). Le prix final figure dans votre devis.
 
-### Sites web
+### ERP Odoo
+
+Nous installons Odoo Community pour gérer votre stock et votre comptabilité tunisienne, avec vos ventes et vos factures au même endroit.
+
+- À partir de 6 000 DT HT, avec Odoo Community
+
+#### Accompagnement Odoo au mois
+
+Après la mise en place d’Odoo, choisissez le suivi qui vous convient.
+
+- Pack Bronze (300 DT HT par mois): Assistance et réponses aux questions; Configuration Odoo; Support uniquement à distance
+- Pack Silver (500 DT HT par mois): Tout le Pack Bronze; Installation et personnalisation des modules; Configuration des KPI; Support à distance
+- Pack Gold (800 DT HT par mois): Tout le Pack Silver; 1 visite sur site par semaine; Suivi et accompagnement régulier
+
+### Sites web et boutiques en ligne
+
+Un site pour vous présenter, ou une boutique pour vendre en ligne.
+
+#### Sites vitrines
 
 Pour présenter votre activité et recevoir des demandes.
 
@@ -1551,7 +1584,7 @@ Pour présenter votre activité et recevoir des demandes.
 - Pack Business (2 250 DT HT): Tout le Pack Essentiel; Jusqu’à 10 pages; Design dessiné pour votre marque; Blog
 - Pack Premium (4 500 DT HT): Tout le Pack Business; Nombre de pages selon votre projet; Animations sur mesure; Newsletter
 
-### Boutiques en ligne
+#### Boutiques en ligne
 
 Pour vendre en ligne, avec paiement à la livraison ou en ligne.
 
@@ -1559,7 +1592,17 @@ Pour vendre en ligne, avec paiement à la livraison ou en ligne.
 - Pack Growth (4 500 DT HT): Tout le Pack Starter; Jusqu’à 500 produits; Design dessiné pour votre marque; Blog et rapports de ventes
 - Pack Enterprise (Sur devis): Tout le Pack Growth; Nombre de produits selon votre activité; Liaison avec Odoo ou vos autres outils
 
-### Référencement (SEO)
+### Applications mobiles
+
+Nous créons votre application Android et iPhone, claire et simple à utiliser.
+
+- À partir de 4 000 DT HT
+
+### SEO et maintenance
+
+Deux services au mois, pour un site déjà en ligne.
+
+#### Référencement (SEO)
 
 Pour être plus visible sur Google. Personne ne peut garantir une position.
 
@@ -1567,17 +1610,16 @@ Pour être plus visible sur Google. Personne ne peut garantir une position.
 - SEO Growth (900 DT HT par mois): Tout le SEO Essentiel; Toutes vos pages optimisées; 4 articles de blog par mois; Un rapport toutes les deux semaines
 - SEO Enterprise (1 800 DT HT par mois): Tout le SEO Growth; 8 articles de blog par mois; Contenus préparés pour les assistants IA; Un rapport par semaine
 
-### Maintenance
+#### Maintenance du site
 
 Pour garder votre site à jour et protégé.
 
 - Pack Sécurité (62 DT HT par mois): Mises à jour techniques; Une sauvegarde par semaine; Surveillance du site; Aide par e-mail
 - Pack Excellence (269 DT HT par mois): Tout le Pack Sécurité; Une sauvegarde par jour; Petites modifications incluses; Demandes traitées en priorité
 
-### Odoo et applications mobiles
+### Facture électronique
 
-- ERP Odoo: À partir de 6 000 DT HT, avec Odoo Community
-- Applications mobiles: À partir de 4 000 DT HT
+Ce service n’a pas de prix affiché. Vous recevez un devis avant tout travail.
 
 ## Produits GrowDev : des logiciels simples, créés en Tunisie
 
@@ -1770,13 +1812,7 @@ URL: https://growdev.tn/ar/
 
 ابتداءً من 4000 د.ت دون اعتبار الأداءات
 
-### مرافقة Odoo شهرية
-
-بعد تركيز Odoo، اختر المتابعة التي تناسبك.
-
-- الباقة البرونزية (300 د.ت شهريًا، دون اعتبار الأداءات): المساعدة والإجابة عن الأسئلة; إعداد Odoo; دعم عن بُعد فقط
-- الباقة الفضية (500 د.ت شهريًا، دون اعتبار الأداءات): كل ما في الباقة البرونزية; تركيب الوحدات وتخصيصها; إعداد مؤشرات الأداء (KPI); دعم عن بُعد
-- الباقة الذهبية (800 د.ت شهريًا، دون اعتبار الأداءات): كل ما في الباقة الفضية; زيارة واحدة في مقرّك كل أسبوع; متابعة ومرافقة منتظمة
+بعد تركيب Odoo، يمكنك اختيار متابعة شهرية ابتداءً من 300 د.ت دون اعتبار الأداءات.
 
 ## Planifixator — Planifixator: مؤقّت العمل والاستراحة لـ Windows 11 | GrowDev
 
@@ -2394,13 +2430,31 @@ URL: https://growdev.tn/ar/essai-facture-electronique/
 
 URL: https://growdev.tn/ar/tarifs/
 
-أسعار GrowDev في تونس دون اعتبار الأداءات: مواقع الويب والمتاجر الإلكترونية وتحسين الظهور في Google والصيانة. عرض سعر واضح قبل أي عمل.
+كل أسعار GrowDev في تونس دون اعتبار الأداءات: Odoo ومواقع الويب والمتاجر الإلكترونية وتطبيقات الهاتف وSEO والصيانة. عرض سعر واضح قبل أي عمل.
 
 اختر الباقة الأقرب إلى حاجتك. تتلقى عرض سعر قبل أي عمل.
 
 أسعار ابتدائية دون اعتبار الأداءات. السعر النهائي مذكور في عرض السعر.
 
-### مواقع الويب
+### نظام Odoo
+
+نركّب Odoo Community لإدارة مخزونك ومحاسبتك التونسية، مع مبيعاتك وفواتيرك في مكان واحد.
+
+- ابتداءً من 6000 د.ت دون اعتبار الأداءات، مع Odoo Community
+
+#### مرافقة Odoo شهرية
+
+بعد تركيب Odoo، اختر المتابعة التي تناسبك.
+
+- الباقة البرونزية (300 د.ت شهريًا، دون اعتبار الأداءات): المساعدة والإجابة عن الأسئلة; إعداد Odoo; دعم عن بُعد فقط
+- الباقة الفضية (500 د.ت شهريًا، دون اعتبار الأداءات): كل ما في الباقة البرونزية; تركيب الوحدات وتخصيصها; إعداد مؤشرات الأداء (KPI); دعم عن بُعد
+- الباقة الذهبية (800 د.ت شهريًا، دون اعتبار الأداءات): كل ما في الباقة الفضية; زيارة واحدة في مقرّك كل أسبوع; متابعة ومرافقة منتظمة
+
+### مواقع الويب والمتاجر الإلكترونية
+
+موقع يقدّم نشاطك، أو متجر للبيع عبر الإنترنت.
+
+#### مواقع تعريفية
 
 لتقديم نشاطك وتلقّي الطلبات.
 
@@ -2408,7 +2462,7 @@ URL: https://growdev.tn/ar/tarifs/
 - باقة الأعمال (2250 د.ت دون اعتبار الأداءات): كل ما في الباقة الأساسية; حتى 10 صفحات; تصميم خاص بعلامتك; مدوّنة
 - الباقة المتميزة (4500 د.ت دون اعتبار الأداءات): كل ما في باقة الأعمال; عدد الصفحات حسب مشروعك; حركات مصمّمة خصيصًا لك; نشرة بريدية
 
-### المتاجر الإلكترونية
+#### المتاجر الإلكترونية
 
 للبيع عبر الإنترنت، مع الدفع عند التسليم أو عبر الإنترنت.
 
@@ -2416,7 +2470,17 @@ URL: https://growdev.tn/ar/tarifs/
 - باقة النمو (4500 د.ت دون اعتبار الأداءات): كل ما في باقة الانطلاق; حتى 500 منتج; تصميم خاص بعلامتك; مدوّنة وتقارير المبيعات
 - باقة المؤسسات (حسب الطلب): كل ما في باقة النمو; عدد المنتجات حسب نشاطك; ربط مع Odoo أو أدواتك الأخرى
 
-### تحسين الظهور في محركات البحث (SEO)
+### تطبيقات الهاتف
+
+نصمّم تطبيقك على Android وiPhone، واضحًا وسهل الاستعمال.
+
+- ابتداءً من 4000 د.ت دون اعتبار الأداءات
+
+### SEO والصيانة
+
+خدمتان شهريتان، لموقع منشور بالفعل.
+
+#### تحسين الظهور في محركات البحث (SEO)
 
 ليجدك الزبائن بسهولة أكبر على Google. لا أحد يستطيع ضمان ترتيب معيّن.
 
@@ -2424,17 +2488,16 @@ URL: https://growdev.tn/ar/tarifs/
 - SEO النمو (900 د.ت شهريًا، دون اعتبار الأداءات): كل ما في SEO الأساسية; تحسين كل صفحاتك; 4 مقالات في المدوّنة كل شهر; تقرير كل أسبوعين
 - SEO المؤسسات (1800 د.ت شهريًا، دون اعتبار الأداءات): كل ما في SEO النمو; 8 مقالات في المدوّنة كل شهر; محتوى مُهيّأ لمساعدي الذكاء الاصطناعي; تقرير كل أسبوع
 
-### الصيانة
+#### صيانة الموقع
 
 ليبقى موقعك محدّثًا ومحميًا.
 
 - باقة الأمان (62 د.ت شهريًا، دون اعتبار الأداءات): تحديثات تقنية; نسخة احتياطية كل أسبوع; مراقبة الموقع; مساعدة عبر البريد الإلكتروني
 - باقة التميّز (269 د.ت شهريًا، دون اعتبار الأداءات): كل ما في باقة الأمان; نسخة احتياطية كل يوم; تعديلات صغيرة مشمولة; معالجة طلباتك بالأولوية
 
-### نظام Odoo وتطبيقات الهاتف
+### الفاتورة الإلكترونية
 
-- نظام Odoo: ابتداءً من 6000 د.ت دون اعتبار الأداءات، مع Odoo Community
-- تطبيقات الهاتف: ابتداءً من 4000 د.ت دون اعتبار الأداءات
+لا يوجد سعر معروض لهذه الخدمة. تتلقى عرض سعر قبل أي عمل.
 
 ## منتجات GrowDev: برامج بسيطة صُنعت في تونس
 

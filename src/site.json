@@ -96,6 +96,12 @@
     "approved": "2026-12-28",
     "currency": "DT",
     "tax": "HT",
+    "categories": [
+      { "id": "odoo", "anchor": "odoo", "start": "odoo", "plans": true },
+      { "id": "web", "anchor": "sites", "groups": ["site", "shop"] },
+      { "id": "mobile", "anchor": "mobile", "start": "mobile" },
+      { "id": "follow", "anchor": "referencement", "groups": ["seo", "care"] }
+    ],
     "groups": [
       { "id": "site", "anchor": "sites", "per": "project", "packs": { "essentiel": 1000, "business": 2250, "premium": 4500 } },
       { "id": "shop", "anchor": "boutiques", "per": "project", "packs": { "starter": 2250, "growth": 4500, "enterprise": null } },

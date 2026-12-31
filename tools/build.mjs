@@ -15,7 +15,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { execSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { jsonLd, productJsonLd, pageJsonLd, sitemap, robots, llms, llmsFull, pageUrl, productPath, productUrl, pagesOf, subPath, subUrl, crumbKey, serviceNameKey, TUNISIA, SERVICE, SERVICES, priceList, priceText, packPoints } from "./seo.mjs";
+import { jsonLd, productJsonLd, pageJsonLd, sitemap, robots, llms, llmsFull, pageUrl, productPath, productUrl, pagesOf, subPath, subUrl, crumbKey, serviceNameKey, TUNISIA, SERVICE, SERVICES, priceList, priceText, packPoints, priceCats, catKeys, catGroups, catFrom, planPoints } from "./seo.mjs";
 import { imageSize } from "./imgsize.mjs";
 import { analyticsProblems, analyticsOf, analyticsHead, analyticsTextProblems, applyAnalyticsTexts, eventAttrs } from "./analytics.mjs";
 
@@ -214,6 +214,7 @@ function navVals(L, from, current, parent) {
     wpHref: to("wordpress"), digHref: to("transformation"), prxHref: to("prixodoo"),   // three pages for what people type into Google (step 25, 23 Dec 2026): in the footer and in the links between the pages, not in the menu
     essHref: to("essai"),   // the trial e-invoice (step 24, 23 Dec 2026): on the home page (#services) and on the e-invoicing page ("tryLink")
     efaHref: to("efacture"),   // the e-invoicing page (23 Dec 2026): in the footer, on the home page (#services) and under the Tunisian rules of the Odoo page; not in the menu
+    plansHref: `${to("tarifs")}#accompagnement`,   // the monthly Odoo packs, on the price list since 31 Dec 2026
     pricesHref: to("tarifs"), pricesAttr: attr("tarifs"),   // the price list (28 Dec 2026): "Prices" in the menu used to lead to the service cards of the home page
     productsHref: to("products"), productsAttr: attr("products"),
     contactPageHref: to("contact"), contactHref: to("contact"), legalHref: to("legal")
@@ -427,6 +428,12 @@ function checkPagesConfig() {
   if (pp) for (const g of priceList(cfg)) for (const [id, n] of Object.entries(g.packs || {})) {
     if (n !== null && !(Number.isInteger(n) && n > 0)) fail(`src/site.json "priceList": ${g.id}.${id} must be a whole number of DT, or null for "on quote"`);
     if (!(`${pp.dict}.${g.id}.${id}.t` in D.fr) || packPoints(D.fr, pp, g.id, id).length < 2) fail(`src/i18n/fr.json: the pack ${g.id}.${id} needs "${pp.dict}.${g.id}.${id}.t" and at least two points (.c1, .c2)`);
+  }
+  // every group of packs is in exactly one category, and a category says where its price comes from
+  if (pp) {
+    const used = priceCats(cfg).flatMap((c) => c.groups || []), all = priceList(cfg).map((g) => g.id);
+    if (!priceCats(cfg).length || JSON.stringify([...used].sort()) !== JSON.stringify([...all].sort())) fail(`src/site.json "priceList": each group (${all.join(", ")}) must be in exactly one of "categories" (found ${used.join(", ") || "none"})`);
+    for (const c of priceCats(cfg)) if (!/^[a-z]+$/.test(c.anchor || "") || (!c.start && !(c.groups || []).length) || (c.start && !["odoo", "mobile"].includes(c.start))) fail(`src/site.json "priceList.categories": ${c.id} needs an "anchor", and "start" (odoo or mobile) or "groups"`);
   }
   const LG = cfg.legal;
   if (LG !== undefined && (typeof LG !== "object" || Object.values(LG).some((v) => typeof v !== "string"))) fail(`src/site.json: "legal" must be an object of texts ("registration", "taxId", "address"); an empty text is left out of the page`);
@@ -692,25 +699,59 @@ function renderPage(pg, L) {
 </nav>
 `;
 
-  // the price list: one section per group of src/site.json "priceList", one card per pack; the amounts come from there, never from the dictionaries
-  const packCard = (g, id, n) => `<article class="tier tier--pack" id="${g.id}-${id}">
-          <h3 class="tier__name">${esc(tr(dk(`${g.id}.${id}.t`)))}</h3>
-          <p class="tier__price">${n === null ? `<b>${esc(tr(dk("quote")))}</b>` : `<b>${priceText(n, L.code)}</b> <span>${esc(tr(g.per === "month" ? "plans.per" : dk("per")))}</span>`}</p>
+  // the price list: one block per category of src/site.json "priceList.categories"; the amounts come from src/site.json (the plans' from "plan.<id>.price", which the checker compares with it)
+  const card = (cls, id, name, price, points) => `<article class="tier ${cls}" id="${id}">
+          <h4 class="tier__name">${name}</h4>
+          <p class="tier__price">${price}</p>
           <ul class="checks">
-            ${packPoints(D[L.code], pg, g.id, id).map((k) => `<li>${esc(tr(k))}</li>`).join("\n            ")}
+            ${points.map((k) => `<li>${esc(tr(k))}</li>`).join("\n            ")}
           </ul>
         </article>`;
-  const priceGroups = pg.kind !== "prices" ? "" : priceList(cfg).map((g) => `<section class="section" id="${g.anchor}" aria-labelledby="${g.id}-title" style="padding-top:0">
-  <div class="wrap">
+  const packCard = (g, id, n) => card("tier--pack", `${g.id}-${id}`, esc(tr(dk(`${g.id}.${id}.t`))), n === null ? `<b>${esc(tr(dk("quote")))}</b>` : `<b>${priceText(n, L.code)}</b> <span>${esc(tr(g.per === "month" ? "plans.per" : dk("per")))}</span>`, packPoints(D[L.code], pg, g.id, id));
+  const planCard = (id) => card(`tier--${id}`, `plan-${id}`, `<span class="tier__medal" aria-hidden="true"></span><span>${esc(tr(`plan.${id}.t`))}</span>`, `<b>${esc(tr(`plan.${id}.price`))}</b> <span>${esc(tr("plans.per"))}</span>`, planPoints(D[L.code], id));
+  // a group of cards: its name, "per project" or "per month" in words, one line, the cards; the first group of a category needs no id when the category already carries its anchor
+  const tierGroup = (id, title, lead, per, cards) => `<div class="tiers"${id ? ` id="${id}"` : ""}>
+      <div class="tiers__head" data-reveal>
+        <h3 class="tiers__title">${esc(tr(title))}</h3>
+        <span class="tiers__per">${esc(tr(dk(`tag.${per}`)))}</span>
+        <p>${esc(tr(lead))}</p>
+      </div>
+      <div class="tier-grid${cards.length === 2 ? " tier-grid--2" : ""}" data-reveal>
+        ${cards.join("\n        ")}
+      </div>
+    </div>`;
+  // a starting price: one wide card with the same sentence as the home page, its amount in large, what it covers and the way to its page
+  const startCard = (c, K) => {
+    const amount = priceText(cfg.prices.from[c.start], L.code), text = esc(tr(K.from)), name = `${pg.dict}.start.${c.start}.t`;
+    const said = text.match(new RegExp(amount.replace(/\u00a0/g, "[ \u00a0]")));   // English writes a plain space before DT
+    if (!said) fail(`src/i18n/${L.code}.json: "${K.from}" should hold "${amount}" as the price list writes it`);
+    const [href, label] = c.start === "odoo" ? [nav.prxHref, "svc.prixodoo.t"] : [nav.mobHref, `${K.svc}.cta`];
+    return `<article class="tier tier--from" id="start-${c.start}" data-reveal>
+      <div class="tier__side">
+        ${name in D.fr ? `<h3 class="tier__name">${esc(tr(name))}</h3>\n        ` : ""}<p class="tier__price">${said ? text.replace(said[0], `<b>${amount}</b>`) : text}</p>
+        <a class="textlink" href="${href}"><span>${esc(tr(label))}</span>${arrow}</a>
+      </div>
+      <ul class="checks">
+        ${[1, 2, 3].map((n) => `<li>${esc(tr(`${K.svc}.c${n}`))}</li>`).join("\n        ")}
+      </ul>
+    </article>`;
+  };
+  const CATS = pg.kind === "prices" ? priceCats(cfg) : [];
+  const priceJump = !CATS.length ? "" : `<nav class="pjump" aria-label="${esc(tr(dk("cat.label")))}">
+  <ul class="wrap">
+    ${CATS.map((c) => { const f = catFrom(cfg, c); return `<li><a href="#${c.anchor}"><b>${esc(tr(catKeys(pg, c).n))}</b> <span>${esc(tr(dk("from")))} ${priceText(f.n, L.code)}${f.month ? ` ${esc(tr(dk("month")))}` : ""}</span></a></li>`; }).join("\n    ")}
+  </ul>
+</nav>`;
+  const priceCatBlocks = CATS.map((c) => { const K = catKeys(pg, c); return `<section class="pcat" id="${c.anchor}" aria-labelledby="cat-${c.id}">
+  <div class="wrap"><div class="pcat__in">
     <div class="sec-head" data-reveal>
-      <h2 class="h2" id="${g.id}-title">${esc(tr(dk(`${g.id}.t`)))}</h2>
-      <p class="lead">${esc(tr(dk(`${g.id}.p`)))}</p>
+      <h2 class="h2" id="cat-${c.id}">${esc(tr(K.t))}</h2>
+      <p class="lead">${esc(tr(K.p))}</p>
     </div>
-    <div class="tier-grid${Object.keys(g.packs).length === 2 ? " tier-grid--2" : ""}" data-reveal>
-        ${Object.entries(g.packs).map(([id, n]) => packCard(g, id, n)).join("\n        ")}
-    </div>
-  </div>
-</section>`).join("\n\n");
+    ${[...(c.start ? [startCard(c, K)] : []), ...(c.plans ? [tierGroup("accompagnement", "plans.title", "plans.lead", "month", Object.keys(cfg.prices.plans).map(planCard))] : []),
+      ...catGroups(cfg, c).map((g) => tierGroup(g.anchor === c.anchor ? "" : g.anchor, dk(`${g.id}.t`), dk(`${g.id}.p`), g.per, Object.entries(g.packs).map(([id, n]) => packCard(g, id, n))))].join("\n    ")}
+  </div></div>
+</section>`; }).join("\n\n");
 
   // the products page: one card per product
   const productCards = pg.kind !== "products" ? "" : PRODUCTS.map((P) => {
@@ -759,7 +800,7 @@ function renderPage(pg, L) {
     mailBody: encodeURIComponent(tr("contact.mailbody")),
     footGithub: PROFILES.github ? `<li><a href="${esc(PROFILES.github)}" rel="me noopener" dir="ltr">GitHub</a></li>` : "",
     footLinkedin: PROFILES.linkedin ? `<li><a href="${esc(PROFILES.linkedin)}" rel="me noopener" dir="ltr">LinkedIn</a></li>` : "",
-    stageA, stageB, pheroMedia, pheroSolo: pg.kind === "service" && reel ? " phero__grid--solo" : "", xHref: xTo, ...cardLinks, relatedRow, tryBand, ...(pg.kind === "tool" ? toolFiles(L, base) : {}), productCards, priceGroups, factWa, legalRows,
+    stageA, stageB, pheroMedia, pheroSolo: pg.kind === "service" && reel ? " phero__grid--solo" : "", xHref: xTo, ...cardLinks, relatedRow, tryBand, ...(pg.kind === "tool" ? toolFiles(L, base) : {}), productCards, priceJump, priceCats: priceCatBlocks, factWa, legalRows,
     headExtra: reel || pg.kind === "tool" ? `\n<link rel="stylesheet" href="${base}assets/css/${reel ? "reel" : "essai"}.css">` : "",
     reelSection: reel ? reelSection(pg, reel, L, tr, base) : "",
     tunisiaSection: pg.tunisia ? tunisiaSection(pg, tr, pg.tnLink ? relPath(here, subPath(cfg, pageOf(pg.tnLink), L.code)) : "") : "",

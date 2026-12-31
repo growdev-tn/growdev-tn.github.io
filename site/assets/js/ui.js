@@ -9,7 +9,7 @@
   /* ---------- header: a line under the bar once the page has moved, and the section being read ---------- */
   function header() {
     var h = $(".site-header");
-    var links = $$('.nav a[href^="#"]:not(.nav__cta)');
+    var links = $$('.nav a[href^="#"]:not(.nav__cta),.pjump a');   // .pjump: the categories of the price list
     var secs = links.map(function (a) { return $(a.getAttribute("href")); });
     var ticking = false;
     function update() {
@@ -43,12 +43,16 @@
 
   /* ---------- reveal on scroll: each block rises once, just before it enters the screen (a short, small rise, so a quick scroll never shows faded boxes) ---------- */
   function reveal() {
-    var els = $$("[data-reveal]");
-    if (!("IntersectionObserver" in window) || GD.reduceMotion) { els.forEach(function (e) { e.classList.add("is-in"); }); return; }
-    var io = new IntersectionObserver(function (en) {
-      en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("is-in"); io.unobserve(x.target); } });
-    }, { threshold: 0, rootMargin: "0px 0px 15% 0px" });
-    els.forEach(function (e) { io.observe(e); });
+    var still = !("IntersectionObserver" in window) || GD.reduceMotion;
+    function once(list, cls, part, margin) {
+      if (still) { list.forEach(function (e) { e.classList.add(cls); }); return; }
+      var io = new IntersectionObserver(function (en) {
+        en.forEach(function (x) { if (x.isIntersecting && x.intersectionRatio >= part) { x.target.classList.add(cls); io.unobserve(x.target); } });
+      }, { threshold: part, rootMargin: "99999px 0px " + margin + " 0px" });   // the tall top margin: what a jump has passed counts as seen, so nothing above the screen stays hidden
+      list.forEach(function (e) { io.observe(e); });
+    }
+    once($$("[data-reveal]"), "is-in", 0, "15%");
+    once($$(".pcat .tier"), "is-drawn", 0.5, "-8%");   // the price list: a card draws its line and ticks once half of it can be seen
   }
 
   /* ---------- 3D depth (home page): the first picture turns in perspective as the page scrolls and follows the pointer; the service cards

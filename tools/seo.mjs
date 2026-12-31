@@ -39,6 +39,14 @@ export const pagesOf = (cfg) => (Array.isArray(cfg.pages) ? cfg.pages : []);
 // The price list (page of kind "prices", /tarifs/): its amounts are written once, in src/site.json "priceList", and the build prints them; the dictionaries hold only the words.
 export const priceList = (cfg) => (cfg.priceList && Array.isArray(cfg.priceList.groups) ? cfg.priceList.groups : []);
 /** An amount as each language writes it on this site: 1 080 DT, 1,080 DT, 1080 د.ت */
+// The categories of the page ("priceList.categories"): a starting price ("start", a key of "prices.from"), the monthly Odoo plans ("plans"), or groups of packs. catKeys: where the words of a category are.
+export const priceCats = (cfg) => (cfg.priceList && Array.isArray(cfg.priceList.categories) ? cfg.priceList.categories : []);
+const START = { odoo: "svc.odoo", mobile: "svc.mob" };
+export const catKeys = (pg, c) => (c.start ? { n: `nav.${c.start}`, t: `${START[c.start]}.t`, p: `${START[c.start]}.p`, from: `${START[c.start]}.from`, svc: START[c.start] } : { n: c.id === "web" ? "nav.web" : `${pg.dict}.cat.${c.id}.t`, t: `${pg.dict}.cat.${c.id}.t`, p: `${pg.dict}.cat.${c.id}.p` });
+export const catGroups = (cfg, c) => (c.groups || []).map((id) => priceList(cfg).find((g) => g.id === id)).filter(Boolean);
+// the lowest price of a category, shown in its link: { n, month }
+export const catFrom = (cfg, c) => (c.start ? { n: cfg.prices.from[c.start], month: false } : { n: Math.min(...catGroups(cfg, c).flatMap((g) => Object.values(g.packs)).filter((n) => n !== null)), month: catGroups(cfg, c).every((g) => g.per === "month") });
+export const planPoints = (T, id) => Object.keys(T).filter((k) => new RegExp(`^plan\\.${id}\\.c\\d+$`).test(k)).sort();
 export const priceText = (n, lang) => (lang === "ar" ? `${n} د.ت` : `${String(n).replace(/\B(?=(\d{3})+$)/g, lang === "en" ? "," : "\u00a0")}\u00a0DT`);
 /** The points of a pack, in order: <dict>.<group>.<pack>.c1, c2… */
 export const packPoints = (T, pg, group, pack) => Object.keys(T).filter((k) => k.startsWith(`${pg.dict}.${group}.${pack}.c`)).sort();
@@ -351,12 +359,22 @@ function pageSection(out, cfg, T, L, pg) {
     for (let i = 1; i <= TOOL.faq; i++) out.push(`#### ${k(`q${i}`)}`, "", k(`a${i}`), "");
   } else if (pg.kind === "prices") {
     out.push(k("lead"), "", k("note"), "");
-    for (const g of priceList(cfg)) {
-      out.push(`### ${k(`${g.id}.t`)}`, "", k(`${g.id}.p`), "");
-      for (const [id, n] of Object.entries(g.packs)) out.push(`- ${k(`${g.id}.${id}.t`)} (${n === null ? k("quote") : `${priceText(n, L.code)} ${g.per === "month" ? T["plans.per"] : k("per")}`}): ${packPoints(T, pg, g.id, id).map((x) => strip(T[x])).join("; ")}`);
-      out.push("");
+    for (const c of priceCats(cfg)) {
+      const K = catKeys(pg, c);
+      out.push(`### ${T[K.t]}`, "", strip(T[K.p]), "");
+      if (c.start) out.push(`- ${T[K.from]}`, "");
+      if (c.plans) {
+        out.push(`#### ${T["plans.title"]}`, "", T["plans.lead"], "");
+        for (const id of Object.keys(cfg.prices.plans)) out.push(`- ${T[`plan.${id}.t`]} (${T[`plan.${id}.price`]} ${T["plans.per"]}): ${planPoints(T, id).map((x) => T[x]).join("; ")}`);
+        out.push("");
+      }
+      for (const g of catGroups(cfg, c)) {
+        out.push(`#### ${k(`${g.id}.t`)}`, "", k(`${g.id}.p`), "");
+        for (const [id, n] of Object.entries(g.packs)) out.push(`- ${k(`${g.id}.${id}.t`)} (${n === null ? k("quote") : `${priceText(n, L.code)} ${g.per === "month" ? T["plans.per"] : k("per")}`}): ${packPoints(T, pg, g.id, id).map((x) => strip(T[x])).join("; ")}`);
+        out.push("");
+      }
     }
-    out.push(`### ${k("other.t")}`, "", `- ${T["svc.odoo.t"]}: ${T["svc.odoo.from"]}`, `- ${T["svc.mob.t"]}: ${T["svc.mob.from"]}`, "");
+    out.push(`### ${T["svc.efacture.t"]}`, "", k("efa.p"), "");
   } else if (pg.kind === "products") {
     out.push(k("lead"), "");
     for (const P of cfg.products || []) out.push(`- ${P.name}: ${strip(T[`${P.dict}.card.kind`])}. ${strip(T[`${P.dict}.card.p`])} Version ${P.version}, ${P.os}.`);
@@ -389,15 +407,8 @@ export function llmsFull(cfg, D) {
       if (bullets.length) out.push("");
       if (T[s.key + ".from"]) out.push(T[s.key + ".from"], "");
     }
-    // the monthly Odoo support plans under the three services (src/site.json "prices.plans", owner's own bullet points)
-    if (cfg.prices && cfg.prices.plans) {
-      out.push(`### ${T["plans.title"]}`, "", T["plans.lead"], "");
-      for (const id of Object.keys(cfg.prices.plans)) {
-        const items = Object.keys(T).filter((x) => new RegExp(`^plan\\.${id}\\.c\\d+$`).test(x)).sort().map((x) => T[x]);
-        out.push(`- ${T[`plan.${id}.t`]} (${T[`plan.${id}.price`]} ${T["plans.per"]}): ${items.join("; ")}`);
-      }
-      out.push("");
-    }
+    // the monthly Odoo support plans: one line, as on the page; their detail is with the price list
+    if (cfg.prices && cfg.prices.plans) out.push(T["plans.more"], "");
     for (const P of cfg.products || []) {
       const k = (s) => strip(T[`${P.dict}.${s}`]);
       out.push(`## ${P.name} — ${k("meta.title")}`, "", `URL: ${productUrl(cfg, P, L.code)}`, "", `${k("ld.desc")} Version ${P.version}, ${P.os}.`, "", k("lead"), "", `### ${k("how.title")}`, "");
