@@ -93,9 +93,24 @@
     });
   }
 
+  /* ---------- Réalisations: a button shows the projects of one kind ---------- */
+  function filter() {
+    var btns = $$(".case-filter button"), cards = $$(".case");
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var k = b.getAttribute("data-kind");
+        btns.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        cards.forEach(function (c) {
+          c.hidden = k !== "all" && c.getAttribute("data-kinds").split(" ").indexOf(k) < 0;
+          c.classList.remove("is-shown"); void c.offsetWidth; c.classList.add("is-in", "is-shown");
+        });
+      });
+    });
+  }
+
   GD.ui = {
     init: function () {
-      header(); menu(); lang(); reveal(); depth();
+      header(); menu(); lang(); reveal(); depth(); filter();
       var y = $("#year"); if (y) y.textContent = new Date().getFullYear();
     }
   };

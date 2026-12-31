@@ -118,28 +118,49 @@ CASES.forEach((k, i) => {
   if (!Number.isInteger(k.points) || k.points < 1 || k.points > 6) fail(`${where}: "points" must be a whole number from 1 to 6`);
   if (k.at !== undefined && (typeof k.at !== "string" || !k.at.trim())) fail(`${where}: "at" must be the name of the company the work was done for, or left out`);
 });
+// "kinds" sorts a project under the filters (web, odoo, app). "shot" (optional): a screenshot in site/assets/img/work/, shown instead of the logo.
+// "ownWork": our own projects, whose words already exist on their page ("t", "p", "role" are dictionary keys).
+const CASE_KINDS = ["web", "odoo", "app"], OWN_WORK = Array.isArray(cfg.ownWork) ? cfg.ownWork : [];
+for (const k of [...CASES, ...OWN_WORK]) if (!k || !Array.isArray(k.kinds) || !k.kinds.length || k.kinds.some((x) => !CASE_KINDS.includes(x))) fail(`src/site.json: the project "${k && k.id}" needs "kinds", from ${CASE_KINDS.join(", ")}`);
 function casesBlock(tr, L, base) {
   const shown = CASES.filter((k) => k && k.confirmed === true);
   if (!shown.length) return "";
   const t = (key) => `<span data-i18n="${key}">${esc(tr(key))}</span>`;
+  const tags = (k) => `<p class="case__tags">${k.kinds.map((x) => `<span>${esc(tr(`cases.k.${x}`))}</span>`).join(" ")}</p>`;
+  const cover = (f, cls) => { const file = f.includes("/") ? f : `assets/img/work/${f}`, abs = path.join(OUT, file), d = fs.existsSync(abs) ? imageSize(abs) : null; if (!d) { fail(`site/${file} is missing or is not a readable image`); return ""; } return `<div class="case__cover${cls}"><img src="${base}${file}?v=${assetVersion(file, L.code)}" width="${d.w}" height="${d.h}" alt="" loading="lazy" decoding="async"></div>`; };
   return `<section class="section" id="realisations" aria-labelledby="cases-title">
   <div class="wrap">
     <div class="sec-head" data-reveal>
       <h2 class="h2" id="cases-title" data-i18n="cases.title">${esc(tr("cases.title"))}</h2>
       <p class="lead" data-i18n="cases.lead">${esc(tr("cases.lead"))}</p>
     </div>
+    <div class="case-filter" role="group" aria-label="${esc(tr("cases.filter"))}" data-reveal>
+      ${["all", ...CASE_KINDS.filter((x) => [...shown, ...OWN_WORK].some((k) => k.kinds.includes(x)))].map((x, i) => `<button type="button" data-kind="${x}" aria-pressed="${i === 0}">${esc(tr(`cases.k.${x}`))}</button>`).join("\n      ")}
+    </div>
     <div class="case-grid">
 ${shown.map((k) => {
     const ci = CLIENTS.findIndex((x) => x && x.name === k.client), c = CLIENTS[ci], d = clientDims[ci];
     const lang = c.lang && c.lang !== L.code ? ` lang="${c.lang}"` : "";
     const pts = Array.from({ length: k.points }, (_, n) => `<li data-i18n="cases.${k.id}.c${n + 1}">${esc(tr(`cases.${k.id}.c${n + 1}`))}</li>`).join("");
-    return `      <article class="case" id="case-${k.id}" data-reveal>
-        <div class="case__top"><span class="client case__logo"><img src="${base}assets/img/clients/${esc(c.logo)}?v=${assetVersion("assets/img/clients/" + c.logo, L.code)}" width="${d.w}" height="${d.h}" alt="" loading="lazy" decoding="async"></span><p class="case__client"${lang}>${esc(c.name)}</p></div>
+    const logo = `<img src="${base}assets/img/clients/${esc(c.logo)}?v=${assetVersion("assets/img/clients/" + c.logo, L.code)}" width="${d.w}" height="${d.h}" alt="" loading="lazy" decoding="async">`;
+    return `      <article class="case" id="case-${k.id}" data-kinds="${k.kinds.join(" ")}" data-reveal>
+        ${k.shot ? `${cover(k.shot, " case__cover--shot")}
+        <div class="case__top"><span class="client case__logo">${logo}</span><p class="case__client"${lang}>${esc(c.name)}</p></div>` : `<div class="case__cover">${logo}</div>
+        <p class="case__client"${lang}>${esc(c.name)}</p>`}
+        ${tags(k)}
         <h3 data-i18n="cases.${k.id}.t">${esc(tr(`cases.${k.id}.t`))}</h3>
         <ul class="checks">${pts}</ul>
         <p class="case__role">${t(`cases.${k.id}.role`)}</p>
       </article>`;
   }).join("\n")}
+${OWN_WORK.map((k) => `      <article class="case case--own" id="case-${k.id}" data-kinds="${k.kinds.join(" ")}" data-reveal>
+        ${k.img ? cover(k.img, "") : `<div class="case__cover case__cover--mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-pin"/></svg></div>`}
+        ${tags(k)}
+        <h3>${esc(tr(k.t))}</h3>
+        <p>${esc(tr(k.p))}</p>
+        <a class="textlink" href="${esc(k.href)}"><span>${esc(tr("cases.see"))}<span class="sr-only"> ${k.id === "ecotrack" ? "EcoTrack" : "Planifixator"}</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <p class="case__role">${esc(tr(k.role))}</p>
+      </article>`).join("\n")}
     </div>
   </div>
 </section>`;
@@ -150,7 +171,7 @@ const HTTPS = /^https:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)+(?:\/[^\s"'<>]*)?$/i;
 const PROFILES = cfg.profiles && typeof cfg.profiles === "object" ? cfg.profiles : {};
 if (cfg.repo !== undefined && cfg.repo !== "" && !HTTPS.test(cfg.repo)) fail(`"repo" in src/site.json must be an https:// address (got ${JSON.stringify(cfg.repo)})`);
 for (const [k, v] of Object.entries(PROFILES)) {
-  if (!["github", "linkedin"].includes(k)) fail(`"profiles.${k}" in src/site.json is not supported; use "github" or "linkedin"`);
+  if (!["github", "linkedin", "facebook"].includes(k)) fail(`"profiles.${k}" in src/site.json is not supported; use "github", "linkedin" or "facebook"`);
   else if (v !== "" && !HTTPS.test(v)) fail(`"profiles.${k}" in src/site.json must be an https:// address (got ${JSON.stringify(v)})`);
 }
 if (cfg.whatsapp !== undefined && cfg.whatsapp !== "" && !/^\d{8,15}$/.test(String(cfg.whatsapp))) fail(`"whatsapp" in src/site.json must be the number in international format, digits only, for example 21620123456 (got ${JSON.stringify(cfg.whatsapp)})`);
@@ -337,6 +358,7 @@ function render(L) {
     mailSubject: encodeURIComponent(tr("contact.mailsubject")),
     mailBody: encodeURIComponent(tr("contact.mailbody")),
     ...whatsapp(tr, "contact.wa.text"),
+    footFacebook: PROFILES.facebook ? `<li><a href="${esc(PROFILES.facebook)}" rel="noopener" aria-label="Facebook">${socialIcon("facebook")}</a></li>` : "",
     footGithub: PROFILES.github ? `<li><a href="${esc(PROFILES.github)}" rel="me noopener" aria-label="GitHub">${socialIcon("github")}</a></li>` : "",
     footLinkedin: PROFILES.linkedin ? `<li><a href="${esc(PROFILES.linkedin)}" rel="me noopener" aria-label="LinkedIn">${socialIcon("linkedin")}</a></li>` : "",
     aboutLinkedin: PROFILES.linkedin ? `<a class="textlink" href="${esc(PROFILES.linkedin)}" rel="me noopener" dir="ltr">LinkedIn</a>` : "",
@@ -623,6 +645,7 @@ function renderProduct(P, L) {
     ...navVals(L, pp(L), "product", "products"),
     ...whatsapp(tr, `${P.dict}.wa.text`),
     langLinks: cfg.langs.map((o) => `<a href="${o.code === L.code ? "#top" : relPath(pp(L), pp(o))}" hreflang="${o.code}" lang="${o.code}" data-lang="${o.code}" title="${o.name}"${o.code === L.code ? ' aria-current="page"' : ""}>${o.label}</a>`).join(""),
+    footFacebook: PROFILES.facebook ? `<li><a href="${esc(PROFILES.facebook)}" rel="noopener" aria-label="Facebook">${socialIcon("facebook")}</a></li>` : "",
     footGithub: PROFILES.github ? `<li><a href="${esc(PROFILES.github)}" rel="me noopener" aria-label="GitHub">${socialIcon("github")}</a></li>` : "",
     footLinkedin: PROFILES.linkedin ? `<li><a href="${esc(PROFILES.linkedin)}" rel="me noopener" aria-label="LinkedIn">${socialIcon("linkedin")}</a></li>` : "",
     headExtra: "",
@@ -800,6 +823,7 @@ function renderPage(pg, L) {
     ...whatsapp(tr, dk("wa.text")),
     mailSubject: encodeURIComponent(tr("contact.mailsubject")),
     mailBody: encodeURIComponent(tr("contact.mailbody")),
+    footFacebook: PROFILES.facebook ? `<li><a href="${esc(PROFILES.facebook)}" rel="noopener" aria-label="Facebook">${socialIcon("facebook")}</a></li>` : "",
     footGithub: PROFILES.github ? `<li><a href="${esc(PROFILES.github)}" rel="me noopener" aria-label="GitHub">${socialIcon("github")}</a></li>` : "",
     footLinkedin: PROFILES.linkedin ? `<li><a href="${esc(PROFILES.linkedin)}" rel="me noopener" aria-label="LinkedIn">${socialIcon("linkedin")}</a></li>` : "",
     stageA, stageB, pheroMedia, pheroSolo: pg.kind === "service" && reel ? " phero__grid--solo" : "", xHref: xTo, ...cardLinks, relatedRow, tryBand, ...(pg.kind === "tool" ? toolFiles(L, base) : {}), productCards, priceJump, priceCats: priceCatBlocks, factWa, legalRows,

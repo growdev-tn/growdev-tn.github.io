@@ -290,11 +290,29 @@ html:not([lang="ar"]) .lang a[lang="ar"]{font-family:system-ui,"Segoe UI",Tahoma
 .case{display:flex;flex-direction:column;gap:16px;padding:24px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--panel)}
 .case__top{display:flex;align-items:center;gap:12px}
 .case__logo{flex:none;width:96px}
+.case[hidden]{display:none}
+.case__cover{display:grid;place-items:center;aspect-ratio:16/9;margin:-24px -24px 0;padding:24px;overflow:hidden;border-bottom:1px solid var(--line);border-radius:var(--r-card) var(--r-card) 0 0;background:var(--logo-plate)}
+.case__cover img{width:auto;height:auto;max-width:72%;max-height:100%;min-height:0;object-fit:contain}
+.case__cover--shot{padding:0}
+.case__cover--shot img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 0}
+.case__cover--mark{background:var(--tint);color:var(--grow-ink)}
+.case__cover--mark svg{width:80px;height:80px}
+.case__tags{display:flex;flex-wrap:wrap;gap:8px}
+.case__tags span{padding:2px 12px;border-radius:999px;background:var(--tint);color:var(--grow-ink);font-size:.875rem;line-height:1.25rem;font-weight:600}
+.case--own>p:not([class]){color:var(--ink-2)}
+/* the filters need a script: without it they are not shown and every project is */
+.case-filter{display:none;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+.js .case-filter{display:flex}
+.case-filter button{min-height:48px;padding:8px 20px;border:1px solid var(--line-2);border-radius:var(--r-btn);background:var(--panel);color:var(--ink);font:600 1rem/1.5rem var(--font-body);cursor:pointer;transition:background-color .3s var(--ease),border-color .3s var(--ease)}
+.case-filter button:hover{border-color:var(--grow)}
+.case-filter button[aria-pressed="true"]{border-color:var(--btn);background:var(--btn);color:var(--on-btn)}
+@media (prefers-reduced-motion:no-preference){.case.is-shown{animation:case-in .45s var(--ease)}}
+@keyframes case-in{from{opacity:0;transform:translateY(12px)}}
 .case__client{font-weight:600;color:var(--ink)}
 .case h3{font-size:1.25rem;line-height:1.75rem;letter-spacing:-.01em}
 .case__role{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.875rem;line-height:1.25rem}
-@media (min-width:900px){.case-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.case-grid>:last-child:nth-child(odd){grid-column:1/-1}}
-@media (min-width:1140px){.case-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.case-grid>:last-child:nth-child(odd){grid-column:auto}}
+@media (min-width:900px){.case-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1140px){.case-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:640px){.svc{padding:32px}.svc h3{font-size:1.5rem;line-height:2rem}}
 @media (min-width:900px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.svc-grid>.svc:nth-child(odd):last-child{grid-column:1/-1}}
 @media (min-width:1140px){.svc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.svc-grid>.svc:nth-child(odd):last-child{grid-column:auto}}

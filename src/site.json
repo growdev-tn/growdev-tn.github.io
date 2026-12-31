@@ -10,9 +10,9 @@
   "team": 5,
   "city": "Ben Arous",
   "xDefault": "en",
-  "sameAs": ["https://github.com/growdev-tn"],
+  "sameAs": ["https://github.com/growdev-tn", "https://www.facebook.com/profile.php?id=61595379767142"],
   "repo": "https://github.com/growdev-tn/growdev-tn.github.io",
-  "profiles": { "github": "https://github.com/aziz-art", "linkedin": "https://www.linkedin.com/in/chaibi-mohamed-aziz/" },
+  "profiles": { "facebook": "https://www.facebook.com/profile.php?id=61595379767142", "github": "https://github.com/aziz-art", "linkedin": "https://www.linkedin.com/in/chaibi-mohamed-aziz/" },
   "whatsapp": "21625135166",
   "analytics": { "umami": { "src": "", "websiteId": "" } },
   "clients": [
@@ -24,10 +24,14 @@
     { "name": "Aratex", "logo": "aratex.webp", "confirmed": true },
     { "name": "MCS", "logo": "mcs.webp", "confirmed": false }
   ],
+  "ownWork": [
+    { "id": "planifixator", "kinds": ["app"], "href": "planifixator/", "t": "plx.card.kind", "p": "plx.card.p", "role": "cases.own.role", "img": "assets/img/planifixator/poster.webp" },
+    { "id": "ecotrack", "kinds": ["app"], "href": "mobile/#ecotrack", "t": "mob.x.title", "p": "mob.x.p", "role": "mob.x.note" }
+  ],
   "cases": [
-    { "id": "gdd", "client": "Galerie des Décors", "at": "Tech Compétences", "points": 5, "confirmed": true },
-    { "id": "matjar", "client": "متجر المسلم", "at": "Tech Compétences", "points": 2, "confirmed": true },
-    { "id": "nutrichem", "client": "Nutrichem", "points": 2, "confirmed": true }
+    { "id": "gdd", "kinds": ["odoo"], "client": "Galerie des Décors", "at": "Tech Compétences", "points": 5, "confirmed": true },
+    { "id": "matjar", "kinds": ["odoo"], "client": "متجر المسلم", "at": "Tech Compétences", "points": 2, "confirmed": true },
+    { "id": "nutrichem", "kinds": ["web", "odoo"], "client": "Nutrichem", "points": 2, "confirmed": true }
   ],
   "pages": [
     { "id": "odoo", "folder": "odoo", "kind": "service", "dict": "odoo", "xid": "diagnostic", "xLink": "contact", "reel": "odoo", "tunisia": true, "tnLink": "efacture", "links": { "c6": "web" }, "related": ["prixodoo", "efacture", "transformation"] },

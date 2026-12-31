@@ -420,6 +420,10 @@ function checkPage(L) {
         check(at("realisations") > at("services") && at("realisations") < at("commande"), `${tag} #realisations sits right after #services and before #commande`);
         const arts = [...cs.html.matchAll(/<article class="case" id="case-(\w+)"[^>]*>([\s\S]*?)<\/article>/g)];
         check(JSON.stringify(arts.map((m) => m[1])) === JSON.stringify(shownCases.map((k) => k.id)), `${tag} #realisations should show the confirmed cases in the order of src/site.json (${shownCases.map((k) => k.id).join(", ")})`);
+        const own = Array.isArray(cfg.ownWork) ? cfg.ownWork : [], all = [...shownCases, ...own], seen = [...cs.html.matchAll(/<article class="case[^"]*" id="case-(\w+)" data-kinds="([^"]*)"/g)].map((m) => `${m[1]}:${m[2]}`);
+        check(JSON.stringify(seen) === JSON.stringify(all.map((k) => `${k.id}:${k.kinds.join(" ")}`)), `${tag} #realisations should show the cases then "ownWork", each with its "kinds" (found ${seen.join(", ")})`);
+        const btns = [...cs.html.matchAll(/<button type="button" data-kind="(\w+)" aria-pressed="(\w+)">([^<]+)</g)], kinds = ["all", ...["web", "odoo", "app"].filter((x) => all.some((k) => k.kinds.includes(x)))];
+        check(JSON.stringify(btns.map((m) => [m[1], m[2], m[3]])) === JSON.stringify(kinds.map((x, i) => [x, String(i === 0), D[`cases.k.${x}`]])), `${tag} #realisations needs one filter button per kind in use (${kinds.join(", ")}), "all" pressed first`);
         for (const k of shownCases) {
           const m = arts.find((x) => x[1] === k.id); if (!m) continue;
           const html = m[2], cl = (cfg.clients || []).find((c) => c.name === k.client), role = textOf((html.match(/<p class="case__role">([\s\S]*?)<\/p>/) || [])[1] || "");
@@ -494,6 +498,8 @@ function checkPage(L) {
     check(PROFILES.github ? ghLinks.length === 1 && ghLinks[0] === PROFILES.github : ghLinks.length === 0, `${tag} the footer shows the GitHub link only when "profiles.github" is set in src/site.json`);
     const liLinks = [...foot.matchAll(/<a\b[^>]*\shref="(https:\/\/(?:www\.)?linkedin\.com[^"]*)"/g)].map((m) => m[1]);
     check(PROFILES.linkedin ? liLinks.length === 1 && liLinks[0] === PROFILES.linkedin : liLinks.length === 0, `${tag} the footer shows the LinkedIn link only when "profiles.linkedin" is set in src/site.json`);
+
+    check(PROFILES.facebook ? foot.includes(`href="${PROFILES.facebook}"`) : !/facebook\.com/.test(foot), `${tag} the footer shows the Facebook page only when "profiles.facebook" is set`);
 
     // plain words where visitors who do not work in IT read first; nothing invented; the full name everywhere
     const plain = {
@@ -984,6 +990,7 @@ function checkSubpage(pg, L) {
   check(PROFILES.github ? ghLinks.length === 1 && ghLinks[0] === PROFILES.github : ghLinks.length === 0, `${tag} the footer shows the GitHub link only when "profiles.github" is set`);
   const liLinks = footLinks.filter((a) => /^https:\/\/(www\.)?linkedin\.com/.test(a.href || "")).map((a) => a.href);
   check(PROFILES.linkedin ? liLinks.length === 1 && liLinks[0] === PROFILES.linkedin : liLinks.length === 0, `${tag} the footer shows the LinkedIn link only when "profiles.linkedin" is set`);
+  check(PROFILES.facebook ? footLinks.some((a) => a.href === PROFILES.facebook) : !/facebook\.com/.test(foot), `${tag} the footer shows the Facebook page only when "profiles.facebook" is set`);
   if (check(!!quick, `${tag} the phone bar is missing`)) {
     check(/\bbtn-primary\b/.test(quick) && (cfg.whatsapp ? /\shref="https:\/\/wa\.me\//.test(quick) : true), `${tag} the phone bar holds the quote button and, when a number is set, the WhatsApp button`);
     check(body.indexOf("</footer>") < body.indexOf('class="quick"'), `${tag} the phone bar should come after the footer`);
