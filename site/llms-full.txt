@@ -732,9 +732,9 @@ To be easier to find on Google. Nobody can guarantee a position.
 - SEO Growth (900 DT per month, excluding VAT): Everything in SEO Essential; All your pages optimised; 4 blog articles per month; One report every two weeks
 - SEO Enterprise (1,800 DT per month, excluding VAT): Everything in SEO Growth; 8 blog articles per month; Content prepared for AI assistants; One report per week
 
-#### Website maintenance
+#### WordPress maintenance
 
-To keep your site up to date and protected.
+To keep your WordPress site up to date and protected.
 
 - Security pack (62 DT per month, excluding VAT): Technical updates; One backup per week; Site monitoring; Help by e-mail
 - Excellence pack (269 DT per month, excluding VAT): Everything in the Security pack; One backup per day; Small changes included; Your requests handled first
@@ -1610,9 +1610,9 @@ Pour être plus visible sur Google. Personne ne peut garantir une position.
 - SEO Growth (900 DT HT par mois): Tout le SEO Essentiel; Toutes vos pages optimisées; 4 articles de blog par mois; Un rapport toutes les deux semaines
 - SEO Enterprise (1 800 DT HT par mois): Tout le SEO Growth; 8 articles de blog par mois; Contenus préparés pour les assistants IA; Un rapport par semaine
 
-#### Maintenance du site
+#### Maintenance WordPress
 
-Pour garder votre site à jour et protégé.
+Pour garder votre site WordPress à jour et protégé.
 
 - Pack Sécurité (62 DT HT par mois): Mises à jour techniques; Une sauvegarde par semaine; Surveillance du site; Aide par e-mail
 - Pack Excellence (269 DT HT par mois): Tout le Pack Sécurité; Une sauvegarde par jour; Petites modifications incluses; Demandes traitées en priorité
@@ -2488,9 +2488,9 @@ URL: https://growdev.tn/ar/tarifs/
 - SEO النمو (900 د.ت شهريًا، دون اعتبار الأداءات): كل ما في SEO الأساسية; تحسين كل صفحاتك; 4 مقالات في المدوّنة كل شهر; تقرير كل أسبوعين
 - SEO المؤسسات (1800 د.ت شهريًا، دون اعتبار الأداءات): كل ما في SEO النمو; 8 مقالات في المدوّنة كل شهر; محتوى مُهيّأ لمساعدي الذكاء الاصطناعي; تقرير كل أسبوع
 
-#### صيانة الموقع
+#### صيانة WordPress
 
-ليبقى موقعك محدّثًا ومحميًا.
+ليبقى موقعك على WordPress محدّثًا ومحميًا.
 
 - باقة الأمان (62 د.ت شهريًا، دون اعتبار الأداءات): تحديثات تقنية; نسخة احتياطية كل أسبوع; مراقبة الموقع; مساعدة عبر البريد الإلكتروني
 - باقة التميّز (269 د.ت شهريًا، دون اعتبار الأداءات): كل ما في باقة الأمان; نسخة احتياطية كل يوم; تعديلات صغيرة مشمولة; معالجة طلباتك بالأولوية
